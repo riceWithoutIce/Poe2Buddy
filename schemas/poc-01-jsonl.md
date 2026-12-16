@@ -60,5 +60,6 @@ otherwise valid calculation into an invented recommendation.
 Every calculated response records the engine revision, scenario, input hash,
 and generation time. The adapter must return a warning when a metric is
 unavailable or not modelled by PoB2. The first worker milestone implements
-`status`, `load_build`, `calculate`, and `restore`. `compare_item` remains
-unsupported until temporary item mutation and constraint checks are verified.
+`status`, `load_build`, `calculate`, `compare_item`, and `restore`. Item
+comparison restores the base XML before returning and includes structured
+constraint checks.

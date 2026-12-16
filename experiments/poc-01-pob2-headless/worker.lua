@@ -47,6 +47,41 @@ local function metrics()
     }
 end
 
+local function deltas(before, after)
+    local result = {}
+    for name, value in pairs(after) do
+        if type(value) == "number" and type(before[name]) == "number" then
+            result[name] = value - before[name]
+        end
+    end
+    return result
+end
+
+local function constraintChecks(before, after)
+    local checks = {}
+    local function add(code, severity, current, required)
+        table.insert(checks, { code = code, severity = severity, current = current, required = required })
+    end
+    if after.spirit_unreserved and after.spirit_unreserved < 0 then
+        add("spirit_insufficient", "error", after.spirit_unreserved, 0)
+    end
+    for _, pair in ipairs({
+        { "strength", "attribute_insufficient" },
+        { "dexterity", "attribute_insufficient" },
+        { "intelligence", "attribute_insufficient" }
+    }) do
+        if after[pair[1]] and after[pair[1]] < 0 then
+            add(pair[2], "error", after[pair[1]], 0)
+        end
+    end
+    for _, resistance in ipairs({ "fire_resistance", "cold_resistance", "lightning_resistance" }) do
+        if before[resistance] and after[resistance] and after[resistance] < before[resistance] then
+            add(resistance .. "_decreased", "warning", after[resistance], before[resistance])
+        end
+    end
+    return checks
+end
+
 local function reply(request, status, result, warnings, errors)
     io.write(json.encode({
         request_id = request.request_id,
@@ -73,6 +108,41 @@ local function handle(request)
             return reply(request, "needs_input", {}, {}, { "load_build must succeed first" })
         end
         return reply(request, "ok", { metrics = metrics() })
+    elseif request.operation == "compare_item" then
+        if not active then
+            return reply(request, "needs_input", {}, {}, { "load_build must succeed first" })
+        end
+        if type(request.item_text) ~= "string" or request.item_text == "" then
+            return reply(request, "needs_input", {}, {}, { "item_text is required" })
+        end
+        local before = metrics()
+        local success, slot, after = pcall(function()
+            local item = new("Item"):Item(request.item_text)
+            local itemSlot = item:GetPrimarySlot()
+            if not itemSlot then error("candidate item has no recognised PoE2 slot") end
+            if request.slot and request.slot ~= itemSlot then
+                error("candidate slot is " .. tostring(itemSlot) .. ", expected " .. tostring(request.slot))
+            end
+            build.itemsTab:EquipItemInSet(item, build.itemsTab.activeItemSetId)
+            build.buildFlag = true
+            build.calcsTab:BuildOutput()
+            return itemSlot, metrics()
+        end)
+        if not success then
+            newBuild()
+            loadBuildFromXML(active, "poc-01")
+            return reply(request, "failed", {}, {}, { tostring(slot) })
+        end
+        newBuild()
+        loadBuildFromXML(active, "poc-01")
+        return reply(request, "ok", {
+            slot = slot,
+            base_metrics = before,
+            variant_metrics = after,
+            deltas = deltas(before, after),
+            constraint_checks = constraintChecks(before, after),
+            restored = true
+        })
     elseif request.operation == "restore" then
         if not active then
             return reply(request, "needs_input", {}, {}, { "load_build must succeed first" })
