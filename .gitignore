@@ -1,0 +1,10 @@
+# Private builds, profiles, market data, reports and local dependencies
+/.local/
+
+# Disposable experiments, logs and validation evidence
+/AIWork/Local/
+
+# Local credentials and environment overrides
+.env
+.env.*
+!.env.example
