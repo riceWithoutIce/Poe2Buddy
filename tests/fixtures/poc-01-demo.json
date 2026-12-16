@@ -1,0 +1,29 @@
+{
+  "character": {
+    "class_name": "Duelist",
+    "ascendancy": "Knight",
+    "main_skill": "Eviscerate",
+    "level": 70
+  },
+  "build_file": "minimal-build.xml",
+  "candidates": [
+    {
+      "id": "ward",
+      "label": "防御",
+      "slot": "Amulet",
+      "item_text": "Rarity: Rare\nHaven Torc\nJade Amulet\nItem Level: 70\nImplicits: 1\n+15 to Dexterity\n+110 to maximum Life\n+24% to all Elemental Resistances"
+    },
+    {
+      "id": "strike",
+      "label": "输出",
+      "slot": "Amulet",
+      "item_text": "Rarity: Rare\nStorm Coil\nJade Amulet\nItem Level: 70\nImplicits: 1\n+15 to Dexterity\nAdds 12 to 22 Physical Damage to Attacks\n+20% to Fire Resistance"
+    },
+    {
+      "id": "vitality",
+      "label": "生命",
+      "slot": "Amulet",
+      "item_text": "Rarity: Rare\nEmber Clasp\nAmber Amulet\nItem Level: 70\nImplicits: 1\n+15 to Strength\n+145 to maximum Life\n+35% to Fire Resistance"
+    }
+  ]
+}

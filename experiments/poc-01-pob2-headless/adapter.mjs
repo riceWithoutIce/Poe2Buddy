@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 
 const ENGINE_VERSION = "0.26.0";
 const ENGINE_REVISION = "3d6df1a6600976d50131baa5698e606f31e51db5";
-const adapterVersion = "poc-01.1";
+const adapterVersion = "poc-01.2";
 const root = process.env.POE2_POB2_ROOT;
 const hostScript = fileURLToPath(new URL("./host.ps1", import.meta.url));
 
@@ -65,7 +65,7 @@ function startWorker() {
     stdio: ["pipe", "pipe", "pipe"],
   });
   let buffer = "";
-  const pending = [];
+  let pending;
   child.stdout.setEncoding("utf8");
   child.stdout.on("data", (chunk) => {
     buffer += chunk;
@@ -79,25 +79,35 @@ function startWorker() {
       } catch {
         continue;
       }
-      pending.shift()?.resolve(parsed);
+      if (!pending || parsed.request_id !== pending.id) continue;
+      clearTimeout(pending.timer);
+      pending.resolve(parsed);
+      pending = null;
     }
   });
   const fail = (error) => {
-    for (const request of pending.splice(0)) request.reject(error);
-    worker = null;
+    if (pending) {
+      clearTimeout(pending.timer);
+      pending.reject(error);
+      pending = null;
+    }
+    if (worker?.child === child) {
+      worker = null;
+      base = null;
+    }
+    if (child.exitCode === null && !child.killed) child.kill();
   };
   child.on("error", fail);
+  child.stdin.on("error", fail);
   child.stderr.setEncoding("utf8");
   child.stderr.on("data", (chunk) => process.stderr.write(chunk));
-  child.on("exit", (code, signal) => {
-    if (code !== 0 || signal) fail(new Error(`PoB2 worker exited (${code ?? signal})`));
-    worker = null;
-  });
+  child.on("close", (code, signal) => fail(new Error(`PoB2 worker exited (${code ?? signal})`)));
   worker = {
     child,
     call(payload) {
       return new Promise((resolve, reject) => {
-        pending.push({ resolve, reject });
+        const timer = setTimeout(() => fail(new Error("PoB2 request timed out")), 30000);
+        pending = { resolve, reject, timer, id: payload.request_id };
         child.stdin.write(JSON.stringify(payload) + "\n");
       });
     },
@@ -136,56 +146,41 @@ async function handle(request) {
   }
 
 
-  if (request.operation === "load_build") {
-    if (typeof request.build_xml !== "string" || !request.build_xml.includes("<PathOfBuilding2")) {
-      return response(request, "needs_input", {}, [], ["build_xml must contain a PathOfBuilding2 root"]);
-    }
-    base = { build_hash: sha256(request.build_xml), build_xml: request.build_xml };
-    if (!engineStatus().available) {
-      return response(request, "ok", { build_hash: base.build_hash, loaded: true });
-    }
-    const result = await callWorker(request);
-    return { ...result, result: { ...result.result, build_hash: base.build_hash } };
+  const loading = request.operation === "load_build";
+  if (loading) base = null;
+  if (!loading && !["calculate", "compare_item", "restore"].includes(request.operation)) {
+    return response(request, "unsupported", {}, [], ["unsupported operation: " + request.operation]);
   }
-
-  if (!base) {
+  request.scenario ??= "mapping";
+  if (!["mapping", "pinnacle"].includes(request.scenario)) {
+    return response(request, "unsupported", {}, [], ["unknown scenario"]);
+  }
+  if (loading && (typeof request.build_xml !== "string" || !request.build_xml.includes("<PathOfBuilding2"))) {
+    return response(request, "needs_input", {}, [], ["build_xml must contain a PathOfBuilding2 root"]);
+  }
+  if (!engineStatus().available) return response(request, "engine_unavailable");
+  if (!loading && !base) {
     return response(request, "needs_input", {}, [], ["load_build must succeed before this operation"]);
   }
-
-  if (request.operation === "restore") {
-    if (!engineStatus().available) {
-      return response(request, "engine_unavailable", { build_hash: base.build_hash, restored: true },
-        ["The PoB2 worker is not connected; no recalculation was performed"]);
-    }
-    const result = await callWorker(request);
-    return { ...result, result: { ...result.result, build_hash: base.build_hash } };
-  }
-
-  if (request.operation === "calculate" || request.operation === "compare_item") {
-    const status = engineStatus();
-    if (!status.available) {
-      return response(request, "engine_unavailable", { build_hash: base.build_hash, metrics: {} },
-        ["No metrics are returned until POE2_POB2_ROOT points to a compatible engine"]);
-    }
-    const result = await callWorker(request);
-    return { ...result, result: { ...result.result, build_hash: base.build_hash } };
-  }
-
-  return response(request, "unsupported", {}, [], ["unsupported operation: " + request.operation]);
+  const result = await callWorker(request);
+  if (loading && result.status === "ok") base = sha256(request.build_xml);
+  return { ...result, result: { ...result.result, build_hash: base } };
 }
 
 const input = readline.createInterface({ input: process.stdin, crlfDelay: Infinity });
-input.on("line", async (line) => {
-  if (!line.trim()) return;
+for await (const line of input) {
+  if (!line.trim()) continue;
+  let request;
   try {
-    process.stdout.write(JSON.stringify(await handle(JSON.parse(line))) + "\n");
+    request = JSON.parse(line);
+    process.stdout.write(JSON.stringify(await handle(request)) + "\n");
   } catch (error) {
-    process.stdout.write(JSON.stringify(response({}, "failed", {}, [], [String(error)])) + "\n");
+    process.stdout.write(JSON.stringify(response(request ?? {}, "failed", {}, [], [String(error)])) + "\n");
   }
-});
-
-input.on("close", () => {
-  setTimeout(() => {
-    if (worker?.child && !worker.child.killed) worker.child.kill();
-  }, 10000).unref();
-});
+}
+if (worker) {
+  const { child } = worker;
+  child.stdin.end();
+  const timer = setTimeout(() => child.kill(), 5000);
+  child.once("close", () => clearTimeout(timer));
+}

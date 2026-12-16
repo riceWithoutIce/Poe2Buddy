@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>Knight · Eviscerate | Poe2Buddy</title>
+<style>
+:root{color-scheme:dark;--bg:#101314;--text:#f0ede6;--dim:#a2aaa9;--line:#343939;--gold:#e5bf79;--good:#70d7ba;--bad:#ff9786}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--text);margin:0;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,nav,footer{max-width:1160px;margin:auto;padding:0 32px}
+header{background:#151919;border-bottom:1px solid var(--line)}
+nav,.row,button,.choices,.bar,.stats,.gear,.tree{display:flex;align-items:center;gap:12px}
+nav,.row{justify-content:space-between;flex-wrap:wrap}
+nav{height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--gold);font: bold 23px Georgia,serif}
+nav small,footer,small,.dim,th{color:var(--dim);font-size:13px}
+h1,h2,h3,p{margin:0}h1{font:42px/1.3 Georgia,serif}h1 span{color:var(--gold)}
+h2{font-size:18px}h3{font-size:16px}
+#intro{padding:30px 0 24px}
+button,summary{color:inherit;cursor:pointer;font:inherit}
+button{border:1px solid transparent;background:none;padding:7px 13px;border-radius:5px;justify-content:center}
+button:hover{background:#2b3131;color:white}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.bar{background:#090c0e;border:1px solid var(--line);padding:3px;border-radius:6px;gap:2px;color:var(--dim)}
+.bar [aria-pressed=true]{background:#2a3232;color:var(--text);border-color:#414949}
+.choices{margin:14px 0 18px;display:grid;grid-template-columns:repeat(4,1fr)}
+.choices button{position:relative;justify-content:flex-start;text-align:left;background:#1a1e1f;border-color:var(--line);gap:10px;padding:12px}
+.choices button:hover{border-color:#918367}
+.choices [aria-pressed=true]{background:#27241d;border-color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
+.choices strong,.gear b{display:block;font: bold 18px/1.6 Georgia,serif;color:#f4d18f}
+.choices svg{width:58px;flex-shrink:0}
+#reset{color:var(--dim);gap:6px;font-size:13px;padding:5px 0 5px 10px}
+#reset:hover{color:white}
+#verdict{border-left:3px solid currentColor;padding:14px 20px;color:var(--good);background:#162623}
+#verdict.bad{background:#30201f;color:var(--bad)}
+#verdict p{color:#d3d9d6;margin-top:3px}
+.stats{margin:22px 0;align-items:stretch;gap:0}
+.stats div{width:25%;padding:0 20px;border-left:1px solid var(--line)}
+.stats div:first-child{padding-left:0;border:0}
+.stats strong{display:block;font-size:27px;font-weight:500}
+.good{color:var(--good)}.bad{color:var(--bad)}
+.note{color:#d2b889;margin:14px 0;font-size:13px}
+section,details,footer{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+.gear{align-items:stretch;gap:0;margin-top:12px;background:#171b1c}
+.gear article{padding:14px 24px;width:50%}
+.gear article+article{border-left:1px solid var(--line)}
+.gear p{color:#b2c2eb}
+.gear p:first-of-type{border-top:1px solid #393d42;margin-top:8px;padding-top:7px}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td,th{padding:7px 12px;text-align:right;border-bottom:1px solid #262b2c}
+th{font-weight:400;background:#191e1f}td:first-child,th:first-child{text-align:left;width:43%}
+summary{font-weight:bold;font-size:16px}
+details p{margin:9px 0;color:#bdc6c6;overflow-wrap:anywhere}
+a{color:var(--gold)}
+.tree{align-items:flex-start;margin:12px 0}
+#nodes{width:60%;display:grid;gap:6px;max-height:285px;overflow:auto;grid-template-columns:1fr 1fr}
+#nodes button{justify-content:flex-start;background:#1c2122;font-size:13px}
+#nodes [aria-pressed=true]{border-color:var(--gold)}
+#node>*{display:block}.allocated{color:var(--gold)}#node{flex:1;overflow-wrap:anywhere}
+footer{margin:32px auto 40px}
+@media(max-width:860px){
+.choices{grid-template-columns:repeat(2,1fr)}
+main,nav,footer{padding-left:16px;padding-right:16px}
+}
+@media(max-width:600px){
+nav{height:54px}.brand{font-size:19px}nav small{font-size:11px}
+h1{font-size:30px}#intro{padding:18px 0}.choices{gap:6px}
+.choices button{padding:9px 4px;gap:3px}.choices strong{font-size:14px}
+.choices svg{width:38px}.choices small{font-size:11px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 0}
+.stats div{width:auto;padding:0 10px}.stats div:nth-child(3){border:0;padding:0}
+.stats strong{font-size:23px}
+.gear article{padding:10px;font-size:12px;overflow-wrap:anywhere}.gear b{font-size:15px}
+table{font-size:12px}td,th{padding:7px 3px}
+.tree{display:block}#nodes{width:100%}#nodes button{padding:6px}
+}
+</style>
+</head>
+<body>
+<header><nav><div class="brand"><svg width="29" height="34" viewBox="0 0 30 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7 15 2 28 7 25 24 15 34 5 24Z M2 7 15 26 28 7 M15 2V26"/></svg>Poe2Buddy</div><small>合成角色 · 离线快照</small></nav></header>
+<main>
+<div id="intro" class="row">
+<div><h1 id="title"></h1><p id="identity" class="dim"></p></div>
+<div class="bar" aria-label="敌人类型"><button data-mode="mapping">Mapping</button><button data-mode="pinnacle">Pinnacle Boss</button></div>
+</div>
+<div class="row"><h2>项链对比 <small> / Amulet</small></h2>
+<button id="reset" title="还原当前装备"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-6.74 3.03L3 9"/><path d="M3 3v6h6"/></svg>还原当前装备</button></div>
+<div class="choices" id="choices"></div>
+<div id="verdict" aria-live="polite"><h3 id="advice"></h3><p id="reason"></p></div>
+<div id="stats" class="stats"></div>
+<p class="note">按 3 个 Frenzy Charges 计算。开场与消耗后的补充周期待验证，条件 DPS 无法代表 Boss 持续输出。</p>
+<section><h2>装备词缀</h2><div id="gear" class="gear"></div></section>
+<section><div class="row"><h2>整套属性</h2><label><input id="changes" type="checkbox"> 只看变化</label></div>
+<table><thead><tr><th>指标</th><th>当前</th><th>所选</th><th>变化</th></tr></thead><tbody id="metrics"></tbody></table></section>
+<details><summary>技能与天赋 / Passive Tree</summary>
+<p id="skills"></p>
+<p>起点与已分配节点以金色标记。灰色为相邻节点，仅展示局部连接，未计算推荐路径。</p>
+<div class="tree"><div id="nodes"></div><p id="node"></p></div>
+</details>
+<details><summary>数据来源与计算条件 / Evidence</summary>
+<p id="source"></p><p id="hash"></p>
+<p>合成 XML 样例 1 份，真实玩家样本 0 份。游戏补丁、League 和价格未知。装备词缀用于测试，未核实可获取性。未采集交易样本，暂不判断性价比。</p>
+<p>Mapping 使用普通敌人，Pinnacle Boss 使用 PoB 的 Pinnacle 设置。未额外配置 Rage、Guard 或触发循环。EHP 与 Max Hit 依赖引擎场景。属性检查仅覆盖此样例的基础需求和剩余 Spirit。</p>
+<p>建议优先处理属性不足，再比较生存和输出。未知表示引擎没有提供对应值，未计入判断。</p>
+<a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/tag/v0.26.0" target="_blank" rel="noreferrer">PoB2 v0.26.0 ↗</a>
+</details>
+</main>
+<footer>本项目与 Grinding Gear Games 无关联，也未获其背书。<br>This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</footer>
+<script type="application/json" id="data"><!--DATA--></script>
+<script>
+const $ = id => document.getElementById(id);
+const { snapshot: s, calculations, evidence } = JSON.parse($("data").textContent);
+const c = s.character;
+const add = (parent, tag, text, style="") => {
+  const el = document.createElement(tag);
+  el.className = style;
+  el.textContent = text;
+  parent.append(el);
+  return el;
+};
+$("title").textContent = c.ascendancy;
+add($("title"), "span", " / " + c.main_skill);
+$("identity").textContent = "Lv. " + c.level + "   ·   " + c.class_name + "   ·   Weapon Set " + s.weapon_set + "   ·   PoB2 " + evidence.engine.version;
+$("source").textContent = new Date(evidence.generated_at).toLocaleString("zh-CN") + " · " + evidence.source + " · Tree " + s.tree_version + " · PathOfBuilding-PoE2 " + evidence.engine.version + " · " + evidence.engine.revision;
+$("hash").textContent = s.build_hash;
+$("skills").textContent = c.main_skill + " Lv. 11 · 无 Support Gems · " + s.items["Weapon 1"].split("\n").slice(1,3).join(" / ");
+const items = [s.items.Amulet, ...s.candidates.map(v => v.item_text)].map(raw => raw.split(/\r?\n/));
+let mode = "mapping", selected = 1;
+const labels = {
+  damage:"条件 DPS",total_ehp:"Total EHP",life:"Life",dexterity:"Dexterity",
+  strength:"Strength",intelligence:"Intelligence",energy_shield:"Energy Shield",
+  armour:"Armour",evasion:"Evasion",block:"Block",mana_unreserved:"剩余 Mana",spirit_unreserved:"剩余 Spirit",
+  fire_resistance:"Fire Res.",cold_resistance:"Cold Res.",lightning_resistance:"Lightning Res.",chaos_resistance:"Chaos Res.",
+  physical_max_hit:"Physical Max Hit",fire_max_hit:"Fire Max Hit",cold_max_hit:"Cold Max Hit",
+  lightning_max_hit:"Lightning Max Hit",chaos_max_hit:"Chaos Max Hit"
+};
+const fmt = n => Number.isFinite(n) ? n.toLocaleString("en-US",{maximumFractionDigits:2}) : "未知";
+const color = n => n > 0 ? "good" : n < 0 ? "bad" : "dim";
+const signed = n => (n > 0 ? "+" : "") + fmt(n);
+function amulet(index) {
+  const gem = ["#96d6ab","#49dcc5","#8cafff","#ff8766"][index];
+  return '<svg aria-hidden="true" viewBox="0 0 70 76" fill="none" stroke="#d7ac67">' +
+    '<path stroke-width="3" stroke-dasharray="4 1" d="M6 4Q10 28 35 35Q60 28 64 4"/>' +
+    '<path fill="#5f4426" stroke-width="2" d="M13 25L29 33L35 24L41 33L57 25L49 48L35 70L21 48Z"/>' +
+    '<path fill="'+gem+'" d="M35 32L47 43L35 64L23 43Z"/><path fill="#000" fill-opacity=".35" stroke="none" d="M35 32L47 43L35 64L39 45L23 43Z"/>' +
+    '<path fill="white" fill-opacity=".7" stroke="none" d="M35 32L31 43L23 43Z"/></svg>';
+}
+items.forEach((item,i) => {
+  const button = add($("choices"),"button","");
+  button.innerHTML = amulet(i);
+  const info = add(button,"span","");
+  add(info,"strong",item[1]);
+  add(info,"small",i ? s.candidates[i-1].label + "方案" : "当前装备");
+  button.onclick = () => { selected = i; render(); };
+});
+function render() {
+  const { base, variants } = calculations[mode];
+  const { metrics: m, checks } = variants[selected-1] ?? { metrics: base, checks: [] };
+  const conflict = checks.find(x => x.severity === "error");
+  const delta = key => m[key] - base[key];
+  document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === mode));
+  Array.from($("choices").children).forEach((b,i) => b.setAttribute("aria-pressed", selected === i));
+  $("verdict").classList.toggle("bad",!!conflict);
+  if (conflict) {
+    const attr = labels[conflict.attribute] ?? "Spirit";
+    $("advice").textContent = "暂缓更换 · " + attr + " 缺 " + fmt(conflict.required - conflict.current);
+    $("reason").textContent = "换装后 " + attr + " 为 " + conflict.current + "，需求为 " + conflict.required + "。先补足缺口，以下数值仅作模拟。";
+  } else if (delta("total_ehp") > 0 && delta("damage") >= 0) {
+    $("advice").textContent = "优先补防御 · " + items[selected][1];
+    $("reason").textContent = "保留主技能所需属性，Life " + signed(delta("life")) + "。Cold 和 Lightning 抗性提升至 " + fmt(m.cold_resistance) + "%，仍需补足。";
+  } else if (delta("damage") > 0) {
+    $("advice").textContent = "输出提升 · 留意生存损失";
+    $("reason").textContent = "条件 DPS " + signed(delta("damage") / base.damage * 100) + "%，但 Life " + signed(delta("life")) + "。当前元素抗性偏低，建议先补防御。";
+  } else {
+    $("advice").textContent = "当前短板 · 元素抗性";
+    $("reason").textContent = "Fire、Cold 和 Lightning 抗性均为负值。优先保留 Dexterity 并补足抗性，再考虑输出。";
+  }
+  $("stats").replaceChildren();
+  $("metrics").replaceChildren();
+  for (const [key,label] of Object.entries(labels)) {
+    const pct = key.endsWith("_resistance") || key === "block";
+    const value = v => fmt(v) + (pct && Number.isFinite(v) ? "%" : "");
+    const d = delta(key);
+    const change = signed(d) + (pct && d ? " pp" : "");
+    if (["damage","total_ehp","life","dexterity"].includes(key)) {
+      const div = add($("stats"),"div","");
+      add(div,"small",label);
+      add(div,"strong",value(m[key]), conflict?.attribute === key ? "bad" : "");
+      add(div,"small",key === "dexterity" ? "需求 " + fmt(m.required_dexterity) : d === 0 ? "无变化" : change, color(d));
+    }
+    if ($("changes").checked && d === 0) continue;
+    const row = add($("metrics"),"tr","");
+    add(row,"td",label);
+    add(row,"td",value(base[key]),"dim");
+    add(row,"td",value(m[key]));
+    add(row,"td",d === 0 ? "·" : change,color(d));
+  }
+  if (!$("metrics").children.length) add(add($("metrics"),"tr",""),"td","无属性变化").colSpan = 4;
+  $("gear").replaceChildren();
+  for (const i of selected ? [0,selected] : [0]) {
+    const part = add($("gear"),"article","");
+    const item = items[i];
+    add(part,"small",(i ? "所选" : "当前") + " · Rare · " + item[2]);
+    add(part,"b",item[1]);
+    item.slice(5).forEach(line => add(part,"p",line));
+  }
+}
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { mode = b.dataset.mode; render(); });
+$("changes").onchange = render;
+$("reset").onclick = () => { selected = 0; $("changes").checked = false; render(); };
+for (const n of s.nodes) {
+  const button = add($("nodes"),"button", n.name, n.allocated ? "allocated" : "dim");
+  button.onclick = () => {
+    for (const b of $("nodes").children) b.setAttribute("aria-pressed", b === button);
+    $("node").replaceChildren();
+    add($("node"),"b",n.name + " · " + n.id);
+    for (const line of n.stats ?? []) add($("node"),"span",line);
+    add($("node"),"small","相连节点 · " + s.nodes.filter(x => n.links.includes(x.id)).map(x => x.name).join(" / "));
+  };
+  if (n.id === 59779) button.click();
+}
+render();
+</script>
+</body>
+</html>

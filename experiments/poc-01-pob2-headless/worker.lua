@@ -22,7 +22,20 @@ end
 
 local function metrics()
     local output = build.calcsTab.mainOutput or {}
+    local activeEffect = build.calcsTab.mainEnv and build.calcsTab.mainEnv.player
+        and build.calcsTab.mainEnv.player.mainSkill
+        and build.calcsTab.mainEnv.player.mainSkill.activeEffect
     return {
+        class_name = build.spec and build.spec.curClassName or nil,
+        ascendancy = build.spec and build.spec.curAscendClassName or nil,
+        level = build.characterLevel,
+        main_skill = activeEffect and activeEffect.grantedEffect and activeEffect.grantedEffect.name
+            or nil,
+        enemy = build.configTab.input.enemyIsBoss,
+        frenzy = metric(output, "FrenzyCharges"),
+        required_strength = metric(output, "ReqStr"),
+        required_dexterity = metric(output, "ReqDex"),
+        required_intelligence = metric(output, "ReqInt"),
         damage = metric(output, "TotalDPS"),
         total_ehp = metric(output, "TotalEHP"),
         life = metric(output, "Life"),
@@ -47,6 +60,40 @@ local function metrics()
     }
 end
 
+local function snapshot()
+    local spec, nodes, seen = build.spec, {}, {}
+    local function add(node)
+        if seen[node.id] then return end
+        seen[node.id] = true
+        table.insert(nodes, {
+            id = node.id, name = node.name, stats = node.sd,
+            x = node.x, y = node.y, links = node.linkedId,
+            allocated = spec.allocNodes[node.id] ~= nil
+        })
+    end
+    for _, node in pairs(spec.allocNodes) do
+        add(node)
+        for _, neighbour in ipairs(node.linked) do add(neighbour) end
+    end
+    local items, set = {}, build.itemsTab.activeItemSet
+    for _, slot in ipairs({ "Weapon 1", "Amulet" }) do
+        local item = build.itemsTab.items[set[slot].selItemId]
+        if item then items[slot] = item.raw end
+    end
+    return { tree_version = spec.treeVersion, nodes = nodes, weapon_set = set.weaponSet, items = items }
+end
+
+local function applyScenario(scenario)
+    local input = build.configTab and build.configTab.input
+    assert(input, "missing config")
+    input.enemyIsBoss = scenario == "pinnacle" and "Pinnacle" or "None"
+    input.useFrenzyCharges = true
+    input.overrideFrenzyCharges = 3
+    build.configTab:BuildModList()
+    wipeGlobalCache()
+    build.calcsTab:BuildOutput()
+end
+
 local function deltas(before, after)
     local result = {}
     for name, value in pairs(after) do
@@ -65,13 +112,11 @@ local function constraintChecks(before, after)
     if after.spirit_unreserved and after.spirit_unreserved < 0 then
         add("spirit_insufficient", "error", after.spirit_unreserved, 0)
     end
-    for _, pair in ipairs({
-        { "strength", "attribute_insufficient" },
-        { "dexterity", "attribute_insufficient" },
-        { "intelligence", "attribute_insufficient" }
-    }) do
-        if after[pair[1]] and after[pair[1]] < 0 then
-            add(pair[2], "error", after[pair[1]], 0)
+    for _, attr in ipairs({ "strength", "dexterity", "intelligence" }) do
+        local required = after["required_" .. attr]
+        if required and after[attr] and after[attr] < required then
+            add("attribute_insufficient", "error", after[attr], required)
+            checks[#checks].attribute = attr
         end
     end
     for _, resistance in ipairs({ "fire_resistance", "cold_resistance", "lightning_resistance" }) do
@@ -101,12 +146,14 @@ local function handle(request)
         end
         newBuild()
         loadBuildFromXML(request.build_xml, "poc-01")
+        applyScenario(request.scenario)
         active = request.build_xml
-        return reply(request, "ok", { metrics = metrics(), loaded = true })
+        return reply(request, "ok", { metrics = metrics(), snapshot = snapshot(), loaded = true })
     elseif request.operation == "calculate" then
         if not active then
             return reply(request, "needs_input", {}, {}, { "load_build must succeed first" })
         end
+        applyScenario(request.scenario)
         return reply(request, "ok", { metrics = metrics() })
     elseif request.operation == "compare_item" then
         if not active then
@@ -115,26 +162,26 @@ local function handle(request)
         if type(request.item_text) ~= "string" or request.item_text == "" then
             return reply(request, "needs_input", {}, {}, { "item_text is required" })
         end
+        applyScenario(request.scenario)
         local before = metrics()
         local success, slot, after = pcall(function()
             local item = new("Item"):Item(request.item_text)
-            local itemSlot = item:GetPrimarySlot()
+            local itemSlot = item.base and item:GetPrimarySlot()
             if not itemSlot then error("candidate item has no recognised PoE2 slot") end
             if request.slot and request.slot ~= itemSlot then
                 error("candidate slot is " .. tostring(itemSlot) .. ", expected " .. tostring(request.slot))
             end
             build.itemsTab:EquipItemInSet(item, build.itemsTab.activeItemSetId)
             build.buildFlag = true
-            build.calcsTab:BuildOutput()
+            applyScenario(request.scenario)
             return itemSlot, metrics()
         end)
-        if not success then
-            newBuild()
-            loadBuildFromXML(active, "poc-01")
-            return reply(request, "failed", {}, {}, { tostring(slot) })
-        end
         newBuild()
         loadBuildFromXML(active, "poc-01")
+        applyScenario(request.scenario)
+        if not success then
+            return reply(request, "failed", {}, {}, { tostring(slot) })
+        end
         return reply(request, "ok", {
             slot = slot,
             base_metrics = before,
@@ -149,6 +196,7 @@ local function handle(request)
         end
         newBuild()
         loadBuildFromXML(active, "poc-01")
+        applyScenario(request.scenario)
         return reply(request, "ok", { metrics = metrics(), restored = true })
     elseif request.operation == "status" then
         return reply(request, "ok", { version = launch.versionNumber, tree = latestTreeVersion })

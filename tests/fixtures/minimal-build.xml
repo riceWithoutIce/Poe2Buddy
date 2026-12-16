@@ -1,0 +1,33 @@
+<PathOfBuilding2>
+  <Build className="Duelist" ascendClassName="Knight" level="70" characterLevelAutoMode="false" mainSocketGroup="1" targetVersion="0_1" viewMode="TREE" />
+  <Tree activeSpec="1">
+    <Spec treeVersion="1_0" classInternalId="3" ascendancyInternalId="Duelist2" nodes="59779" />
+  </Tree>
+  <Skills>
+    <Skill enabled="true" set1="true" set2="true" mainActiveSkill="1" includeInFullDPS="true">
+      <Gem nameSpec="Eviscerate" gemId="Metadata/Items/Gems/SkillGemEviscerate" variantId="SwordEviscerate" level="11" quality="0" enabled="true" />
+    </Skill>
+  </Skills>
+  <Items activeItemSet="1">
+    <Item id="1">Rarity: Rare
+Iron Edge
+Shortsword
+Item Level: 70
+Implicits: 0
+Adds 30 to 54 Physical Damage
++44 to Strength
++22 to Dexterity</Item>
+    <Item id="2">Rarity: Rare
+Ash Heart
+Jade Amulet
+Item Level: 70
+Implicits: 1
++15 to Dexterity
++35 to maximum Life
++20% to Fire Resistance</Item>
+    <ItemSet id="1" weaponSet="1">
+      <Slot name="Weapon 1" itemId="1" />
+      <Slot name="Amulet" itemId="2" />
+    </ItemSet>
+  </Items>
+</PathOfBuilding2>
