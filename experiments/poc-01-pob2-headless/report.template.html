@@ -6,106 +6,224 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
 <title>Knight · Eviscerate | Poe2Buddy</title>
 <style>
-:root{color-scheme:dark;--bg:#101314;--text:#f0ede6;--dim:#a2aaa9;--line:#343939;--gold:#e5bf79;--good:#70d7ba;--bad:#ff9786}
+:root{color-scheme:dark;--art:/*ART*/;--text:#edf2f6;--dim:#a2b3c2;--accent:#35dfb0;--line:#32404d;--gold:#f3d27b;--bad:#ff9189}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--text);margin:0;font:14px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
-main,nav,footer{max-width:1160px;margin:auto;padding:0 32px}
-header{background:#151919;border-bottom:1px solid var(--line)}
-nav,.row,button,.choices,.bar,.stats,.gear,.tree{display:flex;align-items:center;gap:12px}
-nav,.row{justify-content:space-between;flex-wrap:wrap}
-nav{height:64px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--gold);font: bold 23px Georgia,serif}
-nav small,footer,small,.dim,th{color:var(--dim);font-size:13px}
-h1,h2,h3,p{margin:0}h1{font:42px/1.3 Georgia,serif}h1 span{color:var(--gold)}
-h2{font-size:18px}h3{font-size:16px}
-#intro{padding:30px 0 24px}
-button,summary{color:inherit;cursor:pointer;font:inherit}
-button{border:1px solid transparent;background:none;padding:7px 13px;border-radius:5px;justify-content:center}
-button:hover{background:#2b3131;color:white}
-:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
-.bar{background:#090c0e;border:1px solid var(--line);padding:3px;border-radius:6px;gap:2px;color:var(--dim)}
-.bar [aria-pressed=true]{background:#2a3232;color:var(--text);border-color:#414949}
-.choices{margin:14px 0 18px;display:grid;grid-template-columns:repeat(4,1fr)}
-.choices button{position:relative;justify-content:flex-start;text-align:left;background:#1a1e1f;border-color:var(--line);gap:10px;padding:12px}
-.choices button:hover{border-color:#918367}
-.choices [aria-pressed=true]{background:#27241d;border-color:var(--gold);box-shadow:inset 0 -2px var(--gold)}
-.choices strong,.gear b{display:block;font: bold 18px/1.6 Georgia,serif;color:#f4d18f}
-.choices svg{width:58px;flex-shrink:0}
-#reset{color:var(--dim);gap:6px;font-size:13px;padding:5px 0 5px 10px}
-#reset:hover{color:white}
-#verdict{border-left:3px solid currentColor;padding:14px 20px;color:var(--good);background:#162623}
-#verdict.bad{background:#30201f;color:var(--bad)}
-#verdict p{color:#d3d9d6;margin-top:3px}
-.stats{margin:22px 0;align-items:stretch;gap:0}
-.stats div{width:25%;padding:0 20px;border-left:1px solid var(--line)}
-.stats div:first-child{padding-left:0;border:0}
-.stats strong{display:block;font-size:27px;font-weight:500}
-.good{color:var(--good)}.bad{color:var(--bad)}
-.note{color:#d2b889;margin:14px 0;font-size:13px}
-section,details,footer{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
-.gear{align-items:stretch;gap:0;margin-top:12px;background:#171b1c}
-.gear article{padding:14px 24px;width:50%}
-.gear article+article{border-left:1px solid var(--line)}
-.gear p{color:#b2c2eb}
-.gear p:first-of-type{border-top:1px solid #393d42;margin-top:8px;padding-top:7px}
-table{width:100%;border-collapse:collapse;margin-top:12px}
-td,th{padding:7px 12px;text-align:right;border-bottom:1px solid #262b2c}
-th{font-weight:400;background:#191e1f}td:first-child,th:first-child{text-align:left;width:43%}
-summary{font-weight:bold;font-size:16px}
-details p{margin:9px 0;color:#bdc6c6;overflow-wrap:anywhere}
-a{color:var(--gold)}
-.tree{align-items:flex-start;margin:12px 0}
-#nodes{width:60%;display:grid;gap:6px;max-height:285px;overflow:auto;grid-template-columns:1fr 1fr}
-#nodes button{justify-content:flex-start;background:#1c2122;font-size:13px}
-#nodes [aria-pressed=true]{border-color:var(--gold)}
-#node>*{display:block}.allocated{color:var(--gold)}#node{flex:1;overflow-wrap:anywhere}
-footer{margin:32px auto 40px}
-@media(max-width:860px){
-.choices{grid-template-columns:repeat(2,1fr)}
-main,nav,footer{padding-left:16px;padding-right:16px}
+body{background:#10161d;color:var(--text);margin:0;font:14px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,nav,footer{width:min(1240px,96%);margin:auto}
+header{background:#131a20;border-bottom:1px solid #39414b}
+nav,.row,button,.bar,.brand,.identity,.skill,.head{display:flex;align-items:center;gap:12px}
+nav{height:60px;gap:32px}
+.brand{font:bold 22px Consolas,monospace;gap:8px}
+.brand svg{width:30px;color:var(--accent)}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+nav a{height:100%;display:grid;align-items:center;color:#ccd5df;font-weight:600}
+nav a:hover,nav a[aria-current]{text-decoration:none;color:var(--accent);box-shadow:inset 0 -2px var(--accent)}
+nav small{margin-left:auto}
+nav small:before{content:'';display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:100%;margin-right:8px}
+footer,small,.dim,th{color:var(--dim);font-size:13px}
+h1,h2,h3,p{margin:0}
+h1{font-size:36px;line-height:1.3;font-weight:700}
+h2,h3{font-size:16px}
+#intro{min-height:190px;position:relative;isolation:isolate;padding:28px;display:flex;align-items:center;justify-content:space-between;background:#17212b;overflow:hidden}
+#intro:before{content:'';position:absolute;inset:0;background-image:var(--art);background-size:2260px;background-position:calc(50% + 658px) -1350px;background-repeat:no-repeat;mask-image:linear-gradient(90deg,transparent 10%,black 45%,black 65%,transparent 92%);z-index:-1}
+#intro:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0c131bc9,transparent 51%,transparent 58%,#101820dc 79%);z-index:-1}
+.identity{gap:20px;text-shadow:0 1px 6px #000}
+.portrait{width:84px;height:84px;border:2px solid #a58755;outline:1px solid #121619;outline-offset:-4px;background:var(--art) -332px -922px / 1500px no-repeat}
+.identity small{color:#ffd495;font-weight:600}
+#identity{font-size:16px;font-weight:500;margin-top:3px}
+.controls{text-align:right}
+.bar{margin:6px 0 12px;background:#101922;gap:0;border:1px solid #50606c}
+button{color:inherit;cursor:pointer;font:inherit;border:1px solid transparent;background:none;padding:7px 13px;justify-content:center}
+button:hover{background:#304050;color:white}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.bar [aria-pressed=true]{background:#08be91;color:#081c1a;font-weight:600}
+.bar button{width:128px}
+.layout{display:grid;grid-template-columns:3fr 2fr;gap:12px;margin-top:12px;align-items:start}
+section{background:#1c2630;min-width:0;scroll-margin-top:12px}
+.head,.row{justify-content:space-between}
+.head{background:#26323e;padding:0 18px;color:#dfebf4;min-height:44px}
+.head button{font-size:13px;padding:6px;color:#b5cbd9;gap:6px}
+.head button:hover{color:white}
+.head svg{width:16px;height:16px}
+#gearbox{display:grid;grid-template-columns:1.32fr 1fr;align-items:center;padding:16px 18px;gap:18px}
+#equipment{align-self:stretch}
+.loadout{position:relative;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(7,1fr);gap:4px;aspect-ratio:8/7;width:100%;max-width:360px;margin:auto}
+.loadout>*{background-color:#131c24;border:1px solid #384550;display:grid;place-items:center;min-width:0;min-height:0;padding:0;position:relative}
+.loadout span svg{color:#40515f;width:56%;max-height:80%;position:absolute}
+.loadout button{background:radial-gradient(#59513a,#282a24);border-color:#8e8055}
+.loadout button:hover,.loadout [aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 9px #02d39b33}
+.loadout button svg{width:95%;height:96%;position:absolute;filter:drop-shadow(1px 2px 2px black)}
+#choices{display:grid;gap:5px}
+#choices button{text-align:left;display:grid;grid-template-columns:42px 1fr auto;gap:10px;background:#151e27;border:1px solid #374553;padding:6px 10px}
+#choices svg{width:42px;filter:drop-shadow(1px 2px 2px black)}
+#choices button:hover{border-color:#7d969f}
+#choices [aria-pressed=true]{border-color:#27cfaa;background:#183736}
+#choices [aria-pressed=true]:after{content:'✓';color:var(--accent);font-weight:bold}
+#choices strong,#gear b{display:block;color:var(--gold);font-weight:600}
+#choices small{font-size:12px}
+.caption{color:#a6b6c5;font-size:12px;font-weight:600;margin-bottom:7px}
+#gear{display:flex;margin:0 18px 16px;border-top:1px solid #384651;padding-top:12px}
+#gear article{flex:1;min-width:0;text-align:center;padding:0 6px}
+#gear article+article{border-left:1px solid #384651}
+#gear b{font-size:16px;margin-bottom:4px}
+#gear p{color:#a8bff4;font-size:13px}
+#verdict{padding:13px 18px;border-left:3px solid var(--accent);color:var(--accent);background:#173337}
+#verdict.bad{background:#36252a;color:var(--bad);border-color:currentColor}
+#reason{color:#d5e1e4;margin-top:3px}
+.good{color:var(--accent)}.bad{color:var(--bad)}
+#stats{align-self:stretch}
+#summary{padding:6px 20px 18px}
+#summary h3{font-size:12px;color:var(--dim);margin:15px 0 6px;text-transform:uppercase}
+#summary .row{padding:2px 0;color:#d2dae3;font-size:14px}
+#summary b{font-weight:600;color:#fafbfc}
+#summary small{margin-right:10px}
+.strength,.fire_resistance{color:#ff8580}.dexterity{color:#77d88e}.intelligence,.cold_resistance{color:#72bcff}
+.lightning_resistance{color:#ffdb70}.chaos_resistance{color:#cc9dfa}
+.skill{padding:10px 0;gap:10px}
+.skill svg{width:42px;background:#10191f;border:1px solid #746647}
+.skill strong{color:var(--accent);font-size:17px}
+#dps{margin-left:auto;text-align:right}
+#dps b{display:block;font-size:20px}
+.note{color:#dcc696;font-size:13px}
+#tree,#changesPanel{align-self:stretch}
+#hits{padding:10px 18px 16px}
+.hit{display:grid;align-items:center;grid-template-columns:72px 1fr 50px 50px;gap:8px;font-size:13px;text-align:right;line-height:26px}
+.hit span:first-child{text-align:left}
+.track{background:#121a22;position:relative;height:8px}
+.track i{display:block;background:currentColor;height:100%}
+.track b{position:absolute;top:-3px;background:white;width:2px;height:14px}
+#equipment{display:flex;flex-direction:column}
+#verdict{margin-top:auto}
+#canvas{background:#101921;overflow:auto;overscroll-behavior:contain;max-height:520px}
+#nodes{position:relative;aspect-ratio:680/325}
+#nodes.narrow{height:calc(485px * var(--scale,1));aspect-ratio:auto}
+#nodes.narrow button{font-size:12px;white-space:normal;width:29%;padding:4px;line-height:15px}
+#nodes svg{position:absolute;width:100%;height:100%;inset:0}
+#nodes button{position:absolute;transform:translate(-50%,-50%);font-size:12px;background:#202e39;border:1px solid #455765;padding:5px 7px;white-space:nowrap}
+#nodes .allocated{color:var(--gold);background:#352e20;border-color:#ab8849}
+#nodes [aria-pressed=true],#nodes button:hover{outline:2px solid var(--accent)}
+#node{padding:12px 18px;overflow-wrap:anywhere}
+#node>*{display:block}
+#node b{color:var(--gold)}
+#treeTools{display:flex;align-items:center;gap:6px}
+#treeTools button:disabled{opacity:.4;cursor:default}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{padding:5px 14px;text-align:right;border-bottom:1px solid #2d3843}
+th{font-weight:400;background:#17212b}
+td:first-child,th:first-child{text-align:left;width:39%}
+label{color:#c8d4df;font-size:13px;cursor:pointer}
+input{accent-color:#27cfa3;vertical-align:middle}
+#evidence{margin-top:12px;padding-bottom:12px}
+#evidence p,#evidence a{display:block;margin:8px 18px;color:#b6c5d3;overflow-wrap:anywhere;font-size:13px}
+#evidence a{color:var(--accent)}
+footer{padding:24px 0 36px}
+@media(max-width:1050px){
+#gearbox{gap:10px;padding:12px;grid-template-columns:1.2fr 1fr}
+#choices button{grid-template-columns:32px 1fr auto;padding:5px;gap:6px}
+#choices svg{width:32px}
+#intro{padding:18px}.portrait{display:none}
+#summary{padding:4px 12px 12px}
+td,th{padding:5px 7px}
+nav{gap:18px}
 }
-@media(max-width:600px){
-nav{height:54px}.brand{font-size:19px}nav small{font-size:11px}
-h1{font-size:30px}#intro{padding:18px 0}.choices{gap:6px}
-.choices button{padding:9px 4px;gap:3px}.choices strong{font-size:14px}
-.choices svg{width:38px}.choices small{font-size:11px}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 0}
-.stats div{width:auto;padding:0 10px}.stats div:nth-child(3){border:0;padding:0}
-.stats strong{font-size:23px}
-.gear article{padding:10px;font-size:12px;overflow-wrap:anywhere}.gear b{font-size:15px}
-table{font-size:12px}td,th{padding:7px 3px}
-.tree{display:block}#nodes{width:100%}#nodes button{padding:6px}
+@media(max-width:900px){
+.layout{grid-template-columns:1fr}
+#intro:before{background-position:calc(50% + 597px) -1350px}
+#intro:after{background:#0b131c4d}
+h1{font-size:28px}
+nav small{display:none}
+#choices svg{width:42px}
+#choices button{grid-template-columns:42px 1fr auto;padding:7px;gap:10px}
+}
+@media(max-width:680px){
+nav{height:auto;display:grid;grid-template-columns:repeat(6,auto);gap:0;justify-content:space-between}
+nav a{padding:7px 0;font-size:13px}
+.brand{grid-column:1/-1;padding-top:10px;font-size:20px}
+#intro{display:block;min-height:0;padding:20px 14px 12px}
+#intro:before{background-position:calc(85% + 1040px) -1035px;background-size:1750px;mask-image:none}
+#intro:after{background:linear-gradient(90deg,#0f1824ed,transparent 82%),linear-gradient(transparent 45%,#111923eb)}
+.controls{text-align:left;margin-top:20px}
+.controls>small:first-child{display:none}
+.bar{width:fit-content;margin-bottom:4px}
+.bar button{font-size:13px;width:113px}
+#identity{font-size:14px}
+h1{font-size:23px}
+.head{padding:0 12px}
+#gearbox{grid-template-columns:1fr;padding:12px}
+.loadout{max-width:270px}
+#choices{grid-template-columns:repeat(2,1fr)}
+#choices button{grid-template-columns:30px 1fr;position:relative;padding:6px;gap:6px;font-size:13px}
+#choices [aria-pressed=true]:after{position:absolute;right:6px;bottom:5px}
+#choices svg{width:30px}
+#gear{margin:0 6px 12px}
+#gear small,#gear p{font-size:12px}
+#gear b{font-size:14px}
+#verdict{padding:11px}
+table,td.dim{font-size:12px}td,th{padding:6px 4px}
+#stats{grid-row:2}
+#summary .row{font-size:13px}
 }
 </style>
 </head>
 <body>
-<header><nav><div class="brand"><svg width="29" height="34" viewBox="0 0 30 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7 15 2 28 7 25 24 15 34 5 24Z M2 7 15 26 28 7 M15 2V26"/></svg>Poe2Buddy</div><small>合成角色 · 离线快照</small></nav></header>
+<header><nav><div class="brand"><svg width="29" height="34" viewBox="0 0 30 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 7 15 2 28 7 25 24 15 34 5 24Z M2 7 15 26 28 7 M15 2V26"/></svg>Poe2Buddy</div>
+<a href="#equipment">装备</a><a href="#stats">属性</a><a href="#skills">技能</a><a href="#tree">天赋树</a><a href="#changesPanel">换装对比</a><a href="#evidence">数据来源</a><small>离线快照</small>
+</nav></header>
 <main>
-<div id="intro" class="row">
-<div><h1 id="title"></h1><p id="identity" class="dim"></p></div>
-<div class="bar" aria-label="敌人类型"><button data-mode="mapping">Mapping</button><button data-mode="pinnacle">Pinnacle Boss</button></div>
+<div id="intro">
+<div class="identity"><div class="portrait"></div><div><small>PATH OF EXILE 2 · 合成角色</small><h1 id="title"></h1><p id="identity"></p></div></div>
+<div class="controls"><small>计算场景</small>
+<div class="bar" role="group" aria-label="敌人类型"><button data-mode="mapping">Mapping</button><button data-mode="pinnacle">Pinnacle Boss</button></div>
+<small id="time"></small></div>
 </div>
-<div class="row"><h2>项链对比 <small> / Amulet</small></h2>
+<div class="layout">
+<section id="equipment">
+<div class="head"><h2>Equipment <small id="set"></small></h2>
 <button id="reset" title="还原当前装备"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9 9 0 0 0-6.74 3.03L3 9"/><path d="M3 3v6h6"/></svg>还原当前装备</button></div>
-<div class="choices" id="choices"></div>
+
+<div id="gearbox">
+<div class="loadout">
+<button id="weapon" style="grid-area:1/1/5/3" title="查看 Weapon 1 词缀" aria-label="Weapon 1">
+<svg viewBox="0 0 84 173" aria-hidden="true">
+<defs><linearGradient id="silver"><stop stop-color="#6e746e"/><stop offset=".25" stop-color="#fffde6"/><stop offset=".48" stop-color="#9b9f95"/><stop offset=".52" stop-color="#404654"/><stop offset="1" stop-color="#f8ebc4"/></linearGradient></defs>
+<g transform="rotate(21 42 86)" stroke="#271b10"><path fill="url(#silver)" d="M42 4 53 34 50 115 34 115 31 34Z"/><path stroke="#676144" d="M42 29v79"/><path fill="#643922" d="M36 112h12v42H36z"/>
+<path stroke="#e6b871" stroke-width="2.5" d="m36 123 12 5-12 6 12 6-12 5"/>
+<path fill="#ab8042" stroke="#ffe2a2" d="M15 123 21 110 42 105 63 110 69 123 59 117 42 121 25 117Z M42 147l8 10-8 9-8-9Z"/>
+<path fill="#298876" stroke="#f1cf8c" d="m42 102 7 10-7 9-7-9Z"/></g></svg></button>
+<button id="amulet" style="grid-area:3/6/4/7" title="查看 Amulet 词缀" aria-label="Amulet"></button>
+</div>
+<div><div class="caption">AMULET · 项链方案</div><div id="choices"></div></div>
+</div>
+<div id="gear"></div>
 <div id="verdict" aria-live="polite"><h3 id="advice"></h3><p id="reason"></p></div>
-<div id="stats" class="stats"></div>
-<p class="note">按 3 个 Frenzy Charges 计算。开场与消耗后的补充周期待验证，条件 DPS 无法代表 Boss 持续输出。</p>
-<section><h2>装备词缀</h2><div id="gear" class="gear"></div></section>
-<section><div class="row"><h2>整套属性</h2><label><input id="changes" type="checkbox"> 只看变化</label></div>
+</section>
+<section id="stats"><div class="head"><h2>Stats</h2><small id="preview"></small></div>
+<div id="summary">
+<div id="character"></div>
+<h3 id="skills">Main Skill</h3>
+<div class="skill"><svg aria-hidden="true" viewBox="0 0 44 44"><path fill="#842b21" d="M2 42 10 12 24 21 40 3 34 36Z"/><path fill="#f59848" d="M4 36Q17 9 42 8Q24 14 4 36M10 40Q20 18 39 17Z"/><path fill="#ffeac2" d="M3 39Q17 10 42 7Q20 15 3 39"/></svg>
+<div><strong id="gem"></strong><br><small>Lv. 11 · 无 Support Gems</small></div><div id="dps"></div></div>
+<p class="note">按 3 个 Frenzy Charges 计算。补球周期待验证，条件 DPS 无法代表 Boss 持续输出。</p>
+</div></section>
+<section id="tree"><div class="head"><h2>Passive Tree <small>局部连接图</small></h2>
+<div id="treeTools"><button title="缩小" aria-label="缩小"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></svg></button><small id="zoom"></small><button title="放大" aria-label="放大"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
+<div id="canvas"><div id="nodes"><svg preserveAspectRatio="none" viewBox="0 0 680 325" aria-hidden="true"></svg></div></div>
+<div id="node"></div>
+<div class="head"><h2>Max Hit</h2><small>白线为当前值</small></div>
+<div id="hits"></div>
+</section>
+<section id="changesPanel"><div class="head"><h2>换装对比</h2><label><input type="checkbox" id="changes"> 只看变化</label></div>
 <table><thead><tr><th>指标</th><th>当前</th><th>所选</th><th>变化</th></tr></thead><tbody id="metrics"></tbody></table></section>
-<details><summary>技能与天赋 / Passive Tree</summary>
-<p id="skills"></p>
-<p>起点与已分配节点以金色标记。灰色为相邻节点，仅展示局部连接，未计算推荐路径。</p>
-<div class="tree"><div id="nodes"></div><p id="node"></p></div>
-</details>
-<details><summary>数据来源与计算条件 / Evidence</summary>
+
+</div>
+<section id="evidence"><div class="head"><h2>Evidence <small>数据来源与计算条件</small></h2></div>
 <p id="source"></p><p id="hash"></p>
 <p>合成 XML 样例 1 份，真实玩家样本 0 份。游戏补丁、League 和价格未知。装备词缀用于测试，未核实可获取性。未采集交易样本，暂不判断性价比。</p>
 <p>Mapping 使用普通敌人，Pinnacle Boss 使用 PoB 的 Pinnacle 设置。未额外配置 Rage、Guard 或触发循环。EHP 与 Max Hit 依赖引擎场景。属性检查仅覆盖此样例的基础需求和剩余 Spirit。</p>
 <p>建议优先处理属性不足，再比较生存和输出。未知表示引擎没有提供对应值，未计入判断。</p>
 <a href="https://github.com/PathOfBuildingCommunity/PathOfBuilding-PoE2/releases/tag/v0.26.0" target="_blank" rel="noreferrer">PoB2 v0.26.0 ↗</a>
-</details>
+<p>角色插画来自本地 PoB2 的 Duelist 天赋树图集，版权归 Grinding Gear Games 所有。</p></section>
 </main>
 <footer>本项目与 Grinding Gear Games 无关联，也未获其背书。<br>This product isn't affiliated with or endorsed by Grinding Gear Games in any way.</footer>
 <script type="application/json" id="data"><!--DATA--></script>
@@ -122,10 +240,10 @@ const add = (parent, tag, text, style="") => {
 };
 $("title").textContent = c.ascendancy;
 add($("title"), "span", " / " + c.main_skill);
-$("identity").textContent = "Lv. " + c.level + "   ·   " + c.class_name + "   ·   Weapon Set " + s.weapon_set + "   ·   PoB2 " + evidence.engine.version;
+$("identity").textContent = "Lv. " + c.level + "   ·   " + c.class_name + "   ·   " + c.ascendancy;
 $("source").textContent = new Date(evidence.generated_at).toLocaleString("zh-CN") + " · " + evidence.source + " · Tree " + s.tree_version + " · PathOfBuilding-PoE2 " + evidence.engine.version + " · " + evidence.engine.revision;
 $("hash").textContent = s.build_hash;
-$("skills").textContent = c.main_skill + " Lv. 11 · 无 Support Gems · " + s.items["Weapon 1"].split("\n").slice(1,3).join(" / ");
+$("gem").textContent = c.main_skill;
 const items = [s.items.Amulet, ...s.candidates.map(v => v.item_text)].map(raw => raw.split(/\r?\n/));
 let mode = "mapping", selected = 1;
 const labels = {
@@ -139,6 +257,56 @@ const labels = {
 const fmt = n => Number.isFinite(n) ? n.toLocaleString("en-US",{maximumFractionDigits:2}) : "未知";
 const color = n => n > 0 ? "good" : n < 0 ? "bad" : "dim";
 const signed = n => (n > 0 ? "+" : "") + fmt(n);
+let showWeapon = false;
+const weapon = s.items["Weapon 1"].split(/\r?\n/);
+$("weapon").onclick = () => { showWeapon = !showWeapon; render(); };
+$("amulet").onclick = () => { showWeapon = false; render(); };
+$("set").textContent = " · Weapon Set " + s.weapon_set;
+$("time").textContent = new Date(evidence.generated_at).toLocaleString("zh-CN") + " · PoB2 " + evidence.engine.version;
+const emptySlots = [
+  ["Helmet","1/4/3/6","M4 19V10a8 8 0 1 1 16 0v9l-6 3v-7l4-3H6l4 3v7Z"],
+  ["Body Armour","3/4/6/6","M7 2q5 7 10 0l5 4-3 6-2-1 1 11H6l1-11-2 1-3-6Z"],
+  ["Off Hand","1/7/5/9","M12 2 3 6v6q0 6 9 10 9-4 9-10V6ZM12 2v20"],
+  ["Gloves","5/2/7/4","M8 22 2 12l1-2 4 3V5h3v6-9h3v9-8h3v9-6h3v9l-3 7Z"],
+  ["Boots","5/6/7/8","M10 2h9l-2 11 1 8H3v-4l7-4ZM10 6h8M4 18h14"],
+  ["Belt","6/4/7/6","M1 9h22v6H1ZM8 7h8v10H8Z"],
+  ...["4/3/5/4","4/6/5/7"].map(area=>["Ring",area,"M9 6a7 7 0 1 0 6 0L12 2Z"])
+];
+for(const [name,area,path] of emptySlots) {
+  const slot = add($("gearbox").firstElementChild,"span","");
+  slot.title = name + " · 无装备数据";
+  slot.style.gridArea = area;
+  slot.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round"><path d="'+path+'"/></svg>';
+}
+function summary(m,delta) {
+  $("character").replaceChildren();
+  function row(label) {
+    const line = add($("character"),"div","","row");
+    add(line,"span",label);
+    return add(line,"b","");
+  }
+  function group(title,keys,pct="") {
+    const container = row(title);
+    keys.forEach((key,i) => {
+      if (i) add(container,"span"," / ","dim");
+      add(container,"span",fmt(m[key])+pct,key).title = labels[key];
+    });
+  }
+  add($("character"),"h3","Character");
+  group("Attributes",["strength","dexterity","intelligence"]);
+  row("Dexterity 需求").textContent = fmt(m.required_dexterity);
+  row("Frenzy Charges").textContent = fmt(m.frenzy);
+  add($("character"),"h3","Defensive");
+  for (const key of ["life","energy_shield","mana_unreserved","spirit_unreserved","armour","evasion","block","total_ehp"]) {
+    const value = row(labels[key]);
+    if (delta(key)) add(value,"small",signed(delta(key)),color(delta(key)));
+    add(value,"span",fmt(m[key])+(key==="block"?"%":""));
+  }
+  group("Resistances",["fire_resistance","cold_resistance","lightning_resistance","chaos_resistance"],"%");
+  $("dps").replaceChildren();
+  add($("dps"),"b",fmt(m.damage));
+  add($("dps"),"small","条件 DPS");
+}
 function amulet(index) {
   const gem = ["#96d6ab","#49dcc5","#8cafff","#ff8766"][index];
   return '<svg aria-hidden="true" viewBox="0 0 70 76" fill="none" stroke="#d7ac67">' +
@@ -153,8 +321,25 @@ items.forEach((item,i) => {
   const info = add(button,"span","");
   add(info,"strong",item[1]);
   add(info,"small",i ? s.candidates[i-1].label + "方案" : "当前装备");
-  button.onclick = () => { selected = i; render(); };
+  button.onclick = () => { showWeapon = false; selected = i; render(); };
 });
+function maxHits(base,m,variants) {
+  const types = ["physical","fire","cold","lightning","chaos"];
+  const values = [base,...variants.map(v=>v.metrics)];
+  const limit = Math.max(1,...values.flatMap(v=>types.map(t=>v[t+"_max_hit"])).filter(Number.isFinite));
+  $("hits").replaceChildren();
+  for(const type of types) {
+    const key = type+"_max_hit";
+    const row = add($("hits"),"div","","hit");
+    add(row,"span",labels[key].split(" ")[0]);
+    const bar = add(row,"div","","track "+type+"_resistance");
+    if(Number.isFinite(m[key])) add(bar,"i","").style.width = (m[key]/limit*100)+"%";
+    if(Number.isFinite(base[key])) add(bar,"b","").style.left = (base[key]/limit*100)+"%";
+    add(row,"span",fmt(m[key]));
+    const diff = m[key]-base[key];
+    add(row,"span",diff===0?"·":signed(diff),color(diff));
+  }
+}
 function render() {
   const { base, variants } = calculations[mode];
   const { metrics: m, checks } = variants[selected-1] ?? { metrics: base, checks: [] };
@@ -177,19 +362,18 @@ function render() {
     $("advice").textContent = "当前短板 · 元素抗性";
     $("reason").textContent = "Fire、Cold 和 Lightning 抗性均为负值。优先保留 Dexterity 并补足抗性，再考虑输出。";
   }
-  $("stats").replaceChildren();
+  summary(m,delta);
+  maxHits(base,m,variants);
+  $("preview").textContent = (selected ? "预览 · " : "当前 · ") + items[selected][1];
+  $("amulet").innerHTML = amulet(selected);
+  $("amulet").setAttribute("aria-pressed", !showWeapon);
+  $("weapon").setAttribute("aria-pressed", showWeapon);
   $("metrics").replaceChildren();
   for (const [key,label] of Object.entries(labels)) {
     const pct = key.endsWith("_resistance") || key === "block";
     const value = v => fmt(v) + (pct && Number.isFinite(v) ? "%" : "");
     const d = delta(key);
     const change = signed(d) + (pct && d ? " pp" : "");
-    if (["damage","total_ehp","life","dexterity"].includes(key)) {
-      const div = add($("stats"),"div","");
-      add(div,"small",label);
-      add(div,"strong",value(m[key]), conflict?.attribute === key ? "bad" : "");
-      add(div,"small",key === "dexterity" ? "需求 " + fmt(m.required_dexterity) : d === 0 ? "无变化" : change, color(d));
-    }
     if ($("changes").checked && d === 0) continue;
     const row = add($("metrics"),"tr","");
     add(row,"td",label);
@@ -199,28 +383,96 @@ function render() {
   }
   if (!$("metrics").children.length) add(add($("metrics"),"tr",""),"td","无属性变化").colSpan = 4;
   $("gear").replaceChildren();
-  for (const i of selected ? [0,selected] : [0]) {
+  for (const i of showWeapon ? [-1] : selected ? [0,selected] : [0]) {
     const part = add($("gear"),"article","");
-    const item = items[i];
-    add(part,"small",(i ? "所选" : "当前") + " · Rare · " + item[2]);
+    const item = showWeapon ? weapon : items[i];
+    add(part,"small",(showWeapon ? "Weapon 1" : i ? "所选" : "当前") + " · Rare · " + item[2]);
     add(part,"b",item[1]);
     item.slice(5).forEach(line => add(part,"p",line));
   }
 }
 document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => { mode = b.dataset.mode; render(); });
 $("changes").onchange = render;
-$("reset").onclick = () => { selected = 0; $("changes").checked = false; render(); };
-for (const n of s.nodes) {
-  const button = add($("nodes"),"button", n.name, n.allocated ? "allocated" : "dim");
-  button.onclick = () => {
-    for (const b of $("nodes").children) b.setAttribute("aria-pressed", b === button);
-    $("node").replaceChildren();
-    add($("node"),"b",n.name + " · " + n.id);
-    for (const line of n.stats ?? []) add($("node"),"span",line);
-    add($("node"),"small","相连节点 · " + s.nodes.filter(x => n.links.includes(x.id)).map(x => x.name).join(" / "));
-  };
-  if (n.id === 59779) button.click();
+$("reset").onclick = () => { showWeapon = false; selected = 0; $("changes").checked = false; render(); };
+// Compact projection for the two disconnected coordinate scales of this fixture.
+const widePositions = {
+  50986:[325,153],59779:[175,150],59915:[298,62],97:[174,60],42350:[54,205],11311:[127,274],
+  36252:[437,211],7120:[246,227],55536:[280,287],62386:[386,289],39383:[472,149],
+  3731:[600,99],19198:[479,45],60949:[603,155],55891:[582,266],15395:[596,202]
+};
+const narrowPositions = {
+  50986:[160,184],59779:[56,110],59915:[261,110],97:[160,36],42350:[54,35],11311:[54,178],
+  36252:[266,184],7120:[54,245],55536:[253,256],62386:[60,310],39383:[160,310],
+  3731:[56,372],19198:[160,372],60949:[265,372],55891:[56,441],15395:[260,441]
+};
+let compact;
+function drawTree() {
+  const narrow = $("canvas").clientWidth < 660;
+  if (compact === narrow) return;
+  compact = narrow;
+  const positions = narrow ? narrowPositions : widePositions;
+  const width = narrow ? 320 : 680, height = narrow ? 485 : 325;
+  const graph = $("nodes");
+  const current = Number(graph.querySelector('[aria-pressed=true]')?.dataset.node ?? 59779);
+  const svg = graph.querySelector("svg");
+  svg.replaceChildren();
+  svg.setAttribute("viewBox","0 0 "+width+" "+height);
+  graph.classList.toggle("narrow",narrow);
+  graph.replaceChildren(svg);
+  for (const n of s.nodes) {
+    if (!positions[n.id]) continue;
+    const [x,y] = positions[n.id];
+    for (const id of n.links) {
+      if (id <= n.id || !positions[id]) continue;
+      const [x2,y2] = positions[id];
+      const line = document.createElementNS("http://www.w3.org/2000/svg","line");
+      const active = n.allocated && s.nodes.some(o => o.id === id && o.allocated);
+      for (const [key,value] of Object.entries({x1:x,y1:y,x2,y2,stroke:active?"#ebbf67":"#405263","stroke-width":2})) line.setAttribute(key,value);
+      $("nodes").querySelector("svg").append(line);
+    }
+    const button = add($("nodes"),"button", n.name,n.allocated ? "allocated" : "dim");
+    button.dataset.node = n.id;
+    button.style.left = x/width*100+"%";
+    button.style.top = y/height*100+"%";
+    button.onclick = () => {
+      for(const b of $("nodes").querySelectorAll("button")) b.setAttribute("aria-pressed", b === button);
+      $("node").replaceChildren();
+      add($("node"),"b",n.name + " · " + (n.allocated ? "已分配" : "未分配"));
+      for(const line of n.stats ?? []) add($("node"),"span",line);
+      add($("node"),"small","相连节点 · " + s.nodes.filter(x => n.links.includes(x.id)).map(x => x.name).join(" / "));
+    };
+  }
+  graph.querySelector('[data-node="'+current+'"]')?.click();
 }
+let zoom = 100;
+const [minus,plus] = $("treeTools").querySelectorAll("button");
+function zoomTree(amount) {
+  const view = $("canvas");
+  const cx = (view.scrollLeft + view.clientWidth/2) / view.scrollWidth;
+  const cy = (view.scrollTop + view.clientHeight/2) / view.scrollHeight;
+  zoom += amount;
+  $("zoom").textContent = zoom+"%";
+  $("nodes").style.width = zoom + "%";
+  $("nodes").style.setProperty("--scale",zoom/100);
+  minus.disabled = zoom === 100;
+  plus.disabled = zoom === 200;
+  view.scrollLeft = cx*view.scrollWidth - view.clientWidth/2;
+  view.scrollTop = cy*view.scrollHeight - view.clientHeight/2;
+}
+minus.onclick = () => zoomTree(-25);
+plus.onclick = () => zoomTree(25);
+drawTree();
+new ResizeObserver(drawTree).observe($("canvas"));
+zoomTree(0);
+$("canvas").scrollLeft = ($("canvas").scrollWidth - $("canvas").clientWidth)/2;
+function updateNav() {
+  for(const link of document.querySelectorAll("nav a")) {
+    if(link.hash === (location.hash || "#equipment")) link.setAttribute("aria-current","location");
+    else link.removeAttribute("aria-current");
+  }
+}
+window.addEventListener("hashchange",updateNav);
+updateNav();
 render();
 </script>
 </body>

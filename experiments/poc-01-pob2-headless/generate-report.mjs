@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 const dir = fileURLToPath(new URL(".", import.meta.url));
 const root = resolve(dir, "../..");
 const fixtures = resolve(root, "tests/fixtures");
+const engineRoot = process.env.POE2_POB2_ROOT ?? resolve(root, ".local/poc-01/pob2");
 const output = process.env.POE2_REPORT_DIR ?? resolve(root, ".local/poc-01/reports");
 const fixture = JSON.parse(await readFile(resolve(fixtures, "poc-01-demo.json"), "utf8"));
 const xml = await readFile(resolve(fixtures, fixture.build_file), "utf8");
@@ -28,7 +29,7 @@ for (const scenario of Object.keys(enemies)) {
 
 const result = spawnSync(process.execPath, [resolve(dir, "adapter.mjs")], {
   windowsHide: true, encoding: "utf8", stdio: ["pipe", "pipe", "inherit"],
-  env: { ...process.env, POE2_POB2_ROOT: process.env.POE2_POB2_ROOT ?? resolve(root, ".local/poc-01/pob2") },
+  env: { ...process.env, POE2_POB2_ROOT: engineRoot },
   input: requests.map(r => JSON.stringify(r) + "\n").join(""),
 });
 if (result.error) throw result.error;
@@ -86,7 +87,15 @@ const evidence = {
 };
 const template = await readFile(resolve(dir, "report.template.html"), "utf8");
 const json = JSON.stringify({ snapshot, calculations, evidence }).replace(/</g, "\\u003c");
-const report = template.replace("<!--DATA-->", () => json);
+// The Knight illustration is part of the local PoB tree atlas. Keep the report portable.
+const atlas = resolve(engineRoot, "TreeData", imported.tree_version, "background-duelist.webp");
+const art = await readFile(atlas, "base64").catch(error => {
+  if (error.code !== "ENOENT") throw error;
+  return null;
+});
+const report = template
+  .replace("/*ART*/", art ? "url(data:image/webp;base64," + art + ")" : "none")
+  .replace("<!--DATA-->", () => json);
 await mkdir(output, { recursive: true });
 for (const [name, data] of Object.entries({ snapshot, calculations, evidence })) {
   await writeFile(resolve(output, name + ".json"), JSON.stringify(data, null, 2) + "\n");
