@@ -43,3 +43,7 @@ The first engine check expects \`HeadlessWrapper.lua\`, \`lua51.dll\`,
 The experiment is not passed by process startup alone. The summary separately
 records adapter behavior, engine consistency, replacement and restore,
 determinism, and mechanisms that still need game validation.
+
+The current worker path implements `status`, `load_build`, `calculate`, and
+`restore`. `compare_item` remains the next POC step. The portable package and
+the two HeadlessWrapper files are local runtime inputs and are never committed.
