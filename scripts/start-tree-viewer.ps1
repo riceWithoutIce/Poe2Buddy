@@ -7,6 +7,7 @@ $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $output = Join-Path $root ".local\poc-01\tree-viewer"
 $report = Join-Path $output "tree-viewer.html"
+$serverScript = Join-Path $PSScriptRoot "static-server.mjs"
 
 function Get-CommandPath {
   param([string]$Name)
@@ -16,9 +17,6 @@ function Get-CommandPath {
 }
 
 $node = Get-CommandPath "node"
-$python = Get-Command "python" -ErrorAction SilentlyContinue
-if (-not $python) { $python = Get-Command "py" -ErrorAction SilentlyContinue }
-if (-not $python) { throw "Command not found: Python. Install it and add it to PATH." }
 
 if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue) {
   throw "Local port $Port is already in use. Choose another port with -Port."
@@ -31,8 +29,8 @@ try {
   & $node "experiments/poc-01-tree-three/generate-viewer.mjs"
   if (-not (Test-Path $report)) { throw "Report generation failed: $report was not created." }
 
-  $pythonArgs = @("-m", "http.server", $Port, "--bind", "127.0.0.1", "--directory", $output)
-  $server = Start-Process -FilePath $python.Source -ArgumentList $pythonArgs -WindowStyle Hidden -PassThru
+  $serverArgs = @($serverScript, "--port", $Port, "--directory", $output)
+  $server = Start-Process -FilePath $node -ArgumentList $serverArgs -WindowStyle Hidden -PassThru
   $url = "http://127.0.0.1:$Port/tree-viewer.html"
   Start-Sleep -Milliseconds 350
   if ($server.HasExited) { throw "The local preview server failed to start." }
