@@ -1,6 +1,6 @@
 # v0.1 首版范围与验收
 
-开发分支为 `dev_0`。以下均为计划和验收要求。[POC-01](../../experiments/poc-01-pob2-headless/README.md) 已验证合成样例换装、还原和离线 HTML 交互。真实导出、引擎独立对照与完整验收仍待完成。
+开发分支为 `dev_0`。详细开发范围和版本合同见 [v0.1 开发合同](../../AIWork/Decisions/0002-v0.1-development-contract.md)。[POC-01](../../experiments/poc-01-pob2-headless/README.md) 已验证合成样例换装、还原和离线 HTML 交互。真实导出、引擎独立对照与完整验收仍待完成。
 
 ## 首个用户流程
 
@@ -29,6 +29,10 @@
 | 数据 | 本地保留 `snapshot.json`、`calculations.json` 和 `evidence.json`，便于复查。HTML 不依赖这些文件。原始输入不被覆盖 |
 
 对无法计算的指标，报告要显示原因和受影响的结论。即使 PoB2 输出了 DPS，也要单独说明 Eviscerate 补球周期是否经过验证。
+
+## v0.1.x 小版本
+
+Build Planner 在 v0.1.x 接入。它使用独立适配器转换到同一份 `BuildModel`，保留原始文件和哈希，并对未支持字段输出诊断。Build Planner 接入不改变 v0.1.0 的报告交互和证据边界。
 
 ## 延后范围
 

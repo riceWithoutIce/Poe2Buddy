@@ -45,7 +45,7 @@ test("standalone report contains both scenarios, tradeoffs and the attribute con
   const html = readFileSync(resolve(output, "report.html"), "utf8");
   assert.match(html, /This product isn't affiliated with or endorsed by Grinding Gear Games in any way\./);
   const data = JSON.parse(html.match(/id="data">(.+?)<\/script>/)[1]);
-  for (const name of ["snapshot","calculations","evidence"]) {
+  for (const name of ["snapshot","calculations","evidence","build-model"]) {
     assert.deepEqual(data[name], JSON.parse(readFileSync(resolve(output, name + ".json"), "utf8")));
   }
   const {mapping, pinnacle} = data.calculations;

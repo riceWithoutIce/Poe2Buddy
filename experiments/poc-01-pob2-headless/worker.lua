@@ -66,9 +66,11 @@ local function snapshot()
         if seen[node.id] then return end
         seen[node.id] = true
         table.insert(nodes, {
-            id = node.id, name = node.name, stats = node.sd,
+            id = node.id, official_id = node.stringId, name = node.name, stats = node.sd,
             x = node.x, y = node.y, links = node.linkedId,
-            allocated = spec.allocNodes[node.id] ~= nil
+            allocated = spec.allocNodes[node.id] ~= nil,
+            allocation_mode = node.allocMode or 0,
+            ascendancy_id = node.ascendancyId
         })
     end
     for _, node in pairs(spec.allocNodes) do

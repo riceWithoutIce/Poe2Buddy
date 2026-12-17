@@ -5,6 +5,7 @@ import { createHash } from "node:crypto";
 import { readFile, mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { buildModelFromPob2Load, validateBuildModel } from "../../src/build-model/build-model.mjs";
 
 const dir = fileURLToPath(new URL(".", import.meta.url));
 const root = resolve(dir, "../..");
@@ -80,13 +81,18 @@ const imported = responses[0].result.snapshot;
 assert.ok(imported.items.Amulet && imported.items["Weapon 1"]);
 assert.ok(imported.nodes.some(n => n.id === 59779 && n.allocated));
 const snapshot = { ...fixture, ...imported, build_hash: hash, synthetic: true };
+const buildModel = buildModelFromPob2Load({ buildXml: xml, loadResponse: responses[0] });
+const modelDiagnostics = validateBuildModel(buildModel);
+if (modelDiagnostics.some((entry) => entry.severity === "error")) {
+  throw new Error("BuildModel validation failed: " + JSON.stringify(modelDiagnostics));
+}
 const evidence = {
   generated_at: new Date().toISOString(), engine: responses[0].engine, build_hash: hash,
   source: fixture.build_file, synthetic: true, player_samples: 0, sustained_dps: "NEEDS_REVIEW",
   contexts: responses.map(({ request_id, calculation_context }) => ({ request_id, ...calculation_context })),
 };
 const template = await readFile(resolve(dir, "report.template.html"), "utf8");
-const json = JSON.stringify({ snapshot, calculations, evidence }).replace(/</g, "\\u003c");
+const json = JSON.stringify({ snapshot, calculations, evidence, "build-model": buildModel }).replace(/</g, "\\u003c");
 // The Knight illustration is part of the local PoB tree atlas. Keep the report portable.
 const atlas = resolve(engineRoot, "TreeData", imported.tree_version, "background-duelist.webp");
 const art = await readFile(atlas, "base64").catch(error => {
@@ -97,7 +103,7 @@ const report = template
   .replace("/*ART*/", art ? "url(data:image/webp;base64," + art + ")" : "none")
   .replace("<!--DATA-->", () => json);
 await mkdir(output, { recursive: true });
-for (const [name, data] of Object.entries({ snapshot, calculations, evidence })) {
+for (const [name, data] of Object.entries({ snapshot, calculations, evidence, "build-model": buildModel })) {
   await writeFile(resolve(output, name + ".json"), JSON.stringify(data, null, 2) + "\n");
 }
 await writeFile(resolve(output, "report.html"), report);
