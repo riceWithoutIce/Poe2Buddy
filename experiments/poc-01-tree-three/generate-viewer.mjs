@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { normalizeOfficialTree, mergeAllocations } from "../../src/passive-tree/tree-normalizer.mjs";
@@ -9,17 +10,39 @@ const root = resolve(here, "../..");
 const source = resolve(root, ".local/poc-01/official-tree/data.json");
 const threePath = resolve(root, ".local/poc-01/three/node_modules/three/build/three.module.min.js");
 const threeCorePath = resolve(root, ".local/poc-01/three/node_modules/three/build/three.core.min.js");
+const skillsJsonPath = resolve(root, ".local/poc-01/official-tree/assets/skills.json");
+const skillsImagePath = resolve(root, ".local/poc-01/official-tree/assets/skills.webp");
 const reportSnapshot = resolve(root, ".local/poc-01/reports/snapshot.json");
 const output = process.env.POE2_TREE_REPORT_DIR ?? resolve(root, ".local/poc-01/tree-viewer");
 const official = JSON.parse(await readFile(source, "utf8"));
+const skillsAtlas = JSON.parse(await readFile(skillsJsonPath, "utf8"));
+const skillsImage = await readFile(skillsImagePath);
 const base = JSON.parse(await readFile(reportSnapshot, "utf8"));
 const tree = normalizeOfficialTree(official, { revision: "main" });
 const merged = mergeAllocations(tree, base);
+const frames = skillsAtlas.frames ?? {};
+const iconFrame = (icon) => {
+  if (!icon) return null;
+  const prefixOrder = ["normalActive", "notableActive", "keystoneActive", "masteryActive"];
+  for (const prefix of prefixOrder) {
+    const frame = frames[`${prefix}:${icon}`]?.frame;
+    if (frame) return { x: frame.x, y: frame.y, w: frame.w, h: frame.h, key: `${prefix}:${icon}` };
+  }
+  return null;
+};
 const compact = {
   tree_version: merged.tree_version,
   source: merged.source,
   bounds: tree.bounds,
-  nodes: merged.nodes.map(({ official_id, pob_id, skill, name, type, icon, stats, x, y, group, orbit, orbit_index, links, ascendancy_id, allocated, allocation_mode }) => ({ official_id, pob_id, skill, name, type, icon, stats, x, y, group, orbit, orbit_index, links, ascendancy_id, allocated, allocation_mode })),
+  icon_atlas: {
+    data_url: `data:image/webp;base64,${skillsImage.toString("base64")}`,
+    width: skillsAtlas.meta?.size?.w ?? 0,
+    height: skillsAtlas.meta?.size?.h ?? 0,
+    source: "grindinggear/poe2-skilltree-export/assets/skills.webp",
+    revision: "main",
+    hash: `sha256:${createHash("sha256").update(skillsImage).digest("hex")}`,
+  },
+  nodes: merged.nodes.map(({ official_id, pob_id, skill, name, type, icon, stats, x, y, group, orbit, orbit_index, links, ascendancy_id, allocated, allocation_mode }) => ({ official_id, pob_id, skill, name, type, icon, icon_frame: iconFrame(icon), stats, x, y, group, orbit, orbit_index, links, ascendancy_id, allocated, allocation_mode })),
   diagnostics: merged.diagnostics,
 };
 const three = await readFile(threePath);

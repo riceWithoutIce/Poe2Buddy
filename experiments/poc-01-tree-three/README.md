@@ -4,7 +4,7 @@
 
 ## 准备本地数据
 
-将官方仓库的 `data.json` 保存为 `.local/poc-01/official-tree/data.json`。将固定版本的 Three.js 安装在 `.local/poc-01/three/`。这些文件属于本地缓存，不提交到 Git。
+将官方仓库的 `data.json` 保存为 `.local/poc-01/official-tree/data.json`，并将 `assets/skills.json` 与 `assets/skills.webp` 放到同一目录。将固定版本的 Three.js 安装在 `.local/poc-01/three/`。这些文件属于本地缓存，不提交到 Git。
 
 ## 运行
 
@@ -20,9 +20,10 @@ node experiments/poc-01-tree-three/generate-viewer.mjs
 
 - 正交相机的缩放与拖拽
 - 官方节点坐标、连接、名称、图标路径和 Ascendancy 标识
+- 使用官方 `skills.webp` 图集显示节点图标，缺失帧回退为几何节点
 - Shared、Weapon Set I、Weapon Set II 和 Ascendancy 过滤
 - 节点搜索与定位
 - 节点点击详情
 - 无网络运行
 
-当前 POC 使用官方节点数据绘制几何节点，尚未嵌入完整官方节点图标图集，也尚未接入自由改点或实时 PoB2 重算。
+当前 POC 已嵌入官方节点图标图集，尚未接入自由改点或实时 PoB2 重算。
