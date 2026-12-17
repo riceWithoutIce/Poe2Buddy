@@ -18,8 +18,17 @@ function Get-CommandPath {
 
 $node = Get-CommandPath "node"
 
-if (Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue) {
-  throw "Local port $Port is already in use. Choose another port with -Port."
+function Test-LocalPortAvailable {
+  param([int]$Candidate)
+  return -not (Get-NetTCPConnection -LocalPort $Candidate -State Listen -ErrorAction SilentlyContinue)
+}
+
+$requestedPort = $Port
+while (-not (Test-LocalPortAvailable $Port)) {
+  $Port++
+  if ($Port -gt $requestedPort + 50) {
+    throw "No available local port found in the range $requestedPort-$Port."
+  }
 }
 
 Push-Location $root
@@ -36,6 +45,9 @@ try {
   if ($server.HasExited) { throw "The local preview server failed to start." }
   if (-not $NoBrowser) { Start-Process $url | Out-Null }
 
+  if ($Port -ne $requestedPort) {
+    Write-Host "Port $requestedPort was busy. Using port $Port instead." -ForegroundColor Yellow
+  }
   Write-Host "Passive tree is ready: $url" -ForegroundColor Green
   Write-Host "Close this window or press Ctrl+C to stop this local server." -ForegroundColor DarkGray
   while ($true) {
