@@ -9,6 +9,7 @@
 - `character`、`equipment_sets`、`skill_sets`、`passive_tree` 和 `evidence` 必须存在。
 - `passive_tree.allocations` 使用 `shared`、`weapon_set_1` 和 `weapon_set_2`。
 - `source_status` 为 `matched`、`pob_only`、`official_only` 或 `conflict` 时，页面必须保留诊断。
+- 未加载官方树快照时，PoB2 节点即使带有 `official_id` 也只能标记为 `pob_only`。
 - 缺少数据使用 `null` 或状态字段表达，不能静默转换为零。
 
 ## 版本边界

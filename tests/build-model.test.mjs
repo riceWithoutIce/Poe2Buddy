@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { buildModelFromPob2Load, validateBuildModel } from "../src/build-model/build-model.mjs";
+import { normalizeOfficialTree } from "../src/passive-tree/tree-normalizer.mjs";
 
 const xml = "<PathOfBuilding2><Build /></PathOfBuilding2>";
 const response = {
@@ -38,4 +39,13 @@ test("keeps missing mappings as review diagnostics", () => {
     loadResponse: { ...response, result: { ...response.result, snapshot: { ...response.result.snapshot, nodes: [{ id: 8, allocated: true }] } } },
   });
   assert.ok(model.issues.some((entry) => entry.code === "official_node_mapping_pending"));
+});
+
+test("marks nodes matched only when an official tree snapshot is supplied", () => {
+  const officialTree = normalizeOfficialTree({ tree: "1_0", nodes: {
+    "59779": { id: "armour_and_evasion2", skill: 59779, name: "Armour and Evasion", out: [] },
+  } });
+  const model = buildModelFromPob2Load({ buildXml: xml, loadResponse: response, officialTree });
+  assert.equal(model.passive_tree.nodes[0].source_status, "matched");
+  assert.deepEqual(model.issues, []);
 });

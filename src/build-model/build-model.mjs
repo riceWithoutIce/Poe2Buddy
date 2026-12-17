@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import { mergeAllocations } from "../passive-tree/tree-normalizer.mjs";
 
 const sha256 = (value) =>
   "sha256:" + createHash("sha256").update(value, "utf8").digest("hex");
@@ -26,7 +27,7 @@ function normalizeItems(items = {}) {
   }));
 }
 
-function normalizeNodes(snapshot = {}) {
+function normalizeNodes(snapshot = {}, officialTree = null) {
   const nodes = Array.isArray(snapshot.nodes) ? snapshot.nodes : [];
   const allocations = { shared: [], weapon_set_1: [], weapon_set_2: [] };
   const normalized = nodes.map((node) => {
@@ -44,13 +45,13 @@ function normalizeNodes(snapshot = {}) {
       ascendancy_id: node.ascendancy_id ?? null,
       allocation_mode: allocationMode,
       allocated: node.allocated === true,
-      source_status: node.official_id ? "matched" : "pob_only",
+      source_status: officialTree && node.official_id ? "matched" : "pob_only",
     };
   });
   return { tree_version: snapshot.tree_version ?? null, nodes: normalized, allocations };
 }
 
-export function buildModelFromPob2Load({ buildXml, loadResponse, importedAt = new Date().toISOString() }) {
+export function buildModelFromPob2Load({ buildXml, loadResponse, officialTree = null, importedAt = new Date().toISOString() }) {
   if (typeof buildXml !== "string" || !buildXml.includes("<PathOfBuilding2")) {
     throw new TypeError("buildXml must contain a PathOfBuilding2 root");
   }
@@ -77,7 +78,7 @@ export function buildModelFromPob2Load({ buildXml, loadResponse, importedAt = ne
   if (!character.ascendancy) diagnostics.push(issue("warning", "ascendancy_missing", "PoB2 did not return an Ascendancy", "character.ascendancy"));
   if (!metrics.main_skill) diagnostics.push(issue("error", "main_skill_missing", "PoB2 did not identify a main skill", "skills"));
 
-  const passiveTree = normalizeNodes(snapshot);
+  const passiveTree = officialTree ? mergeAllocations(officialTree, snapshot) : normalizeNodes(snapshot);
   if (!passiveTree.tree_version) diagnostics.push(issue("warning", "tree_version_missing", "Passive Tree version is unavailable", "passive_tree.tree_version"));
   if (!passiveTree.nodes.length) diagnostics.push(issue("warning", "passive_tree_empty", "No Passive Tree nodes were returned", "passive_tree.nodes"));
   if (passiveTree.nodes.some((node) => node.source_status === "pob_only")) {
