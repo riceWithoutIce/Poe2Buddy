@@ -4,7 +4,7 @@
 
 ## 准备本地数据
 
-将官方仓库的 `data.json` 保存为 `.local/poc-01/official-tree/data.json`，并将 `assets/skills.json` 与 `assets/skills.webp` 放到同一目录。将固定版本的 Three.js 安装在 `.local/poc-01/three/`。这些文件属于本地缓存，不提交到 Git。
+将官方仓库的 `data.json` 保存为 `.local/poc-01/official-tree/data.json`，并将 `assets/skills.json`、`assets/skills.webp`、`assets/frame.json` 与 `assets/frame.webp` 放到 `.local/poc-01/official-tree/assets/`。将固定版本的 Three.js 安装在 `.local/poc-01/three/`。若已准备 `.local/poc-01/pob2/TreeData/1_0/` 下的职业立绘 `background-<class>.webp`、中心罗盘 `group-background.webp` 以及集群底纹 `mastery-effect-active.webp`（配合 `tree.lua`），生成器会自动内嵌并记录哈希，缺失时自动降级。这些文件属于本地缓存，不提交到 Git。
 
 ## 运行
 
@@ -39,7 +39,8 @@ node experiments/poc-01-tree-three/generate-viewer.mjs
 - 使用官方 `skills.webp` 图集显示节点图标，缺失帧回退为几何节点
 - Shared、Weapon Set I、Weapon Set II 和 Ascendancy 过滤
 - 节点搜索与定位
-- 节点点击详情
+- 节点点击详情与悬停拓扑高亮
+- 英语 / 简体中文 / 繁体中文界面切换（支持可选本地译文包 `.local/poc-01/official-tree/locales/zh-CN.json` 与 `zh-TW.json`）
 - 无网络运行
 
 当前 POC 已嵌入官方节点图标图集，尚未接入自由改点或实时 PoB2 重算。

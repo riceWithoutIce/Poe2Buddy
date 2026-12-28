@@ -11,12 +11,27 @@ function stableJson(value) {
   return JSON.stringify(value);
 }
 
-function nodeType(node) {
+function resolveClassesStart(raw, classes) {
+  if (Array.isArray(raw.classesStart) && raw.classesStart.length) {
+    return raw.classesStart.map(String);
+  }
+  if (Array.isArray(raw.classStartIndex) && raw.classStartIndex.length) {
+    return raw.classStartIndex
+      .map((index) => classes[Number(index)]?.name)
+      .filter(Boolean);
+  }
+  return [];
+}
+
+function nodeType(node, classesStart = []) {
+  if (classesStart.length > 0) return "class_start";
+  if (node.isAscendancyStart) return "ascendancy_start";
+  if (node.isOnlyImage) return "only_image";
+  if (node.isMastery) return "mastery";
   if (node.ascendancyId) return "ascendancy";
   if (node.isJewelSocket) return "jewel_socket";
   if (node.isKeystone) return "keystone";
   if (node.isNotable) return "notable";
-  if (node.isMastery) return "mastery";
   if (node.id?.includes("Start")) return "class_start";
   return "normal";
 }
@@ -25,23 +40,50 @@ export function normalizeOfficialTree(exportData, { revision = null, source = "g
   if (!exportData || typeof exportData !== "object" || !exportData.nodes) {
     throw new TypeError("official tree export must contain nodes");
   }
-  const nodes = Object.entries(exportData.nodes).map(([pobId, raw]) => ({
-    official_id: raw.id ?? null,
-    pob_id: String(pobId),
-    skill: raw.skill ?? null,
-    name: raw.name ?? null,
-    type: nodeType(raw),
-    icon: raw.icon ?? null,
-    stats: Array.isArray(raw.stats) ? raw.stats : [],
-    x: Number.isFinite(raw.x) ? raw.x : null,
-    y: Number.isFinite(raw.y) ? raw.y : null,
-    group: raw.group ?? null,
-    orbit: raw.orbit ?? null,
-    orbit_index: raw.orbitIndex ?? null,
-    connections: Array.isArray(raw.connections) ? raw.connections : [],
-    links: Array.isArray(raw.out) ? raw.out.map(String) : [],
-    ascendancy_id: raw.ascendancyId ?? null,
-  }));
+  const classes = Array.isArray(exportData.classes) ? exportData.classes : [];
+  const nodes = Object.entries(exportData.nodes)
+    .filter(([pobId, raw]) => pobId !== "root" && raw && typeof raw === "object")
+    .map(([pobId, raw]) => {
+      const classesStart = resolveClassesStart(raw, classes);
+      return {
+        official_id: raw.id ?? null,
+        pob_id: String(pobId),
+        skill: raw.skill ?? null,
+        name: raw.name ?? null,
+        type: nodeType(raw, classesStart),
+        icon: raw.icon ?? null,
+        active_effect_image: raw.activeEffectImage ?? null,
+        stats: Array.isArray(raw.stats) ? raw.stats : [],
+        flavour_text: Array.isArray(raw.flavourText) ? raw.flavourText : [],
+        recipe: Array.isArray(raw.recipe) ? raw.recipe : [],
+        granted_skill: raw.grantedSkill
+          ? {
+              name: raw.grantedSkill.baseType || raw.grantedSkill.typeLine || raw.grantedSkill.name || null,
+              description: raw.grantedSkill.secDescrText ?? null,
+            }
+          : null,
+        unlock_constraint: raw.unlockConstraint ?? null,
+        x: Number.isFinite(raw.x) ? raw.x : null,
+        y: Number.isFinite(raw.y) ? raw.y : null,
+        group: raw.group ?? null,
+        orbit: raw.orbit ?? null,
+        orbit_index: raw.orbitIndex ?? null,
+        connections: Array.isArray(raw.connections) ? raw.connections : [],
+        links: Array.isArray(raw.out) ? raw.out.map(String).filter((id) => id !== "root") : [],
+        ascendancy_id: raw.ascendancyId ?? null,
+        classes_start: classesStart,
+        hide_connection: raw.hideConnection === true,
+        is_ascendancy_start: raw.isAscendancyStart === true,
+        is_only_image: raw.isOnlyImage === true,
+        is_jewel_socket: raw.isJewelSocket === true,
+        is_keystone: raw.isKeystone === true,
+        is_notable: raw.isNotable === true,
+        is_mastery: raw.isMastery === true,
+        is_blighted: raw.isBlighted === true,
+        is_multiple_choice: raw.isMultipleChoice === true,
+        is_multiple_choice_option: raw.isMultipleChoiceOption === true,
+      };
+    });
   const byOfficialId = Object.fromEntries(nodes.filter((node) => node.official_id).map((node) => [node.official_id, node.pob_id]));
   const byPobId = Object.fromEntries(nodes.map((node) => [node.pob_id, node.official_id]));
   return {
@@ -55,7 +97,9 @@ export function normalizeOfficialTree(exportData, { revision = null, source = "g
       max_x: exportData.max_x ?? null,
       max_y: exportData.max_y ?? null,
     },
-    classes: Array.isArray(exportData.classes) ? exportData.classes : [],
+    classes,
+    groups: exportData.groups ?? {},
+    jewel_slots: Array.isArray(exportData.jewelSlots) ? exportData.jewelSlots : [],
     nodes,
     by_official_id: byOfficialId,
     by_pob_id: byPobId,

@@ -1,14 +1,2498 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>POC-Tree-01 · PoE2 Passive Tree</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Poe2Buddy · PoE2 Passive Tree</title>
 <style>
-:root{color-scheme:dark;--bg:#0d141a;--panel:#18242d;--line:#344753;--text:#eaf1f4;--dim:#94a9b6;--teal:#32d9ae;--gold:#e8c16b;--blue:#71b9ff;--purple:#c39bff;--orange:#ffad62}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 "Segoe UI",sans-serif}header{height:58px;display:flex;align-items:center;gap:24px;padding:0 18px;background:#111a21;border-bottom:1px solid var(--line)}h1{font-size:18px;margin:0}header small,small,.muted{color:var(--dim)}main{height:calc(100vh - 58px);display:grid;grid-template-columns:240px 1fr 300px;gap:10px;padding:10px}.panel{background:var(--panel);border:1px solid var(--line);min-width:0}.tools{padding:12px;display:grid;gap:10px}.tools input{width:100%;padding:8px;background:#0d151b;color:var(--text);border:1px solid var(--line);border-radius:4px}.filters{display:grid;gap:4px}.filters button,.jump button{background:#152029;color:var(--text);border:1px solid var(--line);padding:7px;text-align:left;cursor:pointer;border-radius:3px}.filters button[aria-pressed=true],.jump button:hover{border-color:var(--teal);color:var(--teal)}.jump{display:grid;gap:4px}.results{max-height:230px;overflow:auto;display:grid;gap:3px}.results button{background:none;color:#bed4e1;border:0;padding:5px;text-align:left;cursor:pointer}.results button:hover{color:var(--teal)}#tree{position:relative;overflow:hidden;background:#0b1218;border:1px solid var(--line)}#tree canvas{width:100%;height:100%;display:block;cursor:grab}#tree canvas:active{cursor:grabbing}.hud{position:absolute;left:12px;top:12px;background:#101a22cc;border:1px solid var(--line);padding:6px 9px;color:var(--dim);pointer-events:none}.details{padding:14px;overflow:auto}.details h2{margin:0 0 5px;color:var(--gold);font-size:18px}.details p{margin:8px 0;color:#c4d0d7}.chip{display:inline-block;border:1px solid var(--line);padding:3px 6px;margin:2px;color:var(--dim);font-size:12px;border-radius:3px}.stat{display:block;color:#a8c7f1}.legend{display:grid;gap:5px;margin-top:12px}.legend span:before{content:"";display:inline-block;width:12px;height:12px;margin-right:7px;vertical-align:-1px;background:currentColor;border-radius:50%}.legend .shared{color:var(--gold)}.legend .set1{color:var(--blue)}.legend .set2{color:var(--purple)}.legend .asc{color:var(--orange)}@media(max-width:900px){main{grid-template-columns:190px 1fr}.details{grid-column:1/-1;max-height:210px}.tools{padding:8px}.results{max-height:120px}}@media(max-width:620px){header{height:50px}main{height:calc(100vh - 50px);grid-template-columns:1fr;grid-template-rows:auto 1fr auto;padding:6px}.tools{grid-template-columns:1fr 1fr;max-height:190px;overflow:auto}#tree{min-height:420px}.details{max-height:220px}.legend{grid-template-columns:repeat(2,1fr)}}
-</style></head><body><header><h1>POC-Tree-01 · PoE2 Passive Tree</h1><small id="meta"></small></header><main><aside class="panel tools"><input id="search" placeholder="Search node name or ID"><div class="filters"><button data-filter="all" aria-pressed="true">All</button><button data-filter="shared">Shared</button><button data-filter="weapon_set_1">Weapon Set I</button><button data-filter="weapon_set_2">Weapon Set II</button><button data-filter="ascendancy">Ascendancy</button></div><div class="jump"><button data-jump="class">Locate Duelist</button><button data-jump="ascendancy">Locate Knight</button><button data-jump="reset">Reset View</button></div><div id="results" class="results"></div><div class="legend"><span class="shared">Shared</span><span class="set1">Weapon Set I</span><span class="set2">Weapon Set II</span><span class="asc">Ascendancy</span></div></aside><section id="tree"><div class="hud"><span id="zoom">100%</span> · wheel zoom · drag pan · click node</div></section><aside class="panel details"><h2 id="name">Select a node</h2><div id="body" class="muted">Click a node or a search result.</div></aside></main><script type="application/json" id="data">/*TREE_DATA*/</script><script type="module">
+:root{
+  color-scheme:dark;
+  --bg:#090b0f;
+  --panel:#0e1217eb;
+  --panel-solid:#10151c;
+  --panel-alt:#0a0d12;
+  --line:#2b2e35;
+  --line-bronze:#5c4d35;
+  --line-gold:#9c7f49;
+  --text:#ece8df;
+  --dim:#979184;
+  --teal:#37d6b3;
+  --gold:#ebc46e;
+  --gold-soft:#b9964e;
+  --blue:#67b8ff;
+  --purple:#c399ff;
+  --orange:#e69b54;
+  --stat:#9dc2f0;
+  --flavour:#b99d73;
+}
+*{box-sizing:border-box}
+html,body{
+  height:100%;margin:0;background:var(--bg);color:var(--text);
+  font:13px/1.45 "Segoe UI",system-ui,-apple-system,sans-serif;
+  overflow:hidden;
+}
+
+header{
+  height:44px;display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:0 14px;
+  background:linear-gradient(180deg,#15171d,#0d1015);
+  border-bottom:1px solid var(--line-bronze);
+  position:relative;z-index:30;
+}
+.header-left{display:flex;align-items:center;gap:10px;min-width:0}
+.brand{display:flex;align-items:baseline;gap:10px;min-width:0}
+h1{
+  font-size:15px;font-weight:600;margin:0;letter-spacing:.35px;
+  color:var(--gold);white-space:nowrap;
+}
+#meta{color:var(--dim);font-size:11.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.header-right{display:flex;gap:8px;align-items:center;flex-shrink:0}
+.badge{
+  padding:3px 9px;border-radius:3px;background:#161920;
+  border:1px solid var(--line);color:#cfc8ba;font-size:12px;white-space:nowrap;
+}
+.badge strong{color:var(--gold);font-weight:600}
+.icon-btn{
+  background:#171b22;color:var(--text);border:1px solid var(--line);border-radius:3px;
+  padding:4px 9px;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;gap:5px;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.icon-btn:hover,.icon-btn[aria-expanded="true"]{
+  border-color:var(--line-gold);color:var(--gold);background:#1f1c16;
+}
+.lang-switch{
+  display:inline-flex;align-items:center;
+  background:#12151c;border:1px solid var(--line);border-radius:3px;padding:2px;gap:2px;
+}
+.lang-switch button{
+  background:transparent;color:var(--dim);border:0;border-radius:2px;
+  padding:2px 7px;font-size:11.5px;cursor:pointer;line-height:1.35;
+  transition:background .15s,color .15s;
+}
+.lang-switch button:hover{color:var(--text)}
+.lang-switch button[aria-pressed="true"]{
+  background:#261f13;color:var(--gold);box-shadow:inset 0 0 0 1px var(--line-bronze);
+}
+
+.stage{
+  position:relative;
+  width:100vw;
+  height:calc(100vh - 44px);
+  overflow:hidden;
+  background:radial-gradient(circle at 50% 48%,#13161d 0%,#0a0c10 62%,#06070a 100%);
+}
+#tree{position:absolute;inset:0;overflow:hidden}
+#tree canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:none}
+#tree canvas.dragging{cursor:grabbing}
+#tree canvas.hovering{cursor:pointer}
+
+/* Floating Ascendancy Labels Overlay */
+#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+.asc-label{
+  position:absolute;transform:translate(-50%,-50%);
+  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
+  color:#8f8572;text-shadow:0 1px 6px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.85);
+  white-space:nowrap;user-select:none;transition:opacity .12s;
+}
+.asc-label.active{
+  font-size:12.5px;color:var(--gold);
+  text-shadow:0 1px 8px rgba(0,0,0,.98),0 0 14px rgba(235,196,110,.35);
+}
+
+/* Floating Top-Center HUD */
+.hud{
+  position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:15;
+  display:flex;align-items:center;gap:5px;flex-wrap:nowrap;
+  background:#0e1117e0;border:1px solid var(--line-bronze);border-radius:4px;
+  padding:4px 8px;color:var(--dim);font-size:12px;
+  backdrop-filter:blur(6px);box-shadow:0 6px 22px rgba(0,0,0,.55);
+  user-select:none;white-space:nowrap;
+}
+.hud button{
+  background:#171b22;color:var(--text);border:1px solid #30343d;border-radius:3px;
+  padding:2px 8px;cursor:pointer;font-size:12px;line-height:1.35;
+  transition:border-color .15s,color .15s,background .15s;
+}
+.hud button:hover{border-color:var(--line-gold);color:var(--gold);background:#201c15}
+.hud .sep{color:#3c3c42}
+#zoom{color:var(--text);font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
+@media(max-width:860px){.hud .hud-extra{display:none}}
+
+/* Floating Collapsible Drawers */
+.drawer{
+  position:absolute;top:12px;bottom:12px;z-index:20;
+  background:var(--panel);
+  border:1px solid var(--line-bronze);
+  border-radius:5px;
+  backdrop-filter:blur(8px);
+  box-shadow:0 12px 34px rgba(0,0,0,.68);
+  display:flex;flex-direction:column;
+  transition:transform .2s cubic-bezier(.22,.9,.32,1),opacity .18s ease;
+}
+.drawer-left{left:12px;width:248px;padding:10px;gap:10px;overflow-y:auto}
+.drawer-left.collapsed{transform:translateX(calc(-100% - 20px));opacity:0;pointer-events:none}
+.drawer-right{
+  right:12px;bottom:auto;max-height:calc(100vh - 68px);
+  width:326px;padding:13px 14px;gap:10px;overflow-y:auto;
+  background:linear-gradient(180deg,#13161df2,#0b0e14f7);
+  border-color:#725d3b;
+}
+.drawer-right.collapsed{transform:translateX(calc(100% + 20px));opacity:0;pointer-events:none}
+
+.toggle-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:6px 8px;border-radius:3px;background:#14181f;border:1px solid var(--line);
+  cursor:pointer;font-size:12px;color:#d6d0c4;user-select:none;
+}
+.toggle-row:hover{border-color:var(--line-bronze);color:var(--gold)}
+.toggle-row input{accent-color:var(--gold);margin:0;cursor:pointer}
+
+.drawer-head{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
+  padding-bottom:6px;border-bottom:1px solid #262930;
+}
+.drawer-close{
+  background:#171b22;border:1px solid var(--line);color:var(--dim);
+  border-radius:3px;width:24px;height:24px;line-height:20px;text-align:center;
+  cursor:pointer;font-size:15px;flex-shrink:0;padding:0;
+}
+.drawer-close:hover{border-color:var(--line-gold);color:var(--gold)}
+
+.section-title{
+  font-size:10.5px;text-transform:uppercase;letter-spacing:.09em;color:var(--dim);
+  margin:2px 0 5px;display:flex;justify-content:space-between;align-items:center;
+}
+.search-box{position:relative}
+.search-box input{
+  width:100%;padding:7px 28px 7px 9px;background:var(--panel-alt);color:var(--text);
+  border:1px solid var(--line);border-radius:4px;outline:none;font-size:12.5px;
+}
+.search-box input:focus{border-color:var(--line-gold)}
+.search-clear{
+  position:absolute;right:6px;top:50%;transform:translateY(-50%);
+  background:none;border:0;color:var(--dim);cursor:pointer;font-size:14px;padding:2px 4px;display:none;
+}
+.search-clear.show{display:block}
+.search-clear:hover{color:var(--text)}
+.filters,.jump{display:grid;gap:4px}
+.filters{grid-template-columns:1fr 1fr}
+.filters button,.jump button{
+  background:#151920;color:#d6d0c4;border:1px solid var(--line);
+  padding:5px 8px;text-align:left;cursor:pointer;border-radius:3px;font-size:12px;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.filters button:hover,.jump button:hover{border-color:var(--line-bronze);color:var(--gold);background:#1c1a15}
+.filters button[aria-pressed="true"]{
+  border-color:var(--line-gold);color:var(--gold);background:#241e13;
+}
+.results{
+  max-height:200px;overflow-y:auto;display:grid;gap:2px;
+  border-top:1px solid #24272e;padding-top:6px;
+}
+.results:empty{display:none}
+.results button{
+  background:#0d1016;color:#d4cfc4;border:1px solid transparent;border-radius:3px;
+  padding:5px 7px;text-align:left;cursor:pointer;font-size:12px;
+  display:flex;justify-content:space-between;gap:6px;align-items:center;
+}
+.results button:hover{border-color:var(--teal);color:#fff;background:#122224}
+.results button small{color:var(--dim);font-size:11px;flex-shrink:0}
+.legend{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px 8px;
+  padding-top:8px;border-top:1px solid #24272e;font-size:11.5px;color:#bfb8aa;
+}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend span::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;flex-shrink:0;box-shadow:0 0 6px currentColor}
+.legend .shared{color:var(--gold)}
+.legend .set1{color:var(--blue)}
+.legend .set2{color:var(--purple)}
+.legend .asc{color:var(--orange)}
+.legend .search-dot{color:var(--teal)}
+.legend .avail{color:#b09052}
+.disclaimer{margin-top:auto;padding-top:8px;border-top:1px solid #24272e;font-size:11px;color:#78746c;line-height:1.4}
+
+/* Floating PoE2-Styled Hover Tooltip */
+.tooltip{
+  position:absolute;z-index:25;pointer-events:none;display:none;
+  max-width:320px;min-width:190px;
+  background:linear-gradient(180deg,#13161df5,#0b0d12f7);
+  border:1px solid var(--line-gold);border-radius:4px;
+  box-shadow:0 12px 32px rgba(0,0,0,.82),inset 0 1px 0 rgba(235,196,110,.18);
+  padding:9px 11px;
+}
+.tooltip.show{display:block}
+.tooltip .tt-name{font-size:14px;font-weight:600;color:var(--gold);margin:0 0 2px;line-height:1.25}
+.tooltip .tt-sub{font-size:11px;color:var(--dim);margin-bottom:6px;text-transform:capitalize}
+.tooltip .tt-stat{display:block;color:var(--stat);font-size:12px;margin:2px 0;line-height:1.38}
+.tooltip .tt-skill{
+  margin-top:6px;padding-top:5px;border-top:1px solid #2a2824;
+  font-size:11.5px;color:#e5cfa0;
+}
+.tooltip .tt-recipe{
+  margin-top:6px;padding-top:5px;border-top:1px solid #2a2824;
+  font-size:11px;color:#b4a488;
+}
+.tooltip .tt-flavour{
+  margin-top:6px;padding-top:5px;border-top:1px solid #2a2824;
+  font-size:11px;font-style:italic;color:var(--flavour);line-height:1.35;
+}
+
+/* Right Adaptive PoE2 Inspector Card */
+.inspector-head{
+  display:flex;align-items:flex-start;gap:11px;
+  padding-bottom:10px;border-bottom:1px solid #262930;
+}
+.node-thumb{
+  width:42px;height:42px;flex-shrink:0;display:block;
+  border-radius:50%;background:radial-gradient(circle,#1e1c18 0%,#0b0d11 78%);
+}
+.inspector-title-wrap{min-width:0;flex:1}
+.inspector-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.details h2{margin:0;color:var(--gold);font-size:15.5px;font-weight:600;line-height:1.25}
+.inspector-sub{margin-top:3px;font-size:12px;color:var(--dim);display:flex;flex-wrap:wrap;align-items:center;gap:6px;text-transform:capitalize}
+.status-pill{
+  display:inline-block;padding:1px 7px;border-radius:3px;font-size:11px;font-weight:500;
+  text-transform:none;
+}
+.status-pill.alloc{border:1px solid var(--line-gold);color:var(--gold);background:#251e12}
+.status-pill.avail{border:1px solid #6b5a34;color:#e4c67a;background:#1e1910}
+.status-pill.blighted{border:1px solid #6c4f7a;color:#d6aef0;background:#1d1524}
+.stat-list{
+  display:grid;gap:4px;padding:9px 11px;
+  background:#090c11;border:1px solid #232730;border-radius:4px;
+}
+.stat{display:block;color:var(--stat);font-size:13px;line-height:1.42}
+.skill-box{
+  padding:8px 10px;background:#14120d;
+  border:1px solid #4d3e24;border-radius:4px;
+}
+.skill-box .skill-title{color:var(--gold);font-weight:600;font-size:12.5px;margin-bottom:3px}
+.skill-box .skill-desc{color:#c9c1b2;font-size:12px;line-height:1.4}
+.recipe-list{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.recipe-pill{
+  padding:2px 7px;border-radius:3px;font-size:11.5px;
+  background:#1a1713;border:1px solid #4b3f2f;color:#d9c49d;
+}
+.flavour-box{
+  padding:6px 10px;border-left:2px solid var(--line-bronze);
+  color:var(--flavour);font-style:italic;font-size:12px;line-height:1.42;
+  background:#0d0e11;
+}
+.neighbors{display:flex;flex-wrap:wrap;gap:5px;margin-top:5px}
+.neighbors button{
+  background:#151920;border:1px solid var(--line);color:#cfc9bc;
+  border-radius:3px;padding:4px 8px;font-size:12px;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;
+}
+.neighbors button:hover{border-color:var(--line-gold);color:var(--gold);background:#201b13}
+.nb-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;background:#78746c}
+.nb-dot.alloc{background:var(--gold);box-shadow:0 0 5px var(--gold)}
+.nb-dot.major{background:#b9964e}
+.tech-details{
+  padding-top:8px;border-top:1px solid #24272f;
+}
+.tech-details summary{
+  cursor:pointer;user-select:none;font-size:11.5px;color:#847e73;letter-spacing:.02em;
+}
+.tech-details summary:hover{color:#c9c1b2}
+.kv{display:grid;grid-template-columns:76px 1fr;gap:4px 8px;font-size:11.5px;color:var(--dim);margin:8px 0 0}
+.kv strong{color:#d3cdc0;font-weight:500;word-break:break-all;font-family:ui-monospace,Consolas,monospace;font-size:11px}
+.muted{color:var(--dim)}
+
+@media(max-width:680px){
+  .header-right .badge{display:none}
+  .drawer-left{width:calc(100vw - 24px);max-height:62vh;bottom:auto}
+  .drawer-right{width:calc(100vw - 24px);top:auto;max-height:52vh}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-left">
+    <button id="btn-toggle-tools" class="icon-btn" aria-expanded="true" title="Toggle controls drawer">☰ <span data-i18n="controls">Controls</span></button>
+    <div class="brand">
+      <h1 data-i18n="appTitle">Poe2Buddy · Passive Tree</h1>
+      <small id="meta"></small>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="zh-CN" aria-pressed="true">简中</button>
+      <button type="button" data-lang="zh-TW" aria-pressed="false">繁中</button>
+    </div>
+    <span class="badge" id="char-badge"></span>
+    <span class="badge" id="alloc-badge"></span>
+  </div>
+</header>
+
+<div class="stage">
+  <section id="tree">
+    <div id="labels"></div>
+    <div class="hud">
+      <button id="btn-zoom-out" title="Zoom out">−</button>
+      <span id="zoom">100%</span>
+      <button id="btn-zoom-in" title="Zoom in">+</button>
+      <span class="sep">|</span>
+      <button id="btn-fit-main" data-i18n="hudMain" title="Fit main passive tree">Main</button>
+      <button id="btn-fit-all" data-i18n="hudAll" title="Fit entire tree including ascendancies">All</button>
+      <span class="sep hud-extra">|</span>
+      <button id="btn-hud-class" class="hud-extra" title="Jump to class start">Class</button>
+      <button id="btn-hud-asc" class="hud-extra" title="Jump to active ascendancy">Ascendancy</button>
+    </div>
+    <div id="tooltip" class="tooltip"></div>
+  </section>
+
+  <aside id="drawer-left" class="drawer drawer-left">
+    <div class="drawer-head">
+      <span class="section-title" style="margin:0" data-i18n="navTitle">Navigation &amp; Filter</span>
+      <button id="btn-close-tools" class="drawer-close" title="Hide panel" aria-label="Hide panel">×</button>
+    </div>
+
+    <div>
+      <div class="section-title">
+        <span data-i18n="searchTitle">Search Nodes</span>
+        <span id="search-count"></span>
+      </div>
+      <div class="search-box">
+        <input id="search" placeholder="Name, stat, anoint, or ID...">
+        <button id="search-clear" class="search-clear" title="Clear search" aria-label="Clear search">×</button>
+      </div>
+    </div>
+
+    <div id="results" class="results"></div>
+
+    <div>
+      <div class="section-title" data-i18n="filterTitle">Filter Highlight</div>
+      <div class="filters">
+        <button data-filter="all" data-i18n="filterAll" aria-pressed="true">All</button>
+        <button data-filter="allocated" data-i18n="filterAllocated">Allocated</button>
+        <button data-filter="shared" data-i18n="filterShared">Shared</button>
+        <button data-filter="weapon_set_1" data-i18n="filterSet1">Weapon Set I</button>
+        <button data-filter="weapon_set_2" data-i18n="filterSet2">Weapon Set II</button>
+        <button data-filter="ascendancy" data-i18n="filterAsc">Ascendancy</button>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title" data-i18n="ascDisplayTitle">Ascendancy Display</div>
+      <label class="toggle-row">
+        <span data-i18n="showAllAsc">Show All Ascendancies</span>
+        <input id="toggle-all-asc" type="checkbox">
+      </label>
+    </div>
+
+    <div>
+      <div class="section-title" data-i18n="jumpTitle">Camera Jump</div>
+      <div class="jump">
+        <button data-jump="class" id="btn-jump-class">Locate Class Start</button>
+        <button data-jump="ascendancy" id="btn-jump-asc">Locate Ascendancy</button>
+        <button data-jump="fit-main" data-i18n="fitMain">Fit Main Tree</button>
+        <button data-jump="fit-all" data-i18n="fitAll">Fit Entire Tree</button>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="shared" data-i18n="legendShared">Shared</span>
+      <span class="set1" data-i18n="legendSet1">Weapon Set I</span>
+      <span class="set2" data-i18n="legendSet2">Weapon Set II</span>
+      <span class="asc" data-i18n="legendAsc">Ascendancy</span>
+      <span class="avail" data-i18n="legendAvail">Can Allocate</span>
+      <span class="search-dot" data-i18n="legendSearch">Search Match</span>
+    </div>
+
+    <div class="disclaimer" id="disclaimer">
+      Offline Three.js viewer · Not affiliated with or endorsed by Grinding Gear Games.
+    </div>
+  </aside>
+
+  <aside id="drawer-right" class="drawer drawer-right details collapsed">
+    <div class="inspector-head">
+      <canvas id="node-thumb" class="node-thumb" width="84" height="84"></canvas>
+      <div class="inspector-title-wrap">
+        <div class="inspector-title-row">
+          <h2 id="name" data-i18n="selectNode">Select a node</h2>
+          <button id="btn-close-details" class="drawer-close" title="Close details (Esc)" aria-label="Close details">×</button>
+        </div>
+        <div id="node-sub" class="inspector-sub"></div>
+      </div>
+    </div>
+    <div id="body" class="muted" data-i18n="inspectorEmpty">Click any node to inspect stats, anoint recipe, and connected neighbors.</div>
+  </aside>
+</div>
+
+<script type="application/json" id="data">/*TREE_DATA*/</script>
+<script type="module">
 /*THREE*/
-const data=JSON.parse(document.getElementById('data').textContent);const tree=document.getElementById('tree');const scene=new T.Scene();const camera=new T.OrthographicCamera(-1,1,1,-1,.1,100);camera.position.z=10;const renderer=new T.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:false});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));tree.append(renderer.domElement);const root=new T.Group();scene.add(root);const lines=new T.Group(),points=new T.Group();root.add(lines,points);let filter='all',zoom=1,drag=null,selected=null;const extent={minX:data.bounds.min_x,maxX:data.bounds.max_x,minY:data.bounds.min_y,maxY:data.bounds.max_y};const worldSpan=Math.max(extent.maxX-extent.minX,extent.maxY-extent.minY,1);const sx=(x)=>((x-(extent.minX+extent.maxX)/2)/worldSpan)*2;const sy=(y)=>((y-(extent.minY+extent.maxY)/2)/worldSpan)*-2;const byId=new Map(data.nodes.map(n=>[n.pob_id,n]));const colors={shared:0xe8c16b,weapon_set_1:0x71b9ff,weapon_set_2:0xc39bff};const atlasTexture=new T.TextureLoader().load(data.icon_atlas.data_url);atlasTexture.colorSpace=T.SRGBColorSpace;const atlasW=data.icon_atlas.width,atlasH=data.icon_atlas.height;const dotCanvas=document.createElement('canvas');dotCanvas.width=32;dotCanvas.height=32;const dotContext=dotCanvas.getContext('2d');dotContext.fillStyle='#fff';dotContext.beginPath();dotContext.arc(16,16,15,0,Math.PI*2);dotContext.fill();const dotTexture=new T.CanvasTexture(dotCanvas);dotTexture.colorSpace=T.SRGBColorSpace;
-function resize(){const w=tree.clientWidth,h=tree.clientHeight;renderer.setSize(w,h,false);camera.left=-2*w/h*zoom;camera.right=2*w/h*zoom;camera.top=2*zoom;camera.bottom=-2*zoom;camera.updateProjectionMatrix()}new ResizeObserver(resize).observe(tree);resize();
-function visible(n){return filter==='all'||(filter==='ascendancy'?n.type==='ascendancy':n.allocation_mode===filter)}function important(n){return n.allocated||n.type==='notable'||n.type==='keystone'||n.type==='ascendancy'||n.type==='class_start'||n===selected}function color(n){if(n.type==='ascendancy')return 0xffad62;return colors[n.allocation_mode]??0x536979}function iconSize(n){if(n.type==='keystone')return .034;if(n.type==='notable')return .025;if(n.type==='ascendancy')return .023;return .018}function disposePoints(){for(const child of [...points.children]){points.remove(child);child.geometry?.dispose();if(child.material){if(child.material.map&&child.material.map!==atlasTexture&&child.material.map!==dotTexture)child.material.map.dispose();child.material.dispose()}}}function disposeLines(){for(const child of [...lines.children]){lines.remove(child);child.geometry?.dispose();child.material?.dispose()}}function addPointCloud(nodes,size,opacity){if(!nodes.length)return;const geometry=new T.BufferGeometry();geometry.setAttribute('position',new T.Float32BufferAttribute(nodes.flatMap(n=>[sx(n.x),sy(n.y),.1]),3));geometry.setAttribute('color',new T.Float32BufferAttribute(nodes.flatMap(n=>{const c=new T.Color(color(n));return [c.r,c.g,c.b]}),3));const material=new T.PointsMaterial({size,map:dotTexture,alphaTest:.2,vertexColors:true,transparent:true,opacity,sizeAttenuation:true});const cloud=new T.Points(geometry,material);cloud.userData.nodes=nodes;points.add(cloud)}function draw(){disposePoints();disposeLines();const geometry=new T.BufferGeometry();const vertices=[];for(const n of data.nodes){if(!visible(n))continue;for(const id of n.links){const other=byId.get(id);if(!other||n.pob_id>id)continue;vertices.push(sx(n.x),sy(n.y),0,sx(other.x),sy(other.y),0)}}geometry.setAttribute('position',new T.Float32BufferAttribute(vertices,3));const lm=new T.LineBasicMaterial({color:0x334956,transparent:true,opacity:.7});lines.add(new T.LineSegments(geometry,lm));const nodes=data.nodes.filter(n=>visible(n)&&(zoom<.65||important(n)));addPointCloud(nodes.filter(n=>!n.allocated),6,.72);addPointCloud(nodes.filter(n=>n.allocated),9,1);for(const n of nodes){if(!n.icon_frame||!(n.allocated||(filter==='ascendancy'&&n.type==='ascendancy')||n===selected))continue;const size=iconSize(n);const f=n.icon_frame;const map=atlasTexture.clone();map.needsUpdate=true;map.repeat.set(f.w/atlasW,f.h/atlasH);map.offset.set(f.x/atlasW,1-(f.y+f.h)/atlasH);const sprite=new T.Sprite(new T.SpriteMaterial({map,transparent:true,depthTest:false}));sprite.scale.set(size,size,1);sprite.position.set(sx(n.x),sy(n.y),.2);sprite.userData=n;points.add(sprite)}}draw();
-function render(){renderer.render(scene,camera);requestAnimationFrame(render)}render();
-function select(n){selected=n;if(!n)return;document.getElementById('name').textContent=n.name||n.official_id;document.getElementById('body').innerHTML='<span class="chip">'+n.type+'</span><span class="chip">'+n.allocation_mode+'</span><span class="chip">'+(n.allocated?'allocated':'unallocated')+'</span><p>PoB ID · '+n.pob_id+'<br>Official ID · '+(n.official_id||'Unknown')+'<br>Icon · '+(n.icon||'Unknown')+'</p>'+(n.stats||[]).map(x=>'<span class="stat">'+x+'</span>').join('')+'<p>Links · '+n.links.length+'</p>';draw()}function locate(test){const n=data.nodes.find(test);if(!n)return;root.position.set(-sx(n.x),-sy(n.y),0);select(n)}
-renderer.domElement.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,rx:root.position.x,ry:root.position.y};renderer.domElement.setPointerCapture(e.pointerId)});renderer.domElement.addEventListener('pointermove',e=>{if(!drag)return;const dx=(e.clientX-drag.x)/tree.clientWidth*4*zoom,dy=(e.clientY-drag.y)/tree.clientHeight*4*zoom;root.position.set(drag.rx+dx,drag.ry-dy,0)});renderer.domElement.addEventListener('pointerup',e=>{drag=null;renderer.domElement.releasePointerCapture(e.pointerId)});renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();const oldLevel=zoom<.65;zoom=Math.max(.25,Math.min(8,zoom*(e.deltaY<0?.85:1.18)));document.getElementById('zoom').textContent=Math.round(100/zoom)+'%';resize();if(oldLevel!==(zoom<.65))draw()},{passive:false});renderer.domElement.addEventListener('click',e=>{const r=renderer.domElement.getBoundingClientRect();const x=(e.clientX-r.left)/r.width*2-1,y=1-(e.clientY-r.top)/r.height*2;const ray=new T.Raycaster();ray.params.Points.threshold=.04*zoom;ray.setFromCamera({x,y},camera);const hits=ray.intersectObjects(points.children);if(hits[0]){const hit=hits[0];select(hit.object.userData.nodes?.[hit.index]??hit.object.userData)}});
-for(const b of document.querySelectorAll('[data-filter]'))b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));draw()};for(const b of document.querySelectorAll('[data-jump]'))b.onclick=()=>{if(b.dataset.jump==='reset'){root.position.set(0,0,0);zoom=1;resize();return}locate(b.dataset.jump==='class'?n=>n.type==='class_start':n=>n.ascendancy_id==='Duelist2')};const search=document.getElementById('search'),results=document.getElementById('results');search.oninput=()=>{const q=search.value.toLowerCase();results.replaceChildren();if(!q)return;for(const n of data.nodes.filter(n=>(n.name||'').toLowerCase().includes(q)||(n.official_id||'').toLowerCase().includes(q)||(n.stats||[]).some(s=>s.toLowerCase().includes(q))).slice(0,30)){const b=document.createElement('button');b.textContent=n.name+' · '+n.pob_id;b.onclick=()=>{root.position.set(-sx(n.x),-sy(n.y),0);select(n)};results.append(b)}};document.getElementById('meta').textContent=data.tree_version+' · '+data.nodes.length+' nodes · '+data.source.revision;
-</script></body></html>
+
+const data = JSON.parse(document.getElementById('data').textContent);
+const treeEl = document.getElementById('tree');
+const labelsEl = document.getElementById('labels');
+const tooltipEl = document.getElementById('tooltip');
+const zoomEl = document.getElementById('zoom');
+const drawerLeft = document.getElementById('drawer-left');
+const drawerRight = document.getElementById('drawer-right');
+const btnToggleTools = document.getElementById('btn-toggle-tools');
+
+const byId = new Map(data.nodes.map((n) => [String(n.pob_id), n]));
+const renderNodes = data.nodes.filter((n) => n.type !== 'class_start');
+const mainBounds = data.main_bounds ?? data.bounds;
+const classBounds = data.class_bounds ?? data.bounds;
+const fullBounds = data.bounds;
+const activeAscId = data.character?.ascendancy_id ?? null;
+const activeClassAscIds = new Set(
+  (data.render_model?.medallions ?? []).filter((m) => m.in_active_class).map((m) => m.id)
+);
+let showAllAsc = false;
+function isAscVisible(ascId) {
+  return !ascId || showAllAsc || activeClassAscIds.has(ascId);
+}
+
+// Clean PoE2 markup like "[SinisterJewelSockets|Sinister] [Jewel] Socket" -> "Sinister Jewel Socket".
+function cleanMarkup(text) {
+  return String(text ?? '')
+    .replace(/\[([^\]|]+)\|([^\]]+)\]/g, '$2')
+    .replace(/\[([^\]]+)\]/g, '$1');
+}
+
+function formatRecipe(code) {
+  return String(code ?? '').replace(/([a-z])([A-Z])/g, '$1 $2');
+}
+
+function escapeHtml(text) {
+  return String(text ?? '')
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+// --- Multi-Language i18n (English / Simplified Chinese / Traditional Chinese) ---
+const I18N = {
+  en: {
+    pageTitle: 'Poe2Buddy · PoE2 Passive Tree',
+    appTitle: 'Poe2Buddy · Passive Tree',
+    controls: 'Controls',
+    navTitle: 'Navigation & Filter',
+    searchTitle: 'Search Nodes',
+    searchPlaceholder: 'Name, stat, anoint, or ID...',
+    searchFound: (n) => `${n} found`,
+    filterTitle: 'Filter Highlight',
+    filterAll: 'All',
+    filterAllocated: 'Allocated',
+    filterShared: 'Shared',
+    filterSet1: 'Weapon Set I',
+    filterSet2: 'Weapon Set II',
+    filterAsc: 'Ascendancy',
+    ascDisplayTitle: 'Ascendancy Display',
+    showAllAsc: 'Show All Ascendancies',
+    jumpTitle: 'Camera Jump',
+    locateTarget: (name) => `Locate ${name}`,
+    fitMain: 'Fit Main Tree',
+    fitAll: 'Fit Entire Tree',
+    hudMain: 'Main',
+    hudAll: 'All',
+    legendShared: 'Shared',
+    legendSet1: 'Weapon Set I',
+    legendSet2: 'Weapon Set II',
+    legendAsc: 'Ascendancy',
+    legendAvail: 'Can Allocate',
+    legendSearch: 'Search Match',
+    allocatedCount: (n) => `<strong>${n}</strong> allocated`,
+    metaLine: (ver, nodes, links, clusters) => `Tree ${ver} · ${nodes} nodes · ${links} links · ${clusters} clusters`,
+    selectNode: 'Select a node',
+    unnamedNode: 'Unnamed node',
+    inspectorEmpty: 'Click any node to inspect stats, anoint recipe, and connected neighbors.',
+    noStats: 'No stat modifiers listed.',
+    noStatLines: 'No stat lines',
+    grantsSkill: 'Grants Skill',
+    anointShort: 'Anoint',
+    anointTitle: 'Distilled Emotion Anoint',
+    connectedNodes: (n) => `Connected Nodes (${n})`,
+    techDetails: 'Technical Details & ID',
+    pobId: 'PoB ID',
+    officialId: 'Official ID',
+    position: 'Position',
+    icon: 'Icon',
+    unknown: 'Unknown',
+    none: 'None',
+    statusAllocated: 'Allocated',
+    statusCanAllocate: 'Can Allocate',
+    statusUnallocated: 'Unallocated',
+    statusAnointOnly: 'Anoint-Only',
+    modeShared: 'Shared',
+    modeSet1: 'Weapon Set I',
+    modeSet2: 'Weapon Set II',
+    typeNormal: 'Normal',
+    typeNotable: 'Notable',
+    typeKeystone: 'Keystone',
+    typeJewel: 'Jewel Socket',
+    typeAsc: 'Ascendancy',
+    typeAscNotable: 'Ascendancy Notable',
+    typeAscStart: 'Ascendancy Start',
+    typeBlightedNotable: 'Anoint-Only Notable',
+    typeClassStart: 'Class Start',
+    disclaimer: 'Offline Three.js viewer · Not affiliated with or endorsed by Grinding Gear Games.',
+    disclaimerNoPack: 'Offline Three.js viewer · Not affiliated with or endorsed by Grinding Gear Games.',
+  },
+  'zh-CN': {
+    pageTitle: 'Poe2Buddy · PoE2 天赋树',
+    appTitle: 'Poe2Buddy · 天赋树',
+    controls: '控制面板',
+    navTitle: '导航与筛选',
+    searchTitle: '搜索节点',
+    searchPlaceholder: '节点名、词缀、涂油或 ID...',
+    searchFound: (n) => `找到 ${n} 项`,
+    filterTitle: '高亮筛选',
+    filterAll: '全部',
+    filterAllocated: '已分配',
+    filterShared: '共享点数',
+    filterSet1: '武器组 I',
+    filterSet2: '武器组 II',
+    filterAsc: '升华天赋',
+    ascDisplayTitle: '升华显示',
+    showAllAsc: '显示全部升华',
+    jumpTitle: '视角定位',
+    locateTarget: (name) => `定位 ${name}`,
+    fitMain: '全览主天赋树',
+    fitAll: '全览整张天赋树',
+    hudMain: '主树',
+    hudAll: '全览',
+    legendShared: '共享点数',
+    legendSet1: '武器组 I',
+    legendSet2: '武器组 II',
+    legendAsc: '升华天赋',
+    legendAvail: '可分配',
+    legendSearch: '搜索命中',
+    allocatedCount: (n) => `已分配 <strong>${n}</strong> 点`,
+    metaLine: (ver, nodes, links, clusters) => `树版本 ${ver} · ${nodes} 节点 · ${links} 连线 · ${clusters} 集群`,
+    selectNode: '请选择节点',
+    unnamedNode: '未命名节点',
+    inspectorEmpty: '点击任意节点查看词缀、涂油配方与邻接节点。',
+    noStats: '暂无词缀说明。',
+    noStatLines: '无词缀',
+    grantsSkill: '赋予技能',
+    anointShort: '涂油',
+    anointTitle: '蒸馏情绪涂油配方',
+    connectedNodes: (n) => `相邻节点 (${n})`,
+    techDetails: '技术信息与 ID',
+    pobId: 'PoB ID',
+    officialId: '官方 ID',
+    position: '坐标',
+    icon: '图标路径',
+    unknown: '未知',
+    none: '无',
+    statusAllocated: '已分配',
+    statusCanAllocate: '可分配',
+    statusUnallocated: '未分配',
+    statusAnointOnly: '仅限涂油',
+    modeShared: '共享',
+    modeSet1: '武器组 I',
+    modeSet2: '武器组 II',
+    typeNormal: '普通节点',
+    typeNotable: '核心大点 (Notable)',
+    typeKeystone: '基石天赋 (Keystone)',
+    typeJewel: '珠宝插槽',
+    typeAsc: '升华小点',
+    typeAscNotable: '升华大点',
+    typeAscStart: '升华起点',
+    typeBlightedNotable: '涂油专属大点',
+    typeClassStart: '职业起点',
+    disclaimer: '离线 Three.js 查看器 · 与 Grinding Gear Games 无关联，亦未获其背书。',
+    disclaimerNoPack: '离线查看器 · 游戏节点与词缀沿用国际服英文 · 与 Grinding Gear Games 无关联。',
+  },
+  'zh-TW': {
+    pageTitle: 'Poe2Buddy · PoE2 天賦樹',
+    appTitle: 'Poe2Buddy · 天賦樹',
+    controls: '控制面板',
+    navTitle: '導覽與篩選',
+    searchTitle: '搜尋節點',
+    searchPlaceholder: '節點名、詞綴、塗油或 ID...',
+    searchFound: (n) => `找到 ${n} 項`,
+    filterTitle: '高亮篩選',
+    filterAll: '全部',
+    filterAllocated: '已配置',
+    filterShared: '共用點數',
+    filterSet1: '武器組 I',
+    filterSet2: '武器組 II',
+    filterAsc: '昇華天賦',
+    ascDisplayTitle: '昇華顯示',
+    showAllAsc: '顯示全部昇華',
+    jumpTitle: '視角定位',
+    locateTarget: (name) => `定位 ${name}`,
+    fitMain: '全覽主天賦樹',
+    fitAll: '全覽整張天賦樹',
+    hudMain: '主樹',
+    hudAll: '全覽',
+    legendShared: '共用點數',
+    legendSet1: '武器組 I',
+    legendSet2: '武器組 II',
+    legendAsc: '昇華天賦',
+    legendAvail: '可配置',
+    legendSearch: '搜尋命中',
+    allocatedCount: (n) => `已配置 <strong>${n}</strong> 點`,
+    metaLine: (ver, nodes, links, clusters) => `樹版本 ${ver} · ${nodes} 節點 · ${links} 連線 · ${clusters} 叢集`,
+    selectNode: '請選擇節點',
+    unnamedNode: '未命名節點',
+    inspectorEmpty: '點擊任意節點檢視詞綴、塗油配方與相鄰節點。',
+    noStats: '暫無詞綴說明。',
+    noStatLines: '無詞綴',
+    grantsSkill: '賦予技能',
+    anointShort: '塗油',
+    anointTitle: '蒸餾情緒塗油配方',
+    connectedNodes: (n) => `相鄰節點 (${n})`,
+    techDetails: '技術資訊與 ID',
+    pobId: 'PoB ID',
+    officialId: '官方 ID',
+    position: '座標',
+    icon: '圖示路徑',
+    unknown: '未知',
+    none: '無',
+    statusAllocated: '已配置',
+    statusCanAllocate: '可配置',
+    statusUnallocated: '未配置',
+    statusAnointOnly: '僅限塗油',
+    modeShared: '共用',
+    modeSet1: '武器組 I',
+    modeSet2: '武器組 II',
+    typeNormal: '一般節點',
+    typeNotable: '核心大點 (Notable)',
+    typeKeystone: '基石天賦 (Keystone)',
+    typeJewel: '珠寶插槽',
+    typeAsc: '昇華小點',
+    typeAscNotable: '昇華大點',
+    typeAscStart: '昇華起點',
+    typeBlightedNotable: '塗油專屬大點',
+    typeClassStart: '職業起點',
+    disclaimer: '離線 Three.js 檢視器 · 與 Grinding Gear Games 無關聯，亦未獲其背書。',
+    disclaimerNoPack: '離線檢視器 · 遊戲節點與詞綴沿用國際服英文 · 與 Grinding Gear Games 無關聯。',
+  },
+};
+
+const LANG_STORAGE_KEY = 'poe2buddy.tree.lang';
+let currentLang = 'zh-CN';
+try {
+  const saved = localStorage.getItem(LANG_STORAGE_KEY);
+  if (saved && I18N[saved]) currentLang = saved;
+} catch {}
+
+function tr(key, ...args) {
+  const dict = I18N[currentLang] ?? I18N.en;
+  const val = dict[key] ?? I18N.en[key] ?? key;
+  return typeof val === 'function' ? val(...args) : val;
+}
+
+// Optional localized game-data lookup (falls back cleanly to official international English).
+function activeLocalePack() {
+  return data.locale_packs?.[currentLang] ?? null;
+}
+function locNodeName(node) {
+  const pack = activeLocalePack();
+  const entry = pack?.nodes?.[String(node.pob_id)] ?? (node.official_id ? pack?.nodes?.[node.official_id] : null);
+  return cleanMarkup(entry?.name || node.name || node.official_id || tr('unnamedNode'));
+}
+function locNodeStats(node) {
+  const pack = activeLocalePack();
+  const entry = pack?.nodes?.[String(node.pob_id)] ?? (node.official_id ? pack?.nodes?.[node.official_id] : null);
+  const list = Array.isArray(entry?.stats) && entry.stats.length ? entry.stats : (node.stats ?? []);
+  return list.map(cleanMarkup);
+}
+function locNodeFlavour(node) {
+  const pack = activeLocalePack();
+  const entry = pack?.nodes?.[String(node.pob_id)] ?? (node.official_id ? pack?.nodes?.[node.official_id] : null);
+  return Array.isArray(entry?.flavour_text) && entry.flavour_text.length ? entry.flavour_text : (node.flavour_text ?? []);
+}
+function locAscName(ascId, fallback) {
+  const pack = activeLocalePack();
+  return pack?.ascendancies?.[ascId] || fallback || ascId;
+}
+function locClassName(name) {
+  const pack = activeLocalePack();
+  return pack?.classes?.[name] || name;
+}
+function locMode(mode) {
+  if (mode === 'weapon_set_1') return tr('modeSet1');
+  if (mode === 'weapon_set_2') return tr('modeSet2');
+  return tr('modeShared');
+}
+
+// --- Drawers State & Safe Viewport Centering ---
+const hudEl = document.querySelector('.hud');
+function safeInsets() {
+  const w = Math.max(treeEl.clientWidth, 1);
+  const left = !drawerLeft.classList.contains('collapsed') && w >= 720 ? drawerLeft.offsetWidth + 24 : 12;
+  const right = !drawerRight.classList.contains('collapsed') && w >= 720 ? drawerRight.offsetWidth + 24 : 12;
+  return { left, right, top: 56, bottom: 20 };
+}
+function positionHud() {
+  const w = Math.max(treeEl.clientWidth, 1);
+  const { left, right } = safeInsets();
+  const centerX = left + Math.max(0, w - left - right) / 2;
+  hudEl.style.left = `${Math.round(centerX)}px`;
+}
+function setToolsOpen(open) {
+  drawerLeft.classList.toggle('collapsed', !open);
+  btnToggleTools.setAttribute('aria-expanded', String(open));
+  positionHud();
+}
+function setDetailsOpen(open) {
+  drawerRight.classList.toggle('collapsed', !open);
+  positionHud();
+}
+// Start with controls open on wide desktop, tucked away on smaller viewports; inspector opens on click.
+setToolsOpen(window.innerWidth >= 1120);
+btnToggleTools.onclick = () => setToolsOpen(drawerLeft.classList.contains('collapsed'));
+document.getElementById('btn-close-tools').onclick = () => setToolsOpen(false);
+document.getElementById('btn-close-details').onclick = () => {
+  setDetailsOpen(false);
+  selected = null;
+  rebuildHighlights();
+  refreshNodeStates();
+};
+window.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') {
+    setDetailsOpen(false);
+    selected = null;
+    rebuildHighlights();
+    refreshNodeStates();
+  }
+});
+
+// --- Three.js Scene & Orthographic Camera (native tree coordinates, Y flipped) ---
+const scene = new T.Scene();
+scene.background = new T.Color(0x090b0f);
+
+const camera = new T.OrthographicCamera(-1, 1, 1, -1, 0.1, 500);
+camera.position.set(0, 0, 100);
+
+const renderer = new T.WebGLRenderer({ antialias: true, alpha: false, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.outputColorSpace = T.SRGBColorSpace;
+treeEl.append(renderer.domElement);
+
+const DEFAULT_VIEW_H = 5200;
+const MIN_VIEW_H = 1350;
+const MAX_VIEW_H = 58000;
+
+let camX = 0;
+let camY = 0;
+let viewH = DEFAULT_VIEW_H;
+let viewW = DEFAULT_VIEW_H;
+let zoomT = 0; // 0 = close/standard, 1 = full-tree overview
+let filter = 'all';
+let selected = null;
+let hovered = null;
+let hoveredNeighbors = new Set();
+let searchMatches = new Set();
+let needsRender = true;
+let cameraAnim = null;
+
+function requestRender() {
+  needsRender = true;
+}
+
+// --- Ascendancy Medallion Labels ---
+const labelEntries = [];
+for (const m of data.render_model?.medallions ?? []) {
+  if (!m.name || m.name === m.id) continue;
+  const el = document.createElement('div');
+  el.className = 'asc-label' + (m.active ? ' active' : '');
+  el.textContent = m.name;
+  labelsEl.append(el);
+  labelEntries.push({ m, el });
+}
+
+function updateLabels() {
+  const w = Math.max(treeEl.clientWidth, 1);
+  const h = Math.max(treeEl.clientHeight, 1);
+  for (const { m, el } of labelEntries) {
+    if (!isAscVisible(m.id)) {
+      el.style.opacity = '0';
+      continue;
+    }
+    const wx = Number.isFinite(m.label_x) ? m.label_x : m.cx;
+    const wy = -(Number.isFinite(m.label_y) ? m.label_y : m.cy + m.radius + 300);
+    const sx = ((wx - camX) / viewW + 0.5) * w;
+    const sy = (0.5 - (wy - camY) / viewH) * h;
+    const onScreen = sx > -120 && sx < w + 120 && sy > -40 && sy < h + 40;
+    const show = onScreen && (m.active ? viewH < 60000 : viewH > 4800 && viewH < 58000);
+    if (!show) {
+      el.style.opacity = '0';
+      continue;
+    }
+    el.style.left = `${Math.round(sx)}px`;
+    el.style.top = `${Math.round(sy)}px`;
+    el.style.opacity = m.active ? '0.96' : String(Math.min(0.84, Math.max(0.45, (viewH - 4800) / 8000 * 0.84)));
+  }
+}
+
+let connectorMat = null;
+let iconMat = null;
+let frameMat = null;
+let masteryMat = null;
+
+function updateCamera() {
+  const w = Math.max(treeEl.clientWidth, 1);
+  const h = Math.max(treeEl.clientHeight, 1);
+  const aspect = w / h;
+  viewW = viewH * aspect;
+  camera.left = -viewW / 2;
+  camera.right = viewW / 2;
+  camera.top = viewH / 2;
+  camera.bottom = -viewH / 2;
+  camera.position.set(camX, camY, 100);
+  camera.updateProjectionMatrix();
+
+  zoomT = Math.max(0, Math.min(1, (viewH - 4600) / 22000));
+  const pxWorld = viewH / h;
+  if (connectorMat) {
+    connectorMat.uniforms.uMinHalfW.value = pxWorld * (1.02 - zoomT * 0.18);
+    connectorMat.uniforms.uZoomT.value = zoomT;
+  }
+  if (hoverEdgeMat) {
+    hoverEdgeMat.uniforms.uMinHalfW.value = pxWorld * 1.12;
+  }
+  if (iconMat) iconMat.uniforms.uZoomT.value = zoomT;
+  if (frameMat) frameMat.uniforms.uZoomT.value = zoomT;
+  if (masteryMat) masteryMat.uniforms.uZoomT.value = zoomT;
+
+  zoomEl.textContent = `${Math.round((DEFAULT_VIEW_H / viewH) * 100)}%`;
+  updateLabels();
+  requestRender();
+}
+
+function resize() {
+  const w = Math.max(treeEl.clientWidth, 1);
+  const h = Math.max(treeEl.clientHeight, 1);
+  renderer.setSize(w, h, false);
+  positionHud();
+  updateCamera();
+}
+new ResizeObserver(resize).observe(treeEl);
+
+function screenToWorld(clientX, clientY) {
+  const rect = renderer.domElement.getBoundingClientRect();
+  const nx = (clientX - rect.left) / Math.max(rect.width, 1);
+  const ny = (clientY - rect.top) / Math.max(rect.height, 1);
+  return {
+    x: camX + (nx - 0.5) * viewW,
+    y: camY + (0.5 - ny) * viewH,
+    localX: clientX - rect.left,
+    localY: clientY - rect.top,
+    rectW: rect.width,
+    rectH: rect.height,
+  };
+}
+
+function animateCameraTo(targetX, targetY, targetViewH, duration = 260, useSafeCenter = true) {
+  const clampedH = Math.max(MIN_VIEW_H, Math.min(MAX_VIEW_H, targetViewH));
+  let finalX = targetX;
+  if (useSafeCenter) {
+    const w = Math.max(treeEl.clientWidth, 1);
+    const h = Math.max(treeEl.clientHeight, 1);
+    const { left, right } = safeInsets();
+    const safeOffsetPx = (left - right) / 2;
+    finalX = targetX - safeOffsetPx * (clampedH / h);
+  }
+  cameraAnim = {
+    startX: camX,
+    startY: camY,
+    startH: viewH,
+    targetX: finalX,
+    targetY,
+    targetH: clampedH,
+    startTime: performance.now(),
+    duration,
+  };
+  requestRender();
+}
+
+function fitBounds(bounds, padding = 1.08, animate = true) {
+  const bw = Math.max(bounds.max_x - bounds.min_x, 1000) * padding;
+  const bh = Math.max(bounds.max_y - bounds.min_y, 1000) * padding;
+  const w = Math.max(treeEl.clientWidth, 1);
+  const h = Math.max(treeEl.clientHeight, 1);
+  const { left, right, top, bottom } = safeInsets();
+  const safeW = Math.max(260, w - left - right);
+  const safeH = Math.max(240, h - top - bottom);
+  const targetH = Math.max(bh * (h / safeH), bw * (h / safeW));
+  const clampedH = Math.max(MIN_VIEW_H, Math.min(MAX_VIEW_H, targetH));
+  const rawX = (bounds.min_x + bounds.max_x) / 2;
+  const rawY = -((bounds.min_y + bounds.max_y) / 2);
+  const safeOffsetX = ((left - right) / 2) * (clampedH / h);
+  const safeOffsetY = ((top - bottom) / 2) * (clampedH / h);
+  const targetX = rawX - safeOffsetX;
+  const targetY = rawY + safeOffsetY;
+  if (animate) {
+    animateCameraTo(targetX, targetY, clampedH, 260, false);
+  } else {
+    camX = targetX;
+    camY = targetY;
+    viewH = clampedH;
+    updateCamera();
+  }
+}
+
+// --- Texture Loader Helper ---
+const textureLoader = new T.TextureLoader();
+function loadAtlasTexture(dataUrl) {
+  if (!dataUrl) return null;
+  const tex = textureLoader.load(dataUrl, () => requestRender());
+  tex.colorSpace = T.SRGBColorSpace;
+  tex.generateMipmaps = true;
+  tex.minFilter = T.LinearMipmapLinearFilter;
+  tex.magFilter = T.LinearFilter;
+  tex.anisotropy = Math.min(4, renderer.capabilities.getMaxAnisotropy());
+  return tex;
+}
+
+const iconTexture = loadAtlasTexture(data.icon_atlas?.data_url);
+const frameTexture = loadAtlasTexture(data.render_model?.frame_atlas?.data_url);
+const hubPortraitTexture = loadAtlasTexture(data.render_model?.hub_portrait?.data_url);
+const hubFrameTexture = loadAtlasTexture(data.render_model?.hub_frame?.data_url);
+const masteryTexture = loadAtlasTexture(data.render_model?.mastery_atlas?.data_url);
+
+function uvRect(rect, atlasW, atlasH, inset = 0.5) {
+  if (!rect || !(atlasW > 0 && atlasH > 0)) return null;
+  const [x, y, w, h] = Array.isArray(rect) ? rect : [rect.x, rect.y, rect.w, rect.h];
+  return [
+    (x + inset) / atlasW,
+    1 - (y + h - inset) / atlasH,
+    Math.max(0, w - inset * 2) / atlasW,
+    Math.max(0, h - inset * 2) / atlasH,
+  ];
+}
+
+// --- Layer 0: Backdrop, Central Hub, Ascendancy Medallions & Mastery Watermarks ---
+const backdropLayer = new T.Group();
+const medallionGroups = new Map();
+scene.add(backdropLayer);
+
+const simpleVertex = `
+  varying vec2 vUv;
+  void main() {
+    vUv = uv;
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+  }
+`;
+
+const circularPortraitFragment = `
+  uniform sampler2D uTex;
+  uniform vec4 uRect;
+  uniform float uOpacity;
+  uniform float uMask;
+  varying vec2 vUv;
+  void main() {
+    vec2 p = vUv - 0.5;
+    float d = length(p);
+    float mask = uMask > 0.5 ? (1.0 - smoothstep(0.455, 0.498, d)) : 1.0;
+    if (mask < 0.01) discard;
+    vec2 uv = uRect.xy + vUv * uRect.zw;
+    vec4 tex = texture2D(uTex, uv);
+    float vignette = uMask > 0.5 ? mix(0.65, 1.0, 1.0 - smoothstep(0.28, 0.49, d)) : 1.0;
+    gl_FragColor = vec4(tex.rgb * vignette, tex.a * mask * uOpacity);
+  }
+`;
+
+const medallionFragment = `
+  uniform vec3 uFill;
+  uniform vec3 uRim;
+  uniform float uActive;
+  varying vec2 vUv;
+  void main() {
+    float d = length(vUv - 0.5) * 2.0;
+    if (d > 1.0) discard;
+    float innerFade = mix(0.86, 0.42, smoothstep(0.0, 0.96, d));
+    float outerRim = smoothstep(0.958, 0.985, d) * (1.0 - smoothstep(0.989, 1.0, d));
+    float innerRim = smoothstep(0.922, 0.932, d) * (1.0 - smoothstep(0.934, 0.944, d)) * 0.42;
+    vec3 col = mix(uFill, uRim, clamp(outerRim + innerRim, 0.0, 1.0));
+    float alpha = max(innerFade * (uActive > 0.5 ? 0.88 : 0.52), outerRim * (uActive > 0.5 ? 0.95 : 0.48) + innerRim * 0.45);
+    gl_FragColor = vec4(col, alpha);
+  }
+`;
+
+const masteryVertex = `
+  attribute vec4 aRect;
+  attribute float aAlpha;
+  varying vec2 vUv;
+  varying vec4 vRect;
+  varying float vAlpha;
+  void main() {
+    vUv = uv;
+    vRect = aRect;
+    vAlpha = aAlpha;
+    vec4 world = instanceMatrix * vec4(position, 1.0);
+    gl_Position = projectionMatrix * modelViewMatrix * world;
+  }
+`;
+
+const masteryFragment = `
+  uniform sampler2D uAtlas;
+  uniform float uZoomT;
+  varying vec2 vUv;
+  varying vec4 vRect;
+  varying float vAlpha;
+  void main() {
+    vec2 uv = vRect.xy + vUv * vRect.zw;
+    vec4 tex = texture2D(uAtlas, uv);
+    float boost = mix(1.0, 1.28, uZoomT);
+    float alpha = tex.a * vAlpha * boost;
+    if (alpha < 0.01) discard;
+    vec3 warm = tex.rgb * vec3(0.92, 0.84, 0.68);
+    gl_FragColor = vec4(warm, min(alpha, 0.65));
+  }
+`;
+
+function buildBackdrop() {
+  const rm = data.render_model ?? {};
+
+  // 1) Subtle main-tree circular dark stone plate
+  const mainOuterGeo = new T.PlaneGeometry(26800, 26800);
+  const mainOuterMat = new T.ShaderMaterial({
+    uniforms: {
+      uFill: { value: new T.Color(0x0f1218) },
+      uRim: { value: new T.Color(0x3a352b) },
+      uActive: { value: 0.0 },
+    },
+    vertexShader: simpleVertex,
+    fragmentShader: medallionFragment,
+    transparent: true,
+    depthWrite: false,
+  });
+  const mainOuter = new T.Mesh(mainOuterGeo, mainOuterMat);
+  mainOuter.position.set(0, 0, -14);
+  backdropLayer.add(mainOuter);
+
+  // 2) Central Class Hub portrait (single 1500x1500 quadrant, 3000x3000 diameter)
+  if (hubPortraitTexture && rm.hub_portrait?.center_rect) {
+    const rect = uvRect(rm.hub_portrait.center_rect, rm.hub_portrait.width, rm.hub_portrait.height, 2);
+    const geo = new T.PlaneGeometry(3000, 3000);
+    const mat = new T.ShaderMaterial({
+      uniforms: {
+        uTex: { value: hubPortraitTexture },
+        uRect: { value: new T.Vector4(...rect) },
+        uOpacity: { value: 0.80 },
+        uMask: { value: 1.0 },
+      },
+      vertexShader: simpleVertex,
+      fragmentShader: circularPortraitFragment,
+      transparent: true,
+      depthWrite: false,
+    });
+    const mesh = new T.Mesh(geo, mat);
+    mesh.position.set(0, 0, -9);
+    backdropLayer.add(mesh);
+  }
+
+  // 3) Central BGTree metallic wheel frame & rotated BGTreeActive sector wedge
+  if (hubFrameTexture && rm.hub_frame) {
+    const hf = rm.hub_frame;
+    const bgUv = uvRect(hf.bg_rect, hf.width, hf.height, 2);
+    const activeUv = uvRect(hf.active_rect, hf.width, hf.height, 2);
+    const activeStart = rm.class_start_id ? byId.get(String(rm.class_start_id)) : null;
+
+    if (activeStart && activeUv) {
+      const geo = new T.PlaneGeometry(4000, 4000);
+      const mat = new T.ShaderMaterial({
+        uniforms: {
+          uTex: { value: hubFrameTexture },
+          uRect: { value: new T.Vector4(...activeUv) },
+          uOpacity: { value: 0.94 },
+          uMask: { value: 0.0 },
+        },
+        vertexShader: simpleVertex,
+        fragmentShader: circularPortraitFragment,
+        transparent: true,
+        depthWrite: false,
+      });
+      const activeMesh = new T.Mesh(geo, mat);
+      activeMesh.rotation.z = -(Math.PI / 2 + Math.atan2(activeStart.y, activeStart.x));
+      activeMesh.position.set(0, 0, -8);
+      backdropLayer.add(activeMesh);
+    }
+
+    if (bgUv) {
+      const geo = new T.PlaneGeometry(4000, 4000);
+      const mat = new T.ShaderMaterial({
+        uniforms: {
+          uTex: { value: hubFrameTexture },
+          uRect: { value: new T.Vector4(...bgUv) },
+          uOpacity: { value: 0.96 },
+          uMask: { value: 0.0 },
+        },
+        vertexShader: simpleVertex,
+        fragmentShader: circularPortraitFragment,
+        transparent: true,
+        depthWrite: false,
+      });
+      const bgMesh = new T.Mesh(geo, mat);
+      bgMesh.position.set(0, 0, -7);
+      backdropLayer.add(bgMesh);
+    }
+  }
+
+  // 4) Ascendancy island medallions (Scheme B: hide non-class ascendancies unless toggled on)
+  for (const m of rm.medallions ?? []) {
+    const group = new T.Group();
+    const d = m.radius * 2;
+    const plateGeo = new T.PlaneGeometry(d, d);
+    const plateMat = new T.ShaderMaterial({
+      uniforms: {
+        uFill: { value: new T.Color(m.active ? 0x17140f : 0x12151c) },
+        uRim: { value: new T.Color(m.active ? 0xbe954a : 0x5c5548) },
+        uActive: { value: m.active ? 1.0 : 0.0 },
+      },
+      vertexShader: simpleVertex,
+      fragmentShader: medallionFragment,
+      transparent: true,
+      depthWrite: false,
+    });
+    const plate = new T.Mesh(plateGeo, plateMat);
+    plate.position.set(m.cx, -m.cy, -10);
+    group.add(plate);
+
+    if (m.active && m.portrait_rect && hubPortraitTexture && rm.hub_portrait) {
+      const rect = uvRect(m.portrait_rect, rm.hub_portrait.width, rm.hub_portrait.height, 2);
+      const artGeo = new T.PlaneGeometry(d * 0.94, d * 0.94);
+      const artMat = new T.ShaderMaterial({
+        uniforms: {
+          uTex: { value: hubPortraitTexture },
+          uRect: { value: new T.Vector4(...rect) },
+          uOpacity: { value: 0.44 },
+          uMask: { value: 1.0 },
+        },
+        vertexShader: simpleVertex,
+        fragmentShader: circularPortraitFragment,
+        transparent: true,
+        depthWrite: false,
+      });
+      const artMesh = new T.Mesh(artGeo, artMat);
+      artMesh.position.set(m.cx, -m.cy, -9.5);
+      group.add(artMesh);
+    }
+    group.visible = isAscVisible(m.id);
+    medallionGroups.set(m.id, group);
+    backdropLayer.add(group);
+  }
+
+  // 5) 435 Official Mastery Cluster Watermark Patterns (740x740 tree units)
+  const masteryAtlas = rm.mastery_atlas;
+  const masteries = rm.masteries ?? [];
+  if (masteryTexture && masteryAtlas && masteries.length) {
+    const geo = new T.PlaneGeometry(1, 1);
+    const rects = new Float32Array(masteries.length * 4);
+    const alphas = new Float32Array(masteries.length);
+    masteryMat = new T.ShaderMaterial({
+      uniforms: {
+        uAtlas: { value: masteryTexture },
+        uZoomT: { value: 0.0 },
+      },
+      vertexShader: masteryVertex,
+      fragmentShader: masteryFragment,
+      transparent: true,
+      depthWrite: false,
+    });
+    const mesh = new T.InstancedMesh(geo, masteryMat, masteries.length);
+    mesh.frustumCulled = false;
+    const matrix = new T.Matrix4();
+    const pos = new T.Vector3();
+    const quat = new T.Quaternion();
+    const scale = new T.Vector3();
+    for (let i = 0; i < masteries.length; i++) {
+      const m = masteries[i];
+      const rect = uvRect(m.rect, masteryAtlas.width, masteryAtlas.height, 1.0);
+      const aspect = m.rect[2] / Math.max(m.rect[3], 1);
+      const sizeH = 740;
+      pos.set(m.x, -m.y, -5);
+      scale.set(sizeH * aspect, sizeH, 1);
+      matrix.compose(pos, quat, scale);
+      mesh.setMatrixAt(i, matrix);
+      rects.set(rect ?? [0, 0, 0, 0], i * 4);
+      alphas[i] = m.active ? 0.40 : 0.16;
+    }
+    geo.setAttribute('aRect', new T.InstancedBufferAttribute(rects, 4));
+    geo.setAttribute('aAlpha', new T.InstancedBufferAttribute(alphas, 1));
+    backdropLayer.add(mesh);
+  }
+}
+
+// --- Filter & Inactive Ascendancy Semantics ---
+function matchesFilter(node) {
+  if (filter === 'all') return true;
+  if (filter === 'allocated') return node.allocated === true;
+  if (filter === 'ascendancy') return Boolean(node.ascendancy_id);
+  return node.allocated && node.allocation_mode === filter;
+}
+
+function isInactiveAscendancy(ascId) {
+  return Boolean(ascId && activeAscId && ascId !== activeAscId && filter !== 'ascendancy');
+}
+
+// --- Layer 1: PoE2 Antique Bronze/Gold Ribbon Connectors with Zoom LOD ---
+const connectorLayer = new T.Group();
+scene.add(connectorLayer);
+
+const ribbonVertex = `
+  uniform float uMinHalfW;
+  uniform float uZoomT;
+  attribute vec2 aNormal;
+  attribute float aHalfW;
+  attribute float aSide;
+  attribute float aImportance;
+  attribute vec4 aColor;
+  varying float vSide;
+  varying vec4 vColor;
+  void main() {
+    vSide = aSide;
+    float lodAlpha = mix(1.0, mix(0.46, 1.0, aImportance), uZoomT);
+    vColor = vec4(aColor.rgb, aColor.a * lodAlpha);
+    float hw = max(aHalfW, uMinHalfW * mix(0.86, 1.25, aImportance));
+    vec3 displaced = vec3(position.xy + aNormal * (aSide * hw), position.z);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(displaced, 1.0);
+  }
+`;
+
+const ribbonFragment = `
+  varying float vSide;
+  varying vec4 vColor;
+  void main() {
+    float dist = abs(vSide);
+    float alpha = (1.0 - smoothstep(0.40, 1.0, dist)) * vColor.a;
+    if (alpha < 0.01) discard;
+    float core = 1.0 + 0.22 * (1.0 - smoothstep(0.0, 0.44, dist));
+    gl_FragColor = vec4(vColor.rgb * core, alpha);
+  }
+`;
+
+// Warm PoE2 palette: dark antique bronze for unallocated, warm gold for can_allocate & active.
+const CONNECTOR_STYLE = {
+  normal:       { color: [0.43, 0.39, 0.33], alpha: 0.78, halfW: 10, imp: 0.0 },
+  dim_asc:      { color: [0.38, 0.35, 0.31], alpha: 0.62, halfW: 9.5, imp: 0.15 },
+  intermediate: { color: [0.76, 0.62, 0.35], alpha: 0.94, halfW: 14, imp: 0.65 },
+  shared:       { color: [0.99, 0.82, 0.41], alpha: 1.00, halfW: 20, imp: 1.0 },
+  weapon_set_1: { color: [0.44, 0.78, 1.00], alpha: 1.00, halfW: 20, imp: 1.0 },
+  weapon_set_2: { color: [0.80, 0.60, 1.00], alpha: 1.00, halfW: 20, imp: 1.0 },
+};
+
+function trimPoint(p0, p1, dist) {
+  const dx = p1[0] - p0[0];
+  const dy = p1[1] - p0[1];
+  const len = Math.hypot(dx, dy);
+  if (!(len > dist * 1.5)) return p0;
+  return [p0[0] + (dx / len) * dist, p0[1] + (dy / len) * dist];
+}
+
+function connectorPoints(connector, a, b) {
+  let pts;
+  if (connector.arc) {
+    const { cx, cy, r, a1, d } = connector.arc;
+    const steps = Math.max(8, Math.min(28, Math.ceil(Math.abs(d) * 18)));
+    pts = new Array(steps + 1);
+    for (let i = 0; i <= steps; i++) {
+      const ang = a1 + (d * i) / steps;
+      pts[i] = [cx + r * Math.cos(ang), -(cy + r * Math.sin(ang))];
+    }
+  } else {
+    pts = [[a.x, -a.y], [b.x, -b.y]];
+  }
+  // Trim endpoints near class_start hubs so converging lines emerge cleanly without a sharp '^' tip.
+  if (a.type === 'class_start' && pts.length >= 2) {
+    pts[0] = trimPoint(pts[0], pts[1], 32);
+  }
+  if (b.type === 'class_start' && pts.length >= 2) {
+    pts[pts.length - 1] = trimPoint(pts[pts.length - 1], pts[pts.length - 2], 32);
+  }
+  return pts;
+}
+
+function pushRibbonGeometry(buffers, pts, style, z) {
+  const { positions, normals, halfWidths, sides, importances, colors, indices } = buffers;
+  let vBase = positions.length / 3;
+  const startVert = vBase;
+  for (let i = 0; i < pts.length; i++) {
+    const [px, py] = pts[i];
+    let tx, ty;
+    if (i === 0) {
+      tx = pts[1][0] - px;
+      ty = pts[1][1] - py;
+    } else if (i === pts.length - 1) {
+      tx = px - pts[i - 1][0];
+      ty = py - pts[i - 1][1];
+    } else {
+      tx = pts[i + 1][0] - pts[i - 1][0];
+      ty = pts[i + 1][1] - pts[i - 1][1];
+    }
+    const len = Math.hypot(tx, ty) || 1;
+    const nx = -ty / len;
+    const ny = tx / len;
+
+    positions.push(px, py, z, px, py, z);
+    normals.push(nx, ny, nx, ny);
+    halfWidths.push(style.halfW, style.halfW);
+    sides.push(-1, 1);
+    importances.push(style.imp, style.imp);
+    colors.push(
+      style.color[0], style.color[1], style.color[2], style.alpha,
+      style.color[0], style.color[1], style.color[2], style.alpha
+    );
+    if (i > 0) {
+      const i0 = vBase - 2;
+      const i1 = vBase - 1;
+      const i2 = vBase;
+      const i3 = vBase + 1;
+      indices.push(i0, i2, i1, i1, i2, i3);
+    }
+    vBase += 2;
+  }
+  return { startVert, vertCount: vBase - startVert };
+}
+
+let connectorMesh = null;
+const connectorEntries = [];
+const connectorsByNode = new Map();
+
+function initConnectors() {
+  const buffers = {
+    positions: [], normals: [], halfWidths: [], sides: [], importances: [], colors: [], indices: [],
+  };
+
+  const ordered = [...(data.render_model?.connectors ?? [])].sort((x, y) => {
+    const rank = (c) => (c.state === 'active' ? 2 : c.state === 'intermediate' ? 1 : 0);
+    return rank(x) - rank(y);
+  });
+
+  for (const c of ordered) {
+    const a = byId.get(String(c.a));
+    const b = byId.get(String(c.b));
+    if (!a || !b) continue;
+
+    const pts = connectorPoints(c, a, b);
+    const styleKey = c.state === 'active' ? c.mode : c.state;
+    const style = CONNECTOR_STYLE[styleKey] ?? CONNECTOR_STYLE.normal;
+    const z = c.state === 'active' ? 0.35 : c.state === 'intermediate' ? 0.20 : 0.05;
+    const span = pushRibbonGeometry(buffers, pts, style, z);
+    const entry = { c, a, b, pts, style, ...span };
+    connectorEntries.push(entry);
+
+    for (const id of [String(c.a), String(c.b)]) {
+      let list = connectorsByNode.get(id);
+      if (!list) {
+        list = [];
+        connectorsByNode.set(id, list);
+      }
+      list.push(entry);
+    }
+  }
+
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.Float32BufferAttribute(buffers.positions, 3));
+  geo.setAttribute('aNormal', new T.Float32BufferAttribute(buffers.normals, 2));
+  geo.setAttribute('aHalfW', new T.Float32BufferAttribute(buffers.halfWidths, 1));
+  geo.setAttribute('aSide', new T.Float32BufferAttribute(buffers.sides, 1));
+  geo.setAttribute('aImportance', new T.Float32BufferAttribute(buffers.importances, 1));
+  geo.setAttribute('aColor', new T.Float32BufferAttribute(buffers.colors, 4));
+  geo.setIndex(buffers.indices);
+
+  connectorMat = new T.ShaderMaterial({
+    uniforms: { uMinHalfW: { value: 10.0 }, uZoomT: { value: 0.0 } },
+    vertexShader: ribbonVertex,
+    fragmentShader: ribbonFragment,
+    transparent: true,
+    depthWrite: false,
+    side: T.DoubleSide,
+  });
+  connectorMesh = new T.Mesh(geo, connectorMat);
+  connectorMesh.frustumCulled = false;
+  connectorLayer.add(connectorMesh);
+}
+
+function refreshConnectorColors() {
+  if (!connectorMesh) return;
+  const attr = connectorMesh.geometry.getAttribute('aColor');
+  const arr = attr.array;
+  for (const entry of connectorEntries) {
+    if (!isAscVisible(entry.c.asc)) {
+      for (let v = 0; v < entry.vertCount; v++) {
+        arr[(entry.startVert + v) * 4 + 3] = 0.0;
+      }
+      continue;
+    }
+    const vis = matchesFilter(entry.a) || matchesFilter(entry.b);
+    const dimAsc = entry.c.state === 'normal' && isInactiveAscendancy(entry.c.asc);
+    const baseStyle = dimAsc ? CONNECTOR_STYLE.dim_asc : entry.style;
+    const alpha = vis ? baseStyle.alpha : baseStyle.alpha * 0.14;
+    for (let v = 0; v < entry.vertCount; v++) {
+      const idx = (entry.startVert + v) * 4;
+      arr[idx] = baseStyle.color[0];
+      arr[idx + 1] = baseStyle.color[1];
+      arr[idx + 2] = baseStyle.color[2];
+      arr[idx + 3] = alpha;
+    }
+  }
+  attr.needsUpdate = true;
+}
+
+// --- Refined Hover Topology Edge Highlight (border-trimmed & smoothly tapered) ---
+const hoverEdgeLayer = new T.Group();
+scene.add(hoverEdgeLayer);
+let hoverEdgeMat = null;
+
+const hoverRibbonVertex = `
+  uniform float uMinHalfW;
+  attribute vec2 aNormal;
+  attribute float aHalfW;
+  attribute float aSide;
+  attribute float aAlong;
+  varying float vSide;
+  varying float vAlong;
+  void main() {
+    vSide = aSide;
+    vAlong = aAlong;
+    float hw = max(aHalfW, uMinHalfW);
+    vec3 displaced = vec3(position.xy + aNormal * (aSide * hw), position.z);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(displaced, 1.0);
+  }
+`;
+
+const hoverRibbonFragment = `
+  varying float vSide;
+  varying float vAlong;
+  void main() {
+    float dist = abs(vSide);
+    float edge = 1.0 - smoothstep(0.32, 1.0, dist);
+    if (edge < 0.01) discard;
+    float fadeStart = smoothstep(0.0, 0.08, vAlong);
+    float fadeEnd = 1.0 - smoothstep(0.88, 1.0, vAlong) * 0.45;
+    float alongAlpha = mix(0.84, 0.36, vAlong) * fadeStart * fadeEnd;
+    vec3 nearCol = vec3(0.92, 0.76, 0.40);
+    vec3 farCol = vec3(0.68, 0.55, 0.31);
+    vec3 col = mix(nearCol, farCol, vAlong) * (1.0 + 0.14 * (1.0 - dist));
+    gl_FragColor = vec4(col, edge * alongAlpha);
+  }
+`;
+
+function trimPolylineEnds(pts, trimStart, trimEnd) {
+  if (pts.length < 2) return pts;
+  const copy = pts.map((p) => [p[0], p[1]]);
+  // Trim from start along polyline
+  let rem = trimStart;
+  while (copy.length > 2 && rem > 0) {
+    const seg = Math.hypot(copy[1][0] - copy[0][0], copy[1][1] - copy[0][1]);
+    if (seg <= rem) {
+      rem -= seg;
+      copy.shift();
+    } else {
+      copy[0] = trimPoint(copy[0], copy[1], rem);
+      rem = 0;
+    }
+  }
+  if (copy.length === 2 && rem > 0) {
+    copy[0] = trimPoint(copy[0], copy[1], rem);
+  }
+  // Trim from end along polyline
+  rem = trimEnd;
+  while (copy.length > 2 && rem > 0) {
+    const n = copy.length - 1;
+    const seg = Math.hypot(copy[n][0] - copy[n - 1][0], copy[n][1] - copy[n - 1][1]);
+    if (seg <= rem) {
+      rem -= seg;
+      copy.pop();
+    } else {
+      copy[n] = trimPoint(copy[n], copy[n - 1], rem);
+      rem = 0;
+    }
+  }
+  if (copy.length === 2 && rem > 0) {
+    copy[1] = trimPoint(copy[1], copy[0], rem);
+  }
+  return copy;
+}
+
+function rebuildHoverEdges() {
+  disposeGroup(hoverEdgeLayer);
+  hoverEdgeMat = null;
+  hoveredNeighbors = new Set();
+  if (!hovered) return;
+  const list = connectorsByNode.get(String(hovered.pob_id));
+  if (!list || !list.length) return;
+
+  const positions = [], normals = [], halfWidths = [], sides = [], alongs = [], indices = [];
+  let vBase = 0;
+
+  for (const entry of list) {
+    if (!isAscVisible(entry.c.asc)) continue;
+    const forward = entry.a === hovered;
+    const other = forward ? entry.b : entry.a;
+    hoveredNeighbors.add(other.pob_id);
+
+    const rawPts = forward ? entry.pts : [...entry.pts].reverse();
+    const trimA = hovered.type === 'class_start' ? 32 : hovered.frame_size * 0.49;
+    const trimB = other.type === 'class_start' ? 32 : other.frame_size * 0.49;
+    const pts = trimPolylineEnds(rawPts, trimA, trimB);
+    if (pts.length < 2) continue;
+
+    // Cumulative arc length for smooth 0 -> 1 gradient taper
+    const cumLen = [0];
+    for (let i = 1; i < pts.length; i++) {
+      cumLen.push(cumLen[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+    }
+    const totalLen = Math.max(cumLen[cumLen.length - 1], 1);
+
+    for (let i = 0; i < pts.length; i++) {
+      const [px, py] = pts[i];
+      let tx, ty;
+      if (i === 0) { tx = pts[1][0] - px; ty = pts[1][1] - py; }
+      else if (i === pts.length - 1) { tx = px - pts[i - 1][0]; ty = py - pts[i - 1][1]; }
+      else { tx = pts[i + 1][0] - pts[i - 1][0]; ty = pts[i + 1][1] - pts[i - 1][1]; }
+      const len = Math.hypot(tx, ty) || 1;
+      const nx = -ty / len;
+      const ny = tx / len;
+      const t = cumLen[i] / totalLen;
+
+      positions.push(px, py, 0.52, px, py, 0.52);
+      normals.push(nx, ny, nx, ny);
+      halfWidths.push(10.5, 10.5);
+      sides.push(-1, 1);
+      alongs.push(t, t);
+      if (i > 0) {
+        const i0 = vBase - 2, i1 = vBase - 1, i2 = vBase, i3 = vBase + 1;
+        indices.push(i0, i2, i1, i1, i2, i3);
+      }
+      vBase += 2;
+    }
+  }
+  if (!indices.length) return;
+
+  const geo = new T.BufferGeometry();
+  geo.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('aNormal', new T.Float32BufferAttribute(normals, 2));
+  geo.setAttribute('aHalfW', new T.Float32BufferAttribute(halfWidths, 1));
+  geo.setAttribute('aSide', new T.Float32BufferAttribute(sides, 1));
+  geo.setAttribute('aAlong', new T.Float32BufferAttribute(alongs, 1));
+  geo.setIndex(indices);
+
+  const pxWorld = viewH / Math.max(treeEl.clientHeight, 1);
+  hoverEdgeMat = new T.ShaderMaterial({
+    uniforms: { uMinHalfW: { value: pxWorld * 1.12 } },
+    vertexShader: hoverRibbonVertex,
+    fragmentShader: hoverRibbonFragment,
+    transparent: true,
+    depthWrite: false,
+    side: T.DoubleSide,
+  });
+  const mesh = new T.Mesh(geo, hoverEdgeMat);
+  mesh.frustumCulled = false;
+  hoverEdgeLayer.add(mesh);
+}
+
+// --- Layer 2 & 3: Instanced Icons (below) + Instanced Frames (above) + Allocated Halos ---
+const nodeLayer = new T.Group();
+scene.add(nodeLayer);
+
+const iconVertex = `
+  uniform float uZoomT;
+  attribute vec4 aRect;
+  attribute vec2 aState;
+  attribute float aImportance;
+  varying vec2 vUv;
+  varying vec4 vRect;
+  varying vec2 vState;
+  void main() {
+    vUv = uv;
+    vRect = aRect;
+    vState = aState;
+    float lodScale = 1.0 + uZoomT * aImportance * 0.34;
+    vec4 world = instanceMatrix * vec4(position * lodScale, 1.0);
+    gl_Position = projectionMatrix * modelViewMatrix * world;
+  }
+`;
+
+const iconFragment = `
+  uniform sampler2D uAtlas;
+  varying vec2 vUv;
+  varying vec4 vRect;
+  varying vec2 vState;
+  void main() {
+    float dist = length(vUv - 0.5);
+    float circle = 1.0 - smoothstep(0.44, 0.50, dist);
+    if (circle < 0.01) discard;
+    vec2 uv = vRect.xy + vUv * vRect.zw;
+    vec4 tex = texture2D(uAtlas, uv);
+    float alpha = tex.a * circle * vState.y;
+    if (alpha < 0.02) discard;
+    float lum = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
+    vec3 muted = mix(vec3(lum) * 0.68, tex.rgb * 0.78, 0.48);
+    vec3 color = mix(muted, tex.rgb * 1.08, vState.x);
+    gl_FragColor = vec4(color, alpha);
+  }
+`;
+
+const frameVertex = `
+  uniform float uZoomT;
+  attribute vec4 aRect;
+  attribute vec4 aTint;
+  attribute float aImportance;
+  varying vec2 vUv;
+  varying vec4 vRect;
+  varying vec4 vTint;
+  void main() {
+    vUv = uv;
+    vRect = aRect;
+    vTint = aTint;
+    float lodScale = 1.0 + uZoomT * aImportance * 0.34;
+    vec4 world = instanceMatrix * vec4(position * lodScale, 1.0);
+    gl_Position = projectionMatrix * modelViewMatrix * world;
+  }
+`;
+
+const frameFragment = `
+  uniform sampler2D uAtlas;
+  varying vec2 vUv;
+  varying vec4 vRect;
+  varying vec4 vTint;
+  void main() {
+    vec2 uv = vRect.xy + vUv * vRect.zw;
+    vec4 tex = texture2D(uAtlas, uv);
+    float alpha = tex.a * vTint.a;
+    if (alpha < 0.03) discard;
+    gl_FragColor = vec4(tex.rgb * vTint.rgb, alpha);
+  }
+`;
+
+const glowVertex = `
+  attribute vec4 aColor;
+  varying vec2 vUv;
+  varying vec4 vColor;
+  void main() {
+    vUv = uv;
+    vColor = aColor;
+    vec4 world = instanceMatrix * vec4(position, 1.0);
+    gl_Position = projectionMatrix * modelViewMatrix * world;
+  }
+`;
+
+const glowFragment = `
+  varying vec2 vUv;
+  varying vec4 vColor;
+  void main() {
+    float d = length(vUv - 0.5) * 2.0;
+    if (d > 1.0) discard;
+    float falloff = pow(1.0 - d, 2.1);
+    gl_FragColor = vec4(vColor.rgb, falloff * vColor.a);
+  }
+`;
+
+const thinRingFragment = `
+  varying vec2 vUv;
+  varying vec4 vColor;
+  void main() {
+    float d = length(vUv - 0.5) * 2.0;
+    if (d > 1.0 || d < 0.82) discard;
+    float ring = smoothstep(0.85, 0.91, d) * (1.0 - smoothstep(0.95, 1.0, d));
+    float alpha = ring * vColor.a;
+    if (alpha < 0.01) discard;
+    gl_FragColor = vec4(vColor.rgb, alpha);
+  }
+`;
+
+function nodeImportance(n) {
+  if (n.allocated || n.type === 'keystone' || n.type === 'ascendancy_start') return 1.0;
+  if (n.type === 'notable' || n.type === 'jewel_socket' || (n.type === 'ascendancy' && n.is_notable)) return 0.65;
+  return 0.0;
+}
+
+let iconMesh = null, iconRecords = [];
+let frameMesh = null, frameRecords = [];
+let allocHaloMesh = null, allocHaloNodes = [];
+const highlightLayer = new T.Group();
+scene.add(highlightLayer);
+
+function initNodes() {
+  const iconAtlas = data.icon_atlas;
+  const frameAtlas = data.render_model?.frame_atlas;
+  const matrix = new T.Matrix4();
+  const pos = new T.Vector3();
+  const quat = new T.Quaternion();
+  const scale = new T.Vector3();
+
+  // 1) Additive golden/sapphire/violet halo behind allocated nodes
+  allocHaloNodes = renderNodes.filter((n) => n.allocated);
+  if (allocHaloNodes.length) {
+    const geo = new T.PlaneGeometry(1, 1);
+    const colors = new Float32Array(allocHaloNodes.length * 4);
+    const mat = new T.ShaderMaterial({
+      vertexShader: glowVertex,
+      fragmentShader: glowFragment,
+      transparent: true,
+      depthWrite: false,
+      blending: T.AdditiveBlending,
+    });
+    allocHaloMesh = new T.InstancedMesh(geo, mat, allocHaloNodes.length);
+    allocHaloMesh.frustumCulled = false;
+    for (let i = 0; i < allocHaloNodes.length; i++) {
+      const n = allocHaloNodes[i];
+      const s = n.frame_size * 2.5;
+      pos.set(n.x, -n.y, 0.65);
+      scale.set(s, s, 1);
+      matrix.compose(pos, quat, scale);
+      allocHaloMesh.setMatrixAt(i, matrix);
+      const rgb = n.allocation_mode === 'weapon_set_1'
+        ? [0.35, 0.72, 1.0]
+        : n.allocation_mode === 'weapon_set_2'
+          ? [0.76, 0.56, 1.0]
+          : [0.98, 0.78, 0.35];
+      colors.set([rgb[0], rgb[1], rgb[2], 0.54], i * 4);
+    }
+    geo.setAttribute('aColor', new T.InstancedBufferAttribute(colors, 4));
+    nodeLayer.add(allocHaloMesh);
+  }
+
+  // 2) Icons (z = 1.0, BELOW frames)
+  if (iconTexture && iconAtlas) {
+    iconRecords = [];
+    for (const n of renderNodes) {
+      if (!n.icon_frame || !(n.icon_size > 0)) continue;
+      const rect = uvRect(n.icon_frame, iconAtlas.width, iconAtlas.height, 0.5);
+      if (rect) iconRecords.push({ n, rect });
+    }
+    if (iconRecords.length) {
+      const geo = new T.PlaneGeometry(1, 1);
+      const rects = new Float32Array(iconRecords.length * 4);
+      const states = new Float32Array(iconRecords.length * 2);
+      const imps = new Float32Array(iconRecords.length);
+      iconMat = new T.ShaderMaterial({
+        uniforms: { uAtlas: { value: iconTexture }, uZoomT: { value: 0.0 } },
+        vertexShader: iconVertex,
+        fragmentShader: iconFragment,
+        transparent: true,
+        depthWrite: false,
+      });
+      iconMesh = new T.InstancedMesh(geo, iconMat, iconRecords.length);
+      iconMesh.frustumCulled = false;
+      for (let i = 0; i < iconRecords.length; i++) {
+        const { n, rect } = iconRecords[i];
+        const aspect = n.icon_frame[2] / Math.max(n.icon_frame[3], 1);
+        const h = n.icon_size;
+        const w = h * aspect;
+        pos.set(n.x, -n.y, n.allocated ? 1.15 : 1.0);
+        scale.set(w, h, 1);
+        matrix.compose(pos, quat, scale);
+        iconMesh.setMatrixAt(i, matrix);
+        rects.set(rect, i * 4);
+        imps[i] = nodeImportance(n);
+      }
+      geo.setAttribute('aRect', new T.InstancedBufferAttribute(rects, 4));
+      geo.setAttribute('aState', new T.InstancedBufferAttribute(states, 2));
+      geo.setAttribute('aImportance', new T.InstancedBufferAttribute(imps, 1));
+      nodeLayer.add(iconMesh);
+    }
+  }
+
+  // 3) Frames (z = 2.0, ABOVE icons)
+  if (frameTexture && frameAtlas) {
+    frameRecords = [];
+    for (const n of renderNodes) {
+      if (!n.frames) continue;
+      const state = n.allocated ? 'allocated' : n.can_allocate ? 'can_allocate' : 'unallocated';
+      const rawRect = n.frames[state] ?? n.frames.unallocated;
+      const rect = uvRect(rawRect, frameAtlas.width, frameAtlas.height, 0.5);
+      if (rect) frameRecords.push({ n, rect, rawRect });
+    }
+    if (frameRecords.length) {
+      const geo = new T.PlaneGeometry(1, 1);
+      const rects = new Float32Array(frameRecords.length * 4);
+      const tints = new Float32Array(frameRecords.length * 4);
+      const imps = new Float32Array(frameRecords.length);
+      frameMat = new T.ShaderMaterial({
+        uniforms: { uAtlas: { value: frameTexture }, uZoomT: { value: 0.0 } },
+        vertexShader: frameVertex,
+        fragmentShader: frameFragment,
+        transparent: true,
+        depthWrite: false,
+      });
+      frameMesh = new T.InstancedMesh(geo, frameMat, frameRecords.length);
+      frameMesh.frustumCulled = false;
+      for (let i = 0; i < frameRecords.length; i++) {
+        const { n, rect, rawRect } = frameRecords[i];
+        const aspect = rawRect[2] / Math.max(rawRect[3], 1);
+        const h = n.frame_size;
+        const w = h * aspect;
+        pos.set(n.x, -n.y, n.allocated ? 2.15 : 2.0);
+        scale.set(w, h, 1);
+        matrix.compose(pos, quat, scale);
+        frameMesh.setMatrixAt(i, matrix);
+        rects.set(rect, i * 4);
+        imps[i] = nodeImportance(n);
+      }
+      geo.setAttribute('aRect', new T.InstancedBufferAttribute(rects, 4));
+      geo.setAttribute('aTint', new T.InstancedBufferAttribute(tints, 4));
+      geo.setAttribute('aImportance', new T.InstancedBufferAttribute(imps, 1));
+      nodeLayer.add(frameMesh);
+    }
+  }
+
+  refreshNodeStates();
+}
+
+function refreshNodeStates() {
+  if (iconMesh) {
+    const attr = iconMesh.geometry.getAttribute('aState');
+    const arr = attr.array;
+    for (let i = 0; i < iconRecords.length; i++) {
+      const n = iconRecords[i].n;
+      if (!isAscVisible(n.ascendancy_id)) {
+        arr[i * 2] = 0;
+        arr[i * 2 + 1] = 0;
+        continue;
+      }
+      const isFocus = n === selected || n === hovered || searchMatches.has(n.pob_id);
+      const isAdj = hoveredNeighbors.has(n.pob_id);
+      const vis = matchesFilter(n) || isFocus || isAdj;
+      const dimAsc = !isFocus && !isAdj && isInactiveAscendancy(n.ascendancy_id);
+      const vibrancy = n.allocated || isFocus ? 1.0 : isAdj ? 0.72 : n.can_allocate ? 0.72 : dimAsc ? 0.18 : 0.36;
+      const opacity = !vis ? 0.14 : dimAsc ? 0.62 : (n.allocated ? 1.0 : 0.96);
+      arr[i * 2] = vibrancy;
+      arr[i * 2 + 1] = opacity;
+    }
+    attr.needsUpdate = true;
+  }
+
+  if (frameMesh) {
+    const attr = frameMesh.geometry.getAttribute('aTint');
+    const arr = attr.array;
+    for (let i = 0; i < frameRecords.length; i++) {
+      const n = frameRecords[i].n;
+      if (!isAscVisible(n.ascendancy_id)) {
+        arr[i * 4 + 3] = 0;
+        continue;
+      }
+      const isFocus = n === selected || n === hovered || searchMatches.has(n.pob_id);
+      const isAdj = hoveredNeighbors.has(n.pob_id);
+      const vis = matchesFilter(n) || isFocus || isAdj;
+      const dimAsc = !isFocus && !isAdj && isInactiveAscendancy(n.ascendancy_id);
+
+      let r = 1.24, g = 1.20, b = 1.14, a = vis ? 1.0 : 0.16;
+      if (n.allocated) {
+        if (n.allocation_mode === 'weapon_set_1') {
+          r = 0.68; g = 1.02; b = 1.38;
+        } else if (n.allocation_mode === 'weapon_set_2') {
+          r = 1.14; g = 0.84; b = 1.40;
+        } else {
+          r = 1.18; g = 1.08; b = 0.90;
+        }
+      } else if (n === hovered) {
+        r = 1.42; g = 1.32; b = 1.08;
+      } else if (isAdj) {
+        r = 1.34; g = 1.26; b = 1.10;
+      } else if (n.can_allocate) {
+        r = 1.28; g = 1.18; b = 0.98;
+      } else if (dimAsc) {
+        r = 0.78; g = 0.78; b = 0.78; a = 0.64;
+      }
+      if (!vis) {
+        r *= 0.62; g *= 0.62; b *= 0.62;
+      }
+      arr[i * 4] = r;
+      arr[i * 4 + 1] = g;
+      arr[i * 4 + 2] = b;
+      arr[i * 4 + 3] = a;
+    }
+    attr.needsUpdate = true;
+  }
+
+  if (allocHaloMesh) {
+    const attr = allocHaloMesh.geometry.getAttribute('aColor');
+    const arr = attr.array;
+    for (let i = 0; i < allocHaloNodes.length; i++) {
+      const n = allocHaloNodes[i];
+      arr[i * 4 + 3] = isAscVisible(n.ascendancy_id) && matchesFilter(n) ? 0.56 : 0.0;
+    }
+    attr.needsUpdate = true;
+  }
+
+  for (const [ascId, grp] of medallionGroups.entries()) {
+    grp.visible = isAscVisible(ascId);
+  }
+  updateLabels();
+  refreshConnectorColors();
+  requestRender();
+}
+
+// --- Layer 4: Dynamic Ring Highlights (Search Matches, Hover, Selected) ---
+function disposeGroup(group) {
+  for (const child of [...group.children]) {
+    group.remove(child);
+    child.geometry?.dispose();
+    child.material?.dispose();
+  }
+}
+
+function rebuildHighlights() {
+  disposeGroup(highlightLayer);
+  const auraItems = [];
+  const rimItems = [];
+
+  for (const id of searchMatches) {
+    const n = byId.get(id);
+    if (n && n.type !== 'class_start' && isAscVisible(n.ascendancy_id)) {
+      rimItems.push({ n, scale: 1.56, color: [0.22, 0.88, 0.72, 0.88], z: 3.0 });
+    }
+  }
+  if (hovered && hovered !== selected && isAscVisible(hovered.ascendancy_id)) {
+    auraItems.push({ n: hovered, scale: 2.05, color: [0.96, 0.78, 0.36, 0.34], z: 0.72 });
+    rimItems.push({ n: hovered, scale: 1.16, color: [0.97, 0.86, 0.55, 0.85], z: 3.2 });
+  }
+  if (selected && isAscVisible(selected.ascendancy_id)) {
+    auraItems.push({ n: selected, scale: 2.25, color: [0.98, 0.79, 0.36, 0.48], z: 0.74 });
+    rimItems.push({ n: selected, scale: 1.20, color: [0.99, 0.82, 0.40, 0.96], z: 3.4 });
+  }
+
+  const matrix = new T.Matrix4();
+  const pos = new T.Vector3();
+  const quat = new T.Quaternion();
+  const scale = new T.Vector3();
+
+  if (auraItems.length) {
+    const geo = new T.PlaneGeometry(1, 1);
+    const colors = new Float32Array(auraItems.length * 4);
+    const mat = new T.ShaderMaterial({
+      vertexShader: glowVertex,
+      fragmentShader: glowFragment,
+      transparent: true,
+      depthWrite: false,
+      blending: T.AdditiveBlending,
+    });
+    const mesh = new T.InstancedMesh(geo, mat, auraItems.length);
+    mesh.frustumCulled = false;
+    for (let i = 0; i < auraItems.length; i++) {
+      const { n, scale: mult, color, z } = auraItems[i];
+      const size = Math.max(n.frame_size, 108) * mult;
+      pos.set(n.x, -n.y, z);
+      scale.set(size, size, 1);
+      matrix.compose(pos, quat, scale);
+      mesh.setMatrixAt(i, matrix);
+      colors.set(color, i * 4);
+    }
+    geo.setAttribute('aColor', new T.InstancedBufferAttribute(colors, 4));
+    highlightLayer.add(mesh);
+  }
+
+  if (rimItems.length) {
+    const geo = new T.PlaneGeometry(1, 1);
+    const colors = new Float32Array(rimItems.length * 4);
+    const mat = new T.ShaderMaterial({
+      vertexShader: glowVertex,
+      fragmentShader: thinRingFragment,
+      transparent: true,
+      depthWrite: false,
+    });
+    const mesh = new T.InstancedMesh(geo, mat, rimItems.length);
+    mesh.frustumCulled = false;
+    for (let i = 0; i < rimItems.length; i++) {
+      const { n, scale: mult, color, z } = rimItems[i];
+      const size = Math.max(n.frame_size, 108) * mult;
+      pos.set(n.x, -n.y, z);
+      scale.set(size, size, 1);
+      matrix.compose(pos, quat, scale);
+      mesh.setMatrixAt(i, matrix);
+      colors.set(color, i * 4);
+    }
+    geo.setAttribute('aColor', new T.InstancedBufferAttribute(colors, 4));
+    highlightLayer.add(mesh);
+  }
+
+  requestRender();
+}
+
+// --- Fast World-Space Spatial Picking (skips hidden ascendancies) ---
+function pickNodeAt(wx, wy) {
+  let best = null;
+  let bestDistSq = Infinity;
+  const zoomBoost = Math.max(1, Math.min(2.2, viewH / 9000));
+  for (const n of renderNodes) {
+    if (!isAscVisible(n.ascendancy_id)) continue;
+    const hitR = n.frame_size * 0.56 * zoomBoost;
+    const dx = wx - n.x;
+    const dy = wy - (-n.y);
+    const d2 = dx * dx + dy * dy;
+    if (d2 <= hitR * hitR && d2 < bestDistSq) {
+      bestDistSq = d2;
+      best = n;
+    }
+  }
+  return best;
+}
+
+function nodeTypeLabel(node) {
+  if (node.type === 'keystone') return tr('typeKeystone');
+  if (node.type === 'jewel_socket') return tr('typeJewel');
+  if (node.type === 'ascendancy_start') return tr('typeAscStart');
+  if (node.type === 'ascendancy') return node.is_notable ? tr('typeAscNotable') : tr('typeAsc');
+  if (node.type === 'notable') return node.is_blighted ? tr('typeBlightedNotable') : tr('typeNotable');
+  if (node.type === 'class_start') return tr('typeClassStart');
+  return tr('typeNormal');
+}
+
+// --- Node-Anchored Offset Tooltip (never covers node or rim glow) ---
+function updateTooltip(node, _localX, _localY, rectW, rectH) {
+  if (!node) {
+    tooltipEl.classList.remove('show');
+    return;
+  }
+  const title = locNodeName(node);
+  const typeLabel = nodeTypeLabel(node);
+  const statusLabel = node.allocated
+    ? `${tr('statusAllocated')} · ${locMode(node.allocation_mode)}`
+    : node.can_allocate ? tr('statusCanAllocate') : tr('statusUnallocated');
+  const statsHtml = locNodeStats(node).slice(0, 6)
+    .map((s) => `<span class="tt-stat">${escapeHtml(s)}</span>`)
+    .join('');
+  const skillHtml = node.granted_skill?.name
+    ? `<div class="tt-skill">${escapeHtml(tr('grantsSkill'))}: <strong>${escapeHtml(cleanMarkup(node.granted_skill.name))}</strong></div>`
+    : '';
+  const recipeHtml = node.recipe?.length
+    ? `<div class="tt-recipe">${escapeHtml(tr('anointShort'))}: ${escapeHtml(node.recipe.map(formatRecipe).join(' · '))}</div>`
+    : '';
+  const flavourLines = locNodeFlavour(node);
+  const flavourHtml = flavourLines.length
+    ? `<div class="tt-flavour">${escapeHtml(flavourLines.join(' '))}</div>`
+    : '';
+
+  tooltipEl.innerHTML =
+    `<div class="tt-name">${escapeHtml(title)}</div>` +
+    `<div class="tt-sub">${escapeHtml(typeLabel)} · ${escapeHtml(statusLabel)}</div>` +
+    (statsHtml || `<span class="muted">${escapeHtml(tr('noStatLines'))}</span>`) +
+    skillHtml + recipeHtml + flavourHtml;
+  tooltipEl.classList.add('show');
+
+  // Anchor cleanly outside the hovered node's visual radius + 18px clearance
+  const nodeSx = ((node.x - camX) / viewW + 0.5) * rectW;
+  const nodeSy = (0.5 - (-node.y - camY) / viewH) * rectH;
+  const nodeScreenR = Math.max(18, (node.frame_size * 0.56) * (rectH / viewH));
+  const gap = 18;
+  const ttW = tooltipEl.offsetWidth || 250;
+  const ttH = tooltipEl.offsetHeight || 100;
+
+  let left = nodeSx + nodeScreenR + gap;
+  if (left + ttW > rectW - 12) {
+    left = Math.max(12, nodeSx - nodeScreenR - gap - ttW);
+  }
+  let top = nodeSy - Math.min(28, ttH * 0.25);
+  if (top + ttH > rectH - 12) top = Math.max(12, rectH - ttH - 12);
+  if (top < 12) top = 12;
+
+  tooltipEl.style.left = `${Math.round(left)}px`;
+  tooltipEl.style.top = `${Math.round(top)}px`;
+}
+
+// Draw 42x42 retina-sharp icon + metallic frame preview onto the inspector canvas.
+function drawNodeThumbnail(node) {
+  const canvas = document.getElementById('node-thumb');
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+  if (!node) return;
+
+  const iconImg = iconTexture?.image;
+  if (iconImg && node.icon_frame) {
+    const [sx, sy, sw, sh] = node.icon_frame;
+    const ratio = node.icon_size / Math.max(node.frame_size, 1);
+    const drawSize = W * Math.min(0.76, Math.max(0.56, ratio));
+    const offset = (W - drawSize) / 2;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(W / 2, H / 2, drawSize * 0.49, 0, Math.PI * 2);
+    ctx.clip();
+    ctx.drawImage(iconImg, sx, sy, sw, sh, offset, offset, drawSize, drawSize);
+    ctx.restore();
+  }
+
+  const frameImg = frameTexture?.image;
+  const state = node.allocated ? 'allocated' : node.can_allocate ? 'can_allocate' : 'unallocated';
+  const fRect = node.frames?.[state] ?? node.frames?.unallocated;
+  if (frameImg && fRect) {
+    const [sx, sy, sw, sh] = fRect;
+    const pad = 2;
+    ctx.drawImage(frameImg, sx, sy, sw, sh, pad, pad, W - pad * 2, H - pad * 2);
+  }
+}
+
+function selectNode(node, openDrawer = true) {
+  selected = node;
+  if (node?.ascendancy_id && !isAscVisible(node.ascendancy_id)) {
+    setShowAllAsc(true);
+  }
+  rebuildHighlights();
+  refreshNodeStates();
+  const nameEl = document.getElementById('name');
+  const subEl = document.getElementById('node-sub');
+  const bodyEl = document.getElementById('body');
+  if (!node) {
+    setDetailsOpen(false);
+    return;
+  }
+  if (openDrawer) setDetailsOpen(true);
+
+  drawNodeThumbnail(node);
+  nameEl.textContent = locNodeName(node);
+
+  const typeLabel = nodeTypeLabel(node);
+  const subParts = [typeLabel];
+  if (node.allocated) subParts.push(locMode(node.allocation_mode));
+  else if (!node.can_allocate) subParts.push(tr('statusUnallocated'));
+  if (node.ascendancy_id) {
+    const med = (data.render_model?.medallions ?? []).find((m) => m.id === node.ascendancy_id);
+    if (med?.name) subParts.push(locAscName(med.id, med.name));
+  }
+
+  let statusPill = '';
+  if (node.allocated) statusPill = `<span class="status-pill alloc">${escapeHtml(tr('statusAllocated'))}</span>`;
+  else if (node.can_allocate) statusPill = `<span class="status-pill avail">${escapeHtml(tr('statusCanAllocate'))}</span>`;
+  else if (node.is_blighted) statusPill = `<span class="status-pill blighted">${escapeHtml(tr('statusAnointOnly'))}</span>`;
+
+  subEl.innerHTML = `<span>${escapeHtml(subParts.join(' · '))}</span>${statusPill}`;
+
+  const stats = locNodeStats(node).map((s) => `<span class="stat">${escapeHtml(s)}</span>`).join('');
+  const skillBlock = node.granted_skill?.name
+    ? `<div class="skill-box"><div class="skill-title">${escapeHtml(tr('grantsSkill'))} · ${escapeHtml(cleanMarkup(node.granted_skill.name))}</div>${node.granted_skill.description ? `<div class="skill-desc">${escapeHtml(cleanMarkup(node.granted_skill.description))}</div>` : ''}</div>`
+    : '';
+  const recipeBlock = node.recipe?.length
+    ? `<div><div class="section-title">${escapeHtml(tr('anointTitle'))}</div><div class="recipe-list">${node.recipe.map((r) => `<span class="recipe-pill">${escapeHtml(formatRecipe(r))}</span>`).join('')}</div></div>`
+    : '';
+  const flavourLines = locNodeFlavour(node);
+  const flavourBlock = flavourLines.length
+    ? `<div class="flavour-box">${flavourLines.map((line) => `<div>${escapeHtml(line)}</div>`).join('')}</div>`
+    : '';
+  const neighbors = (node.links ?? [])
+    .map((id) => byId.get(String(id)))
+    .filter(Boolean);
+
+  bodyEl.innerHTML = `
+    ${stats ? `<div class="stat-list">${stats}</div>` : `<div class="muted">${escapeHtml(tr('noStats'))}</div>`}
+    ${skillBlock}
+    ${recipeBlock}
+    ${flavourBlock}
+    <div>
+      <div class="section-title">${escapeHtml(tr('connectedNodes', neighbors.length))}</div>
+      <div class="neighbors" id="neighbor-links"></div>
+    </div>
+    <details class="tech-details">
+      <summary>${escapeHtml(tr('techDetails'))}</summary>
+      <div class="kv">
+        <span>${escapeHtml(tr('pobId'))}</span><strong>${escapeHtml(node.pob_id)}</strong>
+        <span>${escapeHtml(tr('officialId'))}</span><strong>${escapeHtml(node.official_id || tr('unknown'))}</strong>
+        <span>${escapeHtml(tr('position'))}</span><strong>${Math.round(node.x)}, ${Math.round(node.y)}</strong>
+        <span>${escapeHtml(tr('icon'))}</span><strong>${escapeHtml(node.icon || tr('none'))}</strong>
+      </div>
+    </details>
+  `;
+
+  const neighborBox = document.getElementById('neighbor-links');
+  for (const nb of neighbors) {
+    const btn = document.createElement('button');
+    const dotCls = nb.allocated ? 'nb-dot alloc'
+      : (nb.type === 'notable' || nb.type === 'keystone' || nb.is_notable) ? 'nb-dot major' : 'nb-dot';
+    btn.innerHTML = `<span class="${dotCls}"></span><span>${escapeHtml(locNodeName(nb))}</span>`;
+    btn.onclick = () => focusNode(nb, Math.min(viewH, 4200));
+    neighborBox.append(btn);
+  }
+}
+
+function focusNode(node, targetViewH = 4000) {
+  if (!node) return;
+  selectNode(node, true);
+  animateCameraTo(node.x, -node.y, targetViewH);
+}
+
+// --- Pointer / Wheel Interaction ---
+let drag = null;
+let didDrag = false;
+
+renderer.domElement.addEventListener('pointerdown', (e) => {
+  if (e.button !== 0) return;
+  cameraAnim = null;
+  drag = { x: e.clientX, y: e.clientY, camX, camY };
+  didDrag = false;
+  renderer.domElement.classList.add('dragging');
+  renderer.domElement.setPointerCapture(e.pointerId);
+});
+
+renderer.domElement.addEventListener('pointermove', (e) => {
+  if (drag) {
+    const dx = e.clientX - drag.x;
+    const dy = e.clientY - drag.y;
+    if (Math.hypot(dx, dy) > 4) didDrag = true;
+    const scale = viewH / Math.max(treeEl.clientHeight, 1);
+    camX = drag.camX - dx * scale;
+    camY = drag.camY + dy * scale;
+    tooltipEl.classList.remove('show');
+    updateCamera();
+    return;
+  }
+  const pt = screenToWorld(e.clientX, e.clientY);
+  const hit = pickNodeAt(pt.x, pt.y);
+  if (hit !== hovered) {
+    hovered = hit;
+    renderer.domElement.classList.toggle('hovering', Boolean(hit));
+    rebuildHoverEdges();
+    rebuildHighlights();
+    refreshNodeStates();
+  }
+  updateTooltip(hit, pt.localX, pt.localY, pt.rectW, pt.rectH);
+});
+
+renderer.domElement.addEventListener('pointerup', (e) => {
+  if (!drag) return;
+  const wasDrag = didDrag;
+  drag = null;
+  renderer.domElement.classList.remove('dragging');
+  if (renderer.domElement.hasPointerCapture(e.pointerId)) {
+    renderer.domElement.releasePointerCapture(e.pointerId);
+  }
+  if (!wasDrag) {
+    const pt = screenToWorld(e.clientX, e.clientY);
+    const hit = pickNodeAt(pt.x, pt.y);
+    if (hit) selectNode(hit, true);
+  }
+});
+
+renderer.domElement.addEventListener('pointerleave', () => {
+  if (hovered) {
+    hovered = null;
+    renderer.domElement.classList.remove('hovering');
+    rebuildHoverEdges();
+    rebuildHighlights();
+    refreshNodeStates();
+  }
+  tooltipEl.classList.remove('show');
+});
+
+function zoomAtClientPoint(factor, clientX, clientY) {
+  cameraAnim = null;
+  const before = screenToWorld(clientX, clientY);
+  const nextH = Math.max(MIN_VIEW_H, Math.min(MAX_VIEW_H, viewH * factor));
+  if (nextH === viewH) return;
+  viewH = nextH;
+  updateCamera();
+  const after = screenToWorld(clientX, clientY);
+  camX += before.x - after.x;
+  camY += before.y - after.y;
+  updateCamera();
+}
+
+renderer.domElement.addEventListener('wheel', (e) => {
+  e.preventDefault();
+  const factor = e.deltaY < 0 ? 0.84 : 1.19;
+  zoomAtClientPoint(factor, e.clientX, e.clientY);
+}, { passive: false });
+
+// --- Controls Wiring & Live Language Application ---
+const charInfo = data.character ?? {};
+const classLabelRaw = charInfo.class_name || 'Class';
+const ascLabelRaw = charInfo.ascendancy || 'Ascendancy';
+const allocCount = data.nodes.filter((n) => n.allocated).length;
+
+function applyLanguage(lang) {
+  if (!I18N[lang]) return;
+  currentLang = lang;
+  try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch {}
+  document.documentElement.lang = lang;
+  document.title = tr('pageTitle');
+
+  for (const el of document.querySelectorAll('[data-i18n]')) {
+    el.textContent = tr(el.dataset.i18n);
+  }
+  for (const btn of document.querySelectorAll('[data-lang]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
+  }
+
+  const classLabel = locClassName(classLabelRaw);
+  const ascLabel = activeAscId ? locAscName(activeAscId, ascLabelRaw) : ascLabelRaw;
+
+  document.getElementById('search').placeholder = tr('searchPlaceholder');
+  document.getElementById('btn-jump-class').textContent = tr('locateTarget', classLabel);
+  document.getElementById('btn-jump-asc').textContent = tr('locateTarget', ascLabel);
+  document.getElementById('btn-hud-class').textContent = classLabel;
+  document.getElementById('btn-hud-asc').textContent = ascLabel;
+  document.getElementById('char-badge').innerHTML =
+    `<strong>${escapeHtml(classLabel)}</strong>${ascLabelRaw ? ` · ${escapeHtml(ascLabel)}` : ''}`;
+  document.getElementById('alloc-badge').innerHTML = tr('allocatedCount', allocCount);
+  document.getElementById('meta').textContent = tr(
+    'metaLine',
+    data.tree_version || tr('unknown'),
+    renderNodes.length,
+    data.render_model?.connectors?.length ?? 0,
+    data.render_model?.masteries?.length ?? 0
+  );
+  document.getElementById('disclaimer').textContent =
+    lang !== 'en' && !activeLocalePack() ? tr('disclaimerNoPack') : tr('disclaimer');
+
+  for (const { m, el } of labelEntries) {
+    el.textContent = locAscName(m.id, m.name);
+  }
+  if (selected) {
+    selectNode(selected, !drawerRight.classList.contains('collapsed'));
+  }
+  if (searchEl.value.trim()) {
+    runSearch();
+  }
+}
+
+for (const btn of document.querySelectorAll('[data-lang]')) {
+  btn.onclick = () => applyLanguage(btn.dataset.lang);
+}
+
+function jumpToClass() {
+  const start = (data.render_model?.class_start_id && byId.get(String(data.render_model.class_start_id)))
+    || data.nodes.find((n) => n.classes_start?.includes(classLabelRaw));
+  if (start) animateCameraTo(start.x, -start.y, DEFAULT_VIEW_H);
+}
+
+function jumpToAscendancy() {
+  const med = (data.render_model?.medallions ?? []).find((m) => m.active || (activeAscId && m.id === activeAscId));
+  const start = data.nodes.find((n) => n.is_ascendancy_start && (!activeAscId || n.ascendancy_id === activeAscId));
+  if (med) {
+    if (start) selectNode(start, false);
+    fitBounds({
+      min_x: med.cx - med.radius,
+      max_x: med.cx + med.radius,
+      min_y: med.cy - med.radius,
+      max_y: med.cy + med.radius,
+    }, 1.18, true);
+  } else if (start) {
+    focusNode(start, 4200);
+  }
+}
+
+const toggleAllAscEl = document.getElementById('toggle-all-asc');
+function setShowAllAsc(enabled) {
+  showAllAsc = Boolean(enabled);
+  toggleAllAscEl.checked = showAllAsc;
+  rebuildHoverEdges();
+  rebuildHighlights();
+  refreshNodeStates();
+}
+toggleAllAscEl.addEventListener('change', () => setShowAllAsc(toggleAllAscEl.checked));
+
+document.getElementById('btn-zoom-in').onclick = () => {
+  const rect = renderer.domElement.getBoundingClientRect();
+  zoomAtClientPoint(0.75, rect.left + rect.width / 2, rect.top + rect.height / 2);
+};
+document.getElementById('btn-zoom-out').onclick = () => {
+  const rect = renderer.domElement.getBoundingClientRect();
+  zoomAtClientPoint(1.33, rect.left + rect.width / 2, rect.top + rect.height / 2);
+};
+document.getElementById('btn-fit-main').onclick = () => fitBounds(mainBounds, 1.08, true);
+document.getElementById('btn-fit-all').onclick = () => fitBounds(showAllAsc ? fullBounds : classBounds, 1.06, true);
+document.getElementById('btn-hud-class').onclick = jumpToClass;
+document.getElementById('btn-hud-asc').onclick = jumpToAscendancy;
+
+for (const button of document.querySelectorAll('[data-filter]')) {
+  button.onclick = () => {
+    filter = button.dataset.filter;
+    document.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === button)));
+    if (filter === 'ascendancy' && !showAllAsc) setShowAllAsc(true);
+    else refreshNodeStates();
+  };
+}
+
+for (const button of document.querySelectorAll('[data-jump]')) {
+  button.onclick = () => {
+    const mode = button.dataset.jump;
+    if (mode === 'fit-main') fitBounds(mainBounds, 1.08, true);
+    else if (mode === 'fit-all') fitBounds(showAllAsc ? fullBounds : classBounds, 1.06, true);
+    else if (mode === 'class') jumpToClass();
+    else if (mode === 'ascendancy') jumpToAscendancy();
+  };
+}
+
+// --- Search (matches name, official_id, ID, stats, granted skill, and anoint recipe) ---
+const searchEl = document.getElementById('search');
+const searchClearEl = document.getElementById('search-clear');
+const searchCountEl = document.getElementById('search-count');
+const resultsEl = document.getElementById('results');
+
+function runSearch() {
+  const q = searchEl.value.trim().toLowerCase();
+  searchClearEl.classList.toggle('show', Boolean(q));
+  resultsEl.replaceChildren();
+  searchMatches = new Set();
+  if (!q) {
+    searchCountEl.textContent = '';
+    rebuildHighlights();
+    refreshNodeStates();
+    return;
+  }
+  const matches = renderNodes.filter((n) =>
+    locNodeName(n).toLowerCase().includes(q) ||
+    cleanMarkup(n.name || '').toLowerCase().includes(q) ||
+    (n.official_id || '').toLowerCase().includes(q) ||
+    String(n.pob_id).includes(q) ||
+    locNodeStats(n).some((s) => s.toLowerCase().includes(q)) ||
+    (n.stats || []).some((s) => cleanMarkup(s).toLowerCase().includes(q)) ||
+    (n.recipe || []).some((r) => formatRecipe(r).toLowerCase().includes(q)) ||
+    cleanMarkup(n.granted_skill?.name || '').toLowerCase().includes(q)
+  );
+  for (const m of matches) searchMatches.add(m.pob_id);
+  searchCountEl.textContent = tr('searchFound', matches.length);
+  for (const m of matches.slice(0, 40)) {
+    const button = document.createElement('button');
+    button.innerHTML = `<span>${escapeHtml(locNodeName(m))}</span><small>#${escapeHtml(m.pob_id)}</small>`;
+    button.onclick = () => focusNode(m, 3600);
+    resultsEl.append(button);
+  }
+  rebuildHighlights();
+  refreshNodeStates();
+}
+
+searchEl.addEventListener('input', runSearch);
+searchClearEl.onclick = () => {
+  searchEl.value = '';
+  runSearch();
+  searchEl.focus();
+};
+
+// --- Initialize Scene, Language & Starting Camera ---
+buildBackdrop();
+initConnectors();
+initNodes();
+applyLanguage(currentLang);
+resize();
+
+// Open centered around the build's starting area with right drawer closed for maximum canvas space.
+const initialFocus =
+  data.nodes.find((n) => n.allocated && !n.ascendancy_id && n.type !== 'class_start')
+  ?? (data.render_model?.class_start_id ? byId.get(String(data.render_model.class_start_id)) : null);
+if (initialFocus) {
+  const w = Math.max(treeEl.clientWidth, 1);
+  const h = Math.max(treeEl.clientHeight, 1);
+  const { left, right } = safeInsets();
+  viewH = DEFAULT_VIEW_H;
+  camX = initialFocus.x - ((left - right) / 2) * (viewH / h);
+  camY = -initialFocus.y;
+  updateCamera();
+} else {
+  fitBounds(mainBounds, 1.08, false);
+}
+
+// --- Smart Render Loop ---
+function tick(now) {
+  if (cameraAnim) {
+    const t = Math.min(1, (now - cameraAnim.startTime) / cameraAnim.duration);
+    const ease = 1 - Math.pow(1 - t, 3);
+    camX = cameraAnim.startX + (cameraAnim.targetX - cameraAnim.startX) * ease;
+    camY = cameraAnim.startY + (cameraAnim.targetY - cameraAnim.startY) * ease;
+    viewH = cameraAnim.startH + (cameraAnim.targetH - cameraAnim.startH) * ease;
+    updateCamera();
+    if (t >= 1) cameraAnim = null;
+  }
+  if (needsRender) {
+    renderer.render(scene, camera);
+    needsRender = false;
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
