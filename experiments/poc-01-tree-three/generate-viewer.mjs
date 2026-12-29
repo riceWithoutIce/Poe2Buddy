@@ -5,6 +5,8 @@ import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { normalizeOfficialTree, mergeAllocations } from "../../src/passive-tree/tree-normalizer.mjs";
+import { parsePobItem } from "../../src/build-model/parse-item.mjs";
+import { loadPob2GemCatalog } from "../../src/pob2/gem-catalog.mjs";
 
 const here = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const root = resolve(here, "../..");
@@ -19,6 +21,9 @@ const pobTreeDir = resolve(root, ".local/poc-01/pob2/TreeData/1_0");
 const reportSnapshot = process.env.POE2_SNAPSHOT_PATH
   ? resolve(root, process.env.POE2_SNAPSHOT_PATH)
   : resolve(root, ".local/poc-01/reports/snapshot.json");
+const explicitBuildModel = process.env.POE2_BUILD_MODEL_PATH
+  ? resolve(root, process.env.POE2_BUILD_MODEL_PATH)
+  : reportSnapshot.replace(/-snapshot\.json$/i, "-build-model.json");
 const output = process.env.POE2_TREE_REPORT_DIR ?? resolve(root, ".local/poc-01/tree-viewer");
 
 const hashBytes = (buf) => `sha256:${createHash("sha256").update(buf).digest("hex")}`;
@@ -66,6 +71,9 @@ const masteryBgPath = resolve(pobTreeDir, "mastery-effect-active.webp");
 const pobTreeLuaPath = resolve(pobTreeDir, "tree.lua");
 const localesDir = resolve(root, ".local/poc-01/official-tree/locales");
 const jewelIconsDir = resolve(root, ".local/poc-01/official-tree/assets/jewels");
+const itemIconsDir = resolve(root, ".local/poc-01/official-tree/assets/items");
+const gemIconsDir = resolve(root, ".local/poc-01/official-tree/assets/gems");
+const runeIconsDir = resolve(root, ".local/poc-01/official-tree/assets/runes");
 
 const slugify = (value) =>
   String(value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -627,6 +635,221 @@ for (const jewel of jewelByNodeId.values()) {
   }
 }
 
+const buildModel = explicitBuildModel !== reportSnapshot && existsSync(explicitBuildModel)
+  ? JSON.parse(await readFile(explicitBuildModel, "utf8"))
+  : null;
+
+const notableIdByLowerName = new Map();
+for (const node of drawableNodes) {
+  if (node.is_notable && node.name && !notableIdByLowerName.has(node.name.toLowerCase())) {
+    notableIdByLowerName.set(node.name.toLowerCase(), node.pob_id);
+  }
+}
+
+const itemIcons = {};
+async function resolveItemIconKey(item) {
+  const candidates = [
+    slugify(item.name),
+    slugify(item.base_type),
+    slugify(item.slot),
+  ].filter(Boolean);
+  for (const key of candidates) {
+    for (const ext of ["webp", "png"]) {
+      const filePath = resolve(itemIconsDir, `${key}.${ext}`);
+      if (!existsSync(filePath)) continue;
+      if (!itemIcons[key]) {
+        const bytes = await readFile(filePath);
+        itemIcons[key] = {
+          data_url: `data:image/${ext};base64,${bytes.toString("base64")}`,
+          source: `.local/poc-01/official-tree/assets/items/${key}.${ext}`,
+          hash: hashBytes(bytes),
+        };
+      }
+      return key;
+    }
+  }
+  return null;
+}
+
+const runeIcons = {};
+async function resolveRuneIconKey(name) {
+  const key = slugify(name);
+  if (!key) return null;
+  if (runeIcons[key]) return key;
+  for (const ext of ["webp", "png"]) {
+    const filePath = resolve(runeIconsDir, `${key}.${ext}`);
+    if (!existsSync(filePath)) continue;
+    const bytes = await readFile(filePath);
+    runeIcons[key] = {
+      data_url: `data:image/${ext};base64,${bytes.toString("base64")}`,
+      source: `.local/poc-01/official-tree/assets/runes/${key}.${ext}`,
+      hash: hashBytes(bytes),
+    };
+    return key;
+  }
+  return null;
+}
+
+const parsedEquipment = {};
+const rawSlotEntries = buildModel?.equipment_sets?.[0]?.slots
+  ? Object.entries(buildModel.equipment_sets[0].slots).map(([slot, item]) => [slot, item.raw_text ?? "", item])
+  : Object.entries(base.item_details ?? {}).map(([slot, item]) => [slot, item.raw ?? item.raw_text ?? "", item]);
+
+for (const [slot, rawText, meta] of rawSlotEntries) {
+  if (!rawText) continue;
+  const parsed = parsePobItem(rawText, {
+    slot,
+    rarity: meta.rarity,
+    display_name: meta.display_name ?? meta.name,
+    base_type: meta.base_type,
+  });
+  parsed.anoint_links = parsed.anoint_notables
+    .map((name) => ({ name, pob_id: notableIdByLowerName.get(name.toLowerCase()) ?? null }));
+  parsed.icon_key = await resolveItemIconKey(parsed);
+  parsed.raw_text = rawText;
+  const socketCount = parsed.sockets ? parsed.sockets.split(/\s+/).filter(Boolean).length : 0;
+  const totalSockets = Math.max(socketCount, (parsed.runes ?? []).length);
+  const socketEntries = [];
+  for (let i = 0; i < totalSockets; i += 1) {
+    const runeName = parsed.runes?.[i] ?? null;
+    socketEntries.push({
+      index: i,
+      rune_name: runeName,
+      icon_key: runeName ? await resolveRuneIconKey(runeName) : null,
+    });
+  }
+  parsed.socket_entries = socketEntries;
+  parsedEquipment[slot] = parsed;
+}
+
+const parsedJewels = [...jewelByNodeId.entries()].map(([nodeId, jewel]) => ({
+  node_id: nodeId,
+  ...jewel,
+}));
+
+const gemIcons = {};
+async function resolveGemIconKey(name) {
+  const key = slugify(name);
+  if (!key) return null;
+  if (gemIcons[key]) return key;
+  for (const ext of ["webp", "png"]) {
+    const filePath = resolve(gemIconsDir, `${key}.${ext}`);
+    if (!existsSync(filePath)) continue;
+    const bytes = await readFile(filePath);
+    gemIcons[key] = {
+      data_url: `data:image/${ext};base64,${bytes.toString("base64")}`,
+      source: `.local/poc-01/official-tree/assets/gems/${key}.${ext}`,
+      hash: hashBytes(bytes),
+    };
+    return key;
+  }
+  return null;
+}
+
+const rawSkillGroups = Array.isArray(buildModel?.skill_sets)
+  ? buildModel.skill_sets
+  : (Array.isArray(base.skill_groups) ? base.skill_groups : []).map((g, idx) => ({
+      id: `skill:${idx + 1}`,
+      index: idx + 1,
+      enabled: g.enabled !== false,
+      is_main: Boolean(g.is_main),
+      label: g.label ?? null,
+      slot: g.slot ?? null,
+      source: g.source ?? null,
+      weapon_set: g.weapon_set ?? null,
+      weapon_sets: g.weapon_sets ?? null,
+      active_skill: g.active_skills?.[0] ?? null,
+      active_skills: g.active_skills ?? [],
+      supports: g.supports ?? [],
+    }));
+
+const pob2RootDir = resolve(root, ".local/poc-01/pob2");
+const gemCatalog = await loadPob2GemCatalog(pob2RootDir);
+
+const skillGroups = [];
+for (const g of rawSkillGroups) {
+  const actives = [];
+  const srcActives = g.active_skills?.length ? g.active_skills : (g.active_skill ? [g.active_skill] : []);
+  for (const a of srcActives) {
+    actives.push({
+      ...a,
+      icon_key: await resolveGemIconKey(a.name),
+      detail: gemCatalog.lookup(a.name, a.level),
+    });
+  }
+  const supports = [];
+  for (const s of g.supports ?? []) {
+    supports.push({
+      ...s,
+      icon_key: await resolveGemIconKey(s.name),
+      detail: gemCatalog.lookup(s.name, s.level),
+    });
+  }
+  skillGroups.push({
+    ...g,
+    active_skill: actives[0] ?? null,
+    active_skills: actives,
+    supports,
+  });
+}
+
+const statIconCandidates = {
+  str: ["normalActive:Art/2DArt/SkillIcons/passives/plusstrength.png"],
+  dex: ["normalActive:Art/2DArt/SkillIcons/passives/plusdexterity.png"],
+  int: ["normalActive:Art/2DArt/SkillIcons/passives/plusintelligence.png"],
+  life: ["normalActive:Art/2DArt/SkillIcons/passives/life1.png"],
+  es: ["normalActive:Art/2DArt/SkillIcons/passives/EnergyShieldNode.png"],
+  ward: ["notableActive:Art/2DArt/SkillIcons/passives/Knight/KnightBlockGuardBuff.png", "normalActive:Art/2DArt/SkillIcons/passives/EnergyShieldNode.png"],
+  mana: ["normalActive:Art/2DArt/SkillIcons/passives/mana.png"],
+  spirit: ["notableActive:Art/2DArt/SkillIcons/passives/Invoker/InvokerEvasionEnergyShieldGrantsSpirit.png", "notableActive:Art/2DArt/SkillIcons/passives/Tactician/TacticianLessSpiritCostBuff.png"],
+  armour: ["normalActive:Art/2DArt/SkillIcons/passives/ArmourAndEnergyShieldNode.png", "normalActive:Art/2DArt/SkillIcons/passives/blockstr.png"],
+  evasion: ["normalActive:Art/2DArt/SkillIcons/passives/EvasionNode.png"],
+  block: ["normalActive:Art/2DArt/SkillIcons/passives/shieldblock.png"],
+  speed: ["normalActive:Art/2DArt/SkillIcons/passives/MovementSpeedandEvasion.png"],
+  endurance: ["normalActive:Art/2DArt/SkillIcons/passives/chargestr.png"],
+  phys: ["normalActive:Art/2DArt/SkillIcons/passives/PhysicalDamageNode.png"],
+  fire: ["normalActive:Art/2DArt/SkillIcons/passives/FireResistNode.png", "normalActive:Art/2DArt/SkillIcons/passives/fireresist.png"],
+  cold: ["normalActive:Art/2DArt/SkillIcons/passives/ColdResistNode.png", "normalActive:Art/2DArt/SkillIcons/passives/coldresist.png"],
+  light: ["normalActive:Art/2DArt/SkillIcons/passives/LightningResistNode.png"],
+  chaos: ["notableActive:Art/2DArt/SkillIcons/passives/AcolyteOfChayulaExtraChaosResistance.png", "normalActive:Art/2DArt/SkillIcons/passives/ChaosDamage.png"],
+};
+const statIcons = {};
+for (const [key, list] of Object.entries(statIconCandidates)) {
+  for (const frameKey of list) {
+    const rect = frames[frameKey]?.frame;
+    if (rect) {
+      statIcons[key] = [rect.x, rect.y, rect.w, rect.h];
+      break;
+    }
+  }
+}
+
+const buildOverview = {
+  character: buildModel?.character ?? {
+    class_name: className,
+    ascendancy: activeAscendancy?.name ?? ascendancyName,
+    level: base.character?.level ?? null,
+    attributes: null,
+    requirements: null,
+    resources: null,
+    defences: null,
+  },
+  calculations: buildModel?.calculations ?? [],
+  equipment: parsedEquipment,
+  item_icons: itemIcons,
+  gem_icons: gemIcons,
+  rune_icons: runeIcons,
+  stat_icons: statIcons,
+  jewels: parsedJewels,
+  skills: skillGroups,
+  issues: buildModel?.issues ?? [],
+  evidence: buildModel?.evidence?.[0] ?? null,
+  source: buildModel?.source ?? {
+    input_hash: base.build_hash ?? null,
+    tree_version: merged.tree_version,
+  },
+};
+
 const compact = {
   tree_version: merged.tree_version,
   character: {
@@ -636,6 +859,7 @@ const compact = {
     level: base.character?.level ?? null,
     main_skill: base.character?.main_skill ?? null,
   },
+  build_overview: buildOverview,
   source: merged.source,
   locale_packs: localePacks,
   bounds: mainBounds,
