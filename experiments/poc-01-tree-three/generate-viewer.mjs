@@ -65,6 +65,10 @@ const groupBgPath = resolve(pobTreeDir, "group-background.webp");
 const masteryBgPath = resolve(pobTreeDir, "mastery-effect-active.webp");
 const pobTreeLuaPath = resolve(pobTreeDir, "tree.lua");
 const localesDir = resolve(root, ".local/poc-01/official-tree/locales");
+const jewelIconsDir = resolve(root, ".local/poc-01/official-tree/assets/jewels");
+
+const slugify = (value) =>
+  String(value ?? "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 async function loadOptionalLocale(code) {
   const filePath = resolve(localesDir, `${code}.json`);
@@ -404,128 +408,49 @@ for (const node of drawableNodes) {
   }
 }
 
-const medallions = [];
+const ascendancies = [];
+const ascShiftById = new Map();
 for (const [ascId, nodes] of ascNodeGroups.entries()) {
   const meta = ascendancyMetaById.get(ascId);
   const start = nodes.find((n) => n.is_ascendancy_start);
-  let cx, cy;
+  let origCx, origCy;
   if (start && meta && (meta.offset_x !== 0 || meta.offset_y !== 0)) {
-    cx = start.x + meta.offset_x;
-    cy = start.y + meta.offset_y;
+    origCx = start.x + meta.offset_x;
+    origCy = start.y + meta.offset_y;
   } else {
     const xs = nodes.map((n) => n.x);
     const ys = nodes.map((n) => n.y);
-    cx = (Math.min(...xs) + Math.max(...xs)) / 2;
-    cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+    origCx = (Math.min(...xs) + Math.max(...xs)) / 2;
+    origCy = (Math.min(...ys) + Math.max(...ys)) / 2;
   }
-  const maxDist = Math.max(...nodes.map((n) => Math.hypot(n.x - cx, n.y - cy)), 1000);
+  // Translate every Ascendancy rigidly to the central (0, 0) hub wheel (matching in-game PoE2!).
+  const dx = -origCx;
+  const dy = -origCy;
+  ascShiftById.set(ascId, { dx, dy });
+
   const isActive = activeAscendancy?.id === ascId;
   const inActiveClass = Boolean(isActive || meta?.class_name === className);
-  medallions.push({
+  ascendancies.push({
     id: ascId,
     name: meta?.name ?? ascId,
     class_name: meta?.class_name ?? null,
-    orig_cx: cx,
-    orig_cy: cy,
-    cx,
-    cy,
-    radius: round2(Math.max(1460, maxDist + 160)),
+    class_slot: meta?.class_slot ?? 0,
     active: isActive,
     in_active_class: inActiveClass,
-    portrait_rect: isActive && meta ? classPortraitRect(meta.class_slot) : null,
+    portrait_rect: inActiveClass && meta ? classPortraitRect(meta.class_slot) : null,
   });
 }
 
-// Rigid-body separation pass so no two Ascendancy medallions overlap or crowd the main tree.
-// Internal node positions and curved arc geometry within each Ascendancy remain 100% preserved.
-const MAIN_OUTER_CLEARANCE = 14100;
-const MEDALLION_GAP = 540;
-medallions.sort((a, b) => a.id.localeCompare(b.id));
-for (let iter = 0; iter < 140; iter++) {
-  let moved = false;
-  for (let i = 0; i < medallions.length; i++) {
-    const a = medallions[i];
-    // 1) Keep clear of main passive tree outer rim
-    const distOrigin = Math.hypot(a.cx, a.cy) || 1;
-    const minOrigin = MAIN_OUTER_CLEARANCE + a.radius;
-    if (distOrigin < minOrigin) {
-      const push = minOrigin - distOrigin;
-      a.cx += (a.cx / distOrigin) * push;
-      a.cy += (a.cy / distOrigin) * push;
-      moved = true;
-    }
-    // 2) Separate overlapping medallion pairs
-    for (let j = i + 1; j < medallions.length; j++) {
-      const b = medallions[j];
-      let dx = b.cx - a.cx;
-      let dy = b.cy - a.cy;
-      let dist = Math.hypot(dx, dy);
-      const minDist = a.radius + b.radius + MEDALLION_GAP;
-      if (dist < minDist) {
-        if (dist < 1) {
-          dx = 1;
-          dy = 0;
-          dist = 1;
-        }
-        const overlap = minDist - dist;
-        const ux = dx / dist;
-        const uy = dy / dist;
-        const wa = a.active ? 0.15 : 0.5;
-        const wb = b.active ? 0.15 : 0.5;
-        const sumW = wa + wb;
-        a.cx -= ux * overlap * (wa / sumW);
-        a.cy -= uy * overlap * (wa / sumW);
-        b.cx += ux * overlap * (wb / sumW);
-        b.cy += uy * overlap * (wb / sumW);
-        moved = true;
-      }
-    }
-  }
-  if (!moved) break;
-}
+// Sort ascendancies: active first, then same class, then alphabetical by class & name.
+ascendancies.sort((a, b) => {
+  if (a.active !== b.active) return a.active ? -1 : 1;
+  if (a.in_active_class !== b.in_active_class) return a.in_active_class ? -1 : 1;
+  const clsCmp = String(a.class_name ?? "").localeCompare(String(b.class_name ?? ""));
+  if (clsCmp !== 0) return clsCmp;
+  return String(a.name ?? "").localeCompare(String(b.name ?? ""));
+});
 
-const ascShiftById = new Map();
-for (const m of medallions) {
-  const dx = m.cx - m.orig_cx;
-  const dy = m.cy - m.orig_cy;
-  ascShiftById.set(m.id, { dx, dy });
-  m.cx = round2(m.cx);
-  m.cy = round2(m.cy);
-  delete m.orig_cx;
-  delete m.orig_cy;
-}
-
-// Pick the label position around each medallion with maximum clearance from other medallions and the main tree.
-for (const m of medallions) {
-  const baseAngle = Math.atan2(m.cy, m.cx);
-  const labelDist = m.radius + 320;
-  let bestX = m.cx + Math.cos(baseAngle) * labelDist;
-  let bestY = m.cy + Math.sin(baseAngle) * labelDist;
-  let bestScore = -Infinity;
-  const offsets = [0, 0.55, -0.55, 1.15, -1.15, 1.75, -1.75, Math.PI];
-  for (const off of offsets) {
-    const ang = baseAngle + off;
-    const lx = m.cx + Math.cos(ang) * labelDist;
-    const ly = m.cy + Math.sin(ang) * labelDist;
-    let minClear = Math.hypot(lx, ly) - MAIN_OUTER_CLEARANCE;
-    for (const other of medallions) {
-      if (other === m) continue;
-      const clear = Math.hypot(lx - other.cx, ly - other.cy) - other.radius;
-      if (clear < minClear) minClear = clear;
-    }
-    // Slight preference for the natural outward radial direction when clearance is already ample.
-    const score = Math.min(minClear, 900) - Math.abs(off) * 45;
-    if (score > bestScore) {
-      bestScore = score;
-      bestX = lx;
-      bestY = ly;
-    }
-  }
-  m.label_x = round2(bestX);
-  m.label_y = round2(bestY);
-}
-
-// Apply rigid-body medallion offsets to ascendancy nodes & curved arc centers.
+// Apply rigid-body translation to center all Ascendancy nodes & curved arc centers at (0, 0).
 for (const node of drawableNodes) {
   if (!node.ascendancy_id) continue;
   const shift = ascShiftById.get(node.ascendancy_id);
@@ -543,25 +468,159 @@ for (const conn of connectors) {
   }
 }
 
-// Compute bounds for active-class view (main + current class ascendancies) and full view (all ascendancies).
-const computeGroupBounds = (includeAllAsc) => {
-  let minX = mainMinX, maxX = mainMaxX, minY = mainMinY, maxY = mainMaxY;
-  for (const m of medallions) {
-    if (!includeAllAsc && !m.in_active_class) continue;
-    minX = Math.min(minX, m.cx - m.radius - 260);
-    maxX = Math.max(maxX, m.cx + m.radius + 260);
-    minY = Math.min(minY, m.cy - m.radius - 260);
-    maxY = Math.max(maxY, m.cy + m.radius + 260);
-  }
-  return { min_x: round2(minX), max_x: round2(maxX), min_y: round2(minY), max_y: round2(maxY) };
+const mainBounds = {
+  min_x: round2(mainMinX),
+  max_x: round2(mainMaxX),
+  min_y: round2(mainMinY),
+  max_y: round2(mainMaxY),
 };
-const classBounds = computeGroupBounds(false);
-const fullBounds = computeGroupBounds(true);
 
 const activeClassStart = drawableNodes.find((n) => n.classes_start?.includes(className)) ?? null;
 const masteryDim = webpDimensions(masteryBgImage);
 const groupBgDim = webpDimensions(groupBgImage);
 const portraitDim = webpDimensions(backgroundImage);
+
+// Parse PoB2 jewel raw text into clean structured mods (resolving {range:x}(a-b) values).
+function resolveRangeMod(line) {
+  const rangeMatch = line.match(/\{range:([0-9.]+)\}/);
+  const ratio = rangeMatch ? Number(rangeMatch[1]) : null;
+  let kind = "explicit";
+  if (line.includes("{fractured}")) kind = "fractured";
+  else if (line.includes("{crafted}")) kind = "crafted";
+  else if (line.includes("{desecrated}")) kind = "desecrated";
+  let text = line.replace(/\{[^}]+\}/g, "").trim();
+  if (ratio !== null && Number.isFinite(ratio)) {
+    text = text.replace(/\((-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)\)/g, (_, lo, hi) => {
+      const a = Number(lo), b = Number(hi);
+      const val = a + (b - a) * ratio;
+      return Number.isInteger(a) && Number.isInteger(b) ? String(Math.round(val)) : String(Math.round(val * 10) / 10);
+    });
+  }
+  return { text, kind };
+}
+
+// Exact PoB2 jewel radii (Modules/Data.lua * PassiveTreeJewelDistanceMultiplier 0.84).
+const JEWEL_RADIUS_MULTIPLIER = 0.84;
+const JEWEL_RADIUS_OUTER = {
+  small: 1000 * JEWEL_RADIUS_MULTIPLIER,
+  medium: 1150 * JEWEL_RADIUS_MULTIPLIER,
+  large: 1300 * JEWEL_RADIUS_MULTIPLIER,
+  "very large": 1500 * JEWEL_RADIUS_MULTIPLIER,
+  "increased small": 1400 * JEWEL_RADIUS_MULTIPLIER,
+  "increased medium": 1610 * JEWEL_RADIUS_MULTIPLIER,
+  "increased large": 1820 * JEWEL_RADIUS_MULTIPLIER,
+  "increased very large": 2100 * JEWEL_RADIUS_MULTIPLIER,
+};
+
+function resolveJewelRadiusOuter(label) {
+  if (!label) return null;
+  const val = JEWEL_RADIUS_OUTER[String(label).trim().toLowerCase()];
+  return Number.isFinite(val) ? round2(val) : null;
+}
+
+const nodeByLowerName = new Map();
+for (const n of drawableNodes) {
+  if (n.name && !n.ascendancy_id) {
+    const key = n.name.trim().toLowerCase();
+    if (!nodeByLowerName.has(key) || n.is_keystone || n.is_notable) {
+      nodeByLowerName.set(key, n);
+    }
+  }
+}
+
+function parseJewel(rawJewel) {
+  const lines = String(rawJewel.raw ?? "").split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  let radius = null, itemLevel = null, limitedTo = null, catalyst = null, corrupted = false;
+  let implicitsStart = -1, implicitCount = 0;
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    if (line.startsWith("Radius:")) radius = line.slice(7).trim();
+    else if (line.startsWith("Item Level:")) itemLevel = Number(line.slice(11).trim()) || null;
+    else if (line.startsWith("Limited to:")) limitedTo = line.slice(11).trim();
+    else if (line.startsWith("Catalyst:")) catalyst = line.slice(9).trim();
+    else if (line.startsWith("Implicits:")) {
+      implicitCount = Number(line.slice(10).trim()) || 0;
+      implicitsStart = i + 1;
+    }
+  }
+  const implicitMods = [];
+  const explicitMods = [];
+  if (implicitsStart >= 0) {
+    for (let i = implicitsStart; i < lines.length; i++) {
+      const line = lines[i];
+      if (line === "Corrupted") {
+        corrupted = true;
+        continue;
+      }
+      if (/^(Unique ID|Crafted|Prefix|Suffix|Catalyst|CatalystQuality|Item Level|LevelReq|Radius|Limited to):/i.test(line)) {
+        continue;
+      }
+      const parsed = resolveRangeMod(line);
+      if (!parsed.text) continue;
+      if (i < implicitsStart + implicitCount) implicitMods.push(parsed);
+      else explicitMods.push(parsed);
+    }
+  }
+
+  // Detect Keystone-centered jewels such as "Passives in Radius of Necromantic Talisman can be Allocated".
+  let radiusCenter = null;
+  const combinedMods = explicitMods.map((m) => m.text).join(" ");
+  const keystoneMatch = combinedMods.match(/in Radius of ([A-Za-z' -]+?) can be Allocated/i);
+  if (keystoneMatch) {
+    const target = nodeByLowerName.get(keystoneMatch[1].trim().toLowerCase());
+    if (target) {
+      radiusCenter = {
+        node_id: target.pob_id,
+        name: target.name,
+        x: round2(target.x),
+        y: round2(target.y),
+      };
+    }
+  }
+
+  return {
+    node_id: String(rawJewel.node_id),
+    title: rawJewel.title ?? lines[1] ?? null,
+    base_name: rawJewel.base_name ?? lines[2] ?? null,
+    rarity: rawJewel.rarity ?? null,
+    radius,
+    radius_outer: resolveJewelRadiusOuter(radius),
+    radius_inner: 0,
+    radius_center: radiusCenter,
+    item_level: itemLevel,
+    limited_to: limitedTo,
+    catalyst,
+    corrupted,
+    implicit_mods: implicitMods,
+    mods: explicitMods,
+  };
+}
+
+const jewelByNodeId = new Map(
+  (Array.isArray(base.jewels) ? base.jewels : []).map((j) => [String(j.node_id), parseJewel(j)])
+);
+
+const jewelIcons = {};
+for (const jewel of jewelByNodeId.values()) {
+  const candidates = [slugify(jewel.title), slugify(jewel.base_name)].filter(Boolean);
+  for (const key of candidates) {
+    for (const ext of ["webp", "png"]) {
+      const filePath = resolve(jewelIconsDir, `${key}.${ext}`);
+      if (!existsSync(filePath)) continue;
+      if (!jewelIcons[key]) {
+        const bytes = await readFile(filePath);
+        jewelIcons[key] = {
+          data_url: `data:image/${ext};base64,${bytes.toString("base64")}`,
+          source: `.local/poc-01/official-tree/assets/jewels/${key}.${ext}`,
+          hash: hashBytes(bytes),
+        };
+      }
+      jewel.icon_key = key;
+      break;
+    }
+    if (jewel.icon_key) break;
+  }
+}
 
 const compact = {
   tree_version: merged.tree_version,
@@ -574,14 +633,8 @@ const compact = {
   },
   source: merged.source,
   locale_packs: localePacks,
-  bounds: fullBounds,
-  class_bounds: classBounds,
-  main_bounds: {
-    min_x: round2(mainMinX),
-    max_x: round2(mainMaxX),
-    min_y: round2(mainMinY),
-    max_y: round2(mainMaxY),
-  },
+  bounds: mainBounds,
+  main_bounds: mainBounds,
   icon_atlas: {
     data_url: `data:image/webp;base64,${skillsImage.toString("base64")}`,
     width: skillsAtlas.meta?.size?.w ?? 0,
@@ -592,8 +645,9 @@ const compact = {
   },
   render_model: {
     connectors,
-    medallions,
+    ascendancies,
     masteries: masteryPatterns,
+    jewel_icons: jewelIcons,
     class_start_id: activeClassStart?.pob_id ?? null,
     mastery_atlas: masteryBgImage && masteryPatterns.length
       ? {
@@ -638,6 +692,8 @@ const compact = {
     const neighbors = [...(visibleNeighbors.get(node.pob_id) ?? [])];
     const canAllocate = !node.allocated && node.type !== "class_start" && neighbors.some((id) => allocatedIds.has(id));
     const size = nodeSize(node);
+    const jewel = jewelByNodeId.get(node.pob_id) ?? undefined;
+    const stats = node.allocated && node.pob_stats?.length ? node.pob_stats : node.stats;
     return {
       official_id: node.official_id,
       pob_id: node.pob_id,
@@ -651,7 +707,8 @@ const compact = {
       frame_size: size.frame,
       icon_size: size.icon,
       can_allocate: canAllocate,
-      stats: node.stats,
+      stats,
+      jewel,
       flavour_text: node.flavour_text.length ? node.flavour_text : undefined,
       recipe: node.recipe.length ? node.recipe : undefined,
       granted_skill: node.granted_skill ?? undefined,

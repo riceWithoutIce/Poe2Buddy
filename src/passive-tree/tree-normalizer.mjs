@@ -119,10 +119,14 @@ export function mergeAllocations(officialTree, pobSnapshot = {}) {
     const allocationMode = mode === 1 ? "weapon_set_1" : mode === 2 ? "weapon_set_2" : "shared";
     const allocated = allocation?.allocated === true;
     if (allocated) allocations[allocationMode].push(node.pob_id);
+    const pobStats = allocated && Array.isArray(allocation?.stats) && allocation.stats.length
+      ? allocation.stats
+      : null;
     return {
       ...node,
       allocated,
       allocation_mode: allocationMode,
+      ...(pobStats ? { pob_stats: pobStats } : {}),
       source_status: allocation ? "matched" : "official_only",
     };
   });

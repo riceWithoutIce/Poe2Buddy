@@ -86,19 +86,6 @@ h1{
 #tree canvas.dragging{cursor:grabbing}
 #tree canvas.hovering{cursor:pointer}
 
-/* Floating Ascendancy Labels Overlay */
-#labels{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
-.asc-label{
-  position:absolute;transform:translate(-50%,-50%);
-  font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;
-  color:#8f8572;text-shadow:0 1px 6px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.85);
-  white-space:nowrap;user-select:none;transition:opacity .12s;
-}
-.asc-label.active{
-  font-size:12.5px;color:var(--gold);
-  text-shadow:0 1px 8px rgba(0,0,0,.98),0 0 14px rgba(235,196,110,.35);
-}
-
 /* Floating Top-Center HUD */
 .hud{
   position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:15;
@@ -146,6 +133,31 @@ h1{
 }
 .toggle-row:hover{border-color:var(--line-bronze);color:var(--gold)}
 .toggle-row input{accent-color:var(--gold);margin:0;cursor:pointer}
+.asc-switcher{display:grid;gap:5px}
+.asc-switcher-row{display:flex;gap:4px;align-items:center}
+.asc-switcher select,.hud select{
+  background:#14181f;color:var(--text);border:1px solid var(--line);border-radius:3px;
+  padding:5px 7px;font-size:12px;outline:none;cursor:pointer;min-width:0;
+}
+.asc-switcher select{flex:1}
+.asc-switcher select:focus,.hud select:focus{border-color:var(--line-gold)}
+.hud select{padding:2px 6px;background:#171b22;border-color:#443b2c;color:var(--gold);max-width:155px}
+.asc-nav-btn{
+  background:#151920;color:#d6d0c4;border:1px solid var(--line);border-radius:3px;
+  padding:4px 8px;cursor:pointer;font-size:11.5px;flex-shrink:0;
+}
+.asc-nav-btn:hover{border-color:var(--line-gold);color:var(--gold);background:#201c15}
+.asc-preview-bar{
+  display:none;align-items:center;justify-content:space-between;gap:6px;
+  padding:4px 7px;border-radius:3px;background:#1e1911;border:1px solid #5c4b2d;
+  font-size:11px;color:#d9bc79;
+}
+.asc-preview-bar.show{display:flex}
+.asc-preview-bar button{
+  background:#282012;border:1px solid #7d663c;color:var(--gold);border-radius:2px;
+  padding:1px 6px;font-size:11px;cursor:pointer;
+}
+.asc-preview-bar button:hover{background:#352915}
 
 .drawer-head{
   display:flex;align-items:flex-start;justify-content:space-between;gap:8px;
@@ -236,6 +248,34 @@ h1{
   margin-top:6px;padding-top:5px;border-top:1px solid #2a2824;
   font-size:11px;font-style:italic;color:var(--flavour);line-height:1.35;
 }
+.jewel-box{
+  padding:8px 10px;border-radius:4px;background:#0c0f15;
+  border:1px solid #4c3e2b;display:grid;gap:4px;
+}
+.jewel-box.rarity-unique{border-color:#8a4f24;background:linear-gradient(180deg,#1a110b,#0d0c10)}
+.jewel-box.rarity-rare{border-color:#7d6b34;background:linear-gradient(180deg,#18150c,#0d0e12)}
+.jewel-box.rarity-magic{border-color:#44568a;background:linear-gradient(180deg,#0f1320,#0c0e13)}
+.jewel-title{font-weight:600;font-size:13px;line-height:1.25}
+.rarity-unique .jewel-title{color:#e08642}
+.rarity-rare .jewel-title{color:#f3db74}
+.rarity-magic .jewel-title{color:#8eaaff}
+.jewel-base{font-size:11.5px;color:#b2aba0}
+.jewel-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:11px;color:var(--dim);padding-bottom:3px;border-bottom:1px solid #252730}
+.jewel-mod{display:block;font-size:12px;line-height:1.38;color:var(--stat)}
+.jewel-mod.fractured{color:#b6a26d}
+.jewel-mod.crafted{color:#b7beff}
+.jewel-mod.desecrated{color:#7fd4a8}
+.jewel-corrupted{color:#e05858;font-size:11.5px;font-weight:600;margin-top:2px}
+.jewel-radius-summary{
+  margin-top:3px;padding:5px 7px;border-radius:3px;background:#10151f;border:1px solid #2b3545;
+  font-size:11.5px;color:#b7cbe0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;
+}
+.jewel-radius-summary button{
+  background:#192130;border:1px solid #495d7a;color:#9fc5f5;border-radius:3px;
+  padding:2px 7px;font-size:11px;cursor:pointer;
+}
+.jewel-radius-summary button:hover{border-color:var(--line-gold);color:var(--gold)}
+.tooltip .tt-jewel{margin-top:4px;padding-top:6px;border-top:1px solid #2a2824;display:grid;gap:2px}
 
 /* Right Adaptive PoE2 Inspector Card */
 .inspector-head{
@@ -328,17 +368,15 @@ h1{
 
 <div class="stage">
   <section id="tree">
-    <div id="labels"></div>
     <div class="hud">
       <button id="btn-zoom-out" title="Zoom out">−</button>
       <span id="zoom">100%</span>
       <button id="btn-zoom-in" title="Zoom in">+</button>
       <span class="sep">|</span>
-      <button id="btn-fit-main" data-i18n="hudMain" title="Fit main passive tree">Main</button>
-      <button id="btn-fit-all" data-i18n="hudAll" title="Fit entire tree including ascendancies">All</button>
+      <button id="btn-fit-main" data-i18n="hudMain" title="Fit passive tree">Fit</button>
+      <button id="btn-hud-asc" class="hud-extra" title="Focus central Ascendancy wheel">Ascendancy</button>
       <span class="sep hud-extra">|</span>
-      <button id="btn-hud-class" class="hud-extra" title="Jump to class start">Class</button>
-      <button id="btn-hud-asc" class="hud-extra" title="Jump to active ascendancy">Ascendancy</button>
+      <select id="hud-asc-select" class="hud-extra" title="Switch central Ascendancy preview"></select>
     </div>
     <div id="tooltip" class="tooltip"></div>
   </section>
@@ -375,20 +413,36 @@ h1{
     </div>
 
     <div>
-      <div class="section-title" data-i18n="ascDisplayTitle">Ascendancy Display</div>
-      <label class="toggle-row">
-        <span data-i18n="showAllAsc">Show All Ascendancies</span>
-        <input id="toggle-all-asc" type="checkbox">
-      </label>
+      <div class="section-title" data-i18n="ascSwitchTitle">Central Ascendancy</div>
+      <div class="asc-switcher">
+        <div class="asc-switcher-row">
+          <button id="btn-asc-prev" class="asc-nav-btn" title="Previous Ascendancy">◀</button>
+          <select id="asc-select" aria-label="Switch Ascendancy"></select>
+          <button id="btn-asc-next" class="asc-nav-btn" title="Next Ascendancy">▶</button>
+        </div>
+        <div id="asc-preview-bar" class="asc-preview-bar">
+          <span id="asc-preview-text">Preview mode</span>
+          <button id="btn-asc-reset" type="button" data-i18n="resetAsc">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-title" data-i18n="ascDisplayTitle">Display Options</div>
+      <div style="display:grid;gap:4px">
+        <label class="toggle-row">
+          <span data-i18n="showJewelRadii">Show Jewel Radii</span>
+          <input id="toggle-jewel-radii" type="checkbox" checked>
+        </label>
+      </div>
     </div>
 
     <div>
       <div class="section-title" data-i18n="jumpTitle">Camera Jump</div>
       <div class="jump">
+        <button data-jump="ascendancy" id="btn-jump-asc">Focus Center Ascendancy</button>
         <button data-jump="class" id="btn-jump-class">Locate Class Start</button>
-        <button data-jump="ascendancy" id="btn-jump-asc">Locate Ascendancy</button>
-        <button data-jump="fit-main" data-i18n="fitMain">Fit Main Tree</button>
-        <button data-jump="fit-all" data-i18n="fitAll">Fit Entire Tree</button>
+        <button data-jump="fit-main" data-i18n="fitMain">Fit Passive Tree</button>
       </div>
     </div>
 
@@ -427,7 +481,6 @@ h1{
 
 const data = JSON.parse(document.getElementById('data').textContent);
 const treeEl = document.getElementById('tree');
-const labelsEl = document.getElementById('labels');
 const tooltipEl = document.getElementById('tooltip');
 const zoomEl = document.getElementById('zoom');
 const drawerLeft = document.getElementById('drawer-left');
@@ -437,15 +490,13 @@ const btnToggleTools = document.getElementById('btn-toggle-tools');
 const byId = new Map(data.nodes.map((n) => [String(n.pob_id), n]));
 const renderNodes = data.nodes.filter((n) => n.type !== 'class_start');
 const mainBounds = data.main_bounds ?? data.bounds;
-const classBounds = data.class_bounds ?? data.bounds;
-const fullBounds = data.bounds;
+const ascendancyList = data.render_model?.ascendancies ?? [];
+const ascendancyById = new Map(ascendancyList.map((a) => [a.id, a]));
 const activeAscId = data.character?.ascendancy_id ?? null;
-const activeClassAscIds = new Set(
-  (data.render_model?.medallions ?? []).filter((m) => m.in_active_class).map((m) => m.id)
-);
-let showAllAsc = false;
+let viewedAscId = activeAscId ?? ascendancyList[0]?.id ?? null;
+let showJewelRadii = true;
 function isAscVisible(ascId) {
-  return !ascId || showAllAsc || activeClassAscIds.has(ascId);
+  return !ascId || ascId === viewedAscId;
 }
 
 // Clean PoE2 markup like "[SinisterJewelSockets|Sinister] [Jewel] Socket" or "<underline>{Summon Squire}".
@@ -485,14 +536,20 @@ const I18N = {
     filterSet1: 'Weapon Set I',
     filterSet2: 'Weapon Set II',
     filterAsc: 'Ascendancy',
-    ascDisplayTitle: 'Ascendancy Display',
-    showAllAsc: 'Show All Ascendancies',
+    ascSwitchTitle: 'Central Ascendancy',
+    ascGroupClass: (cls) => `${cls} Ascendancies`,
+    ascGroupOther: 'Other Classes (Preview)',
+    ascCurrentTag: 'Active',
+    ascPreviewing: (name) => `Previewing ${name}`,
+    resetAsc: 'Back',
+    ascDisplayTitle: 'Display Options',
+    showJewelRadii: 'Show Jewel Radii',
     jumpTitle: 'Camera Jump',
     locateTarget: (name) => `Locate ${name}`,
-    fitMain: 'Fit Main Tree',
-    fitAll: 'Fit Entire Tree',
-    hudMain: 'Main',
-    hudAll: 'All',
+    focusCenterAsc: (name) => `Center · ${name}`,
+    fitMain: 'Fit Passive Tree',
+    hudMain: 'Fit Tree',
+    hudCenter: 'Center',
     legendShared: 'Shared',
     legendSet1: 'Weapon Set I',
     legendSet2: 'Weapon Set II',
@@ -509,6 +566,15 @@ const I18N = {
     grantsSkill: 'Grants Skill',
     anointShort: 'Anoint',
     anointTitle: 'Distilled Emotion Anoint',
+    socketedJewel: 'Socketed Jewel',
+    emptySocket: 'Empty Jewel Socket',
+    radiusLabel: 'Radius',
+    radiusCoverage: (allocNot, totalNot, allocAll) => `In radius: ${allocNot}/${totalNot} notables · ${allocAll} allocated`,
+    radiusCenteredAt: (name) => `Centered at ${name}`,
+    jumpToCenter: 'Focus Keystone',
+    itemLevelLabel: 'iLvl',
+    limitedLabel: 'Limited',
+    corruptedLabel: 'Corrupted',
     connectedNodes: (n) => `Connected Nodes (${n})`,
     techDetails: 'Technical Details & ID',
     pobId: 'PoB ID',
@@ -551,14 +617,20 @@ const I18N = {
     filterSet1: '武器组 I',
     filterSet2: '武器组 II',
     filterAsc: '升华天赋',
-    ascDisplayTitle: '升华显示',
-    showAllAsc: '显示全部升华',
+    ascSwitchTitle: '中心升华切换',
+    ascGroupClass: (cls) => `${cls} 本职业升华`,
+    ascGroupOther: '其他职业升华（预览）',
+    ascCurrentTag: '当前',
+    ascPreviewing: (name) => `预览中：${name}`,
+    resetAsc: '切回当前',
+    ascDisplayTitle: '显示选项',
+    showJewelRadii: '显示珠宝作用范围',
     jumpTitle: '视角定位',
     locateTarget: (name) => `定位 ${name}`,
-    fitMain: '全览主天赋树',
-    fitAll: '全览整张天赋树',
-    hudMain: '主树',
-    hudAll: '全览',
+    focusCenterAsc: (name) => `聚焦中心 · ${name}`,
+    fitMain: '全览整张天赋树',
+    hudMain: '全览',
+    hudCenter: '中心升华',
     legendShared: '共享点数',
     legendSet1: '武器组 I',
     legendSet2: '武器组 II',
@@ -575,6 +647,15 @@ const I18N = {
     grantsSkill: '赋予技能',
     anointShort: '涂油',
     anointTitle: '蒸馏情绪涂油配方',
+    socketedJewel: '已镶嵌珠宝',
+    emptySocket: '空珠宝插槽',
+    radiusLabel: '范围',
+    radiusCoverage: (allocNot, totalNot, allocAll) => `覆盖 ${allocNot}/${totalNot} 核心大点 · ${allocAll} 个已分配节点`,
+    radiusCenteredAt: (name) => `作用于基石 ${name}`,
+    jumpToCenter: '定位该基石',
+    itemLevelLabel: '物等',
+    limitedLabel: '限制',
+    corruptedLabel: '已腐化',
     connectedNodes: (n) => `相邻节点 (${n})`,
     techDetails: '技术信息与 ID',
     pobId: 'PoB ID',
@@ -617,14 +698,20 @@ const I18N = {
     filterSet1: '武器組 I',
     filterSet2: '武器組 II',
     filterAsc: '昇華天賦',
-    ascDisplayTitle: '昇華顯示',
-    showAllAsc: '顯示全部昇華',
+    ascSwitchTitle: '中心昇華切換',
+    ascGroupClass: (cls) => `${cls} 本職業昇華`,
+    ascGroupOther: '其他職業昇華（預覽）',
+    ascCurrentTag: '目前',
+    ascPreviewing: (name) => `預覽中：${name}`,
+    resetAsc: '切回目前',
+    ascDisplayTitle: '顯示選項',
+    showJewelRadii: '顯示珠寶作用範圍',
     jumpTitle: '視角定位',
     locateTarget: (name) => `定位 ${name}`,
-    fitMain: '全覽主天賦樹',
-    fitAll: '全覽整張天賦樹',
-    hudMain: '主樹',
-    hudAll: '全覽',
+    focusCenterAsc: (name) => `聚焦中心 · ${name}`,
+    fitMain: '全覽整張天賦樹',
+    hudMain: '全覽',
+    hudCenter: '中心昇華',
     legendShared: '共用點數',
     legendSet1: '武器組 I',
     legendSet2: '武器組 II',
@@ -641,6 +728,15 @@ const I18N = {
     grantsSkill: '賦予技能',
     anointShort: '塗油',
     anointTitle: '蒸餾情緒塗油配方',
+    socketedJewel: '已鑲嵌珠寶',
+    emptySocket: '空珠寶插槽',
+    radiusLabel: '範圍',
+    radiusCoverage: (allocNot, totalNot, allocAll) => `覆蓋 ${allocNot}/${totalNot} 核心大點 · ${allocAll} 個已配置節點`,
+    radiusCenteredAt: (name) => `作用於基石 ${name}`,
+    jumpToCenter: '定位該基石',
+    itemLevelLabel: '物等',
+    limitedLabel: '限制',
+    corruptedLabel: '已腐化',
     connectedNodes: (n) => `相鄰節點 (${n})`,
     techDetails: '技術資訊與 ID',
     pobId: 'PoB ID',
@@ -792,41 +888,6 @@ function requestRender() {
   needsRender = true;
 }
 
-// --- Ascendancy Medallion Labels ---
-const labelEntries = [];
-for (const m of data.render_model?.medallions ?? []) {
-  if (!m.name || m.name === m.id) continue;
-  const el = document.createElement('div');
-  el.className = 'asc-label' + (m.active ? ' active' : '');
-  el.textContent = m.name;
-  labelsEl.append(el);
-  labelEntries.push({ m, el });
-}
-
-function updateLabels() {
-  const w = Math.max(treeEl.clientWidth, 1);
-  const h = Math.max(treeEl.clientHeight, 1);
-  for (const { m, el } of labelEntries) {
-    if (!isAscVisible(m.id)) {
-      el.style.opacity = '0';
-      continue;
-    }
-    const wx = Number.isFinite(m.label_x) ? m.label_x : m.cx;
-    const wy = -(Number.isFinite(m.label_y) ? m.label_y : m.cy + m.radius + 300);
-    const sx = ((wx - camX) / viewW + 0.5) * w;
-    const sy = (0.5 - (wy - camY) / viewH) * h;
-    const onScreen = sx > -120 && sx < w + 120 && sy > -40 && sy < h + 40;
-    const show = onScreen && (m.active ? viewH < 60000 : viewH > 4800 && viewH < 58000);
-    if (!show) {
-      el.style.opacity = '0';
-      continue;
-    }
-    el.style.left = `${Math.round(sx)}px`;
-    el.style.top = `${Math.round(sy)}px`;
-    el.style.opacity = m.active ? '0.96' : String(Math.min(0.84, Math.max(0.45, (viewH - 4800) / 8000 * 0.84)));
-  }
-}
-
 let connectorMat = null;
 let iconMat = null;
 let frameMat = null;
@@ -858,7 +919,6 @@ function updateCamera() {
   if (masteryMat) masteryMat.uniforms.uZoomT.value = zoomT;
 
   zoomEl.textContent = `${Math.round((DEFAULT_VIEW_H / viewH) * 100)}%`;
-  updateLabels();
   requestRender();
 }
 
@@ -953,6 +1013,20 @@ const hubPortraitTexture = loadAtlasTexture(data.render_model?.hub_portrait?.dat
 const hubFrameTexture = loadAtlasTexture(data.render_model?.hub_frame?.data_url);
 const masteryTexture = loadAtlasTexture(data.render_model?.mastery_atlas?.data_url);
 
+const jewelIconTextures = new Map();
+const jewelIconImages = new Map();
+for (const [key, asset] of Object.entries(data.render_model?.jewel_icons ?? {})) {
+  if (!asset?.data_url) continue;
+  const tex = loadAtlasTexture(asset.data_url);
+  if (tex) jewelIconTextures.set(key, tex);
+  const img = new Image();
+  img.onload = () => {
+    if (selected?.jewel?.icon_key === key) drawNodeThumbnail(selected);
+  };
+  img.src = asset.data_url;
+  jewelIconImages.set(key, img);
+}
+
 function uvRect(rect, atlasW, atlasH, inset = 0.5) {
   if (!rect || !(atlasW > 0 && atlasH > 0)) return null;
   const [x, y, w, h] = Array.isArray(rect) ? rect : [rect.x, rect.y, rect.w, rect.h];
@@ -964,9 +1038,9 @@ function uvRect(rect, atlasW, atlasH, inset = 0.5) {
   ];
 }
 
-// --- Layer 0: Backdrop, Central Hub, Ascendancy Medallions & Mastery Watermarks ---
+// --- Layer 0: Backdrop, Central Hub & Mastery Watermarks ---
 const backdropLayer = new T.Group();
-const medallionGroups = new Map();
+let hubPortraitMat = null;
 scene.add(backdropLayer);
 
 const simpleVertex = `
@@ -1064,15 +1138,15 @@ function buildBackdrop() {
   mainOuter.position.set(0, 0, -14);
   backdropLayer.add(mainOuter);
 
-  // 2) Central Class Hub portrait (single 1500x1500 quadrant, 3000x3000 diameter)
+  // 2) Central Class Hub portrait (dynamically switches quadrant when switching same-class Ascendancy!)
   if (hubPortraitTexture && rm.hub_portrait?.center_rect) {
     const rect = uvRect(rm.hub_portrait.center_rect, rm.hub_portrait.width, rm.hub_portrait.height, 2);
     const geo = new T.PlaneGeometry(3000, 3000);
-    const mat = new T.ShaderMaterial({
+    hubPortraitMat = new T.ShaderMaterial({
       uniforms: {
         uTex: { value: hubPortraitTexture },
         uRect: { value: new T.Vector4(...rect) },
-        uOpacity: { value: 0.80 },
+        uOpacity: { value: 0.68 },
         uMask: { value: 1.0 },
       },
       vertexShader: simpleVertex,
@@ -1080,7 +1154,7 @@ function buildBackdrop() {
       transparent: true,
       depthWrite: false,
     });
-    const mesh = new T.Mesh(geo, mat);
+    const mesh = new T.Mesh(geo, hubPortraitMat);
     mesh.position.set(0, 0, -9);
     backdropLayer.add(mesh);
   }
@@ -1132,50 +1206,6 @@ function buildBackdrop() {
     }
   }
 
-  // 4) Ascendancy island medallions (Scheme B: hide non-class ascendancies unless toggled on)
-  for (const m of rm.medallions ?? []) {
-    const group = new T.Group();
-    const d = m.radius * 2;
-    const plateGeo = new T.PlaneGeometry(d, d);
-    const plateMat = new T.ShaderMaterial({
-      uniforms: {
-        uFill: { value: new T.Color(m.active ? 0x17140f : 0x12151c) },
-        uRim: { value: new T.Color(m.active ? 0xbe954a : 0x5c5548) },
-        uActive: { value: m.active ? 1.0 : 0.0 },
-      },
-      vertexShader: simpleVertex,
-      fragmentShader: medallionFragment,
-      transparent: true,
-      depthWrite: false,
-    });
-    const plate = new T.Mesh(plateGeo, plateMat);
-    plate.position.set(m.cx, -m.cy, -10);
-    group.add(plate);
-
-    if (m.active && m.portrait_rect && hubPortraitTexture && rm.hub_portrait) {
-      const rect = uvRect(m.portrait_rect, rm.hub_portrait.width, rm.hub_portrait.height, 2);
-      const artGeo = new T.PlaneGeometry(d * 0.94, d * 0.94);
-      const artMat = new T.ShaderMaterial({
-        uniforms: {
-          uTex: { value: hubPortraitTexture },
-          uRect: { value: new T.Vector4(...rect) },
-          uOpacity: { value: 0.44 },
-          uMask: { value: 1.0 },
-        },
-        vertexShader: simpleVertex,
-        fragmentShader: circularPortraitFragment,
-        transparent: true,
-        depthWrite: false,
-      });
-      const artMesh = new T.Mesh(artGeo, artMat);
-      artMesh.position.set(m.cx, -m.cy, -9.5);
-      group.add(artMesh);
-    }
-    group.visible = isAscVisible(m.id);
-    medallionGroups.set(m.id, group);
-    backdropLayer.add(group);
-  }
-
   // 5) 435 Official Mastery Cluster Watermark Patterns (740x740 tree units)
   const masteryAtlas = rm.mastery_atlas;
   const masteries = rm.masteries ?? [];
@@ -1225,8 +1255,8 @@ function matchesFilter(node) {
   return node.allocated && node.allocation_mode === filter;
 }
 
-function isInactiveAscendancy(ascId) {
-  return Boolean(ascId && activeAscId && ascId !== activeAscId && filter !== 'ascendancy');
+function isInactiveAscendancy(_ascId) {
+  return false;
 }
 
 // --- Layer 1: PoE2 Antique Bronze/Gold Ribbon Connectors with Zoom LOD ---
@@ -1265,11 +1295,11 @@ const ribbonFragment = `
   }
 `;
 
-// Warm PoE2 palette: dark antique bronze for unallocated, warm gold for can_allocate & active.
+// Warm PoE2 palette: unallocated & intermediate connectors stay calm bronze; only active (both endpoints allocated) glow gold.
 const CONNECTOR_STYLE = {
   normal:       { color: [0.43, 0.39, 0.33], alpha: 0.78, halfW: 10, imp: 0.0 },
   dim_asc:      { color: [0.38, 0.35, 0.31], alpha: 0.62, halfW: 9.5, imp: 0.15 },
-  intermediate: { color: [0.76, 0.62, 0.35], alpha: 0.94, halfW: 14, imp: 0.65 },
+  intermediate: { color: [0.43, 0.39, 0.33], alpha: 0.78, halfW: 10, imp: 0.0 },
   shared:       { color: [0.99, 0.82, 0.41], alpha: 1.00, halfW: 20, imp: 1.0 },
   weapon_set_1: { color: [0.44, 0.78, 1.00], alpha: 1.00, halfW: 20, imp: 1.0 },
   weapon_set_2: { color: [0.80, 0.60, 1.00], alpha: 1.00, halfW: 20, imp: 1.0 },
@@ -1419,7 +1449,7 @@ function refreshConnectorColors() {
       continue;
     }
     const vis = matchesFilter(entry.a) || matchesFilter(entry.b);
-    const dimAsc = entry.c.state === 'normal' && isInactiveAscendancy(entry.c.asc);
+    const dimAsc = entry.c.state !== 'active' && isInactiveAscendancy(entry.c.asc);
     const baseStyle = dimAsc ? CONNECTOR_STYLE.dim_asc : entry.style;
     const alpha = vis ? baseStyle.alpha : baseStyle.alpha * 0.14;
     for (let v = 0; v < entry.vertCount; v++) {
@@ -1702,8 +1732,36 @@ function nodeImportance(n) {
   return 0.0;
 }
 
+const jewelGemFragment = `
+  varying vec2 vUv;
+  varying vec4 vColor;
+  void main() {
+    vec2 p = (vUv - 0.5) * 2.0;
+    float diamond = abs(p.x) + abs(p.y);
+    if (diamond > 0.96) discard;
+    float edge = 1.0 - smoothstep(0.84, 0.96, diamond);
+    float facet = 0.78 + 0.34 * (1.0 - diamond) + 0.16 * clamp(-p.x * 0.6 + p.y * 0.8, 0.0, 1.0);
+    float rim = smoothstep(0.68, 0.86, diamond) * (1.0 - smoothstep(0.88, 0.96, diamond));
+    vec3 col = vColor.rgb * facet + vec3(0.32, 0.28, 0.22) * rim;
+    gl_FragColor = vec4(col, edge * vColor.a);
+  }
+`;
+
+function jewelGemRgb(jewel) {
+  const base = String(jewel?.base_name ?? '').toLowerCase();
+  const rarity = String(jewel?.rarity ?? '').toUpperCase();
+  if (base.includes('ruby')) return [0.85, 0.26, 0.26];
+  if (base.includes('emerald')) return [0.24, 0.76, 0.42];
+  if (base.includes('sapphire')) return [0.28, 0.62, 0.96];
+  if (rarity === 'UNIQUE') return [0.90, 0.56, 0.24];
+  if (base.includes('diamond')) return [0.82, 0.76, 0.96];
+  return [0.88, 0.74, 0.36];
+}
+
 let iconMesh = null, iconRecords = [];
 let frameMesh = null, frameRecords = [];
+let jewelMesh = null, jewelNodes = [];
+const jewelSpriteEntries = [];
 let allocHaloMesh = null, allocHaloNodes = [];
 const highlightLayer = new T.Group();
 scene.add(highlightLayer);
@@ -1789,12 +1847,57 @@ function initNodes() {
     }
   }
 
-  // 3) Frames (z = 2.0, ABOVE icons)
+  // 3.5) Socketed Jewel icons (real PoE2 jewel artwork when cached; faceted gem fallback otherwise)
+  const fallbackJewelNodes = [];
+  for (const n of renderNodes) {
+    if (!n.jewel) continue;
+    const tex = n.jewel.icon_key ? jewelIconTextures.get(n.jewel.icon_key) : null;
+    if (tex) {
+      const s = n.frame_size * 0.72;
+      const geo = new T.PlaneGeometry(s, s);
+      const mat = new T.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.98, depthWrite: false });
+      const mesh = new T.Mesh(geo, mat);
+      mesh.position.set(n.x, -n.y, 2.48);
+      mesh.renderOrder = 5;
+      nodeLayer.add(mesh);
+      jewelSpriteEntries.push({ n, mesh, mat });
+    } else {
+      fallbackJewelNodes.push(n);
+    }
+  }
+  jewelNodes = fallbackJewelNodes;
+  if (jewelNodes.length) {
+    const geo = new T.PlaneGeometry(1, 1);
+    const colors = new Float32Array(jewelNodes.length * 4);
+    const mat = new T.ShaderMaterial({
+      vertexShader: glowVertex,
+      fragmentShader: jewelGemFragment,
+      transparent: true,
+      depthWrite: false,
+    });
+    jewelMesh = new T.InstancedMesh(geo, mat, jewelNodes.length);
+    jewelMesh.frustumCulled = false;
+    jewelMesh.renderOrder = 5;
+    for (let i = 0; i < jewelNodes.length; i++) {
+      const n = jewelNodes[i];
+      const s = n.frame_size * 0.56;
+      pos.set(n.x, -n.y, 2.45);
+      scale.set(s, s, 1);
+      matrix.compose(pos, quat, scale);
+      jewelMesh.setMatrixAt(i, matrix);
+      const rgb = jewelGemRgb(n.jewel);
+      colors.set([rgb[0], rgb[1], rgb[2], 0.98], i * 4);
+    }
+    geo.setAttribute('aColor', new T.InstancedBufferAttribute(colors, 4));
+    nodeLayer.add(jewelMesh);
+  }
+
+  // 3) Frames (z = 2.0, ABOVE icons — unallocated nodes use calm unallocated frame)
   if (frameTexture && frameAtlas) {
     frameRecords = [];
     for (const n of renderNodes) {
       if (!n.frames) continue;
-      const state = n.allocated ? 'allocated' : n.can_allocate ? 'can_allocate' : 'unallocated';
+      const state = n.allocated ? 'allocated' : 'unallocated';
       const rawRect = n.frames[state] ?? n.frames.unallocated;
       const rect = uvRect(rawRect, frameAtlas.width, frameAtlas.height, 0.5);
       if (rect) frameRecords.push({ n, rect, rawRect });
@@ -1850,7 +1953,7 @@ function refreshNodeStates() {
       const isAdj = hoveredNeighbors.has(n.pob_id);
       const vis = matchesFilter(n) || isFocus || isAdj;
       const dimAsc = !isFocus && !isAdj && isInactiveAscendancy(n.ascendancy_id);
-      const vibrancy = n.allocated || isFocus ? 1.0 : isAdj ? 0.72 : n.can_allocate ? 0.72 : dimAsc ? 0.18 : 0.36;
+      const vibrancy = n.allocated || isFocus ? 1.0 : isAdj ? 0.72 : dimAsc ? 0.18 : 0.36;
       const opacity = !vis ? 0.14 : dimAsc ? 0.62 : (n.allocated ? 1.0 : 0.96);
       arr[i * 2] = vibrancy;
       arr[i * 2 + 1] = opacity;
@@ -1885,8 +1988,6 @@ function refreshNodeStates() {
         r = 1.42; g = 1.32; b = 1.08;
       } else if (isAdj) {
         r = 1.34; g = 1.26; b = 1.10;
-      } else if (n.can_allocate) {
-        r = 1.28; g = 1.18; b = 0.98;
       } else if (dimAsc) {
         r = 0.78; g = 0.78; b = 0.78; a = 0.64;
       }
@@ -1911,10 +2012,21 @@ function refreshNodeStates() {
     attr.needsUpdate = true;
   }
 
-  for (const [ascId, grp] of medallionGroups.entries()) {
-    grp.visible = isAscVisible(ascId);
+  if (jewelMesh) {
+    const attr = jewelMesh.geometry.getAttribute('aColor');
+    const arr = attr.array;
+    for (let i = 0; i < jewelNodes.length; i++) {
+      const n = jewelNodes[i];
+      arr[i * 4 + 3] = isAscVisible(n.ascendancy_id) && (matchesFilter(n) || n === selected || n === hovered || searchMatches.has(n.pob_id)) ? 0.96 : 0.18;
+    }
+    attr.needsUpdate = true;
   }
-  updateLabels();
+  for (const { n, mesh, mat } of jewelSpriteEntries) {
+    mesh.visible = isAscVisible(n.ascendancy_id);
+    const vis = matchesFilter(n) || n === selected || n === hovered || searchMatches.has(n.pob_id);
+    mat.opacity = vis ? 0.98 : 0.22;
+  }
+
   refreshConnectorColors();
   requestRender();
 }
@@ -1928,7 +2040,156 @@ function disposeGroup(group) {
   }
 }
 
+// --- Jewel Radius Visualization Layer (exact PoB2 radii * 0.84) ---
+const jewelRadiusLayer = new T.Group();
+scene.add(jewelRadiusLayer);
+
+const jewelRadiusFragment = `
+  uniform vec3 uColor;
+  uniform float uFillAlpha;
+  uniform float uRimAlpha;
+  uniform float uInnerRatio;
+  varying vec2 vUv;
+  void main() {
+    float d = length(vUv - 0.5) * 2.0;
+    if (d > 1.0 || d < uInnerRatio) discard;
+    float outerRim = smoothstep(0.972, 0.990, d) * (1.0 - smoothstep(0.994, 1.0, d));
+    float softInnerGlow = smoothstep(0.86, 0.985, d) * (1.0 - smoothstep(0.992, 1.0, d)) * 0.35;
+    float innerRim = uInnerRatio > 0.01
+      ? smoothstep(uInnerRatio, uInnerRatio + 0.012, d) * (1.0 - smoothstep(uInnerRatio + 0.016, uInnerRatio + 0.028, d))
+      : 0.0;
+    float alpha = max(uFillAlpha, max(outerRim * uRimAlpha, max(softInnerGlow * uRimAlpha, innerRim * uRimAlpha)));
+    if (alpha < 0.005) discard;
+    vec3 col = mix(uColor, uColor * 1.32 + vec3(0.12), clamp(outerRim + innerRim, 0.0, 1.0));
+    gl_FragColor = vec4(col, alpha);
+  }
+`;
+
+function jewelRadiusColor(label) {
+  const k = String(label ?? '').toLowerCase();
+  if (k.includes('very large')) return new T.Color(0xc27bff);
+  if (k.includes('large')) return new T.Color(0x529bff);
+  if (k.includes('medium')) return new T.Color(0x4de0b8);
+  return new T.Color(0xe39b44); // Small (warm amber)
+}
+
+function getJewelRadiusSpec(node) {
+  const j = node?.jewel;
+  if (!j || !(j.radius_outer > 0)) return null;
+  const cx = j.radius_center ? j.radius_center.x : node.x;
+  const cy = j.radius_center ? j.radius_center.y : node.y;
+  return {
+    node,
+    jewel: j,
+    cx,
+    cy,
+    outer: j.radius_outer,
+    inner: j.radius_inner || 0,
+    remoteCenter: Boolean(j.radius_center),
+  };
+}
+
+function nodesInJewelRadius(spec) {
+  if (!spec) return [];
+  const outSq = spec.outer * spec.outer;
+  const inSq = spec.inner * spec.inner;
+  const hits = [];
+  for (const n of renderNodes) {
+    if (n === spec.node || n.ascendancy_id) continue;
+    const dx = n.x - spec.cx;
+    const dy = n.y - spec.cy;
+    const d2 = dx * dx + dy * dy;
+    if (d2 <= outSq && d2 >= inSq) hits.push(n);
+  }
+  return hits;
+}
+
+function rebuildJewelRadii() {
+  disposeGroup(jewelRadiusLayer);
+  const focusedJewelNode =
+    (hovered?.jewel?.radius_outer > 0 ? hovered : null) ??
+    (selected?.jewel?.radius_outer > 0 ? selected : null);
+
+  const specs = [];
+  for (const n of renderNodes) {
+    const spec = getJewelRadiusSpec(n);
+    if (!spec) continue;
+    const isFocused = n === focusedJewelNode || n === hovered || n === selected;
+    if (!showJewelRadii && !isFocused) continue;
+    specs.push({ spec, isFocused });
+  }
+  if (!specs.length) {
+    requestRender();
+    return;
+  }
+
+  for (const { spec, isFocused } of specs) {
+    const color = jewelRadiusColor(spec.jewel.radius);
+    const d = spec.outer * 2;
+    const geo = new T.PlaneGeometry(d, d);
+    const mat = new T.ShaderMaterial({
+      uniforms: {
+        uColor: { value: color },
+        uFillAlpha: { value: isFocused ? 0.085 : 0.032 },
+        uRimAlpha: { value: isFocused ? 0.92 : 0.42 },
+        uInnerRatio: { value: spec.inner > 0 ? spec.inner / spec.outer : 0.0 },
+      },
+      vertexShader: simpleVertex,
+      fragmentShader: jewelRadiusFragment,
+      transparent: true,
+      depthWrite: false,
+    });
+    const mesh = new T.Mesh(geo, mat);
+    mesh.position.set(spec.cx, -spec.cy, isFocused ? 0.48 : 0.42);
+    mesh.renderOrder = isFocused ? 3 : 1;
+    jewelRadiusLayer.add(mesh);
+
+    // Subtle highlight rings on Notables inside the focused jewel's radius
+    if (isFocused) {
+      const affected = nodesInJewelRadius(spec).filter((n) => n.type === 'notable' || n.type === 'keystone');
+      if (affected.length) {
+        const rGeo = new T.PlaneGeometry(1, 1);
+        const rCols = new Float32Array(affected.length * 4);
+        const rMat = new T.ShaderMaterial({
+          vertexShader: glowVertex,
+          fragmentShader: thinRingFragment,
+          transparent: true,
+          depthWrite: false,
+        });
+        const rMesh = new T.InstancedMesh(rGeo, rMat, affected.length);
+        rMesh.frustumCulled = false;
+        rMesh.renderOrder = 6;
+        const m4 = new T.Matrix4(), p3 = new T.Vector3(), q = new T.Quaternion(), s3 = new T.Vector3();
+        for (let i = 0; i < affected.length; i++) {
+          const an = affected[i];
+          const sz = Math.max(an.frame_size, 140) * 1.28;
+          p3.set(an.x, -an.y, 3.1);
+          s3.set(sz, sz, 1);
+          m4.compose(p3, q, s3);
+          rMesh.setMatrixAt(i, m4);
+          rCols.set([color.r, color.g, color.b, an.allocated ? 0.92 : 0.46], i * 4);
+        }
+        rGeo.setAttribute('aColor', new T.InstancedBufferAttribute(rCols, 4));
+        jewelRadiusLayer.add(rMesh);
+      }
+
+      // Remote Keystone-centered jewel (e.g. From Nothing): draw subtle tether from socket to target Keystone
+      if (spec.remoteCenter) {
+        const lineGeo = new T.BufferGeometry().setFromPoints([
+          new T.Vector3(spec.node.x, -spec.node.y, 0.49),
+          new T.Vector3(spec.cx, -spec.cy, 0.49),
+        ]);
+        const lineMat = new T.LineBasicMaterial({ color, transparent: true, opacity: 0.45 });
+        const line = new T.Line(lineGeo, lineMat);
+        jewelRadiusLayer.add(line);
+      }
+    }
+  }
+  requestRender();
+}
+
 function rebuildHighlights() {
+  rebuildJewelRadii();
   disposeGroup(highlightLayer);
   const auraItems = [];
   const rimItems = [];
@@ -2034,13 +2295,66 @@ function nodeTypeLabel(node) {
   return tr('typeNormal');
 }
 
+function jewelRarityClass(rarity) {
+  const r = String(rarity ?? '').toUpperCase();
+  if (r === 'UNIQUE') return 'rarity-unique';
+  if (r === 'RARE') return 'rarity-rare';
+  if (r === 'MAGIC') return 'rarity-magic';
+  return '';
+}
+
+function renderJewelHtml(node, compact = false) {
+  const jewel = node?.jewel;
+  if (!jewel) return '';
+  const cls = jewelRarityClass(jewel.rarity);
+  const metaParts = [];
+  if (jewel.radius) metaParts.push(`${tr('radiusLabel')}: ${jewel.radius}${jewel.radius_outer ? ` (${Math.round(jewel.radius_outer)})` : ''}`);
+  if (jewel.item_level) metaParts.push(`${tr('itemLevelLabel')} ${jewel.item_level}`);
+  if (jewel.limited_to) metaParts.push(`${tr('limitedLabel')}: ${jewel.limited_to}`);
+  const allMods = [...(jewel.implicit_mods ?? []), ...(jewel.mods ?? [])];
+  const modsHtml = allMods.slice(0, compact ? 6 : 20)
+    .map((m) => `<span class="jewel-mod ${escapeHtml(m.kind || 'explicit')}">${escapeHtml(cleanMarkup(m.text))}</span>`)
+    .join('');
+  const corruptedHtml = jewel.corrupted ? `<div class="jewel-corrupted">${escapeHtml(tr('corruptedLabel'))}</div>` : '';
+
+  const spec = getJewelRadiusSpec(node);
+  let radiusSummaryHtml = '';
+  if (spec) {
+    const affected = nodesInJewelRadius(spec);
+    const notables = affected.filter((n) => n.type === 'notable');
+    const allocNotables = notables.filter((n) => n.allocated).length;
+    const allocAll = affected.filter((n) => n.allocated).length;
+    const covText = tr('radiusCoverage', allocNotables, notables.length, allocAll);
+    const centerText = jewel.radius_center ? `${tr('radiusCenteredAt', jewel.radius_center.name)} · ` : '';
+    const jumpBtn = !compact && jewel.radius_center
+      ? `<button type="button" id="btn-jump-jewel-center">${escapeHtml(tr('jumpToCenter'))}</button>`
+      : '';
+    radiusSummaryHtml = `<div class="jewel-radius-summary"><span>${escapeHtml(centerText + covText)}</span>${jumpBtn}</div>`;
+  }
+
+  if (compact) {
+    return `<div class="tt-jewel ${cls}">` +
+      (jewel.base_name ? `<div class="jewel-base">${escapeHtml(jewel.base_name)}</div>` : '') +
+      (metaParts.length ? `<div class="jewel-meta">${metaParts.map((x) => `<span>${escapeHtml(x)}</span>`).join('')}</div>` : '') +
+      modsHtml + corruptedHtml + radiusSummaryHtml +
+      `</div>`;
+  }
+  return `<div><div class="section-title">${escapeHtml(tr('socketedJewel'))}</div>` +
+    `<div class="jewel-box ${cls}">` +
+    `<div class="jewel-title">${escapeHtml(jewel.title || jewel.base_name || tr('socketedJewel'))}</div>` +
+    (jewel.base_name && jewel.base_name !== jewel.title ? `<div class="jewel-base">${escapeHtml(jewel.base_name)}</div>` : '') +
+    (metaParts.length ? `<div class="jewel-meta">${metaParts.map((x) => `<span>${escapeHtml(x)}</span>`).join('')}</div>` : '') +
+    (modsHtml || `<span class="muted">${escapeHtml(tr('noStats'))}</span>`) +
+    corruptedHtml + radiusSummaryHtml + `</div></div>`;
+}
+
 // --- Node-Anchored Offset Tooltip (never covers node or rim glow) ---
 function updateTooltip(node, _localX, _localY, rectW, rectH) {
   if (!node) {
     tooltipEl.classList.remove('show');
     return;
   }
-  const title = locNodeName(node);
+  const title = node.jewel ? (node.jewel.title || locNodeName(node)) : locNodeName(node);
   const typeLabel = nodeTypeLabel(node);
   const statusLabel = node.allocated
     ? `${tr('statusAllocated')} · ${locMode(node.allocation_mode)}`
@@ -2048,6 +2362,7 @@ function updateTooltip(node, _localX, _localY, rectW, rectH) {
   const statsHtml = locNodeStats(node).slice(0, 6)
     .map((s) => `<span class="tt-stat">${escapeHtml(s)}</span>`)
     .join('');
+  const jewelHtml = node.jewel ? renderJewelHtml(node, true) : '';
   const skillHtml = node.granted_skill?.name
     ? `<div class="tt-skill">${escapeHtml(tr('grantsSkill'))}: <strong>${escapeHtml(cleanMarkup(node.granted_skill.name))}</strong></div>`
     : '';
@@ -2059,10 +2374,11 @@ function updateTooltip(node, _localX, _localY, rectW, rectH) {
     ? `<div class="tt-flavour">${escapeHtml(flavourLines.join(' '))}</div>`
     : '';
 
+  const emptyNote = node.type === 'jewel_socket' && !node.jewel ? tr('emptySocket') : tr('noStatLines');
   tooltipEl.innerHTML =
     `<div class="tt-name">${escapeHtml(title)}</div>` +
     `<div class="tt-sub">${escapeHtml(typeLabel)} · ${escapeHtml(statusLabel)}</div>` +
-    (statsHtml || `<span class="muted">${escapeHtml(tr('noStatLines'))}</span>`) +
+    (jewelHtml || statsHtml || `<span class="muted">${escapeHtml(emptyNote)}</span>`) +
     skillHtml + recipeHtml + flavourHtml;
   tooltipEl.classList.add('show');
 
@@ -2109,19 +2425,64 @@ function drawNodeThumbnail(node) {
   }
 
   const frameImg = frameTexture?.image;
-  const state = node.allocated ? 'allocated' : node.can_allocate ? 'can_allocate' : 'unallocated';
+  const state = node.allocated ? 'allocated' : 'unallocated';
   const fRect = node.frames?.[state] ?? node.frames?.unallocated;
+
+  // For socketed jewels with cached artwork, showcase the real PoE2 jewel icon cleanly inside a rarity-rimmed socket.
+  const jewelImg = node.jewel?.icon_key ? jewelIconImages.get(node.jewel.icon_key) : null;
+  if (node.jewel && jewelImg && jewelImg.complete && jewelImg.naturalWidth > 0) {
+    const rarity = String(node.jewel.rarity ?? '').toUpperCase();
+    const rimCol = rarity === 'UNIQUE' ? '#c97635' : rarity === 'RARE' ? '#d4b457' : rarity === 'MAGIC' ? '#6a86d9' : '#8a7a5c';
+    const bgGrad = ctx.createRadialGradient(W / 2, H / 2, W * 0.08, W / 2, H / 2, W * 0.48);
+    bgGrad.addColorStop(0, rarity === 'UNIQUE' ? '#2c1a0e' : rarity === 'RARE' ? '#241e0f' : '#141925');
+    bgGrad.addColorStop(1, '#090b10');
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(W / 2, H / 2, W * 0.46, 0, Math.PI * 2);
+    ctx.fillStyle = bgGrad;
+    ctx.fill();
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = rimCol;
+    ctx.stroke();
+    ctx.clip();
+    const pad = 8;
+    ctx.drawImage(jewelImg, pad, pad, W - pad * 2, H - pad * 2);
+    ctx.restore();
+    return;
+  }
+
   if (frameImg && fRect) {
     const [sx, sy, sw, sh] = fRect;
     const pad = 2;
     ctx.drawImage(frameImg, sx, sy, sw, sh, pad, pad, W - pad * 2, H - pad * 2);
   }
+
+  if (node.jewel) {
+    const [r, g, b] = jewelGemRgb(node.jewel);
+    const cx = W / 2, cy = H / 2, rad = W * 0.25;
+    const grad = ctx.createRadialGradient(cx - rad * 0.25, cy - rad * 0.25, rad * 0.08, cx, cy, rad);
+    grad.addColorStop(0, `rgb(${Math.min(255, Math.round(r * 320))},${Math.min(255, Math.round(g * 320))},${Math.min(255, Math.round(b * 320))})`);
+    grad.addColorStop(1, `rgb(${Math.round(r * 155)},${Math.round(g * 155)},${Math.round(b * 155)})`);
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx, cy - rad);
+    ctx.lineTo(cx + rad, cy);
+    ctx.lineTo(cx, cy + rad);
+    ctx.lineTo(cx - rad, cy);
+    ctx.closePath();
+    ctx.fillStyle = grad;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255,244,218,0.55)';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    ctx.restore();
+  }
 }
 
 function selectNode(node, openDrawer = true) {
   selected = node;
-  if (node?.ascendancy_id && !isAscVisible(node.ascendancy_id)) {
-    setShowAllAsc(true);
+  if (node?.ascendancy_id && node.ascendancy_id !== viewedAscId) {
+    setViewedAscendancy(node.ascendancy_id, { focusCenter: false });
   }
   rebuildHighlights();
   refreshNodeStates();
@@ -2142,8 +2503,8 @@ function selectNode(node, openDrawer = true) {
   if (node.allocated) subParts.push(locMode(node.allocation_mode));
   else if (!node.can_allocate) subParts.push(tr('statusUnallocated'));
   if (node.ascendancy_id) {
-    const med = (data.render_model?.medallions ?? []).find((m) => m.id === node.ascendancy_id);
-    if (med?.name) subParts.push(locAscName(med.id, med.name));
+    const asc = ascendancyById.get(node.ascendancy_id);
+    if (asc?.name) subParts.push(locAscName(asc.id, asc.name));
   }
 
   let statusPill = '';
@@ -2153,6 +2514,7 @@ function selectNode(node, openDrawer = true) {
 
   subEl.innerHTML = `<span>${escapeHtml(subParts.join(' · '))}</span>${statusPill}`;
 
+  const jewelBlock = node.jewel ? renderJewelHtml(node, false) : '';
   const stats = locNodeStats(node).map((s) => `<span class="stat">${escapeHtml(s)}</span>`).join('');
   const skillBlock = node.granted_skill?.name
     ? `<div class="skill-box"><div class="skill-title">${escapeHtml(tr('grantsSkill'))} · ${escapeHtml(cleanMarkup(node.granted_skill.name))}</div>${node.granted_skill.description ? `<div class="skill-desc">${escapeHtml(cleanMarkup(node.granted_skill.description))}</div>` : ''}</div>`
@@ -2168,8 +2530,10 @@ function selectNode(node, openDrawer = true) {
     .map((id) => byId.get(String(id)))
     .filter(Boolean);
 
+  const emptyNote = node.type === 'jewel_socket' ? tr('emptySocket') : tr('noStats');
   bodyEl.innerHTML = `
-    ${stats ? `<div class="stat-list">${stats}</div>` : `<div class="muted">${escapeHtml(tr('noStats'))}</div>`}
+    ${jewelBlock}
+    ${stats ? `<div class="stat-list">${stats}</div>` : (jewelBlock ? '' : `<div class="muted">${escapeHtml(emptyNote)}</div>`)}
     ${skillBlock}
     ${recipeBlock}
     ${flavourBlock}
@@ -2196,6 +2560,13 @@ function selectNode(node, openDrawer = true) {
     btn.innerHTML = `<span class="${dotCls}"></span><span>${escapeHtml(locNodeName(nb))}</span>`;
     btn.onclick = () => focusNode(nb, Math.min(viewH, 4200));
     neighborBox.append(btn);
+  }
+  const jumpCenterBtn = document.getElementById('btn-jump-jewel-center');
+  if (jumpCenterBtn && node.jewel?.radius_center) {
+    jumpCenterBtn.onclick = () => {
+      const target = byId.get(String(node.jewel.radius_center.node_id));
+      if (target) animateCameraTo(target.x, -target.y, 4000);
+    };
   }
 }
 
@@ -2293,6 +2664,97 @@ const classLabelRaw = charInfo.class_name || 'Class';
 const ascLabelRaw = charInfo.ascendancy || 'Ascendancy';
 const allocCount = data.nodes.filter((n) => n.allocated).length;
 
+const ascSelectEl = document.getElementById('asc-select');
+const hudAscSelectEl = document.getElementById('hud-asc-select');
+const ascPreviewBarEl = document.getElementById('asc-preview-bar');
+const ascPreviewTextEl = document.getElementById('asc-preview-text');
+
+function populateAscSelects() {
+  const sameClass = ascendancyList.filter((a) => a.in_active_class);
+  const others = ascendancyList.filter((a) => !a.in_active_class);
+  const buildOptions = (select) => {
+    select.replaceChildren();
+    if (sameClass.length) {
+      const grp = document.createElement('optgroup');
+      grp.label = tr('ascGroupClass', locClassName(classLabelRaw));
+      for (const a of sameClass) {
+        const opt = document.createElement('option');
+        opt.value = a.id;
+        opt.textContent = a.active ? `${locAscName(a.id, a.name)} (${tr('ascCurrentTag')})` : locAscName(a.id, a.name);
+        grp.append(opt);
+      }
+      select.append(grp);
+    }
+    if (others.length) {
+      const grp = document.createElement('optgroup');
+      grp.label = tr('ascGroupOther');
+      for (const a of others) {
+        const opt = document.createElement('option');
+        opt.value = a.id;
+        opt.textContent = `${locAscName(a.id, a.name)} · ${a.class_name ?? ''}`;
+        grp.append(opt);
+      }
+      select.append(grp);
+    }
+    select.value = viewedAscId ?? '';
+  };
+  buildOptions(ascSelectEl);
+  buildOptions(hudAscSelectEl);
+}
+
+function updateHubPortraitForAscendancy(asc) {
+  if (!hubPortraitMat || !data.render_model?.hub_portrait) return;
+  const hp = data.render_model.hub_portrait;
+  const rect = asc?.portrait_rect ?? hp.center_rect;
+  const uv = uvRect(rect, hp.width, hp.height, 2);
+  if (uv) hubPortraitMat.uniforms.uRect.value.set(...uv);
+  // Show full portrait for active class ascendancies; softly dim when previewing another class's ascendancy.
+  hubPortraitMat.uniforms.uOpacity.value = asc?.in_active_class ? 0.68 : 0.16;
+}
+
+function syncAscendancyUi() {
+  const asc = viewedAscId ? ascendancyById.get(viewedAscId) : null;
+  ascSelectEl.value = viewedAscId ?? '';
+  hudAscSelectEl.value = viewedAscId ?? '';
+  const ascName = asc ? locAscName(asc.id, asc.name) : ascLabelRaw;
+  document.getElementById('btn-jump-asc').textContent = tr('focusCenterAsc', ascName);
+  document.getElementById('btn-hud-asc').textContent = tr('hudCenter');
+  const isPreview = Boolean(asc && activeAscId && asc.id !== activeAscId);
+  ascPreviewBarEl.classList.toggle('show', isPreview);
+  if (isPreview) {
+    ascPreviewTextEl.textContent = tr('ascPreviewing', ascName);
+  }
+}
+
+function setViewedAscendancy(nextId, { focusCenter = true } = {}) {
+  if (!ascendancyById.has(nextId)) return;
+  viewedAscId = nextId;
+  const asc = ascendancyById.get(nextId);
+  if (selected?.ascendancy_id && selected.ascendancy_id !== viewedAscId) {
+    selected = null;
+    setDetailsOpen(false);
+  }
+  if (hovered?.ascendancy_id && hovered.ascendancy_id !== viewedAscId) {
+    hovered = null;
+    tooltipEl.classList.remove('show');
+  }
+  updateHubPortraitForAscendancy(asc);
+  syncAscendancyUi();
+  rebuildHoverEdges();
+  rebuildHighlights();
+  refreshNodeStates();
+  if (focusCenter) {
+    jumpToAscendancy();
+  }
+}
+
+function stepAscendancy(delta) {
+  if (!ascendancyList.length) return;
+  const idx = Math.max(0, ascendancyList.findIndex((a) => a.id === viewedAscId));
+  const next = ascendancyList[(idx + delta + ascendancyList.length) % ascendancyList.length];
+  if (next) setViewedAscendancy(next.id, { focusCenter: true });
+}
+
 function applyLanguage(lang) {
   if (!I18N[lang]) return;
   currentLang = lang;
@@ -2308,15 +2770,12 @@ function applyLanguage(lang) {
   }
 
   const classLabel = locClassName(classLabelRaw);
-  const ascLabel = activeAscId ? locAscName(activeAscId, ascLabelRaw) : ascLabelRaw;
+  const activeAscName = activeAscId ? locAscName(activeAscId, ascLabelRaw) : ascLabelRaw;
 
   document.getElementById('search').placeholder = tr('searchPlaceholder');
   document.getElementById('btn-jump-class').textContent = tr('locateTarget', classLabel);
-  document.getElementById('btn-jump-asc').textContent = tr('locateTarget', ascLabel);
-  document.getElementById('btn-hud-class').textContent = classLabel;
-  document.getElementById('btn-hud-asc').textContent = ascLabel;
   document.getElementById('char-badge').innerHTML =
-    `<strong>${escapeHtml(classLabel)}</strong>${ascLabelRaw ? ` · ${escapeHtml(ascLabel)}` : ''}`;
+    `<strong>${escapeHtml(classLabel)}</strong>${ascLabelRaw ? ` · ${escapeHtml(activeAscName)}` : ''}`;
   document.getElementById('alloc-badge').innerHTML = tr('allocatedCount', allocCount);
   document.getElementById('meta').textContent = tr(
     'metaLine',
@@ -2328,9 +2787,8 @@ function applyLanguage(lang) {
   document.getElementById('disclaimer').textContent =
     lang !== 'en' && !activeLocalePack() ? tr('disclaimerNoPack') : tr('disclaimer');
 
-  for (const { m, el } of labelEntries) {
-    el.textContent = locAscName(m.id, m.name);
-  }
+  populateAscSelects();
+  syncAscendancyUi();
   if (selected) {
     selectNode(selected, !drawerRight.classList.contains('collapsed'));
   }
@@ -2343,6 +2801,14 @@ for (const btn of document.querySelectorAll('[data-lang]')) {
   btn.onclick = () => applyLanguage(btn.dataset.lang);
 }
 
+ascSelectEl.addEventListener('change', () => setViewedAscendancy(ascSelectEl.value, { focusCenter: true }));
+hudAscSelectEl.addEventListener('change', () => setViewedAscendancy(hudAscSelectEl.value, { focusCenter: true }));
+document.getElementById('btn-asc-prev').onclick = () => stepAscendancy(-1);
+document.getElementById('btn-asc-next').onclick = () => stepAscendancy(1);
+document.getElementById('btn-asc-reset').onclick = () => {
+  if (activeAscId) setViewedAscendancy(activeAscId, { focusCenter: true });
+};
+
 function jumpToClass() {
   const start = (data.render_model?.class_start_id && byId.get(String(data.render_model.class_start_id)))
     || data.nodes.find((n) => n.classes_start?.includes(classLabelRaw));
@@ -2350,30 +2816,14 @@ function jumpToClass() {
 }
 
 function jumpToAscendancy() {
-  const med = (data.render_model?.medallions ?? []).find((m) => m.active || (activeAscId && m.id === activeAscId));
-  const start = data.nodes.find((n) => n.is_ascendancy_start && (!activeAscId || n.ascendancy_id === activeAscId));
-  if (med) {
-    if (start) selectNode(start, false);
-    fitBounds({
-      min_x: med.cx - med.radius,
-      max_x: med.cx + med.radius,
-      min_y: med.cy - med.radius,
-      max_y: med.cy + med.radius,
-    }, 1.18, true);
-  } else if (start) {
-    focusNode(start, 4200);
-  }
+  fitBounds({ min_x: -1650, max_x: 1650, min_y: -1650, max_y: 1650 }, 1.18, true);
 }
 
-const toggleAllAscEl = document.getElementById('toggle-all-asc');
-function setShowAllAsc(enabled) {
-  showAllAsc = Boolean(enabled);
-  toggleAllAscEl.checked = showAllAsc;
-  rebuildHoverEdges();
-  rebuildHighlights();
-  refreshNodeStates();
-}
-toggleAllAscEl.addEventListener('change', () => setShowAllAsc(toggleAllAscEl.checked));
+const toggleJewelRadiiEl = document.getElementById('toggle-jewel-radii');
+toggleJewelRadiiEl.addEventListener('change', () => {
+  showJewelRadii = toggleJewelRadiiEl.checked;
+  rebuildJewelRadii();
+});
 
 document.getElementById('btn-zoom-in').onclick = () => {
   const rect = renderer.domElement.getBoundingClientRect();
@@ -2383,25 +2833,22 @@ document.getElementById('btn-zoom-out').onclick = () => {
   const rect = renderer.domElement.getBoundingClientRect();
   zoomAtClientPoint(1.33, rect.left + rect.width / 2, rect.top + rect.height / 2);
 };
-document.getElementById('btn-fit-main').onclick = () => fitBounds(mainBounds, 1.08, true);
-document.getElementById('btn-fit-all').onclick = () => fitBounds(showAllAsc ? fullBounds : classBounds, 1.06, true);
-document.getElementById('btn-hud-class').onclick = jumpToClass;
+document.getElementById('btn-fit-main').onclick = () => fitBounds(mainBounds, 1.06, true);
 document.getElementById('btn-hud-asc').onclick = jumpToAscendancy;
 
 for (const button of document.querySelectorAll('[data-filter]')) {
   button.onclick = () => {
     filter = button.dataset.filter;
     document.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === button)));
-    if (filter === 'ascendancy' && !showAllAsc) setShowAllAsc(true);
-    else refreshNodeStates();
+    if (filter === 'ascendancy') jumpToAscendancy();
+    refreshNodeStates();
   };
 }
 
 for (const button of document.querySelectorAll('[data-jump]')) {
   button.onclick = () => {
     const mode = button.dataset.jump;
-    if (mode === 'fit-main') fitBounds(mainBounds, 1.08, true);
-    else if (mode === 'fit-all') fitBounds(showAllAsc ? fullBounds : classBounds, 1.06, true);
+    if (mode === 'fit-main') fitBounds(mainBounds, 1.06, true);
     else if (mode === 'class') jumpToClass();
     else if (mode === 'ascendancy') jumpToAscendancy();
   };
@@ -2432,7 +2879,10 @@ function runSearch() {
     locNodeStats(n).some((s) => s.toLowerCase().includes(q)) ||
     (n.stats || []).some((s) => cleanMarkup(s).toLowerCase().includes(q)) ||
     (n.recipe || []).some((r) => formatRecipe(r).toLowerCase().includes(q)) ||
-    cleanMarkup(n.granted_skill?.name || '').toLowerCase().includes(q)
+    cleanMarkup(n.granted_skill?.name || '').toLowerCase().includes(q) ||
+    (n.jewel?.title || '').toLowerCase().includes(q) ||
+    (n.jewel?.base_name || '').toLowerCase().includes(q) ||
+    (n.jewel?.mods || []).some((m) => cleanMarkup(m.text).toLowerCase().includes(q))
   );
   for (const m of matches) searchMatches.add(m.pob_id);
   searchCountEl.textContent = tr('searchFound', matches.length);
@@ -2457,14 +2907,14 @@ searchClearEl.onclick = () => {
 buildBackdrop();
 initConnectors();
 initNodes();
+rebuildJewelRadii();
+updateHubPortraitForAscendancy(viewedAscId ? ascendancyById.get(viewedAscId) : null);
 applyLanguage(currentLang);
 resize();
 
-// Open centered around the build's starting area with right drawer closed for maximum canvas space.
-const initialFocus =
-  data.nodes.find((n) => n.allocated && !n.ascendancy_id && n.type !== 'class_start')
-  ?? (data.render_model?.class_start_id ? byId.get(String(data.render_model.class_start_id)) : null);
-if (initialFocus) {
+// Open centered smoothly on the central hub + Duelist start so the embedded Knight Ascendancy is immediately visible!
+const initialFocus = { x: 0, y: 420 };
+{
   const w = Math.max(treeEl.clientWidth, 1);
   const h = Math.max(treeEl.clientHeight, 1);
   const { left, right } = safeInsets();
@@ -2472,8 +2922,6 @@ if (initialFocus) {
   camX = initialFocus.x - ((left - right) / 2) * (viewH / h);
   camY = -initialFocus.y;
   updateCamera();
-} else {
-  fitBounds(mainBounds, 1.08, false);
 }
 
 // --- Smart Render Loop ---
