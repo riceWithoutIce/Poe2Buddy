@@ -448,9 +448,10 @@ function isAscVisible(ascId) {
   return !ascId || showAllAsc || activeClassAscIds.has(ascId);
 }
 
-// Clean PoE2 markup like "[SinisterJewelSockets|Sinister] [Jewel] Socket" -> "Sinister Jewel Socket".
+// Clean PoE2 markup like "[SinisterJewelSockets|Sinister] [Jewel] Socket" or "<underline>{Summon Squire}".
 function cleanMarkup(text) {
   return String(text ?? '')
+    .replace(/<[a-z]+>\{([^}]+)\}/gi, '$1')
     .replace(/\[([^\]|]+)\|([^\]]+)\]/g, '$2')
     .replace(/\[([^\]]+)\]/g, '$1');
 }

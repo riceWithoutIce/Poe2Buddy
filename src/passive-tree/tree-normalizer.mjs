@@ -112,13 +112,17 @@ export function mergeAllocations(officialTree, pobSnapshot = {}) {
   const byPob = new Map(pobNodes.map((node) => [String(node.id), node]));
   const byOfficial = new Map(pobNodes.filter((node) => node.official_id).map((node) => [node.official_id, node]));
   const diagnostics = [];
+  const allocations = { shared: [], weapon_set_1: [], weapon_set_2: [] };
   const nodes = officialTree.nodes.map((node) => {
     const allocation = byOfficial.get(node.official_id) ?? byPob.get(node.pob_id);
-    const mode = Number(allocation?.allocation_mode ?? 0);
+    const mode = Number(allocation?.allocation_mode ?? allocation?.allocMode ?? 0);
+    const allocationMode = mode === 1 ? "weapon_set_1" : mode === 2 ? "weapon_set_2" : "shared";
+    const allocated = allocation?.allocated === true;
+    if (allocated) allocations[allocationMode].push(node.pob_id);
     return {
       ...node,
-      allocated: allocation?.allocated === true,
-      allocation_mode: mode === 1 ? "weapon_set_1" : mode === 2 ? "weapon_set_2" : "shared",
+      allocated,
+      allocation_mode: allocationMode,
       source_status: allocation ? "matched" : "official_only",
     };
   });
@@ -133,6 +137,7 @@ export function mergeAllocations(officialTree, pobSnapshot = {}) {
     tree_version: pobSnapshot.tree_version ?? officialTree.tree ?? null,
     source: { source: officialTree.source, revision: officialTree.revision, hash: officialTree.hash },
     nodes,
+    allocations,
     diagnostics,
   };
 }

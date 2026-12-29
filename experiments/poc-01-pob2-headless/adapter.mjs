@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 
 import { createHash } from "node:crypto";
-import { spawn } from "node:child_process";
-import { existsSync } from "node:fs";
+import { spawn, spawnSync } from "node:child_process";
+import { existsSync, mkdirSync } from "node:fs";
+import { resolve } from "node:path";
 import readline from "node:readline";
 import { fileURLToPath } from "node:url";
 
@@ -56,12 +57,29 @@ function response(request, status, result = {}, warnings = [], errors = []) {
 let base = null;
 let worker = null;
 
+function resolveShell() {
+  if (process.env.POE2_PWSH) return process.env.POE2_PWSH;
+  const check = spawnSync("pwsh", ["-NoProfile", "-Command", "exit 0"], { windowsHide: true });
+  return check.status === 0 ? "pwsh" : "powershell.exe";
+}
+
 function startWorker() {
   if (worker) return worker;
-  const child = spawn(process.env.POE2_PWSH || "pwsh", ["-NoProfile", "-File", hostScript], {
+  const shell = resolveShell();
+  const env = { ...process.env };
+  // Ensure Add-Type (csc.exe under Windows PowerShell 5.1) has a writable TEMP directory.
+  if (!env.TEMP || /^C:\\Windows\\Temp$/i.test(env.TEMP)) {
+    const localTmp = resolve(root, "../tmp");
+    try {
+      mkdirSync(localTmp, { recursive: true });
+      env.TEMP = localTmp;
+      env.TMP = localTmp;
+    } catch {}
+  }
+  const child = spawn(shell, ["-NoProfile", "-ExecutionPolicy", "Bypass", "-File", hostScript], {
     cwd: root,
     windowsHide: true,
-    env: { ...process.env },
+    env,
     stdio: ["pipe", "pipe", "pipe"],
   });
   let buffer = "";

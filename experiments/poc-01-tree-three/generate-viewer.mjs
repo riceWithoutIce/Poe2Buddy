@@ -16,7 +16,9 @@ const skillsImagePath = resolve(root, ".local/poc-01/official-tree/assets/skills
 const frameJsonPath = resolve(root, ".local/poc-01/official-tree/assets/frame.json");
 const frameImagePath = resolve(root, ".local/poc-01/official-tree/assets/frame.webp");
 const pobTreeDir = resolve(root, ".local/poc-01/pob2/TreeData/1_0");
-const reportSnapshot = resolve(root, ".local/poc-01/reports/snapshot.json");
+const reportSnapshot = process.env.POE2_SNAPSHOT_PATH
+  ? resolve(root, process.env.POE2_SNAPSHOT_PATH)
+  : resolve(root, ".local/poc-01/reports/snapshot.json");
 const output = process.env.POE2_TREE_REPORT_DIR ?? resolve(root, ".local/poc-01/tree-viewer");
 
 const hashBytes = (buf) => `sha256:${createHash("sha256").update(buf).digest("hex")}`;

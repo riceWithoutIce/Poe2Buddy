@@ -25,21 +25,36 @@ local function metrics()
     local activeEffect = build.calcsTab.mainEnv and build.calcsTab.mainEnv.player
         and build.calcsTab.mainEnv.player.mainSkill
         and build.calcsTab.mainEnv.player.mainSkill.activeEffect
+    local allocCount = 0
+    if build.spec and build.spec.allocNodes then
+        for _, node in pairs(build.spec.allocNodes) do
+            if node.type ~= "ClassStart" then
+                allocCount = allocCount + 1
+            end
+        end
+    end
     return {
         class_name = build.spec and build.spec.curClassName or nil,
         ascendancy = build.spec and build.spec.curAscendClassName or nil,
         level = build.characterLevel,
         main_skill = activeEffect and activeEffect.grantedEffect and activeEffect.grantedEffect.name
             or nil,
+        main_skill_group = build.mainSocketGroup,
+        weapon_set = build.itemsTab and build.itemsTab.activeItemSet and build.itemsTab.activeItemSet.weaponSet or 1,
         enemy = build.configTab.input.enemyIsBoss,
         frenzy = metric(output, "FrenzyCharges"),
+        frenzy_charges = metric(output, "FrenzyCharges"),
+        endurance_charges = metric(output, "EnduranceCharges"),
+        power_charges = metric(output, "PowerCharges"),
         required_strength = metric(output, "ReqStr"),
         required_dexterity = metric(output, "ReqDex"),
         required_intelligence = metric(output, "ReqInt"),
         damage = metric(output, "TotalDPS"),
         total_ehp = metric(output, "TotalEHP"),
         life = metric(output, "Life"),
+        life_unreserved = metric(output, "LifeUnreserved"),
         energy_shield = metric(output, "EnergyShield"),
+        ward = metric(output, "Ward"),
         armour = metric(output, "Armour"),
         evasion = metric(output, "Evasion"),
         block = metric(output, "BlockChance"),
@@ -47,28 +62,157 @@ local function metrics()
         cold_resistance = metric(output, "ColdResist"),
         lightning_resistance = metric(output, "LightningResist"),
         chaos_resistance = metric(output, "ChaosResist"),
+        fire_resistance_overcap = metric(output, "FireResistOverCap"),
+        cold_resistance_overcap = metric(output, "ColdResistOverCap"),
+        lightning_resistance_overcap = metric(output, "LightningResistOverCap"),
+        chaos_resistance_overcap = metric(output, "ChaosResistOverCap"),
         strength = metric(output, "Str"),
         dexterity = metric(output, "Dex"),
         intelligence = metric(output, "Int"),
+        spirit = metric(output, "Spirit"),
+        spirit_reserved = metric(output, "SpiritReserved"),
         spirit_unreserved = metric(output, "SpiritUnreserved"),
+        mana = metric(output, "Mana"),
         mana_unreserved = metric(output, "ManaUnreserved"),
+        movement_speed = metric(output, "EffectiveMovementSpeedMod"),
         physical_max_hit = metric(output, "PhysicalMaximumHitTaken"),
         fire_max_hit = metric(output, "FireMaximumHitTaken"),
         cold_max_hit = metric(output, "ColdMaximumHitTaken"),
         lightning_max_hit = metric(output, "LightningMaximumHitTaken"),
-        chaos_max_hit = metric(output, "ChaosMaximumHitTaken")
+        chaos_max_hit = metric(output, "ChaosMaximumHitTaken"),
+        allocated_passive_count = allocCount
     }
+end
+
+local function extractItems()
+    local items, details = {}, {}
+    local itemsTab = build.itemsTab
+    local set = itemsTab and itemsTab.activeItemSet
+    if not set then return items, details end
+
+    local function capture(slotName)
+        local slotState = set[slotName]
+        local itemId = slotState and slotState.selItemId
+        if not itemId or itemId == 0 then return end
+        local item = itemsTab.items[itemId]
+        if not item then return end
+        items[slotName] = item.raw
+        details[slotName] = {
+            id = itemId,
+            slot = slotName,
+            title = item.title or item.name or nil,
+            base_name = item.baseName or nil,
+            rarity = item.rarity or nil,
+            type = item.type or nil,
+            active = slotState.active ~= false,
+            raw = item.raw
+        }
+    end
+
+    if itemsTab.orderedSlots then
+        for _, slot in ipairs(itemsTab.orderedSlots) do
+            if slot.slotName then capture(slot.slotName) end
+        end
+    end
+    for slotName, slotState in pairs(set) do
+        if type(slotName) == "string" and type(slotState) == "table"
+            and not items[slotName] and not slotName:match("^Jewel ") then
+            capture(slotName)
+        end
+    end
+    return items, details
+end
+
+local function extractJewels()
+    local jewels = {}
+    local spec = build.spec
+    local itemsTab = build.itemsTab
+    if not spec or not spec.jewels or not itemsTab then return jewels end
+    for nodeId, itemId in pairs(spec.jewels) do
+        local item = itemId and itemId ~= 0 and itemsTab.items[itemId] or nil
+        if item then
+            table.insert(jewels, {
+                node_id = tostring(nodeId),
+                item_id = itemId,
+                title = item.title or item.name or nil,
+                base_name = item.baseName or nil,
+                rarity = item.rarity or nil,
+                type = item.type or nil,
+                raw = item.raw
+            })
+        end
+    end
+    table.sort(jewels, function(a, b) return tonumber(a.node_id) < tonumber(b.node_id) end)
+    return jewels
+end
+
+local function extractSkillGroups()
+    local groups = {}
+    local skillsTab = build.skillsTab
+    if not skillsTab or not skillsTab.socketGroupList then return groups end
+    for index, group in ipairs(skillsTab.socketGroupList) do
+        local gems = {}
+        for _, gem in ipairs(group.gemList or {}) do
+            local ge = gem.grantedEffect
+            local isSupport = (ge and ge.support == true)
+                or (gem.gemData and gem.gemData.grantedEffect and gem.gemData.grantedEffect.support == true)
+                or false
+            local spiritRes = nil
+            if ge and ge.statSets and ge.statSets[1] and type(ge.statSets[1].spiritReservationFlat) == "number" then
+                spiritRes = ge.statSets[1].spiritReservationFlat
+            elseif ge and type(ge.spiritReservationFlat) == "number" then
+                spiritRes = ge.spiritReservationFlat
+            end
+            table.insert(gems, {
+                name = (ge and ge.name) or gem.nameSpec or nil,
+                name_spec = gem.nameSpec or nil,
+                skill_id = gem.skillId or (ge and ge.id) or nil,
+                gem_id = gem.gemId or nil,
+                level = gem.level,
+                quality = gem.quality,
+                enabled = gem.enabled ~= false,
+                is_support = isSupport,
+                spirit_reservation = spiritRes
+            })
+        end
+        table.insert(groups, {
+            index = index,
+            enabled = group.enabled ~= false,
+            label = group.label ~= "" and group.label or nil,
+            slot = group.slot or nil,
+            source = group.source or nil,
+            set1 = group.set1 ~= false,
+            set2 = group.set2 ~= false,
+            is_main = index == build.mainSocketGroup,
+            main_active_skill = group.mainActiveSkill or 1,
+            gems = gems
+        })
+    end
+    return groups
 end
 
 local function snapshot()
     local spec, nodes, seen = build.spec, {}, {}
+    local allocatedCount, ascAllocatedCount = 0, 0
     local function add(node)
         if seen[node.id] then return end
         seen[node.id] = true
+        local isAlloc = spec.allocNodes[node.id] ~= nil
+        if isAlloc and node.type ~= "ClassStart" then
+            allocatedCount = allocatedCount + 1
+            if node.ascendancyId or node.ascendancyName then
+                ascAllocatedCount = ascAllocatedCount + 1
+            end
+        end
         table.insert(nodes, {
-            id = node.id, official_id = node.stringId, name = node.name, stats = node.sd,
-            x = node.x, y = node.y, links = node.linkedId,
-            allocated = spec.allocNodes[node.id] ~= nil,
+            id = node.id,
+            official_id = node.stringId,
+            name = node.name,
+            stats = node.sd,
+            x = node.x,
+            y = node.y,
+            links = node.linkedId,
+            allocated = isAlloc,
             allocation_mode = node.allocMode or 0,
             ascendancy_id = node.ascendancyId
         })
@@ -77,20 +221,52 @@ local function snapshot()
         add(node)
         for _, neighbour in ipairs(node.linked) do add(neighbour) end
     end
-    local items, set = {}, build.itemsTab.activeItemSet
-    for _, slot in ipairs({ "Weapon 1", "Amulet" }) do
-        local item = build.itemsTab.items[set[slot].selItemId]
-        if item then items[slot] = item.raw end
-    end
-    return { tree_version = spec.treeVersion, nodes = nodes, weapon_set = set.weaponSet, items = items }
+    local items, itemDetails = extractItems()
+    local set = build.itemsTab.activeItemSet
+    return {
+        tree_version = spec.treeVersion,
+        weapon_set = set and set.weaponSet or 1,
+        active_item_set = {
+            id = build.itemsTab.activeItemSetId,
+            title = set and set.title or "Default",
+            weapon_set = set and set.weaponSet or 1
+        },
+        nodes = nodes,
+        allocated_count = allocatedCount,
+        ascendancy_allocated_count = ascAllocatedCount,
+        items = items,
+        item_details = itemDetails,
+        jewels = extractJewels(),
+        skill_groups = extractSkillGroups(),
+        config = {
+            enemy_is_boss = build.configTab and build.configTab.input and build.configTab.input.enemyIsBoss or nil,
+            use_frenzy_charges = build.configTab and build.configTab.input and build.configTab.input.useFrenzyCharges or nil,
+            override_frenzy_charges = build.configTab and build.configTab.input and build.configTab.input.overrideFrenzyCharges or nil
+        }
+    }
 end
 
-local function applyScenario(scenario)
+local function applyScenario(scenario, request)
     local input = build.configTab and build.configTab.input
     assert(input, "missing config")
-    input.enemyIsBoss = scenario == "pinnacle" and "Pinnacle" or "None"
-    input.useFrenzyCharges = true
-    input.overrideFrenzyCharges = 3
+    local preserve = request and request.preserve_config == true
+    if request and (request.weapon_set == 1 or request.weapon_set == 2) and build.itemsTab and build.itemsTab.activeItemSet then
+        build.itemsTab.activeItemSet.weaponSet = request.weapon_set
+        build.itemsTab.buildFlag = true
+    end
+    if not preserve or scenario ~= nil then
+        input.enemyIsBoss = scenario == "pinnacle" and "Pinnacle" or "None"
+    end
+    if request and type(request.conditions) == "table" then
+        if type(request.conditions.frenzy_charges) == "number" then
+            input.useFrenzyCharges = request.conditions.frenzy_charges > 0
+            input.overrideFrenzyCharges = request.conditions.frenzy_charges
+        end
+    elseif not preserve then
+        -- Preserve POC-01 synthetic fixture defaults (3 Frenzy Charges) when preserve_config is not set.
+        input.useFrenzyCharges = true
+        input.overrideFrenzyCharges = 3
+    end
     build.configTab:BuildModList()
     wipeGlobalCache()
     build.calcsTab:BuildOutput()
@@ -148,14 +324,14 @@ local function handle(request)
         end
         newBuild()
         loadBuildFromXML(request.build_xml, "poc-01")
-        applyScenario(request.scenario)
+        applyScenario(request.scenario, request)
         active = request.build_xml
         return reply(request, "ok", { metrics = metrics(), snapshot = snapshot(), loaded = true })
     elseif request.operation == "calculate" then
         if not active then
             return reply(request, "needs_input", {}, {}, { "load_build must succeed first" })
         end
-        applyScenario(request.scenario)
+        applyScenario(request.scenario, request)
         return reply(request, "ok", { metrics = metrics() })
     elseif request.operation == "compare_item" then
         if not active then
@@ -164,7 +340,7 @@ local function handle(request)
         if type(request.item_text) ~= "string" or request.item_text == "" then
             return reply(request, "needs_input", {}, {}, { "item_text is required" })
         end
-        applyScenario(request.scenario)
+        applyScenario(request.scenario, request)
         local before = metrics()
         local success, slot, after = pcall(function()
             local item = new("Item"):Item(request.item_text)
@@ -175,12 +351,12 @@ local function handle(request)
             end
             build.itemsTab:EquipItemInSet(item, build.itemsTab.activeItemSetId)
             build.buildFlag = true
-            applyScenario(request.scenario)
+            applyScenario(request.scenario, request)
             return itemSlot, metrics()
         end)
         newBuild()
         loadBuildFromXML(active, "poc-01")
-        applyScenario(request.scenario)
+        applyScenario(request.scenario, request)
         if not success then
             return reply(request, "failed", {}, {}, { tostring(slot) })
         end
@@ -198,7 +374,7 @@ local function handle(request)
         end
         newBuild()
         loadBuildFromXML(active, "poc-01")
-        applyScenario(request.scenario)
+        applyScenario(request.scenario, request)
         return reply(request, "ok", { metrics = metrics(), restored = true })
     elseif request.operation == "status" then
         return reply(request, "ok", { version = launch.versionNumber, tree = latestTreeVersion })
