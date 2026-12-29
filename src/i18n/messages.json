@@ -1,0 +1,1194 @@
+{
+  "meta": {
+    "defaultLocale": "zh-CN",
+    "fallbackOrder": {
+      "zh-TW": ["zh-TW", "zh-CN", "en"],
+      "zh-CN": ["zh-CN", "en"],
+      "en": ["en"]
+    },
+    "locales": [
+      { "code": "en", "label": "EN", "nativeName": "English" },
+      { "code": "zh-CN", "label": "简中", "nativeName": "简体中文" },
+      { "code": "zh-TW", "label": "繁中", "nativeName": "繁體中文" }
+    ]
+  },
+  "messages": {
+    "pageTitle": {
+      "en": "Poe2Buddy · PoE2 Build Workbench",
+      "zh-CN": "Poe2Buddy · PoE2 Build 工作台",
+      "zh-TW": "Poe2Buddy · PoE2 Build 工作台"
+    },
+    "appTitle": {
+      "en": "Poe2Buddy · Build Workbench",
+      "zh-CN": "Poe2Buddy · Build 工作台",
+      "zh-TW": "Poe2Buddy · Build 工作台"
+    },
+    "controls": {
+      "en": "Tree Filter",
+      "zh-CN": "天赋筛选",
+      "zh-TW": "天賦篩選"
+    },
+    "controlsTitle": {
+      "en": "Toggle passive tree filter drawer",
+      "zh-CN": "展开或收起天赋树筛选抽屉",
+      "zh-TW": "展開或收起天賦樹篩選抽屜"
+    },
+    "layoutSplit": {
+      "en": "Split View",
+      "zh-CN": "分屏对照",
+      "zh-TW": "分屏對照"
+    },
+    "layoutTree": {
+      "en": "Tree Only",
+      "zh-CN": "仅天赋树",
+      "zh-TW": "僅天賦樹"
+    },
+    "layoutBuild": {
+      "en": "Wide View",
+      "zh-CN": "角色宽屏",
+      "zh-TW": "角色寬屏"
+    },
+    "navStats": {
+      "en": "Character",
+      "zh-CN": "角色",
+      "zh-TW": "角色"
+    },
+    "navGear": {
+      "en": "Inventory",
+      "zh-CN": "背包",
+      "zh-TW": "背包"
+    },
+    "navSkills": {
+      "en": "Skills",
+      "zh-CN": "技能",
+      "zh-TW": "技能"
+    },
+    "navEvidence": {
+      "en": "Evidence",
+      "zh-CN": "数据与证据",
+      "zh-TW": "數據與證據"
+    },
+    "secStatsTitle": {
+      "en": "Character",
+      "zh-CN": "角色",
+      "zh-TW": "角色"
+    },
+    "secGearTitle": {
+      "en": "Inventory",
+      "zh-CN": "背包",
+      "zh-TW": "背包"
+    },
+    "secSkillsTitle": {
+      "en": "Skills",
+      "zh-CN": "技能",
+      "zh-TW": "技能"
+    },
+    "secEvidenceTitle": {
+      "en": "Evidence",
+      "zh-CN": "数据与证据",
+      "zh-TW": "數據與證據"
+    },
+    "scenarioMapping": {
+      "en": "Mapping",
+      "zh-CN": "刷图",
+      "zh-TW": "刷圖"
+    },
+    "scenarioBoss": {
+      "en": "Boss",
+      "zh-CN": "攻坚",
+      "zh-TW": "攻堅"
+    },
+    "scenarioTag": {
+      "en": "{scenario} · WS {ws}",
+      "zh-CN": "{scenario} · 武器组 {ws}",
+      "zh-TW": "{scenario} · 武器組 {ws}"
+    },
+    "scenarioBaselineDetail": {
+      "en": "{scenario} · Enemy: {enemy}",
+      "zh-CN": "{scenario} · 敌人: {enemy}",
+      "zh-TW": "{scenario} · 敵人: {enemy}"
+    },
+    "wsShort1": {
+      "en": "WS I",
+      "zh-CN": "武器组 I",
+      "zh-TW": "武器組 I"
+    },
+    "wsShort2": {
+      "en": "WS II",
+      "zh-CN": "武器组 II",
+      "zh-TW": "武器組 II"
+    },
+    "mainBadge": {
+      "en": "MAIN",
+      "zh-CN": "主技能",
+      "zh-TW": "主技能"
+    },
+    "statLife": {
+      "en": "Life",
+      "zh-CN": "生命",
+      "zh-TW": "生命"
+    },
+    "statEs": {
+      "en": "E. Shield",
+      "zh-CN": "能量护盾",
+      "zh-TW": "能量護盾"
+    },
+    "statEsFull": {
+      "en": "Energy Shield",
+      "zh-CN": "能量护盾 (Energy Shield)",
+      "zh-TW": "能量護盾 (Energy Shield)"
+    },
+    "statWard": {
+      "en": "Runic Ward",
+      "zh-CN": "符文结界",
+      "zh-TW": "符文結界"
+    },
+    "statMana": {
+      "en": "Mana",
+      "zh-CN": "魔力",
+      "zh-TW": "魔力"
+    },
+    "statSpirit": {
+      "en": "Spirit",
+      "zh-CN": "精魂",
+      "zh-TW": "精魂"
+    },
+    "statArmour": {
+      "en": "Armour",
+      "zh-CN": "护甲",
+      "zh-TW": "護甲"
+    },
+    "statEvasion": {
+      "en": "Evasion",
+      "zh-CN": "闪避",
+      "zh-TW": "閃避"
+    },
+    "statBlock": {
+      "en": "Block",
+      "zh-CN": "格挡",
+      "zh-TW": "格擋"
+    },
+    "statStr": {
+      "en": "Strength",
+      "zh-CN": "力量",
+      "zh-TW": "力量"
+    },
+    "statDex": {
+      "en": "Dexterity",
+      "zh-CN": "敏捷",
+      "zh-TW": "敏捷"
+    },
+    "statInt": {
+      "en": "Intelligence",
+      "zh-CN": "智慧",
+      "zh-TW": "智慧"
+    },
+    "statEhp": {
+      "en": "Total EHP",
+      "zh-CN": "等效生命 (EHP)",
+      "zh-TW": "等效生命 (EHP)"
+    },
+    "statEndurance": {
+      "en": "Endurance Charges",
+      "zh-CN": "耐力球",
+      "zh-TW": "耐力球"
+    },
+    "statFrenzy": {
+      "en": "Frenzy Charges",
+      "zh-CN": "狂怒球",
+      "zh-TW": "狂怒球"
+    },
+    "statPower": {
+      "en": "Power Charges",
+      "zh-CN": "暴击球",
+      "zh-TW": "暴擊球"
+    },
+    "statStrBonus": {
+      "en": "Strength Bonus",
+      "zh-CN": "力量加成",
+      "zh-TW": "力量加成"
+    },
+    "statIntBonus": {
+      "en": "Intelligence Bonus",
+      "zh-CN": "智慧加成",
+      "zh-TW": "智慧加成"
+    },
+    "statLifePoolSum": {
+      "en": "Life + ES + Ward",
+      "zh-CN": "生命 + 护盾 + 结界",
+      "zh-TW": "生命 + 護盾 + 結界"
+    },
+    "statTotalArmour": {
+      "en": "Total Armour",
+      "zh-CN": "总护甲值",
+      "zh-TW": "總護甲值"
+    },
+    "statPhysMaxHit": {
+      "en": "Physical Max Hit",
+      "zh-CN": "物理承伤上限",
+      "zh-TW": "物理承傷上限"
+    },
+    "statEvasionRating": {
+      "en": "Evasion Rating",
+      "zh-CN": "闪避值",
+      "zh-TW": "閃避值"
+    },
+    "statBlockChance": {
+      "en": "Block Chance",
+      "zh-CN": "格挡几率",
+      "zh-TW": "格擋機率"
+    },
+    "statMultiplier": {
+      "en": "Multiplier",
+      "zh-CN": "倍率",
+      "zh-TW": "倍率"
+    },
+    "statKeystone": {
+      "en": "Keystone",
+      "zh-CN": "基石天赋",
+      "zh-TW": "基石天賦"
+    },
+    "statIronReflexesNote": {
+      "en": "Iron Reflexes (Evasion -> Armour)",
+      "zh-CN": "Iron Reflexes（闪避转为护甲）",
+      "zh-TW": "Iron Reflexes（閃避轉為護甲）"
+    },
+    "resSectionTitle": {
+      "en": "Resistances",
+      "zh-CN": "抗性",
+      "zh-TW": "抗性"
+    },
+    "survSectionTitle": {
+      "en": "Survivability & Max Hit",
+      "zh-CN": "生存与单次承伤上限",
+      "zh-TW": "生存與單次承傷上限"
+    },
+    "spiritLabel": {
+      "en": "Spirit",
+      "zh-CN": "精魂 (Spirit)",
+      "zh-TW": "精魂 (Spirit)"
+    },
+    "spiritDetail": {
+      "en": "{res} reserved · {free} free / {total}",
+      "zh-CN": "已保留 {res} · 剩余 {free} / {total}",
+      "zh-TW": "已保留 {res} · 剩餘 {free} / {total}"
+    },
+    "reqShort": {
+      "en": "Req {n}",
+      "zh-CN": "需求 {n}",
+      "zh-TW": "需求 {n}"
+    },
+    "overcapShort": {
+      "en": "+{n}% over",
+      "zh-CN": "溢出 +{n}%",
+      "zh-TW": "溢出 +{n}%"
+    },
+    "uncappedShort": {
+      "en": "-{n}% to cap",
+      "zh-CN": "差 {n}% 满抗",
+      "zh-TW": "差 {n}% 滿抗"
+    },
+    "maxHitTitle": {
+      "en": "Max Hit Taken",
+      "zh-CN": "单次承伤上限 (Max Hit)",
+      "zh-TW": "單次承傷上限 (Max Hit)"
+    },
+    "diagTitle": {
+      "en": "Build Diagnostics",
+      "zh-CN": "Build 诊断提醒",
+      "zh-TW": "Build 診斷提醒"
+    },
+    "diagNone": {
+      "en": "No requirement or resistance cap warnings in this snapshot.",
+      "zh-CN": "当前快照未发现属性缺口或元素抗性未满告警。",
+      "zh-TW": "目前快照未發現屬性缺口或元素抗性未滿告警。"
+    },
+    "flasksCharmsTitle": {
+      "en": "Flasks & Charms",
+      "zh-CN": "药剂与护符",
+      "zh-TW": "藥劑與護符"
+    },
+    "jewelsTitle": {
+      "en": "Socketed Jewels (Click to Locate)",
+      "zh-CN": "已镶嵌珠宝（点击定位天赋树）",
+      "zh-TW": "已鑲嵌珠寶（點擊定位天賦樹）"
+    },
+    "selectItemHint": {
+      "en": "Click any equipment slot above to inspect modifiers.",
+      "zh-CN": "点击上方任意装备栏查看详细词缀。",
+      "zh-TW": "點擊上方任意裝備欄檢視詳細詞綴。"
+    },
+    "jumpAnoint": {
+      "en": "Locate {name} on Tree ↗",
+      "zh-CN": "在天赋树定位 {name} ↗",
+      "zh-TW": "在天賦樹定位 {name} ↗"
+    },
+    "jumpJewel": {
+      "en": "Locate ↗",
+      "zh-CN": "定位 ↗",
+      "zh-TW": "定位 ↗"
+    },
+    "skillAll": {
+      "en": "All ({n})",
+      "zh-CN": "全部 ({n})",
+      "zh-TW": "全部 ({n})"
+    },
+    "skillWs1": {
+      "en": "Weapon Set I",
+      "zh-CN": "武器组 I",
+      "zh-TW": "武器組 I"
+    },
+    "skillWs2": {
+      "en": "Weapon Set II",
+      "zh-CN": "武器组 II",
+      "zh-TW": "武器組 II"
+    },
+    "skillCount": {
+      "en": "{shown}/{total} groups",
+      "zh-CN": "{shown}/{total} 组",
+      "zh-TW": "{shown}/{total} 組"
+    },
+    "noSkills": {
+      "en": "No skill groups match this filter.",
+      "zh-CN": "当前筛选下无技能组。",
+      "zh-TW": "目前篩選下無技能組。"
+    },
+    "noSupports": {
+      "en": "No support gems",
+      "zh-CN": "无辅助宝石",
+      "zh-TW": "無輔助寶石"
+    },
+    "evEngine": {
+      "en": "Engine",
+      "zh-CN": "计算引擎",
+      "zh-TW": "計算引擎"
+    },
+    "evTree": {
+      "en": "Tree Version",
+      "zh-CN": "天赋树版本",
+      "zh-TW": "天賦樹版本"
+    },
+    "evScenario": {
+      "en": "Scenario",
+      "zh-CN": "计算场景",
+      "zh-TW": "計算場景"
+    },
+    "evHash": {
+      "en": "Input Hash",
+      "zh-CN": "输入哈希",
+      "zh-TW": "輸入雜湊"
+    },
+    "evNote": {
+      "en": "Offline snapshot calculated by PathOfBuilding-PoE2 headless engine. Unmodeled conditional flasks, banners, or companion items are excluded unless configured.",
+      "zh-CN": "离线快照由本地 PathOfBuilding-PoE2 无头引擎计算；未主动勾选的临时药剂、战旗或未建模机制不自动计入。",
+      "zh-TW": "離線快照由本地 PathOfBuilding-PoE2 無頭引擎計算；未主動勾選的臨時藥劑、戰旗或未建模機制不自動計入。"
+    },
+    "evDisclaimer": {
+      "en": "This product isn't affiliated with or endorsed by Grinding Gear Games in any way.",
+      "zh-CN": "本项目与 Grinding Gear Games 无关联，也未获其背书。 / Not affiliated with or endorsed by Grinding Gear Games.",
+      "zh-TW": "本專案與 Grinding Gear Games 無關聯，亦未獲其背書。 / Not affiliated with or endorsed by Grinding Gear Games."
+    },
+    "mhPhys": {
+      "en": "Physical",
+      "zh-CN": "物理",
+      "zh-TW": "物理"
+    },
+    "mhFire": {
+      "en": "Fire",
+      "zh-CN": "火焰",
+      "zh-TW": "火焰"
+    },
+    "mhCold": {
+      "en": "Cold",
+      "zh-CN": "冰霜",
+      "zh-TW": "冰霜"
+    },
+    "mhLight": {
+      "en": "Lightning",
+      "zh-CN": "闪电",
+      "zh-TW": "閃電"
+    },
+    "mhChaos": {
+      "en": "Chaos",
+      "zh-CN": "混沌",
+      "zh-TW": "混沌"
+    },
+    "moveSpeed": {
+      "en": "Move Speed",
+      "zh-CN": "移动速度",
+      "zh-TW": "移動速度"
+    },
+    "attrPanelTitle": {
+      "en": "Attributes",
+      "zh-CN": "三维属性",
+      "zh-TW": "三維屬性"
+    },
+    "defPanelTitle": {
+      "en": "Defences & Mobility",
+      "zh-CN": "防御与机动",
+      "zh-TW": "防禦與機動"
+    },
+    "resColHead": {
+      "en": "Resist",
+      "zh-CN": "抗性",
+      "zh-TW": "抗性"
+    },
+    "maxHitColHead": {
+      "en": "Max Hit",
+      "zh-CN": "承伤上限",
+      "zh-TW": "承傷上限"
+    },
+    "issueResUncapped": {
+      "en": "{elem} Resist {cur}% ({gap}% below {cap}% cap)",
+      "zh-CN": "{elem}抗性仅 {cur}%（距 {cap}% 满抗差 {gap}%）",
+      "zh-TW": "{elem}抗性僅 {cur}%（距 {cap}% 滿抗差 {gap}%）"
+    },
+    "issueAttrDeficit": {
+      "en": "{attr} {cur} below requirement {req} (-{gap})",
+      "zh-CN": "{attr}当前 {cur}，低于需求 {req}（缺口 {gap}）",
+      "zh-TW": "{attr}目前 {cur}，低於需求 {req}（缺口 {gap}）"
+    },
+    "issueSpiritDeficit": {
+      "en": "Unreserved Spirit is negative ({free})",
+      "zh-CN": "精魂 (Spirit) 剩余不足（{free}）",
+      "zh-TW": "精魂 (Spirit) 剩餘不足（{free}）"
+    },
+    "statCardSources": {
+      "en": "Detected Gear / Tree Sources",
+      "zh-CN": "已识别装备 / 天赋来源",
+      "zh-TW": "已識別裝備 / 天賦來源"
+    },
+    "statUnreserved": {
+      "en": "Unreserved",
+      "zh-CN": "未保留可用",
+      "zh-TW": "未保留可用"
+    },
+    "statReserved": {
+      "en": "Reserved",
+      "zh-CN": "已保留",
+      "zh-TW": "已保留"
+    },
+    "statTotal": {
+      "en": "Total",
+      "zh-CN": "总计",
+      "zh-TW": "總計"
+    },
+    "statCurrent": {
+      "en": "Current",
+      "zh-CN": "当前值",
+      "zh-TW": "目前值"
+    },
+    "statHighestReq": {
+      "en": "Highest Requirement",
+      "zh-CN": "最高需求",
+      "zh-TW": "最高需求"
+    },
+    "statMargin": {
+      "en": "Margin",
+      "zh-CN": "余量 / 缺口",
+      "zh-TW": "餘量 / 缺口"
+    },
+    "statResCurrent": {
+      "en": "Current Resistance",
+      "zh-CN": "当前抗性",
+      "zh-TW": "目前抗性"
+    },
+    "statResOvercap": {
+      "en": "Overcap",
+      "zh-CN": "溢出抗性",
+      "zh-TW": "溢出抗性"
+    },
+    "statResCapGap": {
+      "en": "Gap to 75% Cap",
+      "zh-CN": "距离 75% 满抗",
+      "zh-TW": "距離 75% 滿抗"
+    },
+    "statMaxHit": {
+      "en": "Max Hit Taken",
+      "zh-CN": "单次承伤上限",
+      "zh-TW": "單次承傷上限"
+    },
+    "statBaseline": {
+      "en": "Scenario Baseline",
+      "zh-CN": "计算场景基线",
+      "zh-TW": "計算場景基線"
+    },
+    "statLifeNote": {
+      "en": "Core health pool. Life scales with Strength (+2 Life per Strength), passive tree modifiers, and gear.",
+      "zh-CN": "核心生命池。每点力量 (Strength) 提供 +2 最大生命，并受装备与天赋加成。",
+      "zh-TW": "核心生命池。每點力量 (Strength) 提供 +2 最大生命，並受裝備與天賦加成。"
+    },
+    "statEsNote": {
+      "en": "Absorbs hit damage before Life (Chaos bypasses ES by default) and recharges after avoiding damage.",
+      "zh-CN": "优先于生命吸收击中伤害（混沌伤害默认穿透护盾），未受击一段时间后自动充能。",
+      "zh-TW": "優先於生命吸收擊中傷害（混沌傷害預設穿透護盾），未受擊一段時間後自動充能。"
+    },
+    "statWardNote": {
+      "en": "Runic Ward absorbs hit damage before Life and Energy Shield, then restores after its cooldown.",
+      "zh-CN": "符文结界 (Runic Ward) 优先于生命与护盾吸收击中伤害，破盾后经冷却恢复。",
+      "zh-TW": "符文結界 (Runic Ward) 優先於生命與護盾吸收擊中傷害，破盾後經冷卻恢復。"
+    },
+    "statManaNote": {
+      "en": "Resource spent by active skills and triggers. Intelligence grants +2 maximum Mana per point.",
+      "zh-CN": "释放主动技能与触发机制消耗的资源；每点智慧 (Intelligence) 提供 +2 最大魔力。",
+      "zh-TW": "施放主動技能與觸發機制消耗的資源；每點智慧 (Intelligence) 提供 +2 最大魔力。"
+    },
+    "statSpiritNote": {
+      "en": "PoE2 persistent resource used to reserve Auras, Companions, Banners, and Meta triggers.",
+      "zh-CN": "PoE2 专属常驻资源，用于保留光环、伙伴、战旗与 Meta 触发技能。",
+      "zh-TW": "PoE2 專屬常駐資源，用於保留光環、夥伴、戰旗與 Meta 觸發技能。"
+    },
+    "statStrNote": {
+      "en": "Each point of Strength grants +2 maximum Life and satisfies Strength requirements on gear and red gems.",
+      "zh-CN": "每点力量提供 +2 最大生命，并用于满足护甲/盾牌装备与红色技能宝石的力量需求。",
+      "zh-TW": "每點力量提供 +2 最大生命，並用於滿足護甲/盾牌裝備與紅色技能寶石的力量需求。"
+    },
+    "statDexNote": {
+      "en": "Each point of Dexterity grants +5 Accuracy Rating and satisfies Dexterity requirements on gear and green gems.",
+      "zh-CN": "每点敏捷提供 +5 命中值，并用于满足敏捷类装备与绿色技能宝石的敏捷需求。",
+      "zh-TW": "每點敏捷提供 +5 命中值，並用於滿足敏捷類裝備與綠色技能寶石的敏捷需求。"
+    },
+    "statIntNote": {
+      "en": "Each point of Intelligence grants +2 maximum Mana and satisfies Intelligence requirements on gear and blue gems.",
+      "zh-CN": "每点智慧提供 +2 最大魔力，并用于满足法术装备与蓝色技能宝石的智慧需求。",
+      "zh-TW": "每點智慧提供 +2 最大魔力，並用於滿足法術裝備與藍色技能寶石的智慧需求。"
+    },
+    "statEnduranceNote": {
+      "en": "Active Endurance Charges configured in this PoB2 snapshot for defensive bonuses and charge-consuming skills.",
+      "zh-CN": "当前 PoB2 计算快照中配置的耐力球 (Endurance Charges) 层数，用于防御与耗球技能。",
+      "zh-TW": "目前 PoB2 計算快照中配置的耐力球 (Endurance Charges) 層數，用於防禦與耗球技能。"
+    },
+    "statEhpNote": {
+      "en": "Effective Hit Pool estimated by PoB2 under the active scenario, combining Life, ES, Ward, Armour, Block, and Resistances.",
+      "zh-CN": "PoB2 在当前场景下综合生命、护盾、结界、护甲、格挡与抗性估算的等效生命池。",
+      "zh-TW": "PoB2 在目前場景下綜合生命、護盾、結界、護甲、格擋與抗性估算的等效生命池。"
+    },
+    "statArmourNote": {
+      "en": "Mitigates incoming Physical hits (stronger against smaller hits). Applies to Elemental hits when matching mods are present.",
+      "zh-CN": "主要减免物理击中伤害（对小额击中减伤更高）；若具备对应词缀也可作用于元素击中。",
+      "zh-TW": "主要減免物理擊中傷害（對小額擊中減傷更高）；若具備對應詞綴也可作用於元素擊中。"
+    },
+    "statBlockNote": {
+      "en": "Chance to block incoming hits with an equipped shield. Evasion avoids Strikes and Projectiles (0 under Iron Reflexes).",
+      "zh-CN": "持盾格挡击中伤害的几率；闪避用于躲避攻击与投射物（点出 Iron Reflexes 时闪避为 0）。",
+      "zh-TW": "持盾格擋擊中傷害的機率；閃避用於閃躲攻擊與投射物（點出 Iron Reflexes 時閃避為 0）。"
+    },
+    "statSpeedNote": {
+      "en": "Effective character movement speed multiplier including Boots, Passive Tree, and active modifiers.",
+      "zh-CN": "角色有效移动速度倍率（含鞋子移速、天赋树与当前生效增益）。",
+      "zh-TW": "角色有效移動速度倍率（含鞋子移速、天賦樹與目前生效增益）。"
+    },
+    "statPhysNote": {
+      "en": "Maximum single Physical hit survivable in this scenario, factoring Life, ES, Ward, Armour, and active charges.",
+      "zh-CN": "当前场景下可承受的最大单次物理击中，综合生命、护盾、结界、护甲与球类计算。",
+      "zh-TW": "目前場景下可承受的最大單次物理擊中，綜合生命、護盾、結界、護甲與球類計算。"
+    },
+    "statElemUncappedNote": {
+      "en": "Below the 75% elemental cap in this baseline snapshot (unconfigured conditional flasks or banners excluded). Reaching 75% greatly raises Max Hit.",
+      "zh-CN": "当前基线快照低于 75% 元素满抗（未勾选的临时药剂或战旗不自动计入）；补满 75% 可大幅提升承伤上限。",
+      "zh-TW": "目前基線快照低於 75% 元素滿抗（未勾選的臨時藥劑或戰旗不自動計入）；補滿 75% 可大幅提升承傷上限。"
+    },
+    "statElemCappedNote": {
+      "en": "Capped at 75% Resistance in this snapshot, maximizing base mitigation against this elemental damage type.",
+      "zh-CN": "当前快照已达到 75% 满抗，该系元素击中减伤已达基础上限。",
+      "zh-TW": "目前快照已達到 75% 滿抗，該系元素擊中減傷已達基礎上限。"
+    },
+    "statChaosNote": {
+      "en": "Chaos damage bypasses Energy Shield by default. Higher Chaos Resistance directly increases Chaos Max Hit.",
+      "zh-CN": "混沌伤害默认绕过能量护盾直接扣除生命，提高混沌抗性可直接拉升混沌承伤上限。",
+      "zh-TW": "混沌傷害預設繞過能量護盾直接扣除生命，提高混沌抗性可直接拉升混沌承傷上限。"
+    },
+    "slotWeapon1": { "en": "Weapon 1", "zh-CN": "主手武器", "zh-TW": "主手武器" },
+    "slotWeapon2": { "en": "Offhand", "zh-CN": "副手", "zh-TW": "副手" },
+    "slotWeapon1Swap": { "en": "Swap I", "zh-CN": "副套主手", "zh-TW": "副套主手" },
+    "slotWeapon2Swap": { "en": "Swap II", "zh-CN": "副套副手", "zh-TW": "副套副手" },
+    "slotHelmet": { "en": "Helmet", "zh-CN": "头盔", "zh-TW": "頭盔" },
+    "slotBody": { "en": "Body Armour", "zh-CN": "胸甲", "zh-TW": "胸甲" },
+    "slotGloves": { "en": "Gloves", "zh-CN": "手套", "zh-TW": "手套" },
+    "slotBoots": { "en": "Boots", "zh-CN": "鞋子", "zh-TW": "鞋子" },
+    "slotAmulet": { "en": "Amulet", "zh-CN": "项链", "zh-TW": "項鍊" },
+    "slotRing1": { "en": "Ring 1", "zh-CN": "左戒", "zh-TW": "左戒" },
+    "slotRing2": { "en": "Ring 2", "zh-CN": "右戒", "zh-TW": "右戒" },
+    "slotBelt": { "en": "Belt", "zh-CN": "腰带", "zh-TW": "腰帶" },
+    "slotFlask1": { "en": "Life Flask", "zh-CN": "生命药剂", "zh-TW": "生命藥劑" },
+    "slotFlask2": { "en": "Mana Flask", "zh-CN": "魔力药剂", "zh-TW": "魔力藥劑" },
+    "slotCharm1": { "en": "Charm 1", "zh-CN": "护符 1", "zh-TW": "護符 1" },
+    "slotCharm2": { "en": "Charm 2", "zh-CN": "护符 2", "zh-TW": "護符 2" },
+    "slotCharm3": { "en": "Charm 3", "zh-CN": "护符 3", "zh-TW": "護符 3" },
+    "slotLabel": { "en": "Slot", "zh-CN": "装备槽", "zh-TW": "裝備槽" },
+    "radiusSmall": { "en": "Small", "zh-CN": "小范围", "zh-TW": "小範圍" },
+    "radiusMedium": { "en": "Medium", "zh-CN": "中范围", "zh-TW": "中範圍" },
+    "radiusLarge": { "en": "Large", "zh-CN": "大范围", "zh-TW": "大範圍" },
+    "radiusVeryLarge": { "en": "Very Large", "zh-CN": "超大范围", "zh-TW": "超大範圍" },
+    "mainSkillLabel": {
+      "en": "Main Skill",
+      "zh-CN": "主技能",
+      "zh-TW": "主技能"
+    },
+    "emptySlot": {
+      "en": "Empty",
+      "zh-CN": "空槽位",
+      "zh-TW": "空槽位"
+    },
+    "runesLabel": {
+      "en": "Runes",
+      "zh-CN": "镶嵌符文",
+      "zh-TW": "鑲嵌符文"
+    },
+    "socketsLabel": {
+      "en": "Sockets",
+      "zh-CN": "插槽",
+      "zh-TW": "插槽"
+    },
+    "emptySocketShort": {
+      "en": "Empty Socket",
+      "zh-CN": "空插槽",
+      "zh-TW": "空插槽"
+    },
+    "reqLvLabel": {
+      "en": "Req Lv",
+      "zh-CN": "需求等级",
+      "zh-TW": "需求等級"
+    },
+    "mirroredLabel": {
+      "en": "Mirrored",
+      "zh-CN": "已复制 (Mirrored)",
+      "zh-TW": "已複製 (Mirrored)"
+    },
+    "pinnedTitle": {
+      "en": "Pinned Card · Select & Copy",
+      "zh-CN": "已固定卡片 · 可拖拽 / 选中复制",
+      "zh-TW": "已固定卡片 · 可拖曳 / 選取複製"
+    },
+    "hoverPinHint": {
+      "en": "Click to pin card for selection & copying",
+      "zh-CN": "点击固定卡片 · 方便选中文字与一键复制",
+      "zh-TW": "點擊固定卡片 · 方便選取文字與一鍵複製"
+    },
+    "copyName": {
+      "en": "Copy Name",
+      "zh-CN": "复制名称",
+      "zh-TW": "複製名稱"
+    },
+    "copyFull": {
+      "en": "Copy Full Text",
+      "zh-CN": "复制完整信息",
+      "zh-TW": "複製完整資訊"
+    },
+    "copyGroup": {
+      "en": "Copy Group",
+      "zh-CN": "复制整组技能",
+      "zh-TW": "複製整組技能"
+    },
+    "copyPob": {
+      "en": "Copy PoB Item",
+      "zh-CN": "复制 PoB 文本",
+      "zh-TW": "複製 PoB 文字"
+    },
+    "pinCard": {
+      "en": "Pin Float",
+      "zh-CN": "固定浮窗",
+      "zh-TW": "固定浮窗"
+    },
+    "copiedOk": {
+      "en": "Copied ✓",
+      "zh-CN": "已复制 ✓",
+      "zh-TW": "已複製 ✓"
+    },
+    "gemActiveType": {
+      "en": "Active Skill",
+      "zh-CN": "主动技能",
+      "zh-TW": "主動技能"
+    },
+    "gemSupportType": {
+      "en": "Support Gem",
+      "zh-CN": "辅助宝石",
+      "zh-TW": "輔助寶石"
+    },
+    "gemTier": {
+      "en": "Tier {n}",
+      "zh-CN": "阶位 {n}",
+      "zh-TW": "階位 {n}"
+    },
+    "gemCostMult": {
+      "en": "Cost Multiplier",
+      "zh-CN": "消耗倍率",
+      "zh-TW": "消耗倍率"
+    },
+    "gemSpirit": {
+      "en": "Spirit",
+      "zh-CN": "精魂保留",
+      "zh-TW": "精魂保留"
+    },
+    "gemMana": {
+      "en": "Mana Cost",
+      "zh-CN": "魔力消耗",
+      "zh-TW": "魔力消耗"
+    },
+    "gemCastTime": {
+      "en": "Cast Time",
+      "zh-CN": "施法时间",
+      "zh-TW": "施法時間"
+    },
+    "gemCooldown": {
+      "en": "Cooldown",
+      "zh-CN": "冷却时间",
+      "zh-TW": "冷卻時間"
+    },
+    "gemCrit": {
+      "en": "Base Crit",
+      "zh-CN": "基础暴击",
+      "zh-TW": "基礎暴擊"
+    },
+    "gemWeaponReq": {
+      "en": "Requires",
+      "zh-CN": "武器需求",
+      "zh-TW": "武器需求"
+    },
+    "gemSupporting": {
+      "en": "Supports",
+      "zh-CN": "辅助目标",
+      "zh-TW": "輔助目標"
+    },
+    "gemLinkedSupports": {
+      "en": "Linked Supports",
+      "zh-CN": "已连接辅助",
+      "zh-TW": "已連接輔助"
+    },
+    "gemNoDesc": {
+      "en": "No offline gem description available in local PoB2 data.",
+      "zh-CN": "本地 PoB2 数据中暂无该宝石说明。",
+      "zh-TW": "本地 PoB2 資料中暫無該寶石說明。"
+    },
+    "navTitle": {
+      "en": "Navigation & Filter",
+      "zh-CN": "导航与筛选",
+      "zh-TW": "導覽與篩選"
+    },
+    "searchTitle": {
+      "en": "Search Nodes",
+      "zh-CN": "搜索节点",
+      "zh-TW": "搜尋節點"
+    },
+    "searchPlaceholder": {
+      "en": "Name, stat, anoint, or ID...",
+      "zh-CN": "节点名、词缀、涂油或 ID...",
+      "zh-TW": "節點名、詞綴、塗油或 ID..."
+    },
+    "searchFound": {
+      "en": "{n} found",
+      "zh-CN": "找到 {n} 项",
+      "zh-TW": "找到 {n} 項"
+    },
+    "filterTitle": {
+      "en": "Filter Highlight",
+      "zh-CN": "高亮筛选",
+      "zh-TW": "高亮篩選"
+    },
+    "filterAll": {
+      "en": "All",
+      "zh-CN": "全部",
+      "zh-TW": "全部"
+    },
+    "filterAllocated": {
+      "en": "Allocated",
+      "zh-CN": "已分配",
+      "zh-TW": "已配置"
+    },
+    "filterShared": {
+      "en": "Shared",
+      "zh-CN": "共享点",
+      "zh-TW": "共用點"
+    },
+    "filterSet1": {
+      "en": "Weapon Set I",
+      "zh-CN": "武器组 I",
+      "zh-TW": "武器組 I"
+    },
+    "filterSet2": {
+      "en": "Weapon Set II",
+      "zh-CN": "武器组 II",
+      "zh-TW": "武器組 II"
+    },
+    "filterAsc": {
+      "en": "Ascendancy",
+      "zh-CN": "升华天赋",
+      "zh-TW": "昇華天賦"
+    },
+    "ascSwitchTitle": {
+      "en": "Central Ascendancy",
+      "zh-CN": "中心升华切换",
+      "zh-TW": "中心昇華切換"
+    },
+    "ascGroupClass": {
+      "en": "{cls} Ascendancies",
+      "zh-CN": "{cls} 本职业升华",
+      "zh-TW": "{cls} 本職業昇華"
+    },
+    "ascGroupOther": {
+      "en": "Other Classes (Preview)",
+      "zh-CN": "其他职业升华（预览）",
+      "zh-TW": "其他職業昇華（預覽）"
+    },
+    "ascCurrentTag": {
+      "en": "Active",
+      "zh-CN": "当前",
+      "zh-TW": "目前"
+    },
+    "ascPreviewing": {
+      "en": "Previewing {name}",
+      "zh-CN": "正在预览 {name}",
+      "zh-TW": "正在預覽 {name}"
+    },
+    "resetAsc": {
+      "en": "Back",
+      "zh-CN": "回到当前",
+      "zh-TW": "回到目前"
+    },
+    "ascDisplayTitle": {
+      "en": "Display Options",
+      "zh-CN": "显示选项",
+      "zh-TW": "顯示選項"
+    },
+    "showJewelRadii": {
+      "en": "Show Jewel Radii",
+      "zh-CN": "显示珠宝作用范围",
+      "zh-TW": "顯示珠寶作用範圍"
+    },
+    "jumpTitle": {
+      "en": "Camera Jump",
+      "zh-CN": "视角跳转",
+      "zh-TW": "視角跳轉"
+    },
+    "locateTarget": {
+      "en": "Locate {name}",
+      "zh-CN": "定位 {name} 起点",
+      "zh-TW": "定位 {name} 起點"
+    },
+    "focusCenterAsc": {
+      "en": "Center · {name}",
+      "zh-CN": "聚焦中心升华 · {name}",
+      "zh-TW": "聚焦中心昇華 · {name}"
+    },
+    "fitMain": {
+      "en": "Fit Passive Tree",
+      "zh-CN": "全览天赋树",
+      "zh-TW": "全覽天賦樹"
+    },
+    "hudMain": {
+      "en": "Fit Tree",
+      "zh-CN": "全览",
+      "zh-TW": "全覽"
+    },
+    "hudCenter": {
+      "en": "Center",
+      "zh-CN": "中心升华",
+      "zh-TW": "中心昇華"
+    },
+    "hudZoomOutTitle": {
+      "en": "Zoom out",
+      "zh-CN": "缩小",
+      "zh-TW": "縮小"
+    },
+    "hudZoomInTitle": {
+      "en": "Zoom in",
+      "zh-CN": "放大",
+      "zh-TW": "放大"
+    },
+    "hudFitTitle": {
+      "en": "Fit passive tree to view",
+      "zh-CN": "全览整棵天赋树",
+      "zh-TW": "全覽整棵天賦樹"
+    },
+    "hudAscTitle": {
+      "en": "Focus central Ascendancy wheel",
+      "zh-CN": "聚焦中心升华星盘",
+      "zh-TW": "聚焦中心昇華星盤"
+    },
+    "hudAscSelectTitle": {
+      "en": "Switch central Ascendancy preview",
+      "zh-CN": "切换中心升华预览",
+      "zh-TW": "切換中心昇華預覽"
+    },
+    "closeTitle": {
+      "en": "Close (Esc)",
+      "zh-CN": "关闭 (Esc)",
+      "zh-TW": "關閉 (Esc)"
+    },
+    "hidePanelTitle": {
+      "en": "Hide panel",
+      "zh-CN": "收起面板",
+      "zh-TW": "收起面板"
+    },
+    "clearSearchTitle": {
+      "en": "Clear search",
+      "zh-CN": "清空搜索",
+      "zh-TW": "清空搜尋"
+    },
+    "prevAscTitle": {
+      "en": "Previous Ascendancy",
+      "zh-CN": "上一个升华",
+      "zh-TW": "上一個昇華"
+    },
+    "nextAscTitle": {
+      "en": "Next Ascendancy",
+      "zh-CN": "下一个升华",
+      "zh-TW": "下一個昇華"
+    },
+    "legendShared": {
+      "en": "Shared",
+      "zh-CN": "共享已点",
+      "zh-TW": "共用已點"
+    },
+    "legendSet1": {
+      "en": "Weapon Set I",
+      "zh-CN": "武器组 I",
+      "zh-TW": "武器組 I"
+    },
+    "legendSet2": {
+      "en": "Weapon Set II",
+      "zh-CN": "武器组 II",
+      "zh-TW": "武器組 II"
+    },
+    "legendAsc": {
+      "en": "Ascendancy",
+      "zh-CN": "升华节点",
+      "zh-TW": "昇華節點"
+    },
+    "legendAvail": {
+      "en": "Can Allocate",
+      "zh-CN": "相邻可点",
+      "zh-TW": "相鄰可點"
+    },
+    "legendSearch": {
+      "en": "Search Match",
+      "zh-CN": "搜索命中",
+      "zh-TW": "搜尋命中"
+    },
+    "allocatedCount": {
+      "en": "{n} allocated",
+      "zh-CN": "已分配 {n} 点",
+      "zh-TW": "已配置 {n} 點"
+    },
+    "metaLine": {
+      "en": "Tree {ver} · {nodes} nodes · {links} links · {clusters} clusters",
+      "zh-CN": "树版本 {ver} · {nodes} 节点 · {links} 连线 · {clusters} 集群",
+      "zh-TW": "樹版本 {ver} · {nodes} 節點 · {links} 連線 · {clusters} 集群"
+    },
+    "selectNode": {
+      "en": "Select a node",
+      "zh-CN": "请选择节点",
+      "zh-TW": "請選擇節點"
+    },
+    "unnamedNode": {
+      "en": "Unnamed node",
+      "zh-CN": "未命名节点",
+      "zh-TW": "未命名節點"
+    },
+    "inspectorEmpty": {
+      "en": "Click any node to inspect stats, anoint recipe, and connected neighbors.",
+      "zh-CN": "点击任意天赋节点查看词缀属性、涂油配方与相邻连线。",
+      "zh-TW": "點擊任意天賦節點檢視詞綴屬性、塗油配方與相鄰連線。"
+    },
+    "noStats": {
+      "en": "No stat modifiers listed.",
+      "zh-CN": "该节点无额外词缀说明。",
+      "zh-TW": "該節點無額外詞綴說明。"
+    },
+    "noStatLines": {
+      "en": "No stat lines",
+      "zh-CN": "无词缀说明",
+      "zh-TW": "無詞綴說明"
+    },
+    "grantsSkill": {
+      "en": "Grants Skill",
+      "zh-CN": "赋予技能",
+      "zh-TW": "賦予技能"
+    },
+    "anointShort": {
+      "en": "Anoint",
+      "zh-CN": "涂油",
+      "zh-TW": "塗油"
+    },
+    "anointTitle": {
+      "en": "Distilled Emotion Anoint",
+      "zh-CN": "蒸馏情绪涂油配方",
+      "zh-TW": "蒸餾情緒塗油配方"
+    },
+    "socketedJewel": {
+      "en": "Socketed Jewel",
+      "zh-CN": "已镶嵌珠宝",
+      "zh-TW": "已鑲嵌珠寶"
+    },
+    "emptySocket": {
+      "en": "Empty Jewel Socket",
+      "zh-CN": "空珠宝插槽",
+      "zh-TW": "空珠寶插槽"
+    },
+    "radiusLabel": {
+      "en": "Radius",
+      "zh-CN": "范围",
+      "zh-TW": "範圍"
+    },
+    "radiusCoverage": {
+      "en": "In radius: {allocNot}/{totalNot} notables · {allocAll} allocated",
+      "zh-CN": "覆盖 {allocNot}/{totalNot} 核心大点 · {allocAll} 个已分配节点",
+      "zh-TW": "覆蓋 {allocNot}/{totalNot} 核心大點 · {allocAll} 個已配置節點"
+    },
+    "radiusCenteredAt": {
+      "en": "Centered at {name}",
+      "zh-CN": "作用于基石 {name}",
+      "zh-TW": "作用於基石 {name}"
+    },
+    "jumpToCenter": {
+      "en": "Focus Keystone",
+      "zh-CN": "定位该基石",
+      "zh-TW": "定位該基石"
+    },
+    "itemLevelLabel": {
+      "en": "iLvl",
+      "zh-CN": "物等",
+      "zh-TW": "物等"
+    },
+    "limitedLabel": {
+      "en": "Limited",
+      "zh-CN": "限制",
+      "zh-TW": "限制"
+    },
+    "corruptedLabel": {
+      "en": "Corrupted",
+      "zh-CN": "已腐化",
+      "zh-TW": "已腐化"
+    },
+    "connectedNodes": {
+      "en": "Connected Nodes ({n})",
+      "zh-CN": "相邻节点 ({n})",
+      "zh-TW": "相鄰節點 ({n})"
+    },
+    "techDetails": {
+      "en": "Technical Details & ID",
+      "zh-CN": "技术信息与 ID",
+      "zh-TW": "技術資訊與 ID"
+    },
+    "pobId": {
+      "en": "PoB ID",
+      "zh-CN": "PoB ID",
+      "zh-TW": "PoB ID"
+    },
+    "officialId": {
+      "en": "Official ID",
+      "zh-CN": "官方 ID",
+      "zh-TW": "官方 ID"
+    },
+    "position": {
+      "en": "Position",
+      "zh-CN": "坐标",
+      "zh-TW": "座標"
+    },
+    "icon": {
+      "en": "Icon",
+      "zh-CN": "图标路径",
+      "zh-TW": "圖示路徑"
+    },
+    "unknown": {
+      "en": "Unknown",
+      "zh-CN": "未知",
+      "zh-TW": "未知"
+    },
+    "none": {
+      "en": "None",
+      "zh-CN": "无",
+      "zh-TW": "無"
+    },
+    "statusAllocated": {
+      "en": "Allocated",
+      "zh-CN": "已分配",
+      "zh-TW": "已配置"
+    },
+    "statusCanAllocate": {
+      "en": "Can Allocate",
+      "zh-CN": "可分配",
+      "zh-TW": "可配置"
+    },
+    "statusUnallocated": {
+      "en": "Unallocated",
+      "zh-CN": "未分配",
+      "zh-TW": "未配置"
+    },
+    "statusAnointOnly": {
+      "en": "Anoint-Only",
+      "zh-CN": "仅限涂油",
+      "zh-TW": "僅限塗油"
+    },
+    "modeShared": {
+      "en": "Shared",
+      "zh-CN": "共享",
+      "zh-TW": "共用"
+    },
+    "modeSet1": {
+      "en": "Weapon Set I",
+      "zh-CN": "武器组 I",
+      "zh-TW": "武器組 I"
+    },
+    "modeSet2": {
+      "en": "Weapon Set II",
+      "zh-CN": "武器组 II",
+      "zh-TW": "武器組 II"
+    },
+    "typeNormal": {
+      "en": "Normal",
+      "zh-CN": "普通节点",
+      "zh-TW": "一般節點"
+    },
+    "typeNotable": {
+      "en": "Notable",
+      "zh-CN": "核心大点 (Notable)",
+      "zh-TW": "核心大點 (Notable)"
+    },
+    "typeKeystone": {
+      "en": "Keystone",
+      "zh-CN": "基石天赋 (Keystone)",
+      "zh-TW": "基石天賦 (Keystone)"
+    },
+    "typeJewel": {
+      "en": "Jewel Socket",
+      "zh-CN": "珠宝插槽",
+      "zh-TW": "珠寶插槽"
+    },
+    "typeAsc": {
+      "en": "Ascendancy",
+      "zh-CN": "升华小点",
+      "zh-TW": "昇華小點"
+    },
+    "typeAscNotable": {
+      "en": "Ascendancy Notable",
+      "zh-CN": "升华大点",
+      "zh-TW": "昇華大點"
+    },
+    "typeAscStart": {
+      "en": "Ascendancy Start",
+      "zh-CN": "升华起点",
+      "zh-TW": "昇華起點"
+    },
+    "typeBlightedNotable": {
+      "en": "Anoint-Only Notable",
+      "zh-CN": "涂油专属大点",
+      "zh-TW": "塗油專屬大點"
+    },
+    "typeClassStart": {
+      "en": "Class Start",
+      "zh-CN": "职业起点",
+      "zh-TW": "職業起點"
+    },
+    "disclaimer": {
+      "en": "Offline Three.js viewer · Not affiliated with or endorsed by Grinding Gear Games.",
+      "zh-CN": "离线 Three.js 查看器 · 与 Grinding Gear Games 无关联，亦未获其背书。",
+      "zh-TW": "離線 Three.js 檢視器 · 與 Grinding Gear Games 無關聯，亦未獲其背書。"
+    },
+    "disclaimerNoPack": {
+      "en": "Offline Three.js viewer · Not affiliated with or endorsed by Grinding Gear Games.",
+      "zh-CN": "离线查看器 · 游戏节点与词缀沿用国际服英文 · 与 Grinding Gear Games 无关联。",
+      "zh-TW": "離線檢視器 · 遊戲節點與詞綴沿用國際服英文 · 與 Grinding Gear Games 無關聯。"
+    }
+  }
+}

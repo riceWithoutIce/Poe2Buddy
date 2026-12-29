@@ -7,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import { normalizeOfficialTree, mergeAllocations } from "../../src/passive-tree/tree-normalizer.mjs";
 import { parsePobItem } from "../../src/build-model/parse-item.mjs";
 import { loadPob2GemCatalog } from "../../src/pob2/gem-catalog.mjs";
+import { loadMessageTable } from "../../src/i18n/i18n.mjs";
 
 const here = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const root = resolve(here, "../..");
@@ -967,6 +968,7 @@ const compact = {
   },
   build_overview: buildOverview,
   ui_chrome: uiChrome,
+  i18n: loadMessageTable(),
   source: merged.source,
   locale_packs: localePacks,
   bounds: mainBounds,

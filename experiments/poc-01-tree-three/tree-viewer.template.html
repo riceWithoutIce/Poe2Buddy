@@ -8,8 +8,8 @@
 /*POE2_FONTS*/
 :root{
   color-scheme:dark;
-  --font-display:"Poe2Display","Poe2SmallCaps","Palatino Linotype","Book Antiqua",Georgia,"Songti SC","STSong",serif;
-  --font-body:"Poe2Body","Segoe UI","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --font-display:"Poe2Display","Poe2SmallCaps","Palatino Linotype","Book Antiqua",Georgia,"Microsoft YaHei UI","Microsoft YaHei","PingFang SC",serif;
+  --font-body:"Poe2Body","Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",system-ui,-apple-system,sans-serif;
   --bg:#080807;
   --stone:#131312;
   --stone-raised:#1c1b19;
@@ -34,6 +34,7 @@
   --flavour:#b09166;
 }
 *{box-sizing:border-box}
+button,input,select{font-family:inherit}
 html,body{
   height:100%;margin:0;background:var(--bg);color:var(--text);
   font:13px/1.45 var(--font-body);
@@ -59,15 +60,20 @@ h1{
 #meta{color:var(--dim);font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .header-right{display:flex;gap:8px;align-items:center;flex-shrink:0}
 .badge{
-  padding:3px 9px;border-radius:1px;background:#120f0b;
+  height:26px;line-height:20px;
+  padding:2px 9px;border-radius:1px;background:#120f0b;
   border:1px solid var(--line-iron);color:#d1c5b0;font-size:12px;white-space:nowrap;
+  display:inline-flex;align-items:center;justify-content:center;gap:4px;
   box-shadow:inset 0 1px 4px rgba(0,0,0,.7);
 }
+#alloc-badge{min-width:112px}
 .badge strong{color:var(--gold);font-family:var(--font-display);font-weight:700;letter-spacing:.03em}
 .icon-btn{
+  min-width:96px;height:28px;justify-content:center;
   background:linear-gradient(180deg,#1c1711,#100d0a);
   color:#d9ceb8;border:1px solid var(--line-iron);border-radius:1px;
-  padding:4px 9px;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;gap:5px;
+  padding:0 9px;cursor:pointer;font-size:12px;line-height:1;display:inline-flex;align-items:center;gap:5px;
+  white-space:nowrap;
   box-shadow:inset 0 1px 0 rgba(255,232,175,.08);
   transition:border-color .15s,color .15s,background .15s;
 }
@@ -76,15 +82,17 @@ h1{
   background:linear-gradient(180deg,#2a2115,#16110b);
 }
 .lang-switch,.layout-switch{
-  display:inline-flex;align-items:stretch;
+  display:inline-flex;align-items:stretch;height:26px;
   background:#0a0907;border:1px solid var(--line-iron);border-radius:1px;padding:0;gap:0;
   box-shadow:inset 0 1px 4px rgba(0,0,0,.85);
 }
 .lang-switch button,.layout-switch button{
   background:transparent;color:var(--dim);border:0;border-right:1px solid #241e16;border-radius:0;
-  padding:4px 9px;font-size:11.5px;cursor:pointer;line-height:1.25;white-space:nowrap;
+  padding:0 8px;height:24px;line-height:24px;font-size:11.5px;cursor:pointer;white-space:nowrap;text-align:center;
   transition:background .15s,color .15s,box-shadow .15s;
 }
+.layout-switch button{min-width:82px}
+.lang-switch button{min-width:44px}
 .lang-switch button:last-child,.layout-switch button:last-child{border-right:0}
 .lang-switch button:hover,.layout-switch button:hover{color:var(--text);background:#17130e}
 .lang-switch button[aria-pressed="true"],.layout-switch button[aria-pressed="true"]{
@@ -138,15 +146,15 @@ h1{
 }
 
 .pane-nav{
-  display:flex;align-items:stretch;gap:0;padding:0 10px;
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0;height:34px;
   background:linear-gradient(180deg,#181816,#0d0d0c);
   border-bottom:1px solid #342f26;flex-shrink:0;
-  overflow-x:auto;
+  overflow:hidden;
 }
 .pane-nav button{
   background:transparent;color:#a0988a;border:0;border-radius:0;
-  padding:8px 12px;font-family:var(--font-display);font-size:12px;letter-spacing:.05em;
-  cursor:pointer;white-space:nowrap;position:relative;
+  padding:0 4px;height:33px;line-height:33px;font-family:var(--font-display);font-size:12px;letter-spacing:.04em;
+  cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;position:relative;
   transition:color .15s,background .15s;
 }
 .pane-nav button:hover{color:var(--text);background:rgba(222,192,120,.06)}
@@ -241,7 +249,7 @@ h1{
   color:#9c9282;font-size:9.5px;letter-spacing:.05em;white-space:nowrap;
   background:rgba(10,10,9,.85);padding:1px 5px;border:1px solid #2e2922;
 }
-.wb-body{padding:0;display:grid;gap:0;position:relative}
+.wb-body{padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0;position:relative;min-width:0;width:100%}
 #sec-skills .wb-body,#sec-evidence .wb-body{
   padding:10px 11px 12px;gap:9px;
   background-color:rgba(9,9,8,.78);
@@ -256,40 +264,42 @@ h1{
   box-shadow:0 0 0 1px rgba(154,132,90,.55),0 1px 4px rgba(0,0,0,.95);
 }
 .char-sheet{
-  position:relative;
+  position:relative;width:100%;min-width:0;
   background-color:rgba(10,10,9,.68);
   background-image:var(--poe-pack-character-bg, none);
   background-size:100% auto;background-repeat:no-repeat;
-  display:grid;gap:0;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:0;
 }
 .char-namebar{
   text-align:center;
-  padding:4px 10px;
+  height:26px;line-height:26px;padding:0 10px;
   font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.06em;
   color:#e8d7a6;
   background:linear-gradient(90deg,rgba(12,12,11,.7),rgba(34,29,21,.88) 28%,rgba(42,35,24,.92) 50%,rgba(34,29,21,.88) 72%,rgba(12,12,11,.7));
   border-bottom:1px solid #3f3628;
   text-shadow:0 1px 3px #000;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
 .char-triad{
-  display:grid;grid-template-columns:1fr 70px 1fr;gap:8px;align-items:center;
-  padding:8px 10px 9px;
+  display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);gap:8px;align-items:center;
+  height:88px;padding:0 10px;
   background:linear-gradient(180deg,rgba(20,19,17,.75),rgba(11,11,10,.88));
   border-bottom:1px solid #3c3427;
   box-shadow:inset 0 -1px 0 #050505;
 }
 .char-triad-left{display:grid;gap:2px;min-width:0}
 .char-lv-line{
+  height:18px;line-height:18px;
   font-family:var(--font-display);font-size:12.5px;font-weight:700;color:#ebe3d3;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
 }
-.char-sub-line{font-size:10.5px;color:#9c9485;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.char-sub-line{height:16px;line-height:16px;font-size:10.5px;color:#9c9485;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .char-main-skill{
-  margin-top:3px;display:inline-flex;align-items:center;gap:6px;min-width:0;
-  padding:2px 6px 2px 3px;background:#070706;border:1px solid #342e24;width:fit-content;max-width:100%;
+  margin-top:2px;height:26px;display:inline-flex;align-items:center;gap:6px;min-width:0;
+  padding:0 6px 0 3px;background:#070706;border:1px solid #342e24;width:fit-content;max-width:100%;
 }
 .char-main-skill img{width:20px;height:20px;object-fit:contain;flex-shrink:0;border:1px solid #6b5a3d;background:#050505}
-.char-main-skill span{font-size:11px;color:#dfd4be;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.char-main-skill span{font-size:11px;line-height:1;color:#dfd4be;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .char-main-skill small{color:#8bc4b7;font-size:10px;margin-left:3px}
 
 .char-portrait-wrap{
@@ -306,11 +316,11 @@ h1{
   background-image:var(--poe-theme-portrait-frame);
   background-position:center;background-size:100% 100%;background-repeat:no-repeat;
 }
-.char-attrs-col{display:grid;gap:0;border-left:1px solid #2b2720;padding-left:8px}
+.char-attrs-col{display:grid;gap:0;border-left:1px solid #2b2720;padding-left:8px;min-width:0}
 .char-attr-row{
   display:flex;align-items:center;justify-content:space-between;gap:4px;
-  padding:2.5px 4px;border-bottom:1px solid #22201c;
-  font-size:11.5px;cursor:pointer;transition:background .12s;
+  height:23px;line-height:23px;padding:0 4px;border-bottom:1px solid #22201c;
+  font-size:11px;white-space:nowrap;cursor:pointer;transition:background .12s;
 }
 .char-attr-row:last-child{border-bottom:0}
 .char-attr-row:hover{background:rgba(173,146,90,.14)}
@@ -326,13 +336,13 @@ h1{
 
 /* 4-Arch Pointed Stone Niches + 3-Arch Trefoil Stone Niches (Exact Native Aspect Ratios) */
 .arch-stone-band{
-  padding:9px 8px 9px;
+  padding:9px 8px 9px;width:100%;min-width:0;
   background:linear-gradient(180deg,rgba(16,16,15,.55),rgba(9,9,8,.82));
   border-bottom:1px solid #352f25;
-  display:grid;gap:8px;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:8px;
 }
-.arch-row-4{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
-.arch-row-3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:0 14px}
+.arch-row-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;min-width:0}
+.arch-row-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 14px;min-width:0}
 .arch-niche{
   position:relative;width:100%;aspect-ratio:180 / 214;
   display:flex;flex-direction:column;align-items:center;justify-content:center;
@@ -353,13 +363,16 @@ h1{
 .arch-icon{position:relative;z-index:1;margin-bottom:3px}
 .arch-label{
   position:relative;z-index:1;
-  font-size:10px;color:#b4ac9c;letter-spacing:.04em;line-height:1.15;
+  height:14px;line-height:14px;max-width:86%;
+  font-size:10px;color:#b4ac9c;letter-spacing:.03em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   text-shadow:0 1px 3px #000;
 }
 .arch-val{
   position:relative;z-index:1;
+  height:18px;line-height:18px;white-space:nowrap;
   font-family:var(--font-display);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;
-  color:#f4efe4;line-height:1.2;margin-top:2px;
+  color:#f4efe4;margin-top:2px;
   text-shadow:0 1px 4px #000;
 }
 .arch-val small{font-family:var(--font-body);font-size:10px;font-weight:500;color:#99907f}
@@ -372,24 +385,25 @@ h1{
 
 /* Centered Resistance Header + 2x2 Hand-Painted Recessed Stone Capsules (0% Stretch) */
 .res-stone-band{
-  padding:8px 10px 10px;
+  padding:8px 10px 10px;width:100%;min-width:0;
   background:rgba(10,10,9,.72);
   border-bottom:1px solid #352f25;
-  display:grid;gap:7px;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:7px;
 }
 .stone-divider-title{
   display:flex;align-items:center;gap:8px;justify-content:center;
+  height:16px;line-height:16px;
   font-family:var(--font-display);font-size:11px;letter-spacing:.12em;color:#a89c86;
 }
 .stone-divider-title::before,.stone-divider-title::after{
   content:"";flex:1;height:1px;
   background:linear-gradient(90deg,transparent,#4f4534,transparent);
 }
-.res-grid-2x2{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}
+.res-grid-2x2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px;min-width:0}
 .res-capsule{
-  position:relative;width:100%;aspect-ratio:380 / 88;
-  display:flex;align-items:center;justify-content:space-between;gap:4px;
-  padding:0 5.8% 0 25.5%;
+  position:relative;width:100%;min-width:0;aspect-ratio:380 / 88;
+  display:flex;align-items:center;justify-content:space-between;gap:3px;
+  padding:0 4.8% 0 24.5%;
   background-image:var(--poe-theme-res-bar-bg);
   background-position:center;background-size:100% 100%;background-repeat:no-repeat;
   border:0;
@@ -405,41 +419,42 @@ h1{
   width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;
   pointer-events:none;
 }
-.res-cap-name{font-size:11.5px;color:#d6cec0;white-space:nowrap;text-shadow:0 1px 2px #000}
-.res-cap-val{font-size:12px;font-weight:700;font-variant-numeric:tabular-nums;color:#f2ede2;white-space:nowrap;text-shadow:0 1px 2px #000}
+.res-cap-name{font-size:11px;line-height:1;color:#d6cec0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 2px #000}
+.res-cap-val{font-size:11.5px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums;color:#f2ede2;white-space:nowrap;text-shadow:0 1px 2px #000}
 .res-capsule.fire .res-cap-val{color:#f0887d}
 .res-capsule.cold .res-cap-val{color:#84c3ed}
 .res-capsule.light .res-cap-val{color:#edd372}
 .res-capsule.chaos .res-cap-val{color:#c499eb}
-.res-cap-val small{font-size:10px;font-weight:400;color:#8c8476;margin-left:3px}
+.res-cap-val small{font-size:9.5px;font-weight:400;color:#8c8476;margin-left:2px}
 .res-capsule.uncapped .res-cap-val small{color:#e6a157;font-weight:600}
 
 /* Matte Obsidian Bottom Detail Ledger (No Nested Boxes — Pure PoE2 Character Scroll) */
 .char-ledger{
-  padding:9px 11px 11px;
+  padding:9px 11px 11px;width:100%;min-width:0;
   background:rgba(7,7,6,.86);
-  display:grid;gap:8px;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:8px;
 }
-.ledger-group{display:grid;gap:2px}
+.ledger-group{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;min-width:0}
 .ledger-heading{
+  height:23px;line-height:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   font-family:var(--font-display);font-size:12px;font-weight:700;letter-spacing:.05em;
   color:#e8dfc9;padding-bottom:3px;margin-bottom:2px;
   border-bottom:1px solid #24211c;
 }
 .ledger-line{
   display:flex;align-items:center;justify-content:space-between;gap:8px;
-  padding:2.5px 5px;margin:0 -5px;font-size:11.5px;
+  height:24px;line-height:24px;padding:0 5px;margin:0 -5px;font-size:11.5px;white-space:nowrap;
   cursor:pointer;transition:background .12s;
 }
 .ledger-line:hover{background:rgba(173,146,90,.12)}
 .ledger-line.is-pinned{background:#231c11;box-shadow:inset 0 0 0 1px var(--line-gold)}
-.ledger-k{display:inline-flex;align-items:center;gap:6px;color:#b5ada0;min-width:0}
+.ledger-k{display:inline-flex;align-items:center;gap:6px;color:#b5ada0;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ledger-v{font-weight:600;font-variant-numeric:tabular-nums;color:#efe9dc;white-space:nowrap}
 .ledger-v.gold{color:var(--gold-bright)}
 .ledger-v.ehp{color:#8ecdc0}
 .ledger-hit-row{
-  display:grid;grid-template-columns:72px 1fr 56px;gap:8px;align-items:center;
-  padding:2.5px 5px;margin:0 -5px;font-size:11.5px;font-variant-numeric:tabular-nums;
+  display:grid;grid-template-columns:92px 1fr 56px;gap:8px;align-items:center;
+  height:24px;line-height:24px;padding:0 5px;margin:0 -5px;font-size:11.5px;font-variant-numeric:tabular-nums;
   cursor:pointer;transition:background .12s;
 }
 .ledger-hit-row:hover{background:rgba(173,146,90,.12)}
@@ -450,7 +465,7 @@ h1{
 
 .issue-list{display:grid;gap:4px;margin-top:2px}
 .issue-item{
-  padding:5px 8px;border-radius:1px;font-size:11.5px;line-height:1.38;
+  min-height:30px;padding:5px 8px;border-radius:1px;font-size:11.5px;line-height:18px;
   border:1px solid #4a371d;border-left:3px solid #cf9032;
   background:linear-gradient(90deg,rgba(36,24,11,.85),rgba(12,11,9,.85));color:#ebd2a6;
   display:flex;align-items:center;gap:7px;
@@ -461,7 +476,7 @@ h1{
 /* ================================================================
    PoE2 In-Game Inventory Altar (#sec-gear) — Pitch-Black Slots & Round Sockets
    ================================================================ */
-.gear-wrap{display:grid;gap:0;background:#0a0a09}
+.gear-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:0;background:#0a0a09;min-width:0;width:100%}
 .paperdoll-altar{
   position:relative;overflow:hidden;
   padding:10px 10px 12px;
@@ -608,7 +623,7 @@ h1{
 
 .jewel-strip{display:grid;grid-template-columns:1fr 1fr;gap:5px}
 .jewel-chip{
-  display:flex;align-items:center;gap:7px;padding:5px 7px;border-radius:1px;
+  display:flex;align-items:center;gap:7px;height:44px;padding:0 7px;border-radius:1px;
   background:linear-gradient(180deg,#120f0b,#090806);border:1px solid #3b3124;
   cursor:pointer;text-align:left;color:var(--text);
   box-shadow:inset 0 1px 5px rgba(0,0,0,.78);
@@ -888,10 +903,14 @@ h1{
 .stat-card-sources .sc-src-row strong{color:#e6cc96;font-weight:600}
 
 /* Skills & Supports — PoE2 Engraved Skill Panel */
-.skill-filter-bar{display:flex;gap:0;flex-wrap:wrap;border:1px solid var(--line-iron);background:#090806;width:fit-content}
+.skill-filter-bar{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:100%;height:28px;
+  border:1px solid var(--line-iron);background:#090806;
+}
 .skill-filter-bar button{
   background:transparent;color:var(--dim);border:0;border-right:1px solid #261f16;border-radius:0;
-  padding:3px 10px;font-size:11px;cursor:pointer;
+  padding:0 4px;height:26px;line-height:26px;font-size:11px;cursor:pointer;text-align:center;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
 }
 .skill-filter-bar button:last-child{border-right:0}
 .skill-filter-bar button[aria-pressed="true"]{
@@ -969,7 +988,7 @@ h1{
 
 /* Evidence Card */
 .ev-grid{display:grid;gap:5px;font-size:11.5px;color:#b7b2a6;line-height:1.45}
-.ev-kv{display:grid;grid-template-columns:86px 1fr;gap:4px 8px}
+.ev-kv{display:grid;grid-template-columns:94px 1fr;gap:4px 8px}
 .ev-kv strong{color:#dfd9cc;font-weight:500;word-break:break-all;font-family:ui-monospace,Consolas,monospace;font-size:11px}
 .ev-disclaimer{
   padding-top:7px;border-top:1px solid #242832;font-size:11px;color:#847e73;line-height:1.45;
@@ -999,9 +1018,10 @@ h1{
 }
 .hud button{
   background:linear-gradient(180deg,#1c160f,#100d09);color:#ddd1bc;border:1px solid #3c3124;border-radius:1px;
-  padding:2px 8px;cursor:pointer;font-size:12px;line-height:1.35;
+  padding:0 8px;height:24px;line-height:22px;min-width:64px;text-align:center;cursor:pointer;font-size:12px;
   transition:border-color .15s,color .15s,background .15s;
 }
+#btn-zoom-in,#btn-zoom-out{min-width:26px;padding:0}
 .hud button:hover{border-color:var(--line-gold);color:var(--gold-bright);background:#282014}
 .hud .sep{color:#453827}
 #zoom{color:var(--text);font-variant-numeric:tabular-nums;min-width:44px;text-align:center}
@@ -1263,7 +1283,7 @@ h1{
 <body>
 <header>
   <div class="header-left">
-    <button id="btn-toggle-tools" class="icon-btn" aria-expanded="false" title="Toggle passive tree controls">☰ <span data-i18n="controls">Tree Filter</span></button>
+    <button id="btn-toggle-tools" class="icon-btn" aria-expanded="false" data-i18n-title="controlsTitle">☰ <span data-i18n="controls">Tree Filter</span></button>
     <div class="brand">
       <h1 data-i18n="appTitle">Poe2Buddy · Build Workbench</h1>
       <small id="meta"></small>
@@ -1273,13 +1293,9 @@ h1{
     <div class="layout-switch" role="group" aria-label="Workspace Layout">
       <button type="button" data-layout-btn="split" data-i18n="layoutSplit" aria-pressed="true">Split View</button>
       <button type="button" data-layout-btn="tree" data-i18n="layoutTree" aria-pressed="false">Tree Only</button>
-      <button type="button" data-layout-btn="build" data-i18n="layoutBuild" aria-pressed="false">Character Wide</button>
+      <button type="button" data-layout-btn="build" data-i18n="layoutBuild" aria-pressed="false">Wide View</button>
     </div>
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
-      <button type="button" data-lang="zh-CN" aria-pressed="true">简中</button>
-      <button type="button" data-lang="zh-TW" aria-pressed="false">繁中</button>
-    </div>
+    <div id="lang-switch" class="lang-switch" role="group" aria-label="Language"></div>
     <span class="badge" id="char-badge"></span>
     <span class="badge" id="alloc-badge"></span>
   </div>
@@ -1333,14 +1349,14 @@ h1{
   <div class="stage">
   <section id="tree">
     <div class="hud">
-      <button id="btn-zoom-out" title="Zoom out">−</button>
+      <button id="btn-zoom-out" data-i18n-title="hudZoomOutTitle">−</button>
       <span id="zoom">100%</span>
-      <button id="btn-zoom-in" title="Zoom in">+</button>
+      <button id="btn-zoom-in" data-i18n-title="hudZoomInTitle">+</button>
       <span class="sep">|</span>
-      <button id="btn-fit-main" data-i18n="hudMain" title="Fit passive tree">Fit</button>
-      <button id="btn-hud-asc" class="hud-extra" title="Focus central Ascendancy wheel">Ascendancy</button>
+      <button id="btn-fit-main" data-i18n="hudMain" data-i18n-title="hudFitTitle">Fit Tree</button>
+      <button id="btn-hud-asc" class="hud-extra" data-i18n-title="hudAscTitle">Center</button>
       <span class="sep hud-extra">|</span>
-      <select id="hud-asc-select" class="hud-extra" title="Switch central Ascendancy preview"></select>
+      <select id="hud-asc-select" class="hud-extra" data-i18n-title="hudAscSelectTitle"></select>
     </div>
     <div id="tooltip" class="tooltip"></div>
   </section>
@@ -1348,7 +1364,7 @@ h1{
   <aside id="drawer-left" class="drawer drawer-left">
     <div class="drawer-head">
       <span class="section-title" style="margin:0" data-i18n="navTitle">Navigation &amp; Filter</span>
-      <button id="btn-close-tools" class="drawer-close" title="Hide panel" aria-label="Hide panel">×</button>
+      <button id="btn-close-tools" class="drawer-close" data-i18n-title="hidePanelTitle" aria-label="Hide panel">×</button>
     </div>
 
     <div>
@@ -1357,8 +1373,8 @@ h1{
         <span id="search-count"></span>
       </div>
       <div class="search-box">
-        <input id="search" placeholder="Name, stat, anoint, or ID...">
-        <button id="search-clear" class="search-clear" title="Clear search" aria-label="Clear search">×</button>
+        <input id="search" data-i18n-placeholder="searchPlaceholder" placeholder="Name, stat, anoint, or ID...">
+        <button id="search-clear" class="search-clear" data-i18n-title="clearSearchTitle" aria-label="Clear search">×</button>
       </div>
     </div>
 
@@ -1380,9 +1396,9 @@ h1{
       <div class="section-title" data-i18n="ascSwitchTitle">Central Ascendancy</div>
       <div class="asc-switcher">
         <div class="asc-switcher-row">
-          <button id="btn-asc-prev" class="asc-nav-btn" title="Previous Ascendancy">◀</button>
+          <button id="btn-asc-prev" class="asc-nav-btn" data-i18n-title="prevAscTitle">◀</button>
           <select id="asc-select" aria-label="Switch Ascendancy"></select>
-          <button id="btn-asc-next" class="asc-nav-btn" title="Next Ascendancy">▶</button>
+          <button id="btn-asc-next" class="asc-nav-btn" data-i18n-title="nextAscTitle">▶</button>
         </div>
         <div id="asc-preview-bar" class="asc-preview-bar">
           <span id="asc-preview-text">Preview mode</span>
@@ -1437,7 +1453,7 @@ h1{
         </div>
       </div>
       <span class="hd-r"></span>
-      <button id="btn-close-details" class="drawer-close" title="Close details (Esc)" aria-label="Close details">×</button>
+      <button id="btn-close-details" class="drawer-close" data-i18n-title="closeTitle" aria-label="Close details">×</button>
     </div>
     <div id="body" class="muted" data-i18n="inspectorEmpty">Click any node to inspect stats, anoint recipe, and connected neighbors.</div>
   </aside>
@@ -1446,8 +1462,8 @@ h1{
 <div id="item-tooltip" class="item-tooltip"></div>
 <div id="pinned-card" class="pinned-card" role="dialog" aria-label="Pinned detail card">
   <div id="pinned-bar" class="pinned-bar">
-    <span class="pinned-bar-left">📌 <span data-i18n="pinnedTitle">Pinned Card (Drag · Select &amp; Copy)</span></span>
-    <button type="button" id="btn-close-pinned" class="pinned-close" title="Close (Esc)" aria-label="Close">×</button>
+    <span class="pinned-bar-left">📌 <span data-i18n="pinnedTitle">Pinned Card · Select &amp; Copy</span></span>
+    <button type="button" id="btn-close-pinned" class="pinned-close" data-i18n-title="closeTitle" aria-label="Close">×</button>
   </div>
   <div id="pinned-body"></div>
 </div>
@@ -1503,597 +1519,91 @@ function escapeHtml(text) {
     .replaceAll('"', '&quot;');
 }
 
-// --- Multi-Language i18n (English / Simplified Chinese / Traditional Chinese) ---
-const I18N = {
-  en: {
-    pageTitle: 'Poe2Buddy · PoE2 Build Workbench',
-    appTitle: 'Poe2Buddy · Build Workbench',
-    controls: 'Tree Filter',
-    layoutSplit: 'Split View',
-    layoutTree: 'Tree Only',
-    layoutBuild: 'Character Wide',
-    navStats: 'Character',
-    navGear: 'Inventory',
-    navSkills: 'Skills',
-    navEvidence: 'Evidence',
-    secStatsTitle: 'Character',
-    secGearTitle: 'Inventory',
-    secSkillsTitle: 'Skills',
-    secEvidenceTitle: 'Evidence',
-    spiritLabel: 'Spirit',
-    spiritDetail: (res, free, total) => `${res} reserved · ${free} free / ${total}`,
-    reqShort: (n) => `Req ${n}`,
-    overcapShort: (n) => `+${n}% over`,
-    uncappedShort: (n) => `-${n}% to cap`,
-    maxHitTitle: 'Max Hit Taken',
-    diagTitle: 'Build Diagnostics',
-    diagNone: 'No requirement or resistance cap warnings detected in this snapshot.',
-    flasksCharmsTitle: 'Flasks & Charms',
-    jewelsTitle: 'Socketed Jewels (Click to Locate on Tree)',
-    selectItemHint: 'Click any equipment slot above to inspect modifiers.',
-    jumpAnoint: (name) => `Locate ${name} on Tree ↗`,
-    jumpJewel: 'Tree ↗',
-    skillAll: (n) => `All (${n})`,
-    skillWs1: 'Weapon Set I',
-    skillWs2: 'Weapon Set II',
-    skillCount: (shown, total) => `${shown}/${total} groups`,
-    noSkills: 'No skill groups match this filter.',
-    noSupports: 'No support gems',
-    evEngine: 'Engine',
-    evTree: 'Tree Version',
-    evScenario: 'Scenario',
-    evHash: 'Input Hash',
-    evNote: 'Offline snapshot calculated by PathOfBuilding-PoE2 headless engine. Unmodeled conditional flasks, banners, or companion items are excluded unless configured.',
-    evDisclaimer: 'This product isn\'t affiliated with or endorsed by Grinding Gear Games in any way. / 本项目与 Grinding Gear Games 无关联，也未获其背书。',
-    mhPhys: 'Physical',
-    mhFire: 'Fire',
-    mhCold: 'Cold',
-    mhLight: 'Lightning',
-    mhChaos: 'Chaos',
-    resFire: 'Fire',
-    resCold: 'Cold',
-    resLight: 'Lightning',
-    resChaos: 'Chaos',
-    moveSpeed: 'Move Speed',
-    attrPanelTitle: 'Attributes',
-    defPanelTitle: 'Defences & Mobility',
-    resColHead: 'Resist',
-    maxHitColHead: 'Max Hit',
-    typeColHead: 'Damage',
-    issueResUncapped: (elem, cur, cap) => `${elem} Resistance is ${cur}% (${cap - cur}% below ${cap}% cap)`,
-    issueAttrDeficit: (attr, cur, req) => `${attr} ${cur} is below requirement ${req} (-${req - cur})`,
-    issueSpiritDeficit: (free) => `Unreserved Spirit is negative (${free})`,
-    statCardSources: 'Detected Gear / Tree Sources',
-    statUnreserved: 'Unreserved',
-    statReserved: 'Reserved',
-    statTotal: 'Total',
-    statCurrent: 'Current',
-    statHighestReq: 'Highest Requirement',
-    statMargin: 'Margin',
-    statResCurrent: 'Current Resistance',
-    statResOvercap: 'Overcap',
-    statResCapGap: 'Gap to 75% Cap',
-    statMaxHit: 'Max Hit Taken',
-    statBaseline: 'Scenario Baseline',
-    statLifeNote: 'Core health pool. Life scales with Strength (+2 Life per Strength), passive tree modifiers, and gear.',
-    statEsNote: 'Absorbs hit damage before Life (except Chaos damage unless Chaos Inoculation or special mods apply) and recharges after not taking damage.',
-    statWardNote: 'Runic Ward absorbs hit damage before Life and Energy Shield, then restores after its cooldown.',
-    statManaNote: 'Resource spent by active skills and triggers. Intelligence grants +2 maximum Mana per point.',
-    statSpiritNote: 'PoE2 persistent resource used to reserve Auras, Companions, Banners, and Meta triggers.',
-    statStrNote: 'Each point of Strength grants +2 to maximum Life and satisfies Strength requirements on melee gear and red gems.',
-    statDexNote: 'Each point of Dexterity grants +5 to Accuracy Rating and satisfies Dexterity requirements on gear and green gems.',
-    statIntNote: 'Each point of Intelligence grants +2 to maximum Mana and satisfies Intelligence requirements on gear and blue gems.',
-    statEnduranceNote: 'Active Endurance Charges configured in this PoB2 snapshot. Used for charge-consuming skills and defensive bonuses.',
-    statEhpNote: 'Effective Hit Pool estimated by PoB2 under the active scenario, combining Life, ES, Ward, Armour, Block, and Resistances.',
-    statArmourNote: 'Mitigates incoming Physical hits (more effective against smaller hits). Also mitigates Elemental hits when "Armour applies to Elemental Damage" mods are present.',
-    statBlockNote: 'Chance to block incoming hits with an equipped shield. Evasion provides chance to evade Strikes and Projectiles (0 when converted by Iron Reflexes).',
-    statSpeedNote: 'Effective character movement speed multiplier including Boots, Passive Tree, and active modifiers.',
-    statPhysNote: 'Maximum single Physical hit survivable in this scenario, factoring Life, ES, Ward, Armour, and active charges.',
-    statElemUncappedNote: 'Below the 75% elemental cap in this baseline snapshot (conditional flasks or unactivated banners are excluded unless explicitly configured). Raising to 75% significantly increases Max Hit.',
-    statElemCappedNote: 'Capped at 75% Resistance in this snapshot, maximizing mitigation against this elemental damage type.',
-    statChaosNote: 'Chaos damage bypasses Energy Shield by default. Higher Chaos Resistance directly increases Chaos Max Hit.',
-    mainSkillLabel: 'Main Skill',
-    emptySlot: 'Empty',
-    runesLabel: 'Runes',
-    socketsLabel: 'Sockets',
-    emptySocketShort: 'Empty Socket',
-    reqLvLabel: 'Req Lv',
-    mirroredLabel: 'Mirrored',
-    pinnedTitle: 'Pinned Card · Selectable & Copyable',
-    hoverPinHint: 'Click to pin card for selection & copying',
-    copyName: 'Copy Name',
-    copyFull: 'Copy Full Text',
-    copyGroup: 'Copy Group',
-    copyPob: 'Copy PoB Item',
-    pinCard: 'Pin Float',
-    copiedOk: 'Copied ✓',
-    gemActiveType: 'Active Skill',
-    gemSupportType: 'Support Gem',
-    gemTier: (n) => `Tier ${n}`,
-    gemCostMult: 'Cost Multiplier',
-    gemSpirit: 'Spirit',
-    gemMana: 'Mana Cost',
-    gemCastTime: 'Cast Time',
-    gemCooldown: 'Cooldown',
-    gemCrit: 'Base Crit',
-    gemWeaponReq: 'Requires',
-    gemSupporting: 'Supports',
-    gemLinkedSupports: 'Linked Supports',
-    gemNoDesc: 'No offline gem description available in local PoB2 data.',
-    navTitle: 'Navigation & Filter',
-    searchTitle: 'Search Nodes',
-    searchPlaceholder: 'Name, stat, anoint, or ID...',
-    searchFound: (n) => `${n} found`,
-    filterTitle: 'Filter Highlight',
-    filterAll: 'All',
-    filterAllocated: 'Allocated',
-    filterShared: 'Shared',
-    filterSet1: 'Weapon Set I',
-    filterSet2: 'Weapon Set II',
-    filterAsc: 'Ascendancy',
-    ascSwitchTitle: 'Central Ascendancy',
-    ascGroupClass: (cls) => `${cls} Ascendancies`,
-    ascGroupOther: 'Other Classes (Preview)',
-    ascCurrentTag: 'Active',
-    ascPreviewing: (name) => `Previewing ${name}`,
-    resetAsc: 'Back',
-    ascDisplayTitle: 'Display Options',
-    showJewelRadii: 'Show Jewel Radii',
-    jumpTitle: 'Camera Jump',
-    locateTarget: (name) => `Locate ${name}`,
-    focusCenterAsc: (name) => `Center · ${name}`,
-    fitMain: 'Fit Passive Tree',
-    hudMain: 'Fit Tree',
-    hudCenter: 'Center',
-    legendShared: 'Shared',
-    legendSet1: 'Weapon Set I',
-    legendSet2: 'Weapon Set II',
-    legendAsc: 'Ascendancy',
-    legendAvail: 'Can Allocate',
-    legendSearch: 'Search Match',
-    allocatedCount: (n) => `<strong>${n}</strong> allocated`,
-    metaLine: (ver, nodes, links, clusters) => `Tree ${ver} · ${nodes} nodes · ${links} links · ${clusters} clusters`,
-    selectNode: 'Select a node',
-    unnamedNode: 'Unnamed node',
-    inspectorEmpty: 'Click any node to inspect stats, anoint recipe, and connected neighbors.',
-    noStats: 'No stat modifiers listed.',
-    noStatLines: 'No stat lines',
-    grantsSkill: 'Grants Skill',
-    anointShort: 'Anoint',
-    anointTitle: 'Distilled Emotion Anoint',
-    socketedJewel: 'Socketed Jewel',
-    emptySocket: 'Empty Jewel Socket',
-    radiusLabel: 'Radius',
-    radiusCoverage: (allocNot, totalNot, allocAll) => `In radius: ${allocNot}/${totalNot} notables · ${allocAll} allocated`,
-    radiusCenteredAt: (name) => `Centered at ${name}`,
-    jumpToCenter: 'Focus Keystone',
-    itemLevelLabel: 'iLvl',
-    limitedLabel: 'Limited',
-    corruptedLabel: 'Corrupted',
-    connectedNodes: (n) => `Connected Nodes (${n})`,
-    techDetails: 'Technical Details & ID',
-    pobId: 'PoB ID',
-    officialId: 'Official ID',
-    position: 'Position',
-    icon: 'Icon',
-    unknown: 'Unknown',
-    none: 'None',
-    statusAllocated: 'Allocated',
-    statusCanAllocate: 'Can Allocate',
-    statusUnallocated: 'Unallocated',
-    statusAnointOnly: 'Anoint-Only',
-    modeShared: 'Shared',
-    modeSet1: 'Weapon Set I',
-    modeSet2: 'Weapon Set II',
-    typeNormal: 'Normal',
-    typeNotable: 'Notable',
-    typeKeystone: 'Keystone',
-    typeJewel: 'Jewel Socket',
-    typeAsc: 'Ascendancy',
-    typeAscNotable: 'Ascendancy Notable',
-    typeAscStart: 'Ascendancy Start',
-    typeBlightedNotable: 'Anoint-Only Notable',
-    typeClassStart: 'Class Start',
-    disclaimer: 'Offline Three.js viewer · Not affiliated with or endorsed by Grinding Gear Games.',
-    disclaimerNoPack: 'Offline Three.js viewer · Not affiliated with or endorsed by Grinding Gear Games.',
-  },
-  'zh-CN': {
-    pageTitle: 'Poe2Buddy · PoE2 Build 工作台',
-    appTitle: 'Poe2Buddy · Build 工作台',
-    controls: '天赋筛选',
-    layoutSplit: '分屏对照',
-    layoutTree: '仅天赋树',
-    layoutBuild: '角色宽屏',
-    navStats: '角色',
-    navGear: '背包',
-    navSkills: '技能',
-    navEvidence: '数据与证据',
-    secStatsTitle: '角色',
-    secGearTitle: '背包',
-    secSkillsTitle: '技能',
-    secEvidenceTitle: '数据与证据',
-    spiritLabel: '精魂 (Spirit)',
-    spiritDetail: (res, free, total) => `已保留 ${res} · 剩余 ${free} / ${total}`,
-    reqShort: (n) => `需求 ${n}`,
-    overcapShort: (n) => `溢出 +${n}%`,
-    uncappedShort: (n) => `差 ${n}% 满抗`,
-    maxHitTitle: '单次承伤上限 (Max Hit)',
-    diagTitle: 'Build 诊断提醒',
-    diagNone: '当前快照未发现属性缺口或元素抗性未满告警。',
-    flasksCharmsTitle: '药剂与护符 (Flasks & Charms)',
-    jewelsTitle: '已镶嵌珠宝（点击定位天赋树）',
-    selectItemHint: '点击上方任意装备栏查看详细词缀。',
-    jumpAnoint: (name) => `在天赋树定位 ${name} ↗`,
-    jumpJewel: '定位 ↗',
-    skillAll: (n) => `全部 (${n})`,
-    skillWs1: '武器组 I',
-    skillWs2: '武器组 II',
-    skillCount: (shown, total) => `${shown}/${total} 组`,
-    noSkills: '当前筛选下无技能组。',
-    noSupports: '无辅助宝石',
-    evEngine: '计算引擎',
-    evTree: '天赋树版本',
-    evScenario: '计算场景',
-    evHash: '输入哈希',
-    evNote: '离线快照由本地 PathOfBuilding-PoE2 无头引擎计算；未主动勾选的临时药剂、战旗或未建模机制不自动计入。',
-    evDisclaimer: '本项目与 Grinding Gear Games 无关联，也未获其背书。 / This product isn\'t affiliated with or endorsed by Grinding Gear Games in any way.',
-    mhPhys: '物理',
-    mhFire: '火焰',
-    mhCold: '冰霜',
-    mhLight: '闪电',
-    mhChaos: '混沌',
-    resFire: '火抗',
-    resCold: '冰抗',
-    resLight: '电抗',
-    resChaos: '混沌抗',
-    moveSpeed: '移动速度',
-    attrPanelTitle: '三维属性',
-    defPanelTitle: '防御与机动',
-    resColHead: '抗性',
-    maxHitColHead: '承伤上限',
-    typeColHead: '伤害类型',
-    issueResUncapped: (elem, cur, cap) => `${elem}抗性仅 ${cur}%（距离 ${cap}% 满抗还差 ${cap - cur}%）`,
-    issueAttrDeficit: (attr, cur, req) => `${attr}当前 ${cur}，低于需求 ${req}（缺口 ${req - cur}）`,
-    issueSpiritDeficit: (free) => `精魂 (Spirit) 剩余不足（${free}）`,
-    statCardSources: '已识别装备 / 天赋来源',
-    statUnreserved: '未保留可用',
-    statReserved: '已保留',
-    statTotal: '总计',
-    statCurrent: '当前值',
-    statHighestReq: '最高需求',
-    statMargin: '余量 / 缺口',
-    statResCurrent: '当前抗性',
-    statResOvercap: '溢出抗性',
-    statResCapGap: '距离 75% 满抗',
-    statMaxHit: '单次承伤上限',
-    statBaseline: '计算场景基线',
-    statLifeNote: '核心生命池。每点力量 (Strength) 提供 +2 最大生命，并受装备与天赋加成。',
-    statEsNote: '优先于生命吸收击中伤害（混沌伤害默认穿透护盾），未受击一段时间后自动充能。',
-    statWardNote: '符文结界 (Runic Ward) 优先于生命与护盾吸收击中伤害，破盾后经冷却恢复。',
-    statManaNote: '释放主动技能与触发机制消耗的资源；每点智慧 (Intelligence) 提供 +2 最大魔力。',
-    statSpiritNote: 'PoE2 专属常驻资源，用于保留光环、伙伴（如 Summon Squire）、战旗与 Meta 触发技能。',
-    statStrNote: '每点力量提供 +2 最大生命，并用于满足护甲/盾牌装备与红色技能宝石的力量需求。',
-    statDexNote: '每点敏捷提供 +5 命中值，并用于满足敏捷类装备与绿色技能宝石的敏捷需求。',
-    statIntNote: '每点智慧提供 +2 最大魔力，并用于满足法术装备与蓝色技能宝石的智慧需求。',
-    statEnduranceNote: '当前 PoB2 计算快照中配置的耐力球 (Endurance Charges) 层数，用于相关防御与耗球技能。',
-    statEhpNote: 'PoB2 在当前场景下综合生命、护盾、结界、护甲、格挡与抗性估算的等效生命池（依赖具体敌人配置）。',
-    statArmourNote: '主要减免物理击中伤害（对小额击中减伤比例更高）；若装备/天赋带有“护甲同时作用于元素伤害”，也会提升元素承伤。',
-    statBlockNote: '持盾格挡击中伤害的几率；闪避 (Evasion) 用于躲避攻击与投射物（点出 Iron Reflexes 时闪避转为护甲变为 0）。',
-    statSpeedNote: '角色有效移动速度倍率（含鞋子移速、天赋树与当前生效增益）。',
-    statPhysNote: '当前场景下可承受的最大单次物理击中，综合生命、护盾、结界、护甲与当前球类计算。',
-    statElemUncappedNote: '当前基线快照低于 75% 元素满抗（未主动勾选的临时药剂或战旗不会自动计入）；补满 75% 可大幅拉高该系单次承伤上限。',
-    statElemCappedNote: '当前快照已达到 75% 满抗，该系元素击中减伤已达基础上限。',
-    statChaosNote: '混沌伤害默认绕过能量护盾直接扣除生命，提高混沌抗性可直接拉升混沌单次承伤上限。',
-    mainSkillLabel: '主技能',
-    emptySlot: '空槽位',
-    runesLabel: '镶嵌符文',
-    socketsLabel: '插槽',
-    emptySocketShort: '空插槽',
-    reqLvLabel: '需求等级',
-    mirroredLabel: '已复制 (Mirrored)',
-    pinnedTitle: '已固定卡片 · 可拖曳 / 选中复制',
-    hoverPinHint: '点击固定卡片 · 方便选中文字与一键复制',
-    copyName: '复制名称',
-    copyFull: '复制完整信息',
-    copyGroup: '复制整组技能',
-    copyPob: '复制 PoB 文本',
-    pinCard: '固定浮窗',
-    copiedOk: '已复制 ✓',
-    gemActiveType: '主动技能',
-    gemSupportType: '辅助宝石',
-    gemTier: (n) => `阶位 ${n}`,
-    gemCostMult: '消耗倍率',
-    gemSpirit: '精魂保留',
-    gemMana: '魔力消耗',
-    gemCastTime: '施法时间',
-    gemCooldown: '冷却时间',
-    gemCrit: '基础暴击',
-    gemWeaponReq: '武器需求',
-    gemSupporting: '辅助目标',
-    gemLinkedSupports: '已连接辅助',
-    gemNoDesc: '本地 PoB2 数据中暂无该宝石说明。',
-    navTitle: '导航与筛选',
-    searchTitle: '搜索节点',
-    searchPlaceholder: '节点名、词缀、涂油或 ID...',
-    searchFound: (n) => `找到 ${n} 项`,
-    filterTitle: '高亮筛选',
-    filterAll: '全部',
-    filterAllocated: '已分配',
-    filterShared: '共享点数',
-    filterSet1: '武器组 I',
-    filterSet2: '武器组 II',
-    filterAsc: '升华天赋',
-    ascSwitchTitle: '中心升华切换',
-    ascGroupClass: (cls) => `${cls} 本职业升华`,
-    ascGroupOther: '其他职业升华（预览）',
-    ascCurrentTag: '当前',
-    ascPreviewing: (name) => `预览中：${name}`,
-    resetAsc: '切回当前',
-    ascDisplayTitle: '显示选项',
-    showJewelRadii: '显示珠宝作用范围',
-    jumpTitle: '视角定位',
-    locateTarget: (name) => `定位 ${name}`,
-    focusCenterAsc: (name) => `聚焦中心 · ${name}`,
-    fitMain: '全览整张天赋树',
-    hudMain: '全览',
-    hudCenter: '中心升华',
-    legendShared: '共享点数',
-    legendSet1: '武器组 I',
-    legendSet2: '武器组 II',
-    legendAsc: '升华天赋',
-    legendAvail: '可分配',
-    legendSearch: '搜索命中',
-    allocatedCount: (n) => `已分配 <strong>${n}</strong> 点`,
-    metaLine: (ver, nodes, links, clusters) => `树版本 ${ver} · ${nodes} 节点 · ${links} 连线 · ${clusters} 集群`,
-    selectNode: '请选择节点',
-    unnamedNode: '未命名节点',
-    inspectorEmpty: '点击任意节点查看词缀、涂油配方与邻接节点。',
-    noStats: '暂无词缀说明。',
-    noStatLines: '无词缀',
-    grantsSkill: '赋予技能',
-    anointShort: '涂油',
-    anointTitle: '蒸馏情绪涂油配方',
-    socketedJewel: '已镶嵌珠宝',
-    emptySocket: '空珠宝插槽',
-    radiusLabel: '范围',
-    radiusCoverage: (allocNot, totalNot, allocAll) => `覆盖 ${allocNot}/${totalNot} 核心大点 · ${allocAll} 个已分配节点`,
-    radiusCenteredAt: (name) => `作用于基石 ${name}`,
-    jumpToCenter: '定位该基石',
-    itemLevelLabel: '物等',
-    limitedLabel: '限制',
-    corruptedLabel: '已腐化',
-    connectedNodes: (n) => `相邻节点 (${n})`,
-    techDetails: '技术信息与 ID',
-    pobId: 'PoB ID',
-    officialId: '官方 ID',
-    position: '坐标',
-    icon: '图标路径',
-    unknown: '未知',
-    none: '无',
-    statusAllocated: '已分配',
-    statusCanAllocate: '可分配',
-    statusUnallocated: '未分配',
-    statusAnointOnly: '仅限涂油',
-    modeShared: '共享',
-    modeSet1: '武器组 I',
-    modeSet2: '武器组 II',
-    typeNormal: '普通节点',
-    typeNotable: '核心大点 (Notable)',
-    typeKeystone: '基石天赋 (Keystone)',
-    typeJewel: '珠宝插槽',
-    typeAsc: '升华小点',
-    typeAscNotable: '升华大点',
-    typeAscStart: '升华起点',
-    typeBlightedNotable: '涂油专属大点',
-    typeClassStart: '职业起点',
-    disclaimer: '离线 Three.js 查看器 · 与 Grinding Gear Games 无关联，亦未获其背书。',
-    disclaimerNoPack: '离线查看器 · 游戏节点与词缀沿用国际服英文 · 与 Grinding Gear Games 无关联。',
-  },
-  'zh-TW': {
-    pageTitle: 'Poe2Buddy · PoE2 Build 工作台',
-    appTitle: 'Poe2Buddy · Build 工作台',
-    controls: '天賦篩選',
-    layoutSplit: '分屏對照',
-    layoutTree: '僅天賦樹',
-    layoutBuild: '角色寬屏',
-    navStats: '角色',
-    navGear: '背包',
-    navSkills: '技能',
-    navEvidence: '數據與證據',
-    secStatsTitle: '角色',
-    secGearTitle: '背包',
-    secSkillsTitle: '技能',
-    secEvidenceTitle: '數據與證據',
-    spiritLabel: '精魂 (Spirit)',
-    spiritDetail: (res, free, total) => `已保留 ${res} · 剩餘 ${free} / ${total}`,
-    reqShort: (n) => `需求 ${n}`,
-    overcapShort: (n) => `溢出 +${n}%`,
-    uncappedShort: (n) => `差 ${n}% 滿抗`,
-    maxHitTitle: '單次承傷上限 (Max Hit)',
-    diagTitle: 'Build 診斷提醒',
-    diagNone: '目前快照未發現屬性缺口或元素抗性未滿告警。',
-    flasksCharmsTitle: '藥劑與護符 (Flasks & Charms)',
-    jewelsTitle: '已鑲嵌珠寶（點擊定位天賦樹）',
-    selectItemHint: '點擊上方任意裝備欄檢視詳細詞綴。',
-    jumpAnoint: (name) => `在天賦樹定位 ${name} ↗`,
-    jumpJewel: '定位 ↗',
-    skillAll: (n) => `全部 (${n})`,
-    skillWs1: '武器組 I',
-    skillWs2: '武器組 II',
-    skillCount: (shown, total) => `${shown}/${total} 組`,
-    noSkills: '目前篩選下無技能組。',
-    noSupports: '無輔助寶石',
-    evEngine: '計算引擎',
-    evTree: '天賦樹版本',
-    evScenario: '計算場景',
-    evHash: '輸入雜湊',
-    evNote: '離線快照由本地 PathOfBuilding-PoE2 無頭引擎計算；未主動勾選的臨時藥劑、戰旗或未建模機制不自動計入。',
-    evDisclaimer: '本專案與 Grinding Gear Games 無關聯，亦未獲其背書。 / This product isn\'t affiliated with or endorsed by Grinding Gear Games in any way.',
-    mhPhys: '物理',
-    mhFire: '火焰',
-    mhCold: '冰霜',
-    mhLight: '閃電',
-    mhChaos: '混沌',
-    resFire: '火抗',
-    resCold: '冰抗',
-    resLight: '電抗',
-    resChaos: '混沌抗',
-    moveSpeed: '移動速度',
-    attrPanelTitle: '三維屬性',
-    defPanelTitle: '防禦與機動',
-    resColHead: '抗性',
-    maxHitColHead: '承傷上限',
-    typeColHead: '傷害類型',
-    issueResUncapped: (elem, cur, cap) => `${elem}抗性僅 ${cur}%（距離 ${cap}% 滿抗還差 ${cap - cur}%）`,
-    issueAttrDeficit: (attr, cur, req) => `${attr}目前 ${cur}，低於需求 ${req}（缺口 ${req - cur}）`,
-    issueSpiritDeficit: (free) => `精魂 (Spirit) 剩餘不足（${free}）`,
-    statCardSources: '已識別裝備 / 天賦來源',
-    statUnreserved: '未保留可用',
-    statReserved: '已保留',
-    statTotal: '總計',
-    statCurrent: '目前值',
-    statHighestReq: '最高需求',
-    statMargin: '餘量 / 缺口',
-    statResCurrent: '目前抗性',
-    statResOvercap: '溢出抗性',
-    statResCapGap: '距離 75% 滿抗',
-    statMaxHit: '單次承傷上限',
-    statBaseline: '計算場景基線',
-    statLifeNote: '核心生命池。每點力量 (Strength) 提供 +2 最大生命，並受裝備與天賦加成。',
-    statEsNote: '優先於生命吸收擊中傷害（混沌傷害預設穿透護盾），未受擊一段時間後自動充能。',
-    statWardNote: '符文結界 (Runic Ward) 優先於生命與護盾吸收擊中傷害，破盾後經冷卻恢復。',
-    statManaNote: '施放主動技能與觸發機制消耗的資源；每點智慧 (Intelligence) 提供 +2 最大魔力。',
-    statSpiritNote: 'PoE2 專屬常駐資源，用於保留光環、夥伴（如 Summon Squire）、戰旗與 Meta 觸發技能。',
-    statStrNote: '每點力量提供 +2 最大生命，並用於滿足護甲/盾牌裝備與紅色技能寶石的力量需求。',
-    statDexNote: '每點敏捷提供 +5 命中值，並用於滿足敏捷類裝備與綠色技能寶石的敏捷需求。',
-    statIntNote: '每點智慧提供 +2 最大魔力，並用於滿足法術裝備與藍色技能寶石的智慧需求。',
-    statEnduranceNote: '目前 PoB2 計算快照中配置的耐力球 (Endurance Charges) 層數，用於相關防禦與耗球技能。',
-    statEhpNote: 'PoB2 在目前場景下綜合生命、護盾、結界、護甲、格擋與抗性估算的等效生命池（依賴具體敵人配置）。',
-    statArmourNote: '主要減免物理擊中傷害（對小額擊中減傷比例更高）；若裝備/天賦帶有「護甲同時作用於元素傷害」，也會提升元素承傷。',
-    statBlockNote: '持盾格擋擊中傷害的機率；閃避 (Evasion) 用於閃躲攻擊與投射物（點出 Iron Reflexes 時閃避轉為護甲變為 0）。',
-    statSpeedNote: '角色有效移動速度倍率（含鞋子移速、天賦樹與目前生效增益）。',
-    statPhysNote: '目前場景下可承受的最大單次物理擊中，綜合生命、護盾、結界、護甲與目前球類計算。',
-    statElemUncappedNote: '目前基線快照低於 75% 元素滿抗（未主動勾選的臨時藥劑或戰旗不會自動計入）；補滿 75% 可大幅拉高該系單次承傷上限。',
-    statElemCappedNote: '目前快照已達到 75% 滿抗，該系元素擊中減傷已達基礎上限。',
-    statChaosNote: '混沌傷害預設繞過能量護盾直接扣除生命，提高混沌抗性可直接拉升混沌單次承傷上限。',
-    mainSkillLabel: '主技能',
-    emptySlot: '空槽位',
-    runesLabel: '鑲嵌符文',
-    socketsLabel: '插槽',
-    emptySocketShort: '空插槽',
-    reqLvLabel: '需求等級',
-    mirroredLabel: '已複製 (Mirrored)',
-    pinnedTitle: '已固定卡片 · 可拖曳 / 選取複製',
-    hoverPinHint: '點擊固定卡片 · 方便選取文字與一鍵複製',
-    copyName: '複製名稱',
-    copyFull: '複製完整資訊',
-    copyGroup: '複製整組技能',
-    copyPob: '複製 PoB 文字',
-    pinCard: '固定浮窗',
-    copiedOk: '已複製 ✓',
-    gemActiveType: '主動技能',
-    gemSupportType: '輔助寶石',
-    gemTier: (n) => `階位 ${n}`,
-    gemCostMult: '消耗倍率',
-    gemSpirit: '精魂保留',
-    gemMana: '魔力消耗',
-    gemCastTime: '施法時間',
-    gemCooldown: '冷卻時間',
-    gemCrit: '基礎暴擊',
-    gemWeaponReq: '武器需求',
-    gemSupporting: '輔助目標',
-    gemLinkedSupports: '已連接輔助',
-    gemNoDesc: '本地 PoB2 資料中暫無該寶石說明。',
-    navTitle: '導覽與篩選',
-    searchTitle: '搜尋節點',
-    searchPlaceholder: '節點名、詞綴、塗油或 ID...',
-    searchFound: (n) => `找到 ${n} 項`,
-    filterTitle: '高亮篩選',
-    filterAll: '全部',
-    filterAllocated: '已配置',
-    filterShared: '共用點數',
-    filterSet1: '武器組 I',
-    filterSet2: '武器組 II',
-    filterAsc: '昇華天賦',
-    ascSwitchTitle: '中心昇華切換',
-    ascGroupClass: (cls) => `${cls} 本職業昇華`,
-    ascGroupOther: '其他職業昇華（預覽）',
-    ascCurrentTag: '目前',
-    ascPreviewing: (name) => `預覽中：${name}`,
-    resetAsc: '切回目前',
-    ascDisplayTitle: '顯示選項',
-    showJewelRadii: '顯示珠寶作用範圍',
-    jumpTitle: '視角定位',
-    locateTarget: (name) => `定位 ${name}`,
-    focusCenterAsc: (name) => `聚焦中心 · ${name}`,
-    fitMain: '全覽整張天賦樹',
-    hudMain: '全覽',
-    hudCenter: '中心昇華',
-    legendShared: '共用點數',
-    legendSet1: '武器組 I',
-    legendSet2: '武器組 II',
-    legendAsc: '昇華天賦',
-    legendAvail: '可配置',
-    legendSearch: '搜尋命中',
-    allocatedCount: (n) => `已配置 <strong>${n}</strong> 點`,
-    metaLine: (ver, nodes, links, clusters) => `樹版本 ${ver} · ${nodes} 節點 · ${links} 連線 · ${clusters} 叢集`,
-    selectNode: '請選擇節點',
-    unnamedNode: '未命名節點',
-    inspectorEmpty: '點擊任意節點檢視詞綴、塗油配方與相鄰節點。',
-    noStats: '暫無詞綴說明。',
-    noStatLines: '無詞綴',
-    grantsSkill: '賦予技能',
-    anointShort: '塗油',
-    anointTitle: '蒸餾情緒塗油配方',
-    socketedJewel: '已鑲嵌珠寶',
-    emptySocket: '空珠寶插槽',
-    radiusLabel: '範圍',
-    radiusCoverage: (allocNot, totalNot, allocAll) => `覆蓋 ${allocNot}/${totalNot} 核心大點 · ${allocAll} 個已配置節點`,
-    radiusCenteredAt: (name) => `作用於基石 ${name}`,
-    jumpToCenter: '定位該基石',
-    itemLevelLabel: '物等',
-    limitedLabel: '限制',
-    corruptedLabel: '已腐化',
-    connectedNodes: (n) => `相鄰節點 (${n})`,
-    techDetails: '技術資訊與 ID',
-    pobId: 'PoB ID',
-    officialId: '官方 ID',
-    position: '座標',
-    icon: '圖示路徑',
-    unknown: '未知',
-    none: '無',
-    statusAllocated: '已配置',
-    statusCanAllocate: '可配置',
-    statusUnallocated: '未配置',
-    statusAnointOnly: '僅限塗油',
-    modeShared: '共用',
-    modeSet1: '武器組 I',
-    modeSet2: '武器組 II',
-    typeNormal: '一般節點',
-    typeNotable: '核心大點 (Notable)',
-    typeKeystone: '基石天賦 (Keystone)',
-    typeJewel: '珠寶插槽',
-    typeAsc: '昇華小點',
-    typeAscNotable: '昇華大點',
-    typeAscStart: '昇華起點',
-    typeBlightedNotable: '塗油專屬大點',
-    typeClassStart: '職業起點',
-    disclaimer: '離線 Three.js 檢視器 · 與 Grinding Gear Games 無關聯，亦未獲其背書。',
-    disclaimerNoPack: '離線檢視器 · 遊戲節點與詞綴沿用國際服英文 · 與 Grinding Gear Games 無關聯。',
-  },
-};
+// --- Generic Table-Driven Multi-Language Engine (powered by src/i18n/messages.json) ---
+const i18nTable = data.i18n ?? { meta: { defaultLocale: 'zh-CN', locales: [{ code: 'en', label: 'EN' }, { code: 'zh-CN', label: '简中' }, { code: 'zh-TW', label: '繁中' }], fallbackOrder: {} }, messages: {} };
+const i18nLocales = Array.isArray(i18nTable.meta?.locales) && i18nTable.meta.locales.length
+  ? i18nTable.meta.locales
+  : [{ code: 'en', label: 'EN' }, { code: 'zh-CN', label: '简中' }, { code: 'zh-TW', label: '繁中' }];
+const i18nLocaleSet = new Set(i18nLocales.map((l) => l.code));
+const i18nFallbackMap = i18nTable.meta?.fallbackOrder ?? {};
+const i18nMessages = i18nTable.messages ?? {};
 
 const LANG_STORAGE_KEY = 'poe2buddy.tree.lang';
-let currentLang = 'zh-CN';
+let currentLang = i18nTable.meta?.defaultLocale ?? 'zh-CN';
 try {
   const saved = localStorage.getItem(LANG_STORAGE_KEY);
-  if (saved && I18N[saved]) currentLang = saved;
+  if (saved && i18nLocaleSet.has(saved)) currentLang = saved;
 } catch {}
 
-function tr(key, ...args) {
-  const dict = I18N[currentLang] ?? I18N.en;
-  const val = dict[key] ?? I18N.en[key] ?? key;
-  return typeof val === 'function' ? val(...args) : val;
+function tr(key, params = null) {
+  const row = i18nMessages[key];
+  if (!row) return key;
+  const chain = i18nFallbackMap[currentLang] ?? [currentLang, 'en'];
+  let tpl = null;
+  for (const code of chain) {
+    if (typeof row[code] === 'string' && row[code].length > 0) {
+      tpl = row[code];
+      break;
+    }
+  }
+  if (tpl == null) return key;
+  if (!params || typeof params !== 'object') return tpl;
+  return tpl.replace(/\{([a-zA-Z0-9_]+)\}/g, (whole, name) =>
+    Object.prototype.hasOwnProperty.call(params, name) && params[name] != null ? String(params[name]) : whole
+  );
+}
+
+const SLOT_I18N_MAP = {
+  'Weapon 1': 'slotWeapon1',
+  'Weapon 2': 'slotWeapon2',
+  'Weapon 1 Swap': 'slotWeapon1Swap',
+  'Weapon 2 Swap': 'slotWeapon2Swap',
+  'Helmet': 'slotHelmet',
+  'Body Armour': 'slotBody',
+  'Gloves': 'slotGloves',
+  'Boots': 'slotBoots',
+  'Amulet': 'slotAmulet',
+  'Ring 1': 'slotRing1',
+  'Ring 2': 'slotRing2',
+  'Belt': 'slotBelt',
+  'Flask 1': 'slotFlask1',
+  'Flask 2': 'slotFlask2',
+  'Charm 1': 'slotCharm1',
+  'Charm 2': 'slotCharm2',
+  'Charm 3': 'slotCharm3',
+};
+function locSlotName(slot) {
+  const key = SLOT_I18N_MAP[slot];
+  return key ? tr(key) : (slot || '');
+}
+function locRadius(radius) {
+  const r = String(radius ?? '').toLowerCase();
+  if (r.includes('very large')) return tr('radiusVeryLarge');
+  if (r.includes('large')) return tr('radiusLarge');
+  if (r.includes('medium')) return tr('radiusMedium');
+  if (r.includes('small')) return tr('radiusSmall');
+  return radius || '';
+}
+function locScenario(scenario) {
+  const s = String(scenario ?? 'mapping').toLowerCase();
+  if (s.includes('boss')) return tr('scenarioBoss');
+  if (s.includes('map')) return tr('scenarioMapping');
+  return scenario || 'Mapping';
+}
+
+// Render language switcher dynamically from src/i18n/messages.json meta.locales
+const langSwitchEl = document.getElementById('lang-switch');
+if (langSwitchEl) {
+  langSwitchEl.replaceChildren();
+  for (const loc of i18nLocales) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.dataset.lang = loc.code;
+    btn.textContent = loc.label;
+    btn.title = loc.nativeName || loc.label;
+    btn.setAttribute('aria-pressed', String(loc.code === currentLang));
+    langSwitchEl.append(btn);
+  }
 }
 
 // Optional localized game-data lookup (falls back cleanly to official international English).
@@ -3730,7 +3240,7 @@ function renderJewelHtml(node, compact = false) {
   if (!jewel) return '';
   const cls = jewelRarityClass(jewel.rarity);
   const metaParts = [];
-  if (jewel.radius) metaParts.push(`${tr('radiusLabel')}: ${jewel.radius}${jewel.radius_outer ? ` (${Math.round(jewel.radius_outer)})` : ''}`);
+  if (jewel.radius) metaParts.push(`${tr('radiusLabel')}: ${locRadius(jewel.radius)}${jewel.radius_outer ? ` (${Math.round(jewel.radius_outer)})` : ''}`);
   if (jewel.item_level) metaParts.push(`${tr('itemLevelLabel')} ${jewel.item_level}`);
   if (jewel.limited_to) metaParts.push(`${tr('limitedLabel')}: ${jewel.limited_to}`);
   const allMods = [...(jewel.implicit_mods ?? []), ...(jewel.mods ?? [])];
@@ -3746,8 +3256,8 @@ function renderJewelHtml(node, compact = false) {
     const notables = affected.filter((n) => n.type === 'notable');
     const allocNotables = notables.filter((n) => n.allocated).length;
     const allocAll = affected.filter((n) => n.allocated).length;
-    const covText = tr('radiusCoverage', allocNotables, notables.length, allocAll);
-    const centerText = jewel.radius_center ? `${tr('radiusCenteredAt', jewel.radius_center.name)} · ` : '';
+    const covText = tr('radiusCoverage', { allocNot: allocNotables, totalNot: notables.length, allocAll });
+    const centerText = jewel.radius_center ? `${tr('radiusCenteredAt', { name: jewel.radius_center.name })} · ` : '';
     const jumpBtn = !compact && jewel.radius_center
       ? `<button type="button" id="btn-jump-jewel-center">${escapeHtml(tr('jumpToCenter'))}</button>`
       : '';
@@ -3968,7 +3478,7 @@ function selectNode(node, openDrawer = true) {
     ${recipeBlock}
     ${flavourBlock}
     <div>
-      <div class="section-title">${escapeHtml(tr('connectedNodes', neighbors.length))}</div>
+      <div class="section-title">${escapeHtml(tr('connectedNodes', { n: neighbors.length }))}</div>
       <div class="neighbors" id="neighbor-links"></div>
     </div>
     <details class="tech-details">
@@ -4131,7 +3641,7 @@ function populateAscSelects() {
     select.replaceChildren();
     if (sameClass.length) {
       const grp = document.createElement('optgroup');
-      grp.label = tr('ascGroupClass', locClassName(classLabelRaw));
+      grp.label = tr('ascGroupClass', { cls: locClassName(classLabelRaw) });
       for (const a of sameClass) {
         const opt = document.createElement('option');
         opt.value = a.id;
@@ -4172,12 +3682,12 @@ function syncAscendancyUi() {
   ascSelectEl.value = viewedAscId ?? '';
   hudAscSelectEl.value = viewedAscId ?? '';
   const ascName = asc ? locAscName(asc.id, asc.name) : ascLabelRaw;
-  document.getElementById('btn-jump-asc').textContent = tr('focusCenterAsc', ascName);
+  document.getElementById('btn-jump-asc').textContent = tr('focusCenterAsc', { name: ascName });
   document.getElementById('btn-hud-asc').textContent = tr('hudCenter');
   const isPreview = Boolean(asc && activeAscId && asc.id !== activeAscId);
   ascPreviewBarEl.classList.toggle('show', isPreview);
   if (isPreview) {
-    ascPreviewTextEl.textContent = tr('ascPreviewing', ascName);
+    ascPreviewTextEl.textContent = tr('ascPreviewing', { name: ascName });
   }
 }
 
@@ -4211,7 +3721,7 @@ function stepAscendancy(delta) {
 }
 
 function applyLanguage(lang) {
-  if (!I18N[lang]) return;
+  if (!i18nLocaleSet.has(lang)) return;
   currentLang = lang;
   try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch {}
   document.documentElement.lang = lang;
@@ -4220,6 +3730,12 @@ function applyLanguage(lang) {
   for (const el of document.querySelectorAll('[data-i18n]')) {
     el.textContent = tr(el.dataset.i18n);
   }
+  for (const el of document.querySelectorAll('[data-i18n-title]')) {
+    el.title = tr(el.dataset.i18nTitle);
+  }
+  for (const el of document.querySelectorAll('[data-i18n-placeholder]')) {
+    el.placeholder = tr(el.dataset.i18nPlaceholder);
+  }
   for (const btn of document.querySelectorAll('[data-lang]')) {
     btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
   }
@@ -4227,18 +3743,16 @@ function applyLanguage(lang) {
   const classLabel = locClassName(classLabelRaw);
   const activeAscName = activeAscId ? locAscName(activeAscId, ascLabelRaw) : ascLabelRaw;
 
-  document.getElementById('search').placeholder = tr('searchPlaceholder');
-  document.getElementById('btn-jump-class').textContent = tr('locateTarget', classLabel);
+  document.getElementById('btn-jump-class').textContent = tr('locateTarget', { name: classLabel });
   document.getElementById('char-badge').innerHTML =
     `<strong>${escapeHtml(classLabel)}</strong>${ascLabelRaw ? ` · ${escapeHtml(activeAscName)}` : ''}`;
-  document.getElementById('alloc-badge').innerHTML = tr('allocatedCount', allocCount);
-  document.getElementById('meta').textContent = tr(
-    'metaLine',
-    data.tree_version || tr('unknown'),
-    renderNodes.length,
-    data.render_model?.connectors?.length ?? 0,
-    data.render_model?.masteries?.length ?? 0
-  );
+  document.getElementById('alloc-badge').innerHTML = escapeHtml(tr('allocatedCount', { n: allocCount }));
+  document.getElementById('meta').textContent = tr('metaLine', {
+    ver: data.tree_version || tr('unknown'),
+    nodes: renderNodes.length,
+    links: data.render_model?.connectors?.length ?? 0,
+    clusters: data.render_model?.masteries?.length ?? 0,
+  });
   document.getElementById('disclaimer').textContent =
     lang !== 'en' && !activeLocalePack() ? tr('disclaimerNoPack') : tr('disclaimer');
 
@@ -4343,7 +3857,7 @@ function runSearch() {
     (n.jewel?.mods || []).some((m) => cleanMarkup(m.text).toLowerCase().includes(q))
   );
   for (const m of matches) searchMatches.add(m.pob_id);
-  searchCountEl.textContent = tr('searchFound', matches.length);
+  searchCountEl.textContent = tr('searchFound', { n: matches.length });
   for (const m of matches.slice(0, 40)) {
     const button = document.createElement('button');
     button.innerHTML = `<span>${escapeHtml(locNodeName(m))}</span><small>#${escapeHtml(m.pob_id)}</small>`;
@@ -4496,7 +4010,7 @@ function renderGemCardHtml(gem, group, { pinned = false } = {}) {
   const subParts = [isSup ? tr('gemSupportType') : tr('gemActiveType')];
   if (d.gem_type && d.gem_type !== 'Support') subParts.push(d.gem_type);
   if (d.gem_family) subParts.push(d.gem_family);
-  if (d.tier) subParts.push(tr('gemTier', d.tier));
+  if (d.tier) subParts.push(tr('gemTier', { n: d.tier }));
   if (!isSup && gem.level != null) subParts.push(gem.quality ? `Lv.${gem.level} / Q${gem.quality}%` : `Lv.${gem.level}`);
 
   const props = [];
@@ -4507,7 +4021,7 @@ function renderGemCardHtml(gem, group, { pinned = false } = {}) {
   if (d.cooldown) props.push(`<span>${escapeHtml(tr('gemCooldown'))}: <strong>${escapeHtml(d.cooldown)}s</strong></span>`);
   if (d.crit_chance) props.push(`<span>${escapeHtml(tr('gemCrit'))}: <strong>${escapeHtml(d.crit_chance)}%</strong></span>`);
   if (d.weapon_req) props.push(`<span>${escapeHtml(tr('gemWeaponReq'))}: <strong>${escapeHtml(d.weapon_req)}</strong></span>`);
-  if (group?.slot) props.push(`<span>Slot: <strong>${escapeHtml(group.slot)}</strong></span>`);
+  if (group?.slot) props.push(`<span>${escapeHtml(tr('slotLabel'))}: <strong>${escapeHtml(locSlotName(group.slot))}</strong></span>`);
 
   const tagsHtml = d.tags?.length
     ? `<div class="gem-tags">${d.tags.map((t) => `<span class="gem-tag">${escapeHtml(t)}</span>`).join('')}</div>`
@@ -4575,7 +4089,7 @@ function formatJewelFullCopyText(jewel) {
 function renderJewelCardHtml(jewel, { pinned = false } = {}) {
   const props = [];
   if (jewel.node_id) props.push(`<span class="item-slot-tag">${escapeHtml(tr('socketedJewel'))} #${escapeHtml(jewel.node_id)}</span>`);
-  if (jewel.radius) props.push(`<span>${escapeHtml(tr('radiusLabel'))}: <strong>${escapeHtml(jewel.radius)}${jewel.radius_size ? ` (${jewel.radius_size})` : ''}</strong></span>`);
+  if (jewel.radius) props.push(`<span>${escapeHtml(tr('radiusLabel'))}: <strong>${escapeHtml(locRadius(jewel.radius))}${jewel.radius_size ? ` (${jewel.radius_size})` : ''}</strong></span>`);
   if (jewel.item_level) props.push(`<span>${escapeHtml(tr('itemLevelLabel'))}: <strong>${escapeHtml(jewel.item_level)}</strong></span>`);
   if (jewel.limited_to) props.push(`<span>${escapeHtml(tr('limitedLabel'))}: <strong>${escapeHtml(jewel.limited_to)}</strong></span>`);
 
@@ -4765,13 +4279,16 @@ function heroPortraitSqHtml() {
 function localizeIssue(iss) {
   const code = String(iss.code ?? '');
   const d = iss.details ?? {};
-  if (code === 'fire_resistance_uncapped') return { icon: 'fire', text: tr('issueResUncapped', tr('mhFire'), d.current ?? '?', d.target ?? 75) };
-  if (code === 'cold_resistance_uncapped') return { icon: 'cold', text: tr('issueResUncapped', tr('mhCold'), d.current ?? '?', d.target ?? 75) };
-  if (code === 'lightning_resistance_uncapped') return { icon: 'light', text: tr('issueResUncapped', tr('mhLight'), d.current ?? '?', d.target ?? 75) };
-  if (code === 'strength_deficit') return { icon: 'str', text: tr('issueAttrDeficit', 'Strength', d.current ?? '?', d.required ?? '?') };
-  if (code === 'dexterity_deficit') return { icon: 'dex', text: tr('issueAttrDeficit', 'Dexterity', d.current ?? '?', d.required ?? '?') };
-  if (code === 'intelligence_deficit') return { icon: 'int', text: tr('issueAttrDeficit', 'Intelligence', d.current ?? '?', d.required ?? '?') };
-  if (code === 'spirit_deficit') return { icon: 'spirit', text: tr('issueSpiritDeficit', d.unreserved ?? d.current ?? '?') };
+  const cap = Number(d.target ?? 75);
+  const cur = Number(d.current ?? 0);
+  const req = Number(d.required ?? 0);
+  if (code === 'fire_resistance_uncapped') return { icon: 'fire', text: tr('issueResUncapped', { elem: tr('mhFire'), cur: d.current ?? '?', cap, gap: Math.max(0, cap - cur) }) };
+  if (code === 'cold_resistance_uncapped') return { icon: 'cold', text: tr('issueResUncapped', { elem: tr('mhCold'), cur: d.current ?? '?', cap, gap: Math.max(0, cap - cur) }) };
+  if (code === 'lightning_resistance_uncapped') return { icon: 'light', text: tr('issueResUncapped', { elem: tr('mhLight'), cur: d.current ?? '?', cap, gap: Math.max(0, cap - cur) }) };
+  if (code === 'strength_deficit') return { icon: 'str', text: tr('issueAttrDeficit', { attr: tr('statStr'), cur: d.current ?? '?', req: d.required ?? '?', gap: Math.max(0, req - cur) }) };
+  if (code === 'dexterity_deficit') return { icon: 'dex', text: tr('issueAttrDeficit', { attr: tr('statDex'), cur: d.current ?? '?', req: d.required ?? '?', gap: Math.max(0, req - cur) }) };
+  if (code === 'intelligence_deficit') return { icon: 'int', text: tr('issueAttrDeficit', { attr: tr('statInt'), cur: d.current ?? '?', req: d.required ?? '?', gap: Math.max(0, req - cur) }) };
+  if (code === 'spirit_deficit') return { icon: 'spirit', text: tr('issueSpiritDeficit', { free: d.unreserved ?? d.current ?? '?' }) };
   return { icon: null, text: iss.message || code };
 }
 const overviewSkills = Array.isArray(overview.skills) ? overview.skills : [];
@@ -4831,7 +4348,7 @@ for (const btn of document.querySelectorAll('[data-scroll-sec]')) {
 function setWeaponTab(nextSet) {
   activeWeaponTab = Number(nextSet) === 2 ? 2 : 1;
   const tagEl = document.getElementById('gear-wset-tag');
-  if (tagEl) tagEl.textContent = activeWeaponTab === 2 ? 'WS II' : 'WS I';
+  if (tagEl) tagEl.textContent = activeWeaponTab === 2 ? tr('wsShort2') : tr('wsShort1');
   if (activeWeaponTab === 2 && pinnedState?.kind === 'item' && pinnedState.key === 'Weapon 1' && equipmentMap['Weapon 1 Swap']) {
     pinItemCard(equipmentMap['Weapon 1 Swap']);
   } else if (activeWeaponTab === 1 && pinnedState?.kind === 'item' && pinnedState.key === 'Weapon 1 Swap' && equipmentMap['Weapon 1']) {
@@ -4908,7 +4425,7 @@ function renderItemCardHtml(item, { interactive = true, inPinned = false } = {})
   }
   const sepKind = raritySepKind(item.rarity);
   const props = [];
-  if (item.slot) props.push(`<span class="item-slot-tag">${escapeHtml(item.slot)}</span>`);
+  if (item.slot) props.push(`<span class="item-slot-tag">${escapeHtml(locSlotName(item.slot))}</span>`);
   for (const p of item.properties ?? []) {
     props.push(`<span>${escapeHtml(p.label)}: <strong>${escapeHtml(p.value)}</strong></span>`);
   }
@@ -4941,7 +4458,7 @@ function renderItemCardHtml(item, { interactive = true, inPinned = false } = {})
       if (interactive && e.anoint) {
         const link = (item.anoint_links ?? []).find((a) => a.name.toLowerCase() === e.anoint.toLowerCase());
         if (link?.pob_id) {
-          extra = `<button type="button" class="anoint-jump-btn" data-jump-node="${escapeHtml(link.pob_id)}">${escapeHtml(tr('jumpAnoint', link.name))}</button>`;
+          extra = `<button type="button" class="anoint-jump-btn" data-jump-node="${escapeHtml(link.pob_id)}">${escapeHtml(tr('jumpAnoint', { name: link.name }))}</button>`;
         }
       }
       return `<div class="item-mod enchant">${escapeHtml(e.text)}</div>${extra}`;
@@ -5059,7 +4576,7 @@ function renderStatsPanel() {
   const def = ch.defences ?? {};
 
   const scenarioLabel = calc
-    ? `${String(calc.scenario ?? 'mapping').toUpperCase()} · WS ${calc.weapon_set ?? 1}`
+    ? tr('scenarioTag', { scenario: locScenario(calc.scenario), ws: calc.weapon_set ?? 1 })
     : `Tree ${data.tree_version ?? ''}`;
   document.getElementById('stats-scenario-tag').textContent = scenarioLabel;
 
@@ -5094,33 +4611,33 @@ function renderStatsPanel() {
 
   const statDetails = new Map([
     ['life', {
-      icon: 'life', title: 'Life', subtitle: scenarioLabel, value: fmtNum(lifeVal),
+      icon: 'life', title: tr('statLife'), subtitle: scenarioLabel, value: fmtNum(lifeVal),
       kv: [
         { k: tr('statTotal'), v: fmtNum(lifeVal) },
         { k: tr('statUnreserved'), v: fmtNum(lifeUnres) },
-        { k: 'Strength Bonus', v: `+${fmtNum(strCur * 2)}` },
+        { k: tr('statStrBonus'), v: `+${fmtNum(strCur * 2)}` },
       ],
       note: tr('statLifeNote'),
       sources: collectGearModSources(/maximum Life/i).slice(0, 4),
     }],
     ['es', {
-      icon: 'es', title: 'Energy Shield', subtitle: scenarioLabel, value: fmtNum(esVal),
+      icon: 'es', title: tr('statEsFull'), subtitle: scenarioLabel, value: fmtNum(esVal),
       kv: [{ k: tr('statTotal'), v: fmtNum(esVal) }],
       note: tr('statEsNote'),
       sources: collectGearPropSources('Energy Shield'),
     }],
     ['ward', {
-      icon: 'ward', title: 'Runic Ward', subtitle: scenarioLabel, value: fmtNum(wardVal),
+      icon: 'ward', title: tr('statWard'), subtitle: scenarioLabel, value: fmtNum(wardVal),
       kv: [{ k: tr('statTotal'), v: fmtNum(wardVal) }],
       note: tr('statWardNote'),
       sources: [...collectGearPropSources('Runic Ward'), ...collectGearPropSources('Ward')],
     }],
     ['mana', {
-      icon: 'mana', title: 'Mana', subtitle: scenarioLabel, value: fmtNum(manaVal),
+      icon: 'mana', title: tr('statMana'), subtitle: scenarioLabel, value: fmtNum(manaVal),
       kv: [
         { k: tr('statTotal'), v: fmtNum(manaVal) },
         { k: tr('statUnreserved'), v: fmtNum(manaUnres) },
-        { k: 'Intelligence Bonus', v: `+${fmtNum(intCur * 2)}` },
+        { k: tr('statIntBonus'), v: `+${fmtNum(intCur * 2)}` },
       ],
       note: tr('statManaNote'),
       sources: collectGearModSources(/maximum Mana/i).slice(0, 4),
@@ -5136,7 +4653,7 @@ function renderStatsPanel() {
       sources: spiritSources,
     }],
     ['str', {
-      icon: 'str', title: 'Strength', subtitle: tr('attrPanelTitle'), value: fmtNum(strCur),
+      icon: 'str', title: tr('statStr'), subtitle: tr('attrPanelTitle'), value: fmtNum(strCur),
       kv: [
         { k: tr('statCurrent'), v: fmtNum(strCur) },
         { k: tr('statHighestReq'), v: fmtNum(strReq) },
@@ -5146,7 +4663,7 @@ function renderStatsPanel() {
       sources: collectGearModSources(/Strength|all Attributes/i).slice(0, 4),
     }],
     ['dex', {
-      icon: 'dex', title: 'Dexterity', subtitle: tr('attrPanelTitle'), value: fmtNum(dexCur),
+      icon: 'dex', title: tr('statDex'), subtitle: tr('attrPanelTitle'), value: fmtNum(dexCur),
       kv: [
         { k: tr('statCurrent'), v: fmtNum(dexCur) },
         { k: tr('statHighestReq'), v: fmtNum(dexReq) },
@@ -5156,7 +4673,7 @@ function renderStatsPanel() {
       sources: collectGearModSources(/Dexterity|all Attributes/i).slice(0, 4),
     }],
     ['int', {
-      icon: 'int', title: 'Intelligence', subtitle: tr('attrPanelTitle'), value: fmtNum(intCur),
+      icon: 'int', title: tr('statInt'), subtitle: tr('attrPanelTitle'), value: fmtNum(intCur),
       kv: [
         { k: tr('statCurrent'), v: fmtNum(intCur) },
         { k: tr('statHighestReq'), v: fmtNum(intReq) },
@@ -5166,28 +4683,28 @@ function renderStatsPanel() {
       sources: collectGearModSources(/Intelligence|all Attributes/i).slice(0, 4),
     }],
     ['endurance', {
-      icon: 'endurance', title: 'Endurance Charges', subtitle: scenarioLabel, value: fmtNum(m.endurance_charges ?? 0),
+      icon: 'endurance', title: tr('statEndurance'), subtitle: scenarioLabel, value: fmtNum(m.endurance_charges ?? 0),
       kv: [
-        { k: 'Endurance Charges', v: fmtNum(m.endurance_charges ?? 0) },
-        { k: 'Frenzy Charges', v: fmtNum(m.frenzy_charges ?? 0) },
-        { k: 'Power Charges', v: fmtNum(m.power_charges ?? 0) },
+        { k: tr('statEndurance'), v: fmtNum(m.endurance_charges ?? 0) },
+        { k: tr('statFrenzy'), v: fmtNum(m.frenzy_charges ?? 0) },
+        { k: tr('statPower'), v: fmtNum(m.power_charges ?? 0) },
       ],
       note: tr('statEnduranceNote'),
     }],
     ['ehp', {
-      icon: 'ward', title: 'Total EHP', subtitle: scenarioLabel, value: fmtNum(def.total_ehp ?? m.total_ehp),
+      icon: 'ward', title: tr('statEhp'), subtitle: scenarioLabel, value: fmtNum(def.total_ehp ?? m.total_ehp),
       kv: [
-        { k: tr('statBaseline'), v: `${calc?.scenario ?? 'mapping'} (Enemy: ${calc?.enemy ?? 'None'})` },
-        { k: 'Life + ES + Ward', v: fmtNum(Number(lifeVal || 0) + Number(esVal || 0) + Number(wardVal || 0)) },
-        { k: 'Block', v: `${fmtNum(def.block ?? m.block)}%` },
+        { k: tr('statBaseline'), v: tr('scenarioBaselineDetail', { scenario: locScenario(calc?.scenario), enemy: calc?.enemy || tr('none') }) },
+        { k: tr('statLifePoolSum'), v: fmtNum(Number(lifeVal || 0) + Number(esVal || 0) + Number(wardVal || 0)) },
+        { k: tr('statBlock'), v: `${fmtNum(def.block ?? m.block)}%` },
       ],
       note: tr('statEhpNote'),
     }],
     ['armour', {
-      icon: 'armour', title: 'Armour', subtitle: tr('defPanelTitle'), value: fmtNum(def.armour ?? m.armour),
+      icon: 'armour', title: tr('statArmour'), subtitle: tr('defPanelTitle'), value: fmtNum(def.armour ?? m.armour),
       kv: [
-        { k: 'Total Armour', v: fmtNum(def.armour ?? m.armour) },
-        { k: 'Physical Max Hit', v: fmtNum(def.max_hit?.physical ?? m.physical_max_hit) },
+        { k: tr('statTotalArmour'), v: fmtNum(def.armour ?? m.armour) },
+        { k: tr('statPhysMaxHit'), v: fmtNum(def.max_hit?.physical ?? m.physical_max_hit) },
       ],
       note: tr('statArmourNote'),
       sources: [
@@ -5196,20 +4713,20 @@ function renderStatsPanel() {
       ],
     }],
     ['evasion', {
-      icon: 'evasion', title: 'Evasion', subtitle: tr('defPanelTitle'), value: fmtNum(def.evasion ?? m.evasion),
+      icon: 'evasion', title: tr('statEvasion'), subtitle: tr('defPanelTitle'), value: fmtNum(def.evasion ?? m.evasion),
       kv: [
-        { k: 'Evasion Rating', v: fmtNum(def.evasion ?? m.evasion) },
-        ...(hasIronReflexes ? [{ k: 'Keystone', v: 'Iron Reflexes (Evasion -> Armour)' }] : []),
+        { k: tr('statEvasionRating'), v: fmtNum(def.evasion ?? m.evasion) },
+        ...(hasIronReflexes ? [{ k: tr('statKeystone'), v: tr('statIronReflexesNote') }] : []),
       ],
       note: tr('statBlockNote'),
       sources: collectGearPropSources('Evasion').slice(0, 4),
     }],
     ['block', {
-      icon: 'block', title: 'Block', subtitle: tr('defPanelTitle'), value: `${fmtNum(def.block ?? m.block)}%`,
+      icon: 'block', title: tr('statBlock'), subtitle: tr('defPanelTitle'), value: `${fmtNum(def.block ?? m.block)}%`,
       kv: [
-        { k: 'Block Chance', v: `${fmtNum(def.block ?? m.block)}%` },
-        { k: 'Evasion Rating', v: fmtNum(def.evasion ?? m.evasion) },
-        ...(hasIronReflexes ? [{ k: 'Keystone', v: 'Iron Reflexes (Evasion -> Armour)' }] : []),
+        { k: tr('statBlockChance'), v: `${fmtNum(def.block ?? m.block)}%` },
+        { k: tr('statEvasionRating'), v: fmtNum(def.evasion ?? m.evasion) },
+        ...(hasIronReflexes ? [{ k: tr('statKeystone'), v: tr('statIronReflexesNote') }] : []),
       ],
       note: tr('statBlockNote'),
       sources: collectGearModSources(/Block/i).slice(0, 4),
@@ -5217,7 +4734,7 @@ function renderStatsPanel() {
     ['speed', {
       icon: 'speed', title: tr('moveSpeed'), subtitle: tr('defPanelTitle'), value: moveSpeedPct,
       kv: [
-        { k: 'Multiplier', v: Number.isFinite(moveMult) ? `${moveMult.toFixed(2)}×` : '—' },
+        { k: tr('statMultiplier'), v: Number.isFinite(moveMult) ? `${moveMult.toFixed(2)}×` : '—' },
         { k: tr('moveSpeed'), v: moveSpeedPct },
       ],
       note: tr('statSpeedNote'),
@@ -5341,10 +4858,6 @@ function renderStatsPanel() {
   const mainSkillIconUrl = mainSkillIconKey ? gemIconsMap[mainSkillIconKey]?.data_url : null;
   const classDisp = locClassName(ch.class_name || classLabelRaw);
   const ascDisp = activeAscId ? locAscName(activeAscId, ch.ascendancy || ascLabelRaw) : (ch.ascendancy || ascLabelRaw);
-  const isZh = currentLang !== 'en';
-  const lbl = isZh
-    ? { life: '生命', es: '能量护盾', mana: '魔力', spirit: '精魂', armour: '护甲', evasion: '闪避', block: '格挡', str: '力量', dex: '敏捷', int: '智慧', resTitle: '抗性', survHead: '生存与单次承伤上限 (Max Hit)' }
-    : { life: 'Life', es: 'Energy Shield', mana: 'Mana', spirit: 'Spirit', armour: 'Armour', evasion: 'Evasion', block: 'Block', str: 'Strength', dex: 'Dexterity', int: 'Intelligence', resTitle: 'Resistances', survHead: 'Survivability & Max Hit' };
 
   host.innerHTML = `
     <div class="char-sheet">
@@ -5353,7 +4866,7 @@ function renderStatsPanel() {
       <div class="char-triad">
         <div class="char-triad-left">
           <div class="char-lv-line">Lv. ${escapeHtml(ch.level ?? data.character?.level ?? '?')} ${escapeHtml(ascDisp)}</div>
-          <div class="char-sub-line">${tr('allocatedCount', allocCount)}</div>
+          <div class="char-sub-line">${escapeHtml(tr('allocatedCount', { n: allocCount }))}</div>
           <div class="char-main-skill">
             ${mainSkillIconUrl ? `<img src="${mainSkillIconUrl}" alt="${escapeHtml(mainSkillName)}">` : ''}
             <span>${escapeHtml(mainSkillName)}${Number.isFinite(mainDps) && mainDps > 0 ? `<small>${fmtNum(mainDps)}</small>` : ''}</span>
@@ -5361,9 +4874,9 @@ function renderStatsPanel() {
         </div>
         ${heroPortraitSqHtml()}
         <div class="char-attrs-col">
-          ${makeTriadAttr('str', lbl.str, strCur, strReq)}
-          ${makeTriadAttr('dex', lbl.dex, dexCur, dexReq)}
-          ${makeTriadAttr('int', lbl.int, intCur, intReq)}
+          ${makeTriadAttr('str', tr('statStr'), strCur, strReq)}
+          ${makeTriadAttr('dex', tr('statDex'), dexCur, dexReq)}
+          ${makeTriadAttr('int', tr('statInt'), intCur, intReq)}
         </div>
       </div>
 
@@ -5371,22 +4884,22 @@ function renderStatsPanel() {
         <div class="arch-row-4">
           <div class="arch-niche${isStatPinned('life')}" data-stat-key="life">
             <span class="arch-icon">${statIconHtml('life', 20)}</span>
-            <span class="arch-label">${escapeHtml(lbl.life)}</span>
+            <span class="arch-label">${escapeHtml(tr('statLife'))}</span>
             <span class="arch-val">${fmtNum(lifeVal)}</span>
           </div>
           <div class="arch-niche${isStatPinned('es')}" data-stat-key="es">
             <span class="arch-icon">${statIconHtml('es', 20)}</span>
-            <span class="arch-label">${escapeHtml(lbl.es)}</span>
+            <span class="arch-label">${escapeHtml(tr('statEs'))}</span>
             <span class="arch-val">${fmtNum(esVal)}</span>
           </div>
           <div class="arch-niche${isStatPinned('mana')}" data-stat-key="mana">
             <span class="arch-icon">${statIconHtml('mana', 20)}</span>
-            <span class="arch-label">${escapeHtml(lbl.mana)}</span>
+            <span class="arch-label">${escapeHtml(tr('statMana'))}</span>
             <span class="arch-val">${fmtNum(manaVal)}</span>
           </div>
           <div class="arch-niche${isStatPinned('spirit')}" data-stat-key="spirit">
             <span class="arch-icon">${statIconHtml('spirit', 20)}</span>
-            <span class="arch-label">${escapeHtml(lbl.spirit)}</span>
+            <span class="arch-label">${escapeHtml(tr('statSpirit'))}</span>
             <span class="arch-val">${fmtNum(spiritFree)}<small>/${fmtNum(spiritTotal)}</small></span>
             <div class="arch-spirit-bar">
               <div class="resv" style="width:${resvPct.toFixed(1)}%"></div>
@@ -5398,36 +4911,36 @@ function renderStatsPanel() {
         <div class="arch-row-3">
           <div class="arch-niche arch-wide${isStatPinned('armour')}" data-stat-key="armour">
             <span class="arch-icon">${statIconHtml('armour', 20)}</span>
-            <span class="arch-label">${escapeHtml(lbl.armour)}</span>
+            <span class="arch-label">${escapeHtml(tr('statArmour'))}</span>
             <span class="arch-val">${fmtNum(def.armour ?? m.armour)}</span>
           </div>
           <div class="arch-niche arch-wide${isStatPinned('evasion')}" data-stat-key="evasion">
             <span class="arch-icon">${statIconHtml('evasion', 20)}</span>
-            <span class="arch-label">${escapeHtml(lbl.evasion)}</span>
+            <span class="arch-label">${escapeHtml(tr('statEvasion'))}</span>
             <span class="arch-val">${fmtNum(def.evasion ?? m.evasion)}</span>
           </div>
           <div class="arch-niche arch-wide${isStatPinned('block')}" data-stat-key="block">
             <span class="arch-icon">${statIconHtml('block', 20)}</span>
-            <span class="arch-label">${escapeHtml(lbl.block)}</span>
+            <span class="arch-label">${escapeHtml(tr('statBlock'))}</span>
             <span class="arch-val">${fmtNum(def.block ?? m.block)}%</span>
           </div>
         </div>
       </div>
 
       <div class="res-stone-band">
-        <div class="stone-divider-title">${escapeHtml(lbl.resTitle)}</div>
+        <div class="stone-divider-title">${escapeHtml(tr('resSectionTitle'))}</div>
         <div class="res-grid-2x2">${resCapRows.map(renderResCapsule).join('')}</div>
       </div>
 
       <div class="char-ledger">
         <div class="ledger-group">
-          <div class="ledger-heading">${escapeHtml(lbl.survHead)}</div>
+          <div class="ledger-heading">${escapeHtml(tr('survSectionTitle'))}</div>
           <div class="ledger-line${isStatPinned('ehp')}" data-stat-key="ehp">
-            <span class="ledger-k">${statIconHtml('ward', 15)}<span>Total EHP</span></span>
+            <span class="ledger-k">${statIconHtml('ward', 15)}<span>${escapeHtml(tr('statEhp'))}</span></span>
             <span class="ledger-v ehp">${fmtNum(def.total_ehp ?? m.total_ehp)}</span>
           </div>
           <div class="ledger-line${isStatPinned('ward')}" data-stat-key="ward">
-            <span class="ledger-k">${statIconHtml('ward', 15)}<span>Runic Ward</span></span>
+            <span class="ledger-k">${statIconHtml('ward', 15)}<span>${escapeHtml(tr('statWard'))}</span></span>
             <span class="ledger-v gold">${fmtNum(wardVal)}</span>
           </div>
           <div class="ledger-line${isStatPinned('speed')}" data-stat-key="speed">
@@ -5435,7 +4948,7 @@ function renderStatsPanel() {
             <span class="ledger-v">${escapeHtml(moveSpeedPct)}</span>
           </div>
           <div class="ledger-line${isStatPinned('endurance')}" data-stat-key="endurance">
-            <span class="ledger-k">${statIconHtml('endurance', 15)}<span>Endurance Charges</span></span>
+            <span class="ledger-k">${statIconHtml('endurance', 15)}<span>${escapeHtml(tr('statEndurance'))}</span></span>
             <span class="ledger-v" style="color:#f0a36b">${fmtNum(m.endurance_charges ?? 0)}</span>
           </div>
           <div style="margin-top:4px;padding-top:4px;border-top:1px solid #1e1c18">
@@ -5481,20 +4994,20 @@ function renderGearPanel() {
   const w1Key = activeWeaponTab === 2 ? 'Weapon 1 Swap' : 'Weapon 1';
   const w2Key = activeWeaponTab === 2 ? 'Weapon 2 Swap' : 'Weapon 2';
   const tagEl = document.getElementById('gear-wset-tag');
-  if (tagEl) tagEl.textContent = activeWeaponTab === 2 ? 'WS II' : 'WS I';
+  if (tagEl) tagEl.textContent = activeWeaponTab === 2 ? tr('wsShort2') : tr('wsShort1');
 
   // Exact PoE2 in-game paperdoll grid coordinates (Row 1 = Weapon I/II mechanical tabs, Rows 2..8 = slots)
   const paperdollSlots = [
-    { key: w1Key, tag: activeWeaponTab === 2 ? 'Swap I' : 'Wpn I', area: '2 / 1 / 6 / 3', cls: 'tall' },
-    { key: 'Helmet', tag: 'Helm', area: '2 / 4 / 4 / 6', cls: '' },
-    { key: w2Key, tag: activeWeaponTab === 2 ? 'Swap II' : 'Offhand', area: '2 / 7 / 6 / 9', cls: 'tall' },
-    { key: 'Amulet', tag: 'Amul', area: '4 / 6 / 5 / 7', cls: 'compact' },
-    { key: 'Ring 1', tag: 'R1', area: '5 / 3 / 6 / 4', cls: 'compact' },
-    { key: 'Body Armour', tag: 'Body', area: '4 / 4 / 7 / 6', cls: 'tall' },
-    { key: 'Ring 2', tag: 'R2', area: '5 / 6 / 6 / 7', cls: 'compact' },
-    { key: 'Gloves', tag: 'Glove', area: '6 / 2 / 8 / 4', cls: '' },
-    { key: 'Belt', tag: 'Belt', area: '7 / 4 / 8 / 6', cls: 'compact' },
-    { key: 'Boots', tag: 'Boots', area: '6 / 6 / 8 / 8', cls: '' },
+    { key: w1Key, tag: locSlotName(w1Key), area: '2 / 1 / 6 / 3', cls: 'tall' },
+    { key: 'Helmet', tag: locSlotName('Helmet'), area: '2 / 4 / 4 / 6', cls: '' },
+    { key: w2Key, tag: locSlotName(w2Key), area: '2 / 7 / 6 / 9', cls: 'tall' },
+    { key: 'Amulet', tag: locSlotName('Amulet'), area: '4 / 6 / 5 / 7', cls: 'compact' },
+    { key: 'Ring 1', tag: locSlotName('Ring 1'), area: '5 / 3 / 6 / 4', cls: 'compact' },
+    { key: 'Body Armour', tag: locSlotName('Body Armour'), area: '4 / 4 / 7 / 6', cls: 'tall' },
+    { key: 'Ring 2', tag: locSlotName('Ring 2'), area: '5 / 6 / 6 / 7', cls: 'compact' },
+    { key: 'Gloves', tag: locSlotName('Gloves'), area: '6 / 2 / 8 / 4', cls: '' },
+    { key: 'Belt', tag: locSlotName('Belt'), area: '7 / 4 / 8 / 6', cls: 'compact' },
+    { key: 'Boots', tag: locSlotName('Boots'), area: '6 / 6 / 8 / 8', cls: '' },
   ];
 
   const renderSlotBtn = ({ key, tag, area, cls = '' }) => {
@@ -5519,7 +5032,7 @@ function renderGearPanel() {
         <span class="slot-tag">${escapeHtml(tag)}</span>
         ${art}
         ${socketsHtml}
-        ${item?.corrupted ? '<i class="corrupt-dot" title="Corrupted"></i>' : ''}
+        ${item?.corrupted ? `<i class="corrupt-dot" title="${escapeHtml(tr('corruptedLabel'))}"></i>` : ''}
       </button>
     `;
   };
@@ -5533,7 +5046,7 @@ function renderGearPanel() {
 
   const jewelHtml = overviewJewels.map((j) => {
     const iconUrl = j.icon_key ? data.render_model?.jewel_icons?.[j.icon_key]?.data_url : null;
-    const rText = j.radius ? `${j.radius}${j.radius_center_keystone ? ` · ${j.radius_center_keystone}` : ''}` : (j.base_name || '');
+    const rText = j.radius ? `${locRadius(j.radius)}${j.radius_center_keystone ? ` · ${j.radius_center_keystone}` : ''}` : (j.base_name || '');
     const pinnedCls = pinnedState?.kind === 'jewel' && pinnedState.key === String(j.node_id) ? ' is-pinned' : '';
     return `
       <button type="button" class="jewel-chip ${rarityClass(j.rarity)}${pinnedCls}" data-jump-jewel="${escapeHtml(j.node_id)}">
@@ -5556,13 +5069,13 @@ function renderGearPanel() {
           ${paperdollSlots.map(renderSlotBtn).join('')}
         </div>
         <div class="flask-charm-row">
-          ${renderSlotBtn({ key: 'Flask 1', tag: 'Life', cls: 'tall' })}
+          ${renderSlotBtn({ key: 'Flask 1', tag: locSlotName('Flask 1'), cls: 'tall' })}
           <div class="charm-bar">
-            ${renderSlotBtn({ key: 'Charm 1', tag: 'C1', cls: 'compact' })}
-            ${renderSlotBtn({ key: 'Charm 2', tag: 'C2', cls: 'compact' })}
-            ${renderSlotBtn({ key: 'Charm 3', tag: 'C3', cls: 'compact' })}
+            ${renderSlotBtn({ key: 'Charm 1', tag: locSlotName('Charm 1'), cls: 'compact' })}
+            ${renderSlotBtn({ key: 'Charm 2', tag: locSlotName('Charm 2'), cls: 'compact' })}
+            ${renderSlotBtn({ key: 'Charm 3', tag: locSlotName('Charm 3'), cls: 'compact' })}
           </div>
-          ${renderSlotBtn({ key: 'Flask 2', tag: 'Mana', cls: 'tall' })}
+          ${renderSlotBtn({ key: 'Flask 2', tag: locSlotName('Flask 2'), cls: 'tall' })}
         </div>
       </div>
       ${overviewJewels.length ? `
@@ -5640,11 +5153,11 @@ function renderSkillsPanel() {
     .filter(matchesWs)
     .sort((a, b) => Number(Boolean(b.is_main)) - Number(Boolean(a.is_main)) || Number(Boolean(b.enabled)) - Number(Boolean(a.enabled)) || (a.index ?? 0) - (b.index ?? 0));
 
-  document.getElementById('skills-count-tag').textContent = tr('skillCount', filtered.length, overviewSkills.length);
+  document.getElementById('skills-count-tag').textContent = tr('skillCount', { shown: filtered.length, total: overviewSkills.length });
 
   const filterBar = `
     <div class="skill-filter-bar">
-      <button type="button" data-skill-filter="all" aria-pressed="${activeSkillFilter === 'all'}">${escapeHtml(tr('skillAll', overviewSkills.length))}</button>
+      <button type="button" data-skill-filter="all" aria-pressed="${activeSkillFilter === 'all'}">${escapeHtml(tr('skillAll', { n: overviewSkills.length }))}</button>
       <button type="button" data-skill-filter="1" aria-pressed="${activeSkillFilter === '1'}">${escapeHtml(tr('skillWs1'))}</button>
       <button type="button" data-skill-filter="2" aria-pressed="${activeSkillFilter === '2'}">${escapeHtml(tr('skillWs2'))}</button>
     </div>
@@ -5657,11 +5170,11 @@ function renderSkillsPanel() {
     const isCompactSingle = supports.length === 0 && actives.length <= 1;
 
     const badges = [];
-    if (g.is_main) badges.push('<span class="mini-tag main">MAIN</span>');
-    if (g.slot) badges.push(`<span class="mini-tag slot">${escapeHtml(g.slot)}</span>`);
+    if (g.is_main) badges.push(`<span class="mini-tag main">${escapeHtml(tr('mainBadge'))}</span>`);
+    if (g.slot) badges.push(`<span class="mini-tag slot">${escapeHtml(locSlotName(g.slot))}</span>`);
     const sets = Array.isArray(g.weapon_sets) && g.weapon_sets.length ? g.weapon_sets : (g.weapon_set ? [g.weapon_set] : []);
-    if (sets.includes(1) && !sets.includes(2)) badges.push('<span class="mini-tag ws1">WS I</span>');
-    if (sets.includes(2) && !sets.includes(1)) badges.push('<span class="mini-tag ws2">WS II</span>');
+    if (sets.includes(1) && !sets.includes(2)) badges.push(`<span class="mini-tag ws1">${escapeHtml(tr('wsShort1'))}</span>`);
+    if (sets.includes(2) && !sets.includes(1)) badges.push(`<span class="mini-tag ws2">${escapeHtml(tr('wsShort2'))}</span>`);
     const badgeHtml = badges.length ? `<div class="skill-badges">${badges.join('')}</div>` : '';
 
     const activeRowsHtml = actives.length ? actives.map((a, idx) => {
@@ -5750,7 +5263,7 @@ function renderEvidencePanel() {
       <div class="ev-kv">
         <span>${escapeHtml(tr('evEngine'))}</span><strong>${escapeHtml(engineStr)}${eng.revision ? ` (${escapeHtml(String(eng.revision).slice(0, 10))})` : ''}</strong>
         <span>${escapeHtml(tr('evTree'))}</span><strong>${escapeHtml(data.tree_version || tr('unknown'))}</strong>
-        <span>${escapeHtml(tr('evScenario'))}</span><strong>${escapeHtml(calc ? `${calc.scenario} · Weapon Set ${calc.weapon_set}` : tr('unknown'))}</strong>
+        <span>${escapeHtml(tr('evScenario'))}</span><strong>${escapeHtml(calc ? tr('scenarioTag', { scenario: locScenario(calc.scenario), ws: calc.weapon_set ?? 1 }) : tr('unknown'))}</strong>
         <span>${escapeHtml(tr('evHash'))}</span><strong>${escapeHtml(overview.source?.input_hash || tr('unknown'))}</strong>
       </div>
       <div>${escapeHtml(tr('evNote'))}</div>
