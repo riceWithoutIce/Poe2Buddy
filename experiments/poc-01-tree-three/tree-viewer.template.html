@@ -892,6 +892,7 @@ let connectorMat = null;
 let iconMat = null;
 let frameMat = null;
 let masteryMat = null;
+let allocRingMat = null;
 
 function updateCamera() {
   const w = Math.max(treeEl.clientWidth, 1);
@@ -916,6 +917,7 @@ function updateCamera() {
   }
   if (iconMat) iconMat.uniforms.uZoomT.value = zoomT;
   if (frameMat) frameMat.uniforms.uZoomT.value = zoomT;
+  if (allocRingMat) allocRingMat.uniforms.uZoomT.value = zoomT;
   if (masteryMat) masteryMat.uniforms.uZoomT.value = zoomT;
 
   zoomEl.textContent = `${Math.round((DEFAULT_VIEW_H / viewH) * 100)}%`;
@@ -1652,8 +1654,9 @@ const iconFragment = `
     float alpha = tex.a * circle * vState.y;
     if (alpha < 0.02) discard;
     float lum = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
-    vec3 muted = mix(vec3(lum) * 0.68, tex.rgb * 0.78, 0.48);
-    vec3 color = mix(muted, tex.rgb * 1.08, vState.x);
+    vec3 muted = mix(vec3(lum) * 0.54, tex.rgb * 0.62, 0.44);
+    vec3 lit = min(tex.rgb * 1.28 + vec3(0.038, 0.030, 0.016), vec3(1.0));
+    vec3 color = mix(muted, lit, vState.x);
     gl_FragColor = vec4(color, alpha);
   }
 `;
@@ -1726,6 +1729,37 @@ const thinRingFragment = `
   }
 `;
 
+const allocRingVertex = `
+  uniform float uZoomT;
+  attribute vec4 aColor;
+  attribute float aImportance;
+  varying vec2 vUv;
+  varying vec4 vColor;
+  void main() {
+    vUv = uv;
+    vColor = aColor;
+    float lodScale = 1.0 + uZoomT * aImportance * 0.34;
+    vec4 world = instanceMatrix * vec4(position * lodScale, 1.0);
+    gl_Position = projectionMatrix * modelViewMatrix * world;
+  }
+`;
+
+const allocRingFragment = `
+  varying vec2 vUv;
+  varying vec4 vColor;
+  void main() {
+    float d = length(vUv - 0.5) * 2.0;
+    if (d > 1.0 || d < 0.68) discard;
+    float outerSoft = 1.0 - smoothstep(0.88, 1.0, d);
+    float innerSoft = smoothstep(0.68, 0.78, d);
+    float core = smoothstep(0.75, 0.82, d) * (1.0 - smoothstep(0.87, 0.94, d));
+    float alpha = (innerSoft * outerSoft * 0.42 + core * 0.78) * vColor.a;
+    if (alpha < 0.01) discard;
+    vec3 col = mix(vColor.rgb, vec3(1.0, 0.96, 0.82), core * 0.55);
+    gl_FragColor = vec4(col, alpha);
+  }
+`;
+
 function nodeImportance(n) {
   if (n.allocated || n.type === 'keystone' || n.type === 'ascendancy_start') return 1.0;
   if (n.type === 'notable' || n.type === 'jewel_socket' || (n.type === 'ascendancy' && n.is_notable)) return 0.65;
@@ -1763,6 +1797,7 @@ let frameMesh = null, frameRecords = [];
 let jewelMesh = null, jewelNodes = [];
 const jewelSpriteEntries = [];
 let allocHaloMesh = null, allocHaloNodes = [];
+let allocRingMesh = null, allocRingNodes = [];
 const highlightLayer = new T.Group();
 scene.add(highlightLayer);
 
@@ -1804,6 +1839,43 @@ function initNodes() {
     }
     geo.setAttribute('aColor', new T.InstancedBufferAttribute(colors, 4));
     nodeLayer.add(allocHaloMesh);
+  }
+
+  // 1.5) Crisp golden/sapphire/violet rim ring on allocated circular nodes (locks with frame LOD)
+  allocRingNodes = renderNodes.filter((n) => n.allocated && n.type !== 'jewel_socket' && n.type !== 'class_start');
+  if (allocRingNodes.length) {
+    const geo = new T.PlaneGeometry(1, 1);
+    const colors = new Float32Array(allocRingNodes.length * 4);
+    const imps = new Float32Array(allocRingNodes.length);
+    allocRingMat = new T.ShaderMaterial({
+      uniforms: { uZoomT: { value: 0.0 } },
+      vertexShader: allocRingVertex,
+      fragmentShader: allocRingFragment,
+      transparent: true,
+      depthWrite: false,
+    });
+    allocRingMesh = new T.InstancedMesh(geo, allocRingMat, allocRingNodes.length);
+    allocRingMesh.frustumCulled = false;
+    allocRingMesh.renderOrder = 3;
+    for (let i = 0; i < allocRingNodes.length; i++) {
+      const n = allocRingNodes[i];
+      const ringFactor = n.type === 'keystone' ? 0.90 : n.type === 'notable' || (n.type === 'ascendancy' && n.is_notable) ? 0.94 : 0.98;
+      const s = n.frame_size * ringFactor;
+      pos.set(n.x, -n.y, 2.28);
+      scale.set(s, s, 1);
+      matrix.compose(pos, quat, scale);
+      allocRingMesh.setMatrixAt(i, matrix);
+      const rgb = n.allocation_mode === 'weapon_set_1'
+        ? [0.46, 0.82, 1.0]
+        : n.allocation_mode === 'weapon_set_2'
+          ? [0.86, 0.66, 1.0]
+          : [1.0, 0.85, 0.42];
+      colors.set([rgb[0], rgb[1], rgb[2], 0.96], i * 4);
+      imps[i] = nodeImportance(n);
+    }
+    geo.setAttribute('aColor', new T.InstancedBufferAttribute(colors, 4));
+    geo.setAttribute('aImportance', new T.InstancedBufferAttribute(imps, 1));
+    nodeLayer.add(allocRingMesh);
   }
 
   // 2) Icons (z = 1.0, BELOW frames)
@@ -1975,21 +2047,21 @@ function refreshNodeStates() {
       const vis = matchesFilter(n) || isFocus || isAdj;
       const dimAsc = !isFocus && !isAdj && isInactiveAscendancy(n.ascendancy_id);
 
-      let r = 1.24, g = 1.20, b = 1.14, a = vis ? 1.0 : 0.16;
+      let r = 0.84, g = 0.84, b = 0.86, a = vis ? 1.0 : 0.16;
       if (n.allocated) {
         if (n.allocation_mode === 'weapon_set_1') {
-          r = 0.68; g = 1.02; b = 1.38;
+          r = 0.82; g = 1.24; b = 1.66;
         } else if (n.allocation_mode === 'weapon_set_2') {
-          r = 1.14; g = 0.84; b = 1.40;
+          r = 1.38; g = 1.02; b = 1.66;
         } else {
-          r = 1.18; g = 1.08; b = 0.90;
+          r = 1.62; g = 1.44; b = 1.02;
         }
       } else if (n === hovered) {
-        r = 1.42; g = 1.32; b = 1.08;
+        r = 1.38; g = 1.26; b = 0.98;
       } else if (isAdj) {
-        r = 1.34; g = 1.26; b = 1.10;
+        r = 1.16; g = 1.12; b = 1.02;
       } else if (dimAsc) {
-        r = 0.78; g = 0.78; b = 0.78; a = 0.64;
+        r = 0.66; g = 0.66; b = 0.68; a = 0.60;
       }
       if (!vis) {
         r *= 0.62; g *= 0.62; b *= 0.62;
@@ -2007,7 +2079,17 @@ function refreshNodeStates() {
     const arr = attr.array;
     for (let i = 0; i < allocHaloNodes.length; i++) {
       const n = allocHaloNodes[i];
-      arr[i * 4 + 3] = isAscVisible(n.ascendancy_id) && matchesFilter(n) ? 0.56 : 0.0;
+      arr[i * 4 + 3] = isAscVisible(n.ascendancy_id) && matchesFilter(n) ? 0.50 : 0.0;
+    }
+    attr.needsUpdate = true;
+  }
+
+  if (allocRingMesh) {
+    const attr = allocRingMesh.geometry.getAttribute('aColor');
+    const arr = attr.array;
+    for (let i = 0; i < allocRingNodes.length; i++) {
+      const n = allocRingNodes[i];
+      arr[i * 4 + 3] = isAscVisible(n.ascendancy_id) && matchesFilter(n) ? 0.96 : 0.0;
     }
     attr.needsUpdate = true;
   }

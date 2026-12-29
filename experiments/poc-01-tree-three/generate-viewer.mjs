@@ -286,21 +286,26 @@ function shortestArcDelta(a1, a2) {
 }
 
 function computeArc(a, b, connection) {
-  if (connection && Number(connection.orbit) !== 0 && Number.isFinite(connection.orbitX) && Number.isFinite(connection.orbitY)) {
-    const cx = connection.orbitX;
-    const cy = connection.orbitY;
-    const r1 = Math.hypot(a.x - cx, a.y - cy);
-    const r2 = Math.hypot(b.x - cx, b.y - cy);
-    if (r1 > 5 && Math.abs(r1 - r2) <= Math.max(4, r1 * 0.03)) {
-      const a1 = Math.atan2(a.y - cy, a.x - cx);
-      const a2 = Math.atan2(b.y - cy, b.x - cx);
-      const delta = shortestArcDelta(a1, a2);
-      if (Math.abs(delta) > 0.01 && Math.abs(delta) < Math.PI - 0.005) {
-        return { cx: round2(cx), cy: round2(cy), r: round2((r1 + r2) / 2), a1: round2(a1), d: round2(delta) };
+  if (connection) {
+    if (Number.isFinite(connection.orbitX) && Number.isFinite(connection.orbitY)) {
+      const cx = connection.orbitX;
+      const cy = connection.orbitY;
+      const r1 = Math.hypot(a.x - cx, a.y - cy);
+      const r2 = Math.hypot(b.x - cx, b.y - cy);
+      if (r1 > 5 && Math.abs(r1 - r2) <= Math.max(4, r1 * 0.03)) {
+        const a1 = Math.atan2(a.y - cy, a.x - cx);
+        const a2 = Math.atan2(b.y - cy, b.x - cx);
+        const delta = shortestArcDelta(a1, a2);
+        if (Math.abs(delta) > 0.01 && Math.abs(delta) < Math.PI - 0.005) {
+          return { cx: round2(cx), cy: round2(cy), r: round2((r1 + r2) / 2), a1: round2(a1), d: round2(delta) };
+        }
       }
     }
+    // Explicit connection entry with orbit: 0 and no orbitX/orbitY (PoB2 orbit=2147483647)
+    // explicitly overrides same-group same-orbit curvature and forces a straight line.
+    return null;
   }
-  if ((!connection || Number(connection.orbit ?? 0) === 0) && a.group != null && a.group === b.group && a.orbit && a.orbit === b.orbit) {
+  if (a.group != null && a.group === b.group && a.orbit && a.orbit === b.orbit) {
     const group = tree.groups[String(a.group)];
     if (group && Number.isFinite(group.x) && Number.isFinite(group.y)) {
       const r1 = Math.hypot(a.x - group.x, a.y - group.y);
