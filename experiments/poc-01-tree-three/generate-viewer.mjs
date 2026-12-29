@@ -18,6 +18,7 @@ const skillsImagePath = resolve(root, ".local/poc-01/official-tree/assets/skills
 const frameJsonPath = resolve(root, ".local/poc-01/official-tree/assets/frame.json");
 const frameImagePath = resolve(root, ".local/poc-01/official-tree/assets/frame.webp");
 const pobTreeDir = resolve(root, ".local/poc-01/pob2/TreeData/1_0");
+const pobAssetsDir = resolve(root, ".local/poc-01/pob2/Assets");
 const reportSnapshot = process.env.POE2_SNAPSHOT_PATH
   ? resolve(root, process.env.POE2_SNAPSHOT_PATH)
   : resolve(root, ".local/poc-01/reports/snapshot.json");
@@ -850,6 +851,111 @@ const buildOverview = {
   },
 };
 
+const uiChromeFiles = {
+  item_unique_l: "itemsheaderuniqueleft.png",
+  item_unique_m: "itemsheaderuniquemiddle.png",
+  item_unique_r: "itemsheaderuniqueright.png",
+  item_rare_l: "itemsheaderrareleft.png",
+  item_rare_m: "itemsheaderraremiddle.png",
+  item_rare_r: "itemsheaderrareright.png",
+  item_magic_l: "itemsheadermagicleft.png",
+  item_magic_m: "itemsheadermagicmiddle.png",
+  item_magic_r: "itemsheadermagicright.png",
+  item_normal_l: "itemsheaderwhiteleft.png",
+  item_normal_m: "itemsheaderwhitemiddle.png",
+  item_normal_r: "itemsheaderwhiteright.png",
+  item_gem_l: "itemsheadergemleft.png",
+  item_gem_m: "itemsheadergemmiddle.png",
+  item_gem_r: "itemsheadergemright.png",
+  sep_unique: "itemsseparatorunique.png",
+  sep_rare: "itemsseparatorrare.png",
+  sep_magic: "itemsseparatormagic.png",
+  sep_normal: "itemsseparatorwhite.png",
+  sep_gem: "itemsseparatorgem.png",
+  node_normal_l: "normalpassiveheaderleft.png",
+  node_normal_m: "normalpassiveheadermiddle.png",
+  node_normal_r: "normalpassiveheaderright.png",
+  node_notable_l: "notablepassiveheaderleft.png",
+  node_notable_m: "notablepassiveheadermiddle.png",
+  node_notable_r: "notablepassiveheaderright.png",
+  node_keystone_l: "keystonepassiveheaderleft.png",
+  node_keystone_m: "keystonepassiveheadermiddle.png",
+  node_keystone_r: "keystonepassiveheaderright.png",
+  node_jewel_l: "jewelpassiveheaderleft.png",
+  node_jewel_m: "jewelpassiveheadermiddle.png",
+  node_jewel_r: "jewelpassiveheaderright.png",
+  node_asc_l: "ascendancypassiveheaderleft.png",
+  node_asc_m: "ascendancypassiveheadermiddle.png",
+  node_asc_r: "ascendancypassiveheaderright.png",
+  sym_fractured: "fractureditemsymbol.png",
+  sym_veiled: "veileditemsymbol.png",
+  sym_vaal: "vaalitemicon.png",
+  skill_frame: "skillpanelskilliconframe.png",
+};
+const uiChrome = {};
+for (const [key, filename] of Object.entries(uiChromeFiles)) {
+  const filePath = resolve(pobAssetsDir, filename);
+  if (!existsSync(filePath)) continue;
+  const bytes = await readFile(filePath);
+  uiChrome[key] = `data:image/png;base64,${bytes.toString("base64")}`;
+}
+
+// Embed cached official PoE2 popup2 symbols & optional local client UI pack (.local/ui-pack/)
+const cachedChromeDir = resolve(root, ".local/poc-01/official-tree/assets/ui-chrome");
+const desecratedSymPath = resolve(cachedChromeDir, "desecrated-symbol.webp");
+if (existsSync(desecratedSymPath)) {
+  const bytes = await readFile(desecratedSymPath);
+  uiChrome.sym_desecrated = `data:image/webp;base64,${bytes.toString("base64")}`;
+}
+
+// Embed repo-tracked modular hand-painted dark-gothic UI bitmap textures (experiments/poc-01-tree-three/assets/ui/)
+const repoUiDir = resolve(here, "assets/ui");
+const repoUiFiles = {
+  theme_window_crown: ["window-crown.png", "image/png"],
+  theme_inventory_altar: ["inventory-altar.jpg", "image/jpeg"],
+  theme_arch_niche_4: ["arch-niche-4.png", "image/png"],
+  theme_arch_niche_3: ["arch-niche-3.png", "image/png"],
+  theme_portrait_frame: ["portrait-frame.png", "image/png"],
+  theme_res_bar_bg: ["res-bar-bg.png", "image/png"],
+  theme_socket_ring: ["socket-ring.png", "image/png"],
+  theme_stone_tile: ["stone-panel-tile.jpg", "image/jpeg"],
+};
+for (const [key, [filename, mime]] of Object.entries(repoUiFiles)) {
+  const p = resolve(repoUiDir, filename);
+  if (!existsSync(p)) continue;
+  const bytes = await readFile(p);
+  uiChrome[key] = `data:${mime};base64,${bytes.toString("base64")}`;
+}
+
+const localUiPackDir = resolve(root, ".local/ui-pack");
+for (const slotKey of ["window-crown", "inventory-bg", "character-bg", "socket-ring"]) {
+  for (const ext of ["webp", "png", "jpg"]) {
+    const p = resolve(localUiPackDir, `${slotKey}.${ext}`);
+    if (!existsSync(p)) continue;
+    const bytes = await readFile(p);
+    const mime = ext === "jpg" ? "image/jpeg" : `image/${ext}`;
+    uiChrome[`pack_${slotKey.replaceAll("-", "_")}`] = `data:${mime};base64,${bytes.toString("base64")}`;
+    break;
+  }
+}
+
+// Build offline @font-face declarations for official PoE2 fonts (cached in .local/)
+const fontFaceRules = [];
+const fontSpecs = [
+  ["Poe2Display", "OptimusPrincepsSemiBold.ttf", "font/ttf", "truetype", 600],
+  ["Poe2Body", "fontin-regular-webfont.woff", "font/woff", "woff", 400],
+  ["Poe2SmallCaps", "fontin-smallcaps-webfont.woff", "font/woff", "woff", 400],
+];
+for (const [family, filename, mime, format, weight] of fontSpecs) {
+  const fp = resolve(cachedChromeDir, filename);
+  if (!existsSync(fp)) continue;
+  const bytes = await readFile(fp);
+  fontFaceRules.push(
+    `@font-face{font-family:'${family}';font-weight:${weight};font-style:normal;font-display:swap;src:url('data:${mime};base64,${bytes.toString("base64")}') format('${format}');}`
+  );
+}
+const fontCss = fontFaceRules.join("\n");
+
 const compact = {
   tree_version: merged.tree_version,
   character: {
@@ -860,6 +966,7 @@ const compact = {
     main_skill: base.character?.main_skill ?? null,
   },
   build_overview: buildOverview,
+  ui_chrome: uiChrome,
   source: merged.source,
   locale_packs: localePacks,
   bounds: mainBounds,
@@ -961,7 +1068,10 @@ const threeSource = three.toString("utf8").replaceAll('"./three.core.min.js"', J
 const threeModule = `const T=await import("data:text/javascript;base64,${Buffer.from(threeSource).toString("base64")}");`;
 const template = await readFile(resolve(here, "tree-viewer.template.html"), "utf8");
 const data = JSON.stringify(compact).replace(/</g, "\\u003c");
-const html = template.replace("/*THREE*/", threeModule).replace("/*TREE_DATA*/", data);
+const html = template
+  .replace("/*POE2_FONTS*/", fontCss)
+  .replace("/*THREE*/", threeModule)
+  .replace("/*TREE_DATA*/", data);
 
 await mkdir(output, { recursive: true });
 await writeFile(resolve(output, "tree-viewer.html"), html, "utf8");

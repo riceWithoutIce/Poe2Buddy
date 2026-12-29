@@ -146,6 +146,36 @@ for (const group of bm.skill_sets ?? []) {
 }
 
 const results = await runPool(tasks, 6);
+
+// 3) Official PoE2 UI fonts & chrome assets (web.poecdn.com / cdn.poe2db.tw)
+const uiChromeDir = resolve(assetsRoot, "ui-chrome");
+await mkdir(uiChromeDir, { recursive: true });
+const directAssets = [
+  ["OptimusPrincepsSemiBold.ttf", "https://web.poecdn.com/font/OptimusPrincepsSemiBold.ttf"],
+  ["fontin-regular-webfont.woff", "https://web.poecdn.com/font/fontin-regular-webfont.woff"],
+  ["fontin-smallcaps-webfont.woff", "https://web.poecdn.com/font/fontin-smallcaps-webfont.woff"],
+  ["desecrated-symbol.webp", "https://cdn.poe2db.tw/image/item/popup2/desecrated-symbol.webp"],
+];
+for (const [filename, url] of directAssets) {
+  const outPath = resolve(uiChromeDir, filename);
+  if (existsSync(outPath)) {
+    results.push({ key: filename, status: "cached", path: outPath });
+    continue;
+  }
+  try {
+    const res = await fetch(url, { headers: { "User-Agent": "Poe2Buddy/0.1" } });
+    if (res.ok) {
+      const buf = Buffer.from(await res.arrayBuffer());
+      if (buf.length > 100) {
+        await writeFile(outPath, buf);
+        results.push({ key: filename, status: "downloaded", url, bytes: buf.length });
+        continue;
+      }
+    }
+  } catch {}
+  results.push({ key: filename, status: "missing", lookups: [url] });
+}
+
 const summary = { cached: 0, downloaded: 0, missing: [] };
 for (const r of results) {
   if (r.status === "cached") summary.cached += 1;
