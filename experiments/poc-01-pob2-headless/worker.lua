@@ -396,13 +396,21 @@ local function handle(request)
             local item = new("Item"):Item(request.item_text)
             local itemSlot = item.base and item:GetPrimarySlot()
             if not itemSlot then error("candidate item has no recognised PoE2 slot") end
+            local targetSlot = request.slot or itemSlot
             if request.slot and request.slot ~= itemSlot then
-                error("candidate slot is " .. tostring(itemSlot) .. ", expected " .. tostring(request.slot))
+                local itemSet = build.itemsTab.activeItemSet
+                if not (build.itemsTab.slots[targetSlot] and build.itemsTab:IsItemValidForSlot(item, targetSlot, itemSet)) then
+                    error("candidate slot is " .. tostring(itemSlot) .. ", expected " .. tostring(request.slot))
+                end
+                build.itemsTab:AddItem(item, true)
+                build.itemsTab.slots[targetSlot]:SetSelItemId(item.id)
+                build.itemsTab:PopulateSlots()
+            else
+                build.itemsTab:EquipItemInSet(item, build.itemsTab.activeItemSetId)
             end
-            build.itemsTab:EquipItemInSet(item, build.itemsTab.activeItemSetId)
             build.buildFlag = true
             applyScenario(request.scenario, request)
-            return itemSlot, metrics()
+            return targetSlot, metrics()
         end)
         newBuild()
         loadBuildFromXML(active, "poc-01")
@@ -412,6 +420,76 @@ local function handle(request)
         end
         return reply(request, "ok", {
             slot = slot,
+            base_metrics = before,
+            variant_metrics = after,
+            deltas = deltas(before, after),
+            constraint_checks = constraintChecks(before, after),
+            restored = true
+        })
+    elseif request.operation == "compare_tree" then
+        if not active then
+            return reply(request, "needs_input", {}, {}, { "load_build must succeed first" })
+        end
+        local addList = type(request.add_nodes) == "table" and request.add_nodes or {}
+        local removeList = type(request.remove_nodes) == "table" and request.remove_nodes or {}
+        if #addList == 0 and #removeList == 0 then
+            return reply(request, "needs_input", {}, {}, { "add_nodes or remove_nodes is required" })
+        end
+        applyScenario(request.scenario, request)
+        local before = metrics()
+        local beforeIds = {}
+        for id, node in pairs(build.spec.allocNodes or {}) do
+            if node.type ~= "ClassStart" then beforeIds[tostring(id)] = true end
+        end
+        local success, after, addedIds, removedIds = pcall(function()
+            build.spec.allocMode = build.spec.allocMode or 0
+            build.spec:BuildAllDependsAndPaths()
+            for _, rawId in ipairs(removeList) do
+                local nid = tonumber(rawId)
+                local node = nid and build.spec.nodes[nid] or nil
+                if not node then error("unknown remove node id: " .. tostring(rawId)) end
+                if build.spec.allocNodes[nid] then
+                    build.spec:DeallocNode(node)
+                    build.spec:BuildAllDependsAndPaths()
+                end
+            end
+            for _, rawId in ipairs(addList) do
+                local nid = tonumber(rawId)
+                local node = nid and build.spec.nodes[nid] or nil
+                if not node then error("unknown add node id: " .. tostring(rawId)) end
+                if not build.spec.allocNodes[nid] then
+                    build.spec:AllocNode(node)
+                    build.spec:BuildAllDependsAndPaths()
+                end
+            end
+            build.spec:AddUndoState()
+            build.buildFlag = true
+            applyScenario(request.scenario, request)
+            local afterIds = {}
+            for id, node in pairs(build.spec.allocNodes or {}) do
+                if node.type ~= "ClassStart" then afterIds[tostring(id)] = true end
+            end
+            local added, removed = {}, {}
+            for id in pairs(afterIds) do
+                if not beforeIds[id] then table.insert(added, id) end
+            end
+            for id in pairs(beforeIds) do
+                if not afterIds[id] then table.insert(removed, id) end
+            end
+            table.sort(added, function(a, b) return tonumber(a) < tonumber(b) end)
+            table.sort(removed, function(a, b) return tonumber(a) < tonumber(b) end)
+            return metrics(), added, removed
+        end)
+        newBuild()
+        loadBuildFromXML(active, "poc-01")
+        applyScenario(request.scenario, request)
+        if not success then
+            return reply(request, "failed", {}, {}, { tostring(after) })
+        end
+        return reply(request, "ok", {
+            added_nodes = addedIds,
+            removed_nodes = removedIds,
+            net_points = #addedIds - #removedIds,
             base_metrics = before,
             variant_metrics = after,
             deltas = deltas(before, after),

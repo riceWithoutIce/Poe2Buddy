@@ -26,6 +26,9 @@ const reportSnapshot = process.env.POE2_SNAPSHOT_PATH
 const explicitBuildModel = process.env.POE2_BUILD_MODEL_PATH
   ? resolve(root, process.env.POE2_BUILD_MODEL_PATH)
   : reportSnapshot.replace(/-snapshot\.json$/i, "-build-model.json");
+const explicitComparisons = process.env.POE2_COMPARISONS_PATH
+  ? resolve(root, process.env.POE2_COMPARISONS_PATH)
+  : reportSnapshot.replace(/-snapshot\.json$/i, "-comparisons.json");
 const output = process.env.POE2_TREE_REPORT_DIR ?? resolve(root, ".local/poc-01/tree-viewer");
 
 const hashBytes = (buf) => `sha256:${createHash("sha256").update(buf).digest("hex")}`;
@@ -829,6 +832,40 @@ for (const [key, list] of Object.entries(statIconCandidates)) {
   }
 }
 
+let comparisonsData = null;
+if (existsSync(explicitComparisons)) {
+  const rawCmp = JSON.parse(await readFile(explicitComparisons, "utf8"));
+  const items = [];
+  for (const cand of rawCmp.items ?? []) {
+    const parsedItem = cand.item ? { ...cand.item } : null;
+    if (parsedItem) {
+      const socketCount = parsedItem.sockets ? parsedItem.sockets.split(/\s+/).filter(Boolean).length : 0;
+      const totalSockets = Math.max(socketCount, (parsedItem.runes ?? []).length);
+      const socketEntries = [];
+      for (let i = 0; i < totalSockets; i += 1) {
+        const runeName = parsedItem.runes?.[i] ?? null;
+        socketEntries.push({
+          index: i,
+          rune_name: runeName,
+          icon_key: runeName ? await resolveRuneIconKey(runeName) : null,
+        });
+      }
+      parsedItem.socket_entries = socketEntries;
+      parsedItem.icon_key = await resolveItemIconKey(parsedItem);
+    }
+    items.push({ ...cand, item: parsedItem });
+  }
+  comparisonsData = {
+    schema_version: rawCmp.schema_version ?? "0.1",
+    base_input_hash: rawCmp.base_input_hash ?? null,
+    weapon_set: rawCmp.weapon_set ?? 1,
+    scenarios: rawCmp.scenarios ?? ["mapping", "pinnacle"],
+    restored_verified: rawCmp.restored_verified === true,
+    items,
+    trees: Array.isArray(rawCmp.trees) ? rawCmp.trees : [],
+  };
+}
+
 const buildOverview = {
   character: buildModel?.character ?? {
     class_name: className,
@@ -849,6 +886,7 @@ const buildOverview = {
   skills: skillGroups,
   dependencies: buildModel?.dependencies ?? [],
   issues: buildModel?.issues ?? [],
+  comparisons: comparisonsData,
   evidence: buildModel?.evidence?.[0] ?? null,
   source: {
     input_hash: buildModel?.identity?.raw_input_hash ?? buildModel?.source?.input_hash ?? base.build_hash ?? null,

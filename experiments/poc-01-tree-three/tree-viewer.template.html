@@ -212,6 +212,103 @@ h1{
   color:#afa592;cursor:pointer;font-size:13px;
 }
 .diag-close-btn:hover{border-color:var(--line-gold);color:var(--gold-bright);background:#241c11}
+.diag-subtabs{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:28px;width:100%;min-width:0;
+  background:#0a0907;border-bottom:1px solid #352e23;
+}
+.diag-subtabs button{
+  background:transparent;border:0;border-right:1px solid #241f18;border-radius:0;
+  color:#968c7b;font-size:11.5px;height:27px;line-height:27px;padding:0 6px;
+  cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:color .13s,background .13s;
+}
+.diag-subtabs button:last-child{border-right:0}
+.diag-subtabs button:hover{color:#e6d9be;background:rgba(173,146,90,.08)}
+.diag-subtabs button[aria-pressed="true"]{
+  color:var(--gold-bright);
+  background:linear-gradient(180deg,#261e12,#15110a);
+  box-shadow:inset 0 -2px 0 var(--gold);
+}
+
+/* Stage 2C Candidate Comparison & Tree Diff Cards */
+.cmp-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0}
+.cmp-card{
+  padding:8px 9px;background:linear-gradient(180deg,#12100d,#090807);
+  border:1px solid #332b20;border-radius:1px;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;
+  transition:border-color .14s;
+}
+.cmp-card.is-preview{border-color:#42c88a;box-shadow:inset 0 0 0 1px rgba(66,200,138,.28)}
+.cmp-head{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.cmp-title-wrap{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.cmp-slot-pill{
+  flex-shrink:0;font-size:9.5px;padding:1px 5px;border-radius:1px;
+  background:#19140e;border:1px solid #493b27;color:#d6be8c;white-space:nowrap;
+}
+.cmp-title{
+  font-family:var(--font-display);font-size:12.5px;font-weight:700;color:#efe5d0;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+.cmp-title.rarity-rare{color:#f5e68c}
+.cmp-title.rarity-unique{color:#e38642}
+.cmp-verdict{
+  flex-shrink:0;font-size:10px;font-weight:600;padding:1px 6px;border-radius:1px;white-space:nowrap;
+  border:1px solid #3c3428;background:#14120e;color:#bfb6a6;
+}
+.cmp-verdict.upgrade{border-color:#2d6e52;background:#0e241b;color:#7de3b5}
+.cmp-verdict.tradeoff{border-color:#785726;background:#241a0c;color:#f0c473}
+.cmp-verdict.blocked{border-color:#7a2b2b;background:#291010;color:#f59898}
+.cmp-verdict.downgrade{border-color:#6b3430;background:#221211;color:#eba29b}
+.cmp-deltas{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;min-width:0;
+}
+.cmp-delta{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:2px 6px;height:22px;background:#0b0a08;border:1px solid #221e17;border-radius:1px;
+  font-size:11px;font-variant-numeric:tabular-nums;
+}
+.cmp-delta span{color:#9a9182;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-delta strong{font-weight:700;white-space:nowrap;color:#d6ceb8}
+.cmp-delta.pos strong{color:#6ee0aa}
+.cmp-delta.neg strong{color:#f0847d}
+.cmp-meta-line{
+  font-size:10.5px;color:#9b9181;line-height:1.35;
+}
+.cmp-actions{display:flex;gap:6px;flex-wrap:wrap;padding-top:2px}
+.cmp-btn{
+  flex:1;min-width:0;height:25px;line-height:23px;padding:0 8px;
+  background:linear-gradient(180deg,#1e1810,#110d09);
+  border:1px solid #493b27;border-radius:1px;
+  color:#e2d5bc;font-size:11px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:border-color .13s,color .13s,background .13s;
+}
+.cmp-btn:hover{border-color:var(--line-gold);color:var(--gold-bright);background:#2b2114}
+.cmp-btn.is-active{
+  border-color:#42c88a;color:#9ff5cd;background:linear-gradient(180deg,#143024,#0b1d15);
+}
+.cmp-verified-note{
+  font-size:10.5px;color:#7fb5a2;padding:5px 7px;border:1px solid #244036;
+  background:rgba(12,24,20,.7);border-radius:1px;line-height:1.38;
+}
+
+/* Floating Bottom-Center Tree Diff HUD Banner inside .stage */
+.tree-diff-banner{
+  position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:18;
+  display:none;align-items:center;gap:10px;
+  padding:5px 10px 5px 12px;
+  background:linear-gradient(180deg,#161d19f5,#0a0f0df5);
+  border:1px solid #3ea878;border-radius:1px;
+  box-shadow:0 10px 28px rgba(0,0,0,.85);
+  font-size:11.5px;color:#d8f5e7;white-space:nowrap;
+}
+.tree-diff-banner.show{display:flex}
+.tree-diff-dot{width:8px;height:8px;border-radius:50%;background:#3de89a;box-shadow:0 0 6px #3de89a;flex-shrink:0}
+.tree-diff-banner button{
+  height:22px;line-height:20px;padding:0 8px;
+  background:#182b22;border:1px solid #4cc48d;border-radius:1px;
+  color:#b6fae0;font-size:11px;cursor:pointer;
+}
+.tree-diff-banner button:hover{background:#224032;color:#fff}
 
 .pane-nav{
   display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0;height:34px;
@@ -1492,6 +1589,7 @@ h1{
       <select id="hud-asc-select" class="hud-extra" data-i18n-title="hudAscSelectTitle"></select>
     </div>
     <div id="tooltip" class="tooltip"></div>
+    <div id="tree-diff-banner" class="tree-diff-banner"></div>
   </section>
 
   <aside id="drawer-left" class="drawer drawer-left">
@@ -1810,6 +1908,10 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') {
     if (typeof closePinnedCard === 'function' && pinnedState) {
       closePinnedCard();
+      return;
+    }
+    if (typeof activeTreeDiffId !== 'undefined' && activeTreeDiffId) {
+      setActiveTreeDiff(null);
       return;
     }
     setDetailsOpen(false);
@@ -3102,6 +3204,164 @@ function disposeGroup(group) {
     group.remove(child);
     child.geometry?.dispose();
     child.material?.dispose();
+  }
+}
+
+// --- Stage 2C Passive Tree Variant Diff Layer (Emerald Added / Crimson Removed) ---
+const treeDiffLayer = new T.Group();
+scene.add(treeDiffLayer);
+const treeDiffBannerEl = document.getElementById('tree-diff-banner');
+let activeTreeDiffId = null;
+
+function rebuildTreeDiff() {
+  disposeGroup(treeDiffLayer);
+  const cmpTrees = Array.isArray(data.build_overview?.comparisons?.trees) ? data.build_overview.comparisons.trees : [];
+  const variant = activeTreeDiffId ? cmpTrees.find((v) => v.id === activeTreeDiffId) : null;
+  if (!variant) {
+    if (treeDiffBannerEl) {
+      treeDiffBannerEl.classList.remove('show');
+      treeDiffBannerEl.innerHTML = '';
+    }
+    requestRender();
+    return;
+  }
+
+  const addSet = new Set((variant.added_nodes ?? []).map(String));
+  const remSet = new Set((variant.removed_nodes ?? []).map(String));
+  const addNodes = [...addSet].map((id) => byId.get(id)).filter(Boolean);
+  const remNodes = [...remSet].map((id) => byId.get(id)).filter(Boolean);
+
+  const pushDiffNodes = (nodesList, rgb, zGlow, zRing) => {
+    if (!nodesList.length) return;
+    const m4 = new T.Matrix4(), p3 = new T.Vector3(), q = new T.Quaternion(), s3 = new T.Vector3();
+    // 1) Soft additive halo
+    const gGeo = new T.PlaneGeometry(1, 1);
+    const gCols = new Float32Array(nodesList.length * 4);
+    const gMat = new T.ShaderMaterial({
+      vertexShader: glowVertex,
+      fragmentShader: glowFragment,
+      transparent: true,
+      depthWrite: false,
+      blending: T.AdditiveBlending,
+    });
+    const gMesh = new T.InstancedMesh(gGeo, gMat, nodesList.length);
+    gMesh.frustumCulled = false;
+    gMesh.renderOrder = 7;
+    // 2) Crisp ring outline
+    const rGeo = new T.PlaneGeometry(1, 1);
+    const rCols = new Float32Array(nodesList.length * 4);
+    const rMat = new T.ShaderMaterial({
+      vertexShader: glowVertex,
+      fragmentShader: thinRingFragment,
+      transparent: true,
+      depthWrite: false,
+    });
+    const rMesh = new T.InstancedMesh(rGeo, rMat, nodesList.length);
+    rMesh.frustumCulled = false;
+    rMesh.renderOrder = 8;
+
+    for (let i = 0; i < nodesList.length; i++) {
+      const n = nodesList[i];
+      const glowSz = Math.max(n.frame_size || 120, 120) * 2.8;
+      p3.set(n.x, -n.y, zGlow);
+      s3.set(glowSz, glowSz, 1);
+      m4.compose(p3, q, s3);
+      gMesh.setMatrixAt(i, m4);
+      gCols.set([rgb[0], rgb[1], rgb[2], 0.72], i * 4);
+
+      const ringSz = Math.max(n.frame_size || 120, 120) * 1.48;
+      p3.set(n.x, -n.y, zRing);
+      s3.set(ringSz, ringSz, 1);
+      m4.compose(p3, q, s3);
+      rMesh.setMatrixAt(i, m4);
+      rCols.set([rgb[0], rgb[1], rgb[2], 0.98], i * 4);
+    }
+    gGeo.setAttribute('aColor', new T.InstancedBufferAttribute(gCols, 4));
+    rGeo.setAttribute('aColor', new T.InstancedBufferAttribute(rCols, 4));
+    treeDiffLayer.add(gMesh);
+    treeDiffLayer.add(rMesh);
+  };
+
+  pushDiffNodes(addNodes, [0.24, 0.92, 0.60], 2.6, 3.35);
+  pushDiffNodes(remNodes, [0.96, 0.34, 0.34], 2.55, 3.3);
+
+  // Highlight connectors touching added/removed nodes
+  const buffers = {
+    positions: [], normals: [], halfWidths: [], sides: [], importances: [], colors: [], indices: [],
+  };
+  for (const entry of connectorEntries) {
+    const aId = String(entry.a.pob_id);
+    const bId = String(entry.b.pob_id);
+    if (addSet.has(aId) || addSet.has(bId)) {
+      if ((addSet.has(aId) || entry.a.allocated) && (addSet.has(bId) || entry.b.allocated)) {
+        pushRibbonGeometry(buffers, entry.pts, { color: [0.24, 0.92, 0.60], alpha: 0.95, halfW: 24, imp: 1.0 }, 0.62);
+      }
+    } else if (remSet.has(aId) || remSet.has(bId)) {
+      if (entry.a.allocated && entry.b.allocated) {
+        pushRibbonGeometry(buffers, entry.pts, { color: [0.95, 0.34, 0.34], alpha: 0.92, halfW: 24, imp: 1.0 }, 0.60);
+      }
+    }
+  }
+  if (buffers.indices.length) {
+    const cGeo = new T.BufferGeometry();
+    cGeo.setAttribute('position', new T.Float32BufferAttribute(buffers.positions, 3));
+    cGeo.setAttribute('aNormal', new T.Float32BufferAttribute(buffers.normals, 2));
+    cGeo.setAttribute('aHalfW', new T.Float32BufferAttribute(buffers.halfWidths, 1));
+    cGeo.setAttribute('aSide', new T.Float32BufferAttribute(buffers.sides, 1));
+    cGeo.setAttribute('aImportance', new T.Float32BufferAttribute(buffers.importances, 1));
+    cGeo.setAttribute('aColor', new T.Float32BufferAttribute(buffers.colors, 4));
+    cGeo.setIndex(buffers.indices);
+    const pxWorld = viewH / Math.max(treeEl.clientHeight, 1);
+    const cMat = new T.ShaderMaterial({
+      uniforms: { uMinHalfW: { value: pxWorld * 1.4 }, uZoomT: { value: zoomT } },
+      vertexShader: ribbonVertex,
+      fragmentShader: ribbonFragment,
+      transparent: true,
+      depthWrite: false,
+      side: T.DoubleSide,
+    });
+    const cMesh = new T.Mesh(cGeo, cMat);
+    cMesh.frustumCulled = false;
+    treeDiffLayer.add(cMesh);
+  }
+
+  if (treeDiffBannerEl) {
+    treeDiffBannerEl.innerHTML = `
+      <span class="tree-diff-dot"></span>
+      <span>${escapeHtml(tr('cmpDiffBanner', { name: variant.label, add: addNodes.length, rem: remNodes.length }))}</span>
+      <button type="button" id="btn-exit-tree-diff">${escapeHtml(tr('cmpExitPreview'))}</button>
+    `;
+    treeDiffBannerEl.classList.add('show');
+    const exitBtn = document.getElementById('btn-exit-tree-diff');
+    if (exitBtn) exitBtn.onclick = () => setActiveTreeDiff(null);
+  }
+  requestRender();
+}
+
+function setActiveTreeDiff(variantId, { focus = true } = {}) {
+  activeTreeDiffId = variantId || null;
+  rebuildTreeDiff();
+  renderDiagPanel();
+  if (activeTreeDiffId && focus) {
+    const cmpTrees = Array.isArray(data.build_overview?.comparisons?.trees) ? data.build_overview.comparisons.trees : [];
+    const variant = cmpTrees.find((v) => v.id === activeTreeDiffId);
+    const diffNodes = [...(variant?.added_nodes ?? []), ...(variant?.removed_nodes ?? [])]
+      .map((id) => byId.get(String(id)))
+      .filter(Boolean);
+    if (diffNodes.length) {
+      if (activeLayout === 'build') setLayoutMode('split');
+      requestAnimationFrame(() => {
+        const xs = diffNodes.map((n) => n.x);
+        const ys = diffNodes.map((n) => n.y);
+        const pad = 900;
+        fitBounds({
+          min_x: Math.min(...xs) - pad,
+          max_x: Math.max(...xs) + pad,
+          min_y: Math.min(...ys) - pad,
+          max_y: Math.max(...ys) + pad,
+        }, 1.35, true);
+      });
+    }
   }
 }
 
@@ -4451,12 +4711,14 @@ function localizeIssue(iss) {
 const overviewSkills = Array.isArray(overview.skills) ? overview.skills : [];
 const overviewDependencies = Array.isArray(overview.dependencies) ? overview.dependencies : [];
 const overviewIssues = Array.isArray(overview.issues) ? overview.issues : [];
+const overviewComparisons = overview.comparisons ?? null;
 
 const LAYOUT_STORAGE_KEY = 'poe2buddy.workbench.layout';
 const DIAG_STORAGE_KEY = 'poe2buddy.workbench.diagOpen';
 const btnToggleDiag = document.getElementById('btn-toggle-diag');
 let activeLayout = 'split';
 let diagOpen = true;
+let activeDiagTab = 'overview'; // 'overview' | 'compare'
 let activeScenario = String(overview.calculations?.[0]?.scenario ?? 'mapping').toLowerCase();
 let activeWeaponTab = Number(overview.calculations?.[0]?.weapon_set ?? 1) === 2 ? 2 : 1;
 let activeSkillFilter = 'all';
@@ -5510,6 +5772,118 @@ function renderEvidencePanel() {
   `;
 }
 
+function verdictLabel(v) {
+  if (v === 'upgrade') return tr('verdictUpgrade');
+  if (v === 'tradeoff') return tr('verdictTradeoff');
+  if (v === 'blocked') return tr('verdictBlocked');
+  if (v === 'downgrade') return tr('verdictDowngrade');
+  return tr('verdictNeutral');
+}
+
+function formatDeltaChip(label, val, unit = 'num') {
+  if (val == null || !Number.isFinite(Number(val))) return '';
+  const n = Number(val);
+  if (Math.abs(n) < 0.5) return '';
+  const cls = n > 0 ? 'pos' : 'neg';
+  const sign = n > 0 ? '+' : '';
+  const formatted = unit === 'pct' ? `${sign}${Math.round(n)}%` : `${sign}${Math.round(n).toLocaleString('en-US')}`;
+  return `<div class="cmp-delta ${cls}"><span>${escapeHtml(label)}</span><strong>${escapeHtml(formatted)}</strong></div>`;
+}
+
+function renderCompareTabHtml() {
+  const items = Array.isArray(overviewComparisons?.items) ? overviewComparisons.items : [];
+  const trees = Array.isArray(overviewComparisons?.trees) ? overviewComparisons.trees : [];
+  if (!items.length && !trees.length) {
+    return `<div class="issue-item info">${escapeHtml(tr('cmpEmpty'))}</div>`;
+  }
+  const scKey = activeScenario === 'pinnacle' ? 'pinnacle' : 'mapping';
+  const buildDeltasGrid = (d) => {
+    const chips = [
+      formatDeltaChip(tr('cmpDeltaEhp'), d.total_ehp, 'num'),
+      formatDeltaChip(tr('cmpDeltaDps'), d.damage, 'num'),
+      formatDeltaChip(tr('cmpDeltaFire'), d.fire_resistance, 'pct'),
+      formatDeltaChip(tr('cmpDeltaLight'), d.lightning_resistance, 'pct'),
+      formatDeltaChip(tr('cmpDeltaCold'), d.cold_resistance, 'pct'),
+      formatDeltaChip(tr('cmpDeltaChaos'), d.chaos_resistance, 'pct'),
+      formatDeltaChip(tr('cmpDeltaLife'), d.life, 'num'),
+      formatDeltaChip(tr('cmpDeltaArmour'), d.armour, 'num'),
+      formatDeltaChip(tr('cmpDeltaPhysHit'), d.physical_max_hit, 'num'),
+      formatDeltaChip(tr('cmpDeltaSpirit'), d.spirit_unreserved, 'num'),
+    ].filter(Boolean);
+    return chips.length ? `<div class="cmp-deltas">${chips.slice(0, 6).join('')}</div>` : '';
+  };
+
+  const itemsHtml = items.length ? `
+    <div class="ledger-group">
+      <div class="ledger-heading">${escapeHtml(tr('cmpItemsTitle'))}</div>
+      <div class="cmp-list">
+        ${items.map((cand, idx) => {
+          const sc = cand.scenarios?.[scKey] ?? Object.values(cand.scenarios ?? {})[0] ?? null;
+          const v = sc?.verdict ?? cand.verdict ?? 'neutral';
+          const checksHtml = (sc?.constraint_checks ?? []).map((chk) => {
+            const loc = localizeIssue({ code: chk.code, details: chk });
+            const cls = chk.severity === 'error' ? ' error' : '';
+            return `<div class="issue-item${cls}"><span>${escapeHtml(loc.text)}</span></div>`;
+          }).join('');
+          const rarCls = rarityClass(cand.item?.rarity);
+          return `
+            <div class="cmp-card">
+              <div class="cmp-head">
+                <div class="cmp-title-wrap">
+                  ${cand.slot ? `<span class="cmp-slot-pill">${escapeHtml(locSlotName(cand.slot))}</span>` : ''}
+                  <span class="cmp-title ${rarCls}" title="${escapeHtml(cand.item?.name || cand.label)}">${escapeHtml(cand.item?.name || cand.label)}</span>
+                </div>
+                <span class="cmp-verdict ${escapeHtml(v)}">${escapeHtml(verdictLabel(v))}</span>
+              </div>
+              ${sc ? buildDeltasGrid(sc.deltas ?? {}) : ''}
+              ${checksHtml}
+              <div class="cmp-actions">
+                <button type="button" class="cmp-btn" data-cmp-inspect-item="${idx}">${escapeHtml(tr('cmpViewItem'))}</button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  const treesHtml = trees.length ? `
+    <div class="ledger-group">
+      <div class="ledger-heading">${escapeHtml(tr('cmpTreesTitle'))}</div>
+      <div class="cmp-list">
+        ${trees.map((variant) => {
+          const sc = variant.scenarios?.[scKey] ?? Object.values(variant.scenarios ?? {})[0] ?? null;
+          const v = sc?.verdict ?? variant.verdict ?? 'neutral';
+          const isPreview = activeTreeDiffId === variant.id;
+          const net = Number(variant.net_points ?? 0);
+          const netStr = net > 0 ? `+${net}` : String(net);
+          return `
+            <div class="cmp-card${isPreview ? ' is-preview' : ''}">
+              <div class="cmp-head">
+                <div class="cmp-title-wrap">
+                  <span class="cmp-title" title="${escapeHtml(variant.label)}">${escapeHtml(variant.label)}</span>
+                </div>
+                <span class="cmp-verdict ${escapeHtml(v)}">${escapeHtml(verdictLabel(v))}</span>
+              </div>
+              <div class="cmp-meta-line">${escapeHtml(tr('cmpNodesSummary', { add: (variant.added_nodes ?? []).length, rem: (variant.removed_nodes ?? []).length, net: netStr }))}</div>
+              ${sc ? buildDeltasGrid(sc.deltas ?? {}) : ''}
+              <div class="cmp-actions">
+                <button type="button" class="cmp-btn${isPreview ? ' is-active' : ''}" data-cmp-preview-tree="${escapeHtml(variant.id)}">${escapeHtml(isPreview ? tr('cmpExitPreview') : tr('cmpPreviewTree'))}</button>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  const verifiedNote = overviewComparisons?.restored_verified
+    ? `<div class="cmp-verified-note">✓ ${escapeHtml(tr('cmpRestoredOk'))}</div>`
+    : '';
+
+  return `${itemsHtml}${treesHtml}${verifiedNote}`;
+}
+
 function renderDiagPanel() {
   const host = document.getElementById('wb-diag');
   if (!host) return;
@@ -5604,8 +5978,31 @@ function renderDiagPanel() {
       </div>
   ` : '';
 
+  const cmpTotal = (overviewComparisons?.items?.length ?? 0) + (overviewComparisons?.trees?.length ?? 0);
+  const subtabsHtml = cmpTotal > 0 ? `
+      <div class="diag-subtabs" role="tablist">
+        <button type="button" data-diag-tab="overview" aria-pressed="${activeDiagTab === 'overview'}">${escapeHtml(tr('diagTabOverview'))}</button>
+        <button type="button" data-diag-tab="compare" aria-pressed="${activeDiagTab === 'compare'}">${escapeHtml(tr('diagTabCompare', { n: cmpTotal }))}</button>
+      </div>
+  ` : '';
+
+  const bodyContent = activeDiagTab === 'compare' && cmpTotal > 0
+    ? renderCompareTabHtml()
+    : `
+      <div class="ledger-group">
+        <div class="ledger-heading">${escapeHtml(tr('diagTitle'))}</div>
+        <div class="issue-list">${issueHtml}</div>
+      </div>
+
+      <div class="ledger-group">
+        <div class="ledger-heading">${escapeHtml(tr('depSectionTitle'))}</div>
+        <div class="dep-list">${depHtml}</div>
+      </div>
+    `;
+
   host.innerHTML = `
     ${ctxBarHtml}
+    ${subtabsHtml}
     <div class="diag-body">
       <div class="diag-ctx-strip" title="${escapeHtml(tr('diagSummaryCtx'))}: ${escapeHtml(scenarioLabel)}">
         <div class="diag-ctx-cell">
@@ -5621,16 +6018,7 @@ function renderDiagPanel() {
           <span class="diag-ctx-v">${fmtNum(spiritFree)}/${fmtNum(spiritTotal)}</span>
         </div>
       </div>
-
-      <div class="ledger-group">
-        <div class="ledger-heading">${escapeHtml(tr('diagTitle'))}</div>
-        <div class="issue-list">${issueHtml}</div>
-      </div>
-
-      <div class="ledger-group">
-        <div class="ledger-heading">${escapeHtml(tr('depSectionTitle'))}</div>
-        <div class="dep-list">${depHtml}</div>
-      </div>
+      ${bodyContent}
     </div>
   `;
 
@@ -5644,6 +6032,27 @@ function renderDiagPanel() {
     btn.onclick = (e) => {
       e.stopPropagation();
       setWeaponTab(btn.dataset.ctxWs);
+    };
+  }
+  for (const btn of host.querySelectorAll('[data-diag-tab]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      activeDiagTab = btn.dataset.diagTab;
+      renderDiagPanel();
+    };
+  }
+  for (const btn of host.querySelectorAll('[data-cmp-inspect-item]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const cand = overviewComparisons?.items?.[Number(btn.dataset.cmpInspectItem)];
+      if (cand?.item) pinItemCard(cand.item);
+    };
+  }
+  for (const btn of host.querySelectorAll('[data-cmp-preview-tree]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const vid = btn.dataset.cmpPreviewTree;
+      setActiveTreeDiff(activeTreeDiffId === vid ? null : vid, { focus: true });
     };
   }
   for (const btn of host.querySelectorAll('[data-dep-idx]')) {
@@ -5672,6 +6081,7 @@ function renderWorkbench() {
   renderSkillsPanel();
   renderEvidencePanel();
   renderDiagPanel();
+  if (activeTreeDiffId) rebuildTreeDiff();
   if (pinnedState?.kind === 'gem') {
     pinnedBodyEl.innerHTML = renderGemCardHtml(pinnedState.gem, pinnedState.group, { pinned: true });
     wireCopyActions(pinnedBodyEl, { gem: pinnedState.gem, group: pinnedState.group });

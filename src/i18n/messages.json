@@ -1319,6 +1319,136 @@
       "en": "Active Context",
       "zh-CN": "当前对照场景",
       "zh-TW": "目前對照場景"
+    },
+    "diagTabOverview": {
+      "en": "Diagnosis",
+      "zh-CN": "诊断与联动",
+      "zh-TW": "診斷與聯動"
+    },
+    "diagTabCompare": {
+      "en": "Compare ({n})",
+      "zh-CN": "换装与改点 ({n})",
+      "zh-TW": "換裝與改點 ({n})"
+    },
+    "cmpItemsTitle": {
+      "en": "Item Upgrades",
+      "zh-CN": "单件换装对比",
+      "zh-TW": "單件換裝對比"
+    },
+    "cmpTreesTitle": {
+      "en": "Passive Tree Variants",
+      "zh-CN": "天赋树改点对比",
+      "zh-TW": "天賦樹改點對比"
+    },
+    "cmpEmpty": {
+      "en": "No pre-calculated item or tree candidates in this snapshot.",
+      "zh-CN": "当前快照暂无预计算的换装或改点候选。",
+      "zh-TW": "目前快照暫無預計算的換裝或改點候選。"
+    },
+    "verdictUpgrade": {
+      "en": "Upgrade",
+      "zh-CN": "推荐升级",
+      "zh-TW": "推薦升級"
+    },
+    "verdictTradeoff": {
+      "en": "Tradeoff",
+      "zh-CN": "存在权衡",
+      "zh-TW": "存在權衡"
+    },
+    "verdictBlocked": {
+      "en": "Blocked",
+      "zh-CN": "约束冲突",
+      "zh-TW": "約束衝突"
+    },
+    "verdictDowngrade": {
+      "en": "Downgrade",
+      "zh-CN": "收益下降",
+      "zh-TW": "收益下降"
+    },
+    "verdictNeutral": {
+      "en": "Neutral",
+      "zh-CN": "变化微弱",
+      "zh-TW": "變化微弱"
+    },
+    "cmpViewItem": {
+      "en": "Inspect Item",
+      "zh-CN": "查看候选词缀",
+      "zh-TW": "檢視候選詞綴"
+    },
+    "cmpPreviewTree": {
+      "en": "Preview Diff",
+      "zh-CN": "画布预览差异",
+      "zh-TW": "畫布預覽差異"
+    },
+    "cmpExitPreview": {
+      "en": "Restore Base",
+      "zh-CN": "还原基础天赋",
+      "zh-TW": "還原基礎天賦"
+    },
+    "cmpNodesSummary": {
+      "en": "+{add} add · -{rem} rem ({net} pts)",
+      "zh-CN": "+{add} 新增 · -{rem} 移除（净 {net} 点）",
+      "zh-TW": "+{add} 新增 · -{rem} 移除（淨 {net} 點）"
+    },
+    "cmpDiffBanner": {
+      "en": "Tree Diff: {name} (+{add} / -{rem})",
+      "zh-CN": "天赋差异预览：{name}（+{add} 新增 / -{rem} 移除）",
+      "zh-TW": "天賦差異預覽：{name}（+{add} 新增 / -{rem} 移除）"
+    },
+    "cmpDeltaEhp": {
+      "en": "EHP",
+      "zh-CN": "EHP",
+      "zh-TW": "EHP"
+    },
+    "cmpDeltaDps": {
+      "en": "DPS",
+      "zh-CN": "DPS",
+      "zh-TW": "DPS"
+    },
+    "cmpDeltaLife": {
+      "en": "Life",
+      "zh-CN": "生命",
+      "zh-TW": "生命"
+    },
+    "cmpDeltaArmour": {
+      "en": "Armour",
+      "zh-CN": "护甲",
+      "zh-TW": "護甲"
+    },
+    "cmpDeltaFire": {
+      "en": "Fire Res",
+      "zh-CN": "火抗",
+      "zh-TW": "火抗"
+    },
+    "cmpDeltaCold": {
+      "en": "Cold Res",
+      "zh-CN": "冰抗",
+      "zh-TW": "冰抗"
+    },
+    "cmpDeltaLight": {
+      "en": "Light Res",
+      "zh-CN": "电抗",
+      "zh-TW": "電抗"
+    },
+    "cmpDeltaChaos": {
+      "en": "Chaos Res",
+      "zh-CN": "混沌抗",
+      "zh-TW": "混沌抗"
+    },
+    "cmpDeltaPhysHit": {
+      "en": "Phys Hit",
+      "zh-CN": "物伤上限",
+      "zh-TW": "物傷上限"
+    },
+    "cmpDeltaSpirit": {
+      "en": "Spirit",
+      "zh-CN": "精魂",
+      "zh-TW": "精魂"
+    },
+    "cmpRestoredOk": {
+      "en": "Verified immutable base build (every candidate restored after PoB2 calc)",
+      "zh-CN": "已校验基础 Build 不可变（所有候选均独立重算并还原）",
+      "zh-TW": "已校驗基礎 Build 不可變（所有候選均獨立重算並還原）"
     }
   }
 }
