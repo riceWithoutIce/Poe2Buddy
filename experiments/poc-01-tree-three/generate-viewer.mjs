@@ -29,6 +29,9 @@ const explicitBuildModel = process.env.POE2_BUILD_MODEL_PATH
 const explicitComparisons = process.env.POE2_COMPARISONS_PATH
   ? resolve(root, process.env.POE2_COMPARISONS_PATH)
   : reportSnapshot.replace(/-snapshot\.json$/i, "-comparisons.json");
+const explicitScaling = process.env.POE2_SCALING_PATH
+  ? resolve(root, process.env.POE2_SCALING_PATH)
+  : reportSnapshot.replace(/-snapshot\.json$/i, "-scaling.json");
 const output = process.env.POE2_TREE_REPORT_DIR ?? resolve(root, ".local/poc-01/tree-viewer");
 
 const hashBytes = (buf) => `sha256:${createHash("sha256").update(buf).digest("hex")}`;
@@ -835,25 +838,31 @@ for (const [key, list] of Object.entries(statIconCandidates)) {
 let comparisonsData = null;
 if (existsSync(explicitComparisons)) {
   const rawCmp = JSON.parse(await readFile(explicitComparisons, "utf8"));
+  const enrichItemSockets = async (srcItem) => {
+    if (!srcItem) return null;
+    const copy = { ...srcItem };
+    const socketCount = copy.sockets ? copy.sockets.split(/\s+/).filter(Boolean).length : 0;
+    const totalSockets = Math.max(socketCount, (copy.runes ?? []).length);
+    const socketEntries = [];
+    for (let i = 0; i < totalSockets; i += 1) {
+      const runeName = copy.runes?.[i] ?? null;
+      socketEntries.push({
+        index: i,
+        rune_name: runeName,
+        icon_key: runeName ? await resolveRuneIconKey(runeName) : null,
+      });
+    }
+    copy.socket_entries = socketEntries;
+    copy.icon_key = await resolveItemIconKey(copy);
+    return copy;
+  };
   const items = [];
   for (const cand of rawCmp.items ?? []) {
-    const parsedItem = cand.item ? { ...cand.item } : null;
-    if (parsedItem) {
-      const socketCount = parsedItem.sockets ? parsedItem.sockets.split(/\s+/).filter(Boolean).length : 0;
-      const totalSockets = Math.max(socketCount, (parsedItem.runes ?? []).length);
-      const socketEntries = [];
-      for (let i = 0; i < totalSockets; i += 1) {
-        const runeName = parsedItem.runes?.[i] ?? null;
-        socketEntries.push({
-          index: i,
-          rune_name: runeName,
-          icon_key: runeName ? await resolveRuneIconKey(runeName) : null,
-        });
-      }
-      parsedItem.socket_entries = socketEntries;
-      parsedItem.icon_key = await resolveItemIconKey(parsedItem);
-    }
-    items.push({ ...cand, item: parsedItem });
+    items.push({
+      ...cand,
+      base_item: await enrichItemSockets(cand.base_item),
+      item: await enrichItemSockets(cand.item),
+    });
   }
   comparisonsData = {
     schema_version: rawCmp.schema_version ?? "0.1",
@@ -866,6 +875,10 @@ if (existsSync(explicitComparisons)) {
   };
 }
 
+const scalingData = existsSync(explicitScaling)
+  ? JSON.parse(await readFile(explicitScaling, "utf8"))
+  : null;
+
 const buildOverview = {
   character: buildModel?.character ?? {
     class_name: className,
@@ -877,6 +890,7 @@ const buildOverview = {
     defences: null,
   },
   calculations: buildModel?.calculations ?? [],
+  skill_calculations: buildModel?.skill_calculations ?? [],
   equipment: parsedEquipment,
   item_icons: itemIcons,
   gem_icons: gemIcons,
@@ -887,6 +901,7 @@ const buildOverview = {
   dependencies: buildModel?.dependencies ?? [],
   issues: buildModel?.issues ?? [],
   comparisons: comparisonsData,
+  scaling: scalingData,
   evidence: buildModel?.evidence?.[0] ?? null,
   source: {
     input_hash: buildModel?.identity?.raw_input_hash ?? buildModel?.source?.input_hash ?? base.build_hash ?? null,

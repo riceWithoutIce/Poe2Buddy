@@ -166,7 +166,7 @@ async function handle(request) {
 
   const loading = request.operation === "load_build";
   if (loading) base = null;
-  if (!loading && !["calculate", "compare_item", "compare_tree", "restore"].includes(request.operation)) {
+  if (!loading && !["calculate", "compare_item", "compare_tree", "evaluate_skills", "stat_weights", "restore"].includes(request.operation)) {
     return response(request, "unsupported", {}, [], ["unsupported operation: " + request.operation]);
   }
   request.scenario ??= "mapping";

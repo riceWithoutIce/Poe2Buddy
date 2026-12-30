@@ -180,6 +180,7 @@ export function buildModelFromPob2Load({
   rawInputHash = null,
   loadResponse,
   extraCalculations = [],
+  skillCalculations = [],
   officialTree = null,
   importedAt = new Date().toISOString(),
 }) {
@@ -324,6 +325,7 @@ export function buildModelFromPob2Load({
     skill_sets: normalizeSkillGroups(snapshot, metrics),
     passive_tree: passiveTree,
     calculations,
+    skill_calculations: Array.isArray(skillCalculations) ? skillCalculations : [],
     dependencies: [],
     issues: diagnostics,
     recommendations: [],

@@ -1449,6 +1449,471 @@
       "en": "Verified immutable base build (every candidate restored after PoB2 calc)",
       "zh-CN": "已校验基础 Build 不可变（所有候选均独立重算并还原）",
       "zh-TW": "已校驗基礎 Build 不可變（所有候選均獨立重算並還原）"
+    },
+    "cmpCompareSideBySide": {
+      "en": "Compare vs Equipped",
+      "zh-CN": "对比原装备",
+      "zh-TW": "對比原裝備"
+    },
+    "cmpEquippedLabel": {
+      "en": "Currently Equipped",
+      "zh-CN": "当前已装备",
+      "zh-TW": "目前已裝備"
+    },
+    "cmpCandidateLabel": {
+      "en": "Candidate Upgrade",
+      "zh-CN": "候选替换件",
+      "zh-TW": "候選替換件"
+    },
+    "cmpVsEquipped": {
+      "en": "vs {name}",
+      "zh-CN": "对比原件：{name}",
+      "zh-TW": "對比原件：{name}"
+    },
+    "cmpModDiffTitle": {
+      "en": "Key Modifier Changes",
+      "zh-CN": "核心词缀变化",
+      "zh-TW": "核心詞綴變化"
+    },
+    "cmpModGained": {
+      "en": "Gained",
+      "zh-CN": "新增",
+      "zh-TW": "新增"
+    },
+    "cmpModLost": {
+      "en": "Lost",
+      "zh-CN": "丢失",
+      "zh-TW": "遺失"
+    },
+    "cmpCaveatDefensiveSkill": {
+      "en": "PoB2 main skill is {skill} (defensive/utility); DPS delta does not reflect true offense. Defences/Res/Spirit are reliable.",
+      "zh-CN": "当前 PoB2 主技能为 {skill}（防御/功能技能），DPS 差值不代表真实伤害；防御/抗性/精魂可信度高。",
+      "zh-TW": "目前 PoB2 主技能為 {skill}（防禦/功能技能），DPS 差值不代表真實傷害；防禦/抗性/精魂可信度高。"
+    },
+    "cmpCaveatKalandra": {
+      "en": "Mirrored by Kalandra's Touch in {mirrorSlot}: all gains and losses on this ring are doubled.",
+      "zh-CN": "受 {mirrorSlot} 的 Kalandra's Touch 镜像联动影响：本戒指的词缀增减均双倍生效。",
+      "zh-TW": "受 {mirrorSlot} 的 Kalandra's Touch 鏡像聯動影響：本戒指的詞綴增減均雙倍生效。"
+    },
+    "cmpCaveatScenarioDiv": {
+      "en": "Scenario divergence: Mapping EHP {map}, Pinnacle EHP {pin}.",
+      "zh-CN": "刷图/攻坚结论分化：刷图 EHP {map}，攻坚 EHP {pin}。",
+      "zh-TW": "刷圖/攻堅結論分化：刷圖 EHP {map}，攻堅 EHP {pin}。"
+    },
+    "cmpCaveatUnmodeled": {
+      "en": "Involves conditional or partially modeled PoE2 mechanics (manual review advised).",
+      "zh-CN": "涉及条件触发或引擎部分未建模机制，建议结合实战人工复核。",
+      "zh-TW": "涉及條件觸發或引擎部分未建模機制，建議結合實戰人工覆核。"
+    },
+    "cmpCaveatLostOffense": {
+      "en": "Loses {n} Minion/Companion offensive mod(s) not tracked by player DPS!",
+      "zh-CN": "丢失 {n} 条召唤物/同伴输出词缀（当前主技能 DPS 未计入该损失）！",
+      "zh-TW": "遺失 {n} 條召喚物/同伴輸出詞綴（目前主技能 DPS 未計入該損失）！"
+    },
+    "cmpCaveatCompanionAura": {
+      "en": "Companion / Presence aura build: player DPS excludes Companion damage.",
+      "zh-CN": "同伴/光环体系：玩家面板 DPS 不含同伴与光环增益伤害。",
+      "zh-TW": "同伴/光環體系：玩家面板 DPS 不含同伴與光環增益傷害。"
+    },
+    "skillSwitchTitle": {
+      "en": "Switch active PoB2 skill preview",
+      "zh-CN": "切换主技能 DPS 预览",
+      "zh-TW": "切換主技能 DPS 預覽"
+    },
+    "skillDpsUnmodeled": {
+      "en": "Unmodeled",
+      "zh-CN": "未建模",
+      "zh-TW": "未建模"
+    },
+    "skillDefensiveTag": {
+      "en": "Utility · DPS Ref Only",
+      "zh-CN": "功能技能 · DPS仅供参考",
+      "zh-TW": "功能技能 · DPS僅供參考"
+    },
+    "pinnedCompareTitle": {
+      "en": "Side-by-Side Comparison · Equipped vs Candidate",
+      "zh-CN": "原装备 vs 候选装备 · 并排对照",
+      "zh-TW": "原裝備 vs 候選裝備 · 並排對照"
+    },
+    "cmpJewelRadiusImpactTitle": {
+      "en": "Jewel Radius Linkage: {jewel} ({radius})",
+      "zh-CN": "珠宝范围联动：{jewel}（{radius}）",
+      "zh-TW": "珠寶範圍聯動：{jewel}（{radius}）"
+    },
+    "cmpJewelImpactCounts": {
+      "en": "Notables {notableDelta} · Small {smallDelta}",
+      "zh-CN": "核心大点 {notableDelta} · 小点 {smallDelta}",
+      "zh-TW": "核心大點 {notableDelta} · 小點 {smallDelta}"
+    },
+    "cmpCaveatJewelSocketLost": {
+      "en": "Removes socketed jewel slot ({jewels}) — entire jewel will be lost!",
+      "zh-CN": "移除路径包含已镶嵌珠宝插槽（{jewels}），将损失整颗珠宝！",
+      "zh-TW": "移除路徑包含已鑲嵌珠寶插槽（{jewels}），將損失整顆珠寶！"
+    },
+    "cmpCaveatAnointRedundant": {
+      "en": "Allocates notable already anointed on gear: {notables}",
+      "zh-CN": "新增节点与装备涂油重复：{notables}",
+      "zh-TW": "新增節點與裝備塗油重複：{notables}"
+    },
+    "cmpCaveatJewelRadiusSummary": {
+      "en": "Touches {jewel} ({radius}) radius: {notableDelta} notables, {smallDelta} small passives.",
+      "zh-CN": "触及 {jewel}（{radius}）作用范围：核心大点 {notableDelta}，小点 {smallDelta}。",
+      "zh-TW": "觸及 {jewel}（{radius}）作用範圍：核心大點 {notableDelta}，小點 {smallDelta}。"
+    },
+    "diagTabScaling": {
+      "en": "Weights",
+      "zh-CN": "收益权重",
+      "zh-TW": "收益權重"
+    },
+    "scaleCoreLabel": {
+      "en": "Core Focus",
+      "zh-CN": "核心流派目标",
+      "zh-TW": "核心流派目標"
+    },
+    "scaleAutoTag": {
+      "en": "Auto",
+      "zh-CN": "自动识别",
+      "zh-TW": "自動識別"
+    },
+    "scaleCustomTag": {
+      "en": "Custom",
+      "zh-CN": "已自定义",
+      "zh-TW": "已自訂"
+    },
+    "scaleUnmodeledNotice": {
+      "en": "PoB2 does not model {skill}'s independent gear: Defence weights below are PoB2-tested; Offense shows audited multiplier pools & sources.",
+      "zh-CN": "PoB2 暂未建模 {skill} 的独立装备：下方防御权重为 PoB2 实测，输出部分展示当前全身乘区与来源审计。",
+      "zh-TW": "PoB2 暫未建模 {skill} 的獨立裝備：下方防禦權重為 PoB2 實測，輸出部分展示目前全身乘區與來源審計。"
+    },
+    "scaleDefTitle": {
+      "en": "Defence Marginal Weights (PoB2 Tested)",
+      "zh-CN": "防御词缀边际收益榜（PoB2 实测）",
+      "zh-TW": "防禦詞綴邊際收益榜（PoB2 實測）"
+    },
+    "scaleOffTestedTitle": {
+      "en": "Offense Marginal Weights (PoB2 Tested)",
+      "zh-CN": "输出词缀边际收益榜（PoB2 实测）",
+      "zh-TW": "輸出詞綴邊際收益榜（PoB2 實測）"
+    },
+    "scalePoolsTitle": {
+      "en": "Core Offense Pools & Sources (Click to Expand)",
+      "zh-CN": "核心输出乘区盘点（点击展开来源）",
+      "zh-TW": "核心輸出乘區盤點（點擊展開來源）"
+    },
+    "scaleAffixGuideTitle": {
+      "en": "Affix Effectiveness Quick Guide",
+      "zh-CN": "词缀生效速查（逛市集防踩坑）",
+      "zh-TW": "詞綴生效速查（逛市集防踩坑）"
+    },
+    "scaleCappedZero": {
+      "en": "Capped / 0",
+      "zh-CN": "已达上限",
+      "zh-TW": "已達上限"
+    },
+    "scaleStatusScarce": {
+      "en": "Scarce · High Priority",
+      "zh-CN": "稀缺优先",
+      "zh-TW": "稀缺優先"
+    },
+    "scaleStatusGrowing": {
+      "en": "Growing",
+      "zh-CN": "可继续堆叠",
+      "zh-TW": "可繼續堆疊"
+    },
+    "scaleStatusStacked": {
+      "en": "Heavily Stacked",
+      "zh-CN": "已高堆叠",
+      "zh-TW": "已高堆疊"
+    },
+    "scalePoolIncDmg": {
+      "en": "Minion / Companion / Presence Inc Dmg",
+      "zh-CN": "召唤物 / 同伴 / 友军增伤",
+      "zh-TW": "召喚物 / 同伴 / 友軍增傷"
+    },
+    "scalePoolCritChance": {
+      "en": "Minion / Allies Crit Chance",
+      "zh-CN": "召唤物 / 友军暴击率",
+      "zh-TW": "召喚物 / 友軍暴擊率"
+    },
+    "scalePoolCritBonus": {
+      "en": "Minion / Allies Crit Damage Bonus",
+      "zh-CN": "召唤物 / 友军暴击伤害",
+      "zh-TW": "召喚物 / 友軍暴擊傷害"
+    },
+    "scalePoolFlat": {
+      "en": "Allies Flat Added & Extra Damage",
+      "zh-CN": "友军附加点伤 & 额外伤",
+      "zh-TW": "友軍附加點傷 & 額外傷"
+    },
+    "scalePoolSpeedMore": {
+      "en": "Minion Speed & Support Multipliers",
+      "zh-CN": "攻速 / 移速 / 辅助乘区",
+      "zh-TW": "攻速 / 移速 / 輔助乘區"
+    },
+    "scalePoolAura": {
+      "en": "Presence AoE / Banner / Shared Armour",
+      "zh-CN": "光环范围 / 战旗 / 护甲共享",
+      "zh-TW": "光環範圍 / 戰旗 / 護甲共享"
+    },
+    "scaleSourcesCount": {
+      "en": "{n} sources",
+      "zh-CN": "{n} 处来源",
+      "zh-TW": "{n} 處來源"
+    },
+    "probeFireRes": {
+      "en": "+10% Fire Resistance",
+      "zh-CN": "+10% 火焰抗性",
+      "zh-TW": "+10% 火焰抗性"
+    },
+    "probeColdRes": {
+      "en": "+10% Cold Resistance",
+      "zh-CN": "+10% 冰霜抗性",
+      "zh-TW": "+10% 冰霜抗性"
+    },
+    "probeLightRes": {
+      "en": "+10% Lightning Resistance",
+      "zh-CN": "+10% 闪电抗性",
+      "zh-TW": "+10% 閃電抗性"
+    },
+    "probeChaosRes": {
+      "en": "+10% Chaos Resistance",
+      "zh-CN": "+10% 混沌抗性",
+      "zh-TW": "+10% 混沌抗性"
+    },
+    "probeLife100": {
+      "en": "+100 Maximum Life",
+      "zh-CN": "+100 最大生命",
+      "zh-TW": "+100 最大生命"
+    },
+    "probeEs100": {
+      "en": "+100 Energy Shield",
+      "zh-CN": "+100 能量护盾",
+      "zh-TW": "+100 能量護盾"
+    },
+    "probeArmour1000": {
+      "en": "+1,000 Armour",
+      "zh-CN": "+1,000 护甲",
+      "zh-TW": "+1,000 護甲"
+    },
+    "probeEvasion1000": {
+      "en": "+1,000 Evasion",
+      "zh-CN": "+1,000 闪避",
+      "zh-TW": "+1,000 閃避"
+    },
+    "probeEvasionIr1000": {
+      "en": "+1,000 Evasion (→ Armour)",
+      "zh-CN": "+1,000 闪避（转护甲）",
+      "zh-TW": "+1,000 閃避（轉護甲）"
+    },
+    "probeBlock5": {
+      "en": "+5% Block Chance",
+      "zh-CN": "+5% 格挡几率",
+      "zh-TW": "+5% 格擋機率"
+    },
+    "probeIncDmg20": {
+      "en": "+20% Increased Damage",
+      "zh-CN": "+20% 伤害提高",
+      "zh-TW": "+20% 傷害提高"
+    },
+    "probeAtkSpd10": {
+      "en": "+10% Attack Speed",
+      "zh-CN": "+10% 攻击速度",
+      "zh-TW": "+10% 攻擊速度"
+    },
+    "probeCritChance30": {
+      "en": "+30% Crit Chance",
+      "zh-CN": "+30% 暴击几率",
+      "zh-TW": "+30% 暴擊機率"
+    },
+    "probeCritBonus20": {
+      "en": "+20% Crit Damage Bonus",
+      "zh-CN": "+20% 暴击伤害加成",
+      "zh-TW": "+20% 暴擊傷害加成"
+    },
+    "probeFlatPhys10": {
+      "en": "+10 Flat Phys Attack",
+      "zh-CN": "+10 攻击物理点伤",
+      "zh-TW": "+10 攻擊物理點傷"
+    },
+    "probeFlatLight10": {
+      "en": "+10 Flat Light Attack",
+      "zh-CN": "+10 攻击闪电点伤",
+      "zh-TW": "+10 攻擊閃電點傷"
+    },
+    "affixEffectiveTag": {
+      "en": "Effective",
+      "zh-CN": "直接生效",
+      "zh-TW": "直接生效"
+    },
+    "affixIndirectTag": {
+      "en": "Indirect",
+      "zh-CN": "间接转嫁",
+      "zh-TW": "間接轉嫁"
+    },
+    "affixIneffectiveTag": {
+      "en": "No Effect",
+      "zh-CN": "核心吃不到",
+      "zh-TW": "核心吃不到"
+    },
+    "affixMinionEff": {
+      "en": "Minion / Companion Damage · Crit · Speed · Level · Allies in Presence · Banner Aura",
+      "zh-CN": "Minion / Companion 伤害·暴击·攻速·等级 · Allies in Presence 友军光环 · 战旗",
+      "zh-TW": "Minion / Companion 傷害·暴擊·攻速·等級 · Allies in Presence 友軍光環 · 戰旗"
+    },
+    "affixMinionInd": {
+      "en": "Presence AoE · Equipped Armour/Evasion (25% shared via The Fallen Formation) · Spirit · Defences",
+      "zh-CN": "Presence 范围 · 装备基础护甲/闪避（胸甲 25% 共享友军）· 精魂 · 自身生存",
+      "zh-TW": "Presence 範圍 · 裝備基礎護甲/閃避（胸甲 25% 共享友軍）· 精魂 · 自身生存"
+    },
+    "affixMinionIneff": {
+      "en": "Player-only Attack / Melee / Physical / Spell Damage & Player Crit (does NOT scale Squire)",
+      "zh-CN": "仅限玩家本体的 Attack / Melee / Physical / Spell 伤害与玩家暴击（侍从吃不到）",
+      "zh-TW": "僅限玩家本體的 Attack / Melee / Physical / Spell 傷害與玩家暴擊（侍從吃不到）"
+    },
+    "affixAttackEff": {
+      "en": "Attack / Melee / Weapon Damage · Flat Added Attack · Attack Speed · Crit · Skill Level",
+      "zh-CN": "攻击/近战/武器伤害 · 攻击附加点伤 · 攻击速度 · 暴击暴伤 · 技能等级",
+      "zh-TW": "攻擊/近戰/武器傷害 · 攻擊附加點傷 · 攻擊速度 · 暴擊暴傷 · 技能等級"
+    },
+    "affixAttackInd": {
+      "en": "Accuracy · Attributes · Spirit · Armour / Evasion / Block / Resistances",
+      "zh-CN": "命中 · 属性需求 · 精魂 · 护甲/闪避/格挡/抗性",
+      "zh-TW": "命中 · 屬性需求 · 精魂 · 護甲/閃避/格擋/抗性"
+    },
+    "affixAttackIneff": {
+      "en": "Spell Damage · Cast Speed · Minion / Companion Damage",
+      "zh-CN": "法术伤害 · 施法速度 · 召唤物/同伴伤害",
+      "zh-TW": "法術傷害 · 施法速度 · 召喚物/同伴傷害"
+    },
+    "affixSpellEff": {
+      "en": "Spell / Elemental Damage · Cast Speed · Crit · Spell Skill Level",
+      "zh-CN": "法术/元素伤害 · 施法速度 · 暴击暴伤 · 法术技能等级",
+      "zh-TW": "法術/元素傷害 · 施法速度 · 暴擊暴傷 · 法術技能等級"
+    },
+    "affixSpellInd": {
+      "en": "Mana Regen · Energy Shield · Spirit · Resistances",
+      "zh-CN": "回魔 · 能量护盾 · 精魂 · 抗性",
+      "zh-TW": "回魔 · 能量護盾 · 精魂 · 抗性"
+    },
+    "affixSpellIneff": {
+      "en": "Melee / Attack / Weapon Damage · Attack Speed · Minion Damage",
+      "zh-CN": "近战/攻击/武器伤害 · 攻击速度 · 召唤物伤害",
+      "zh-TW": "近戰/攻擊/武器傷害 · 攻擊速度 · 召喚物傷害"
+    },
+    "relCoreMinion": {
+      "en": "Effective for {skill} · Minion / Companion / Presence",
+      "zh-CN": "对 {skill} 直接生效 · 召唤物 / 同伴 / 友军光环",
+      "zh-TW": "對 {skill} 直接生效 · 召喚物 / 同伴 / 友軍光環"
+    },
+    "relCoreAttack": {
+      "en": "Effective for {skill} · Attack / Crit Scaling",
+      "zh-CN": "对 {skill} 直接生效 · 攻击 / 暴击收益",
+      "zh-TW": "對 {skill} 直接生效 · 攻擊 / 暴擊收益"
+    },
+    "relCoreSpell": {
+      "en": "Effective for {skill} · Spell / Crit Scaling",
+      "zh-CN": "对 {skill} 直接生效 · 法术 / 暴击收益",
+      "zh-TW": "對 {skill} 直接生效 · 法術 / 暴擊收益"
+    },
+    "relDefence": {
+      "en": "Character Survivability · Life / Armour / Block / Res",
+      "zh-CN": "角色生存有效 · 生命 / 护甲 / 格挡 / 抗性",
+      "zh-TW": "角色生存有效 · 生命 / 護甲 / 格擋 / 抗性"
+    },
+    "relIronReflexes": {
+      "en": "Indirectly Effective · Iron Reflexes (Evasion -> Armour)",
+      "zh-CN": "间接生效 · Iron Reflexes 闪避全部转为护甲",
+      "zh-TW": "間接生效 · Iron Reflexes 閃避全部轉為護甲"
+    },
+    "relMixedDefence": {
+      "en": "Partial · Defence applies; player offense ignored by {skill}",
+      "zh-CN": "部分生效 · 防御词缀有效，本体输出词缀 {skill} 吃不到",
+      "zh-TW": "部分生效 · 防禦詞綴有效，本體輸出詞綴 {skill} 吃不到"
+    },
+    "relIneffectiveMinion": {
+      "en": "No Effect on {skill} · Player-only offense mod",
+      "zh-CN": "{skill} 吃不到 · 仅作用于玩家本体输出",
+      "zh-TW": "{skill} 吃不到 · 僅作用於玩家本體輸出"
+    },
+    "relIneffectiveAttack": {
+      "en": "Low Relevance for {skill} · Spell or Minion mod",
+      "zh-CN": "对 {skill} 无效 · 法术或召唤物词缀",
+      "zh-TW": "對 {skill} 無效 · 法術或召喚物詞綴"
+    },
+    "relIneffectiveSpell": {
+      "en": "Low Relevance for {skill} · Attack or Minion mod",
+      "zh-CN": "对 {skill} 无效 · 攻击或召唤物词缀",
+      "zh-TW": "對 {skill} 無效 · 攻擊或召喚物詞綴"
+    },
+    "relInJewelRadius": {
+      "en": "Inside {jewel} radius · Gains Time-Lost bonus if allocated",
+      "zh-CN": "处于 {jewel} 作用范围内 · 分配后可叠加 Time-Lost 珠宝加成",
+      "zh-TW": "處於 {jewel} 作用範圍內 · 配置後可疊加 Time-Lost 珠寶加成"
+    },
+    "recipeDilutedLiquidIre": {
+      "en": "Diluted Liquid Ire",
+      "zh-CN": "稀释的液态愤怒",
+      "zh-TW": "稀釋的液態憤怒"
+    },
+    "recipeDilutedLiquidGuilt": {
+      "en": "Diluted Liquid Guilt",
+      "zh-CN": "稀释的液态罪孽",
+      "zh-TW": "稀釋的液態罪孽"
+    },
+    "recipeDilutedLiquidGreed": {
+      "en": "Diluted Liquid Greed",
+      "zh-CN": "稀释的液态贪婪",
+      "zh-TW": "稀釋的液態貪婪"
+    },
+    "recipeLiquidParanoia": {
+      "en": "Liquid Paranoia",
+      "zh-CN": "液态偏执",
+      "zh-TW": "液態偏執"
+    },
+    "recipeLiquidEnvy": {
+      "en": "Liquid Envy",
+      "zh-CN": "液态嫉妒",
+      "zh-TW": "液態嫉妒"
+    },
+    "recipeLiquidDisgust": {
+      "en": "Liquid Disgust",
+      "zh-CN": "液态厌恶",
+      "zh-TW": "液態厭惡"
+    },
+    "recipeLiquidDespair": {
+      "en": "Liquid Despair",
+      "zh-CN": "液态绝望",
+      "zh-TW": "液態絕望"
+    },
+    "recipeConcentratedLiquidFear": {
+      "en": "Concentrated Liquid Fear",
+      "zh-CN": "浓缩的液态恐惧",
+      "zh-TW": "濃縮的液態恐懼"
+    },
+    "recipeConcentratedLiquidSuffering": {
+      "en": "Concentrated Liquid Suffering",
+      "zh-CN": "浓缩的液态苦难",
+      "zh-TW": "濃縮的液態苦難"
+    },
+    "recipeConcentratedLiquidIsolation": {
+      "en": "Concentrated Liquid Isolation",
+      "zh-CN": "浓缩的液态孤立",
+      "zh-TW": "濃縮的液態孤立"
+    },
+    "recipePotentLiquidContempt": {
+      "en": "Potent Liquid Contempt",
+      "zh-CN": "强效液态轻蔑",
+      "zh-TW": "強效液態輕蔑"
+    },
+    "recipePotentLiquidFerocity": {
+      "en": "Potent Liquid Ferocity",
+      "zh-CN": "强效液态凶残",
+      "zh-TW": "強效液態兇殘"
+    },
+    "recipePotentLiquidMelancholy": {
+      "en": "Potent Liquid Melancholy",
+      "zh-CN": "强效液态忧郁",
+      "zh-TW": "強效液態憂鬱"
     }
   }
 }

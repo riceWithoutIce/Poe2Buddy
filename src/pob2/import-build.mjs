@@ -45,6 +45,7 @@ export function importPob2Build({
   conditions = null,
   weaponSet = null,
   multiContext = false,
+  evaluateSkills = false,
   scenarios = ["mapping", "pinnacle"],
   weaponSets = [1, 2],
   officialTree = null,
@@ -83,6 +84,18 @@ export function importPob2Build({
     }
   }
 
+  let evalSkillsIdx = -1;
+  if (evaluateSkills) {
+    evalSkillsIdx = requests.length;
+    requests.push({
+      request_id: "import-eval-skills",
+      operation: "evaluate_skills",
+      scenario,
+      scenarios,
+      preserve_config: preserveConfig,
+    });
+  }
+
   const responses = runPob2Requests(requests, { engineRoot });
   const loadResponse = responses[0];
   if (loadResponse.status !== "ok") {
@@ -102,6 +115,10 @@ export function importPob2Build({
     }
   }
 
+  const skillCalculations = evalSkillsIdx >= 0 && responses[evalSkillsIdx]?.status === "ok"
+    ? (responses[evalSkillsIdx].result?.skill_calculations ?? [])
+    : [];
+
   const buildModel = buildModelFromPob2Load({
     buildXml: decoded.build_xml,
     rawInput: decoded.raw_input,
@@ -109,6 +126,7 @@ export function importPob2Build({
     rawInputHash: decoded.raw_input_hash,
     loadResponse,
     extraCalculations,
+    skillCalculations,
     officialTree,
     importedAt,
   });

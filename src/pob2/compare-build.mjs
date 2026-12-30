@@ -1,6 +1,11 @@
 import { decodePob2Input } from "./decode-input.mjs";
 import { runPob2Requests } from "./import-build.mjs";
 import { parsePobItem } from "../build-model/parse-item.mjs";
+import {
+  diffItemMods,
+  analyzeTreeDiffLinkages,
+  detectComparisonCaveats,
+} from "../build-model/compare-explain.mjs";
 
 const TRACKED_METRICS = [
   { key: "total_ehp", unit: "num" },
@@ -100,6 +105,7 @@ export function compareBuildCandidates({
   scenarios = ["mapping", "pinnacle"],
   weaponSet = 1,
   preserveConfig = true,
+  officialTree = null,
   engineRoot,
 } = {}) {
   const decoded = decodePob2Input(input);
@@ -167,6 +173,26 @@ export function compareBuildCandidates({
   }
   const restoreResp = responses[responses.length - 1];
   const baseInputHash = decoded.raw_input_hash;
+  const baseSnapshot = loadResp.result?.snapshot ?? {};
+  const baseItemDetails = baseSnapshot.item_details ?? {};
+  const baseJewels = Array.isArray(baseSnapshot.jewels) ? baseSnapshot.jewels : [];
+  const basePassiveNodes = Array.isArray(officialTree?.nodes) && officialTree.nodes.length
+    ? officialTree.nodes
+    : (Array.isArray(baseSnapshot.nodes) ? baseSnapshot.nodes : []);
+  const baseMainSkill = loadResp.result?.metrics?.main_skill ?? null;
+
+  const parseBaseSlotItem = (slotName) => {
+    const rawDetail = slotName ? baseItemDetails[slotName] : null;
+    if (!rawDetail?.raw) return null;
+    const parsed = parsePobItem(rawDetail.raw, {
+      slot: slotName,
+      rarity: rawDetail.rarity,
+      display_name: rawDetail.title,
+      base_type: rawDetail.base_name,
+    });
+    parsed.raw_text = rawDetail.raw;
+    return parsed;
+  };
 
   const itemResults = itemCandidates.map((cand, i) => {
     const parsed = parsePobItem(cand.item_text ?? "", { slot: cand.slot ?? null });
@@ -178,7 +204,10 @@ export function compareBuildCandidates({
       slot: cand.slot ?? null,
       rationale: cand.rationale ?? null,
       budget: cand.budget ?? null,
+      base_item: null,
       item: parsed,
+      mod_diff: null,
+      caveats: [],
       scenarios: {},
       errors: [],
       verdict: "neutral",
@@ -193,6 +222,7 @@ export function compareBuildCandidates({
     added_nodes: [],
     removed_nodes: [],
     net_points: 0,
+    caveats: [],
     scenarios: {},
     errors: [],
     verdict: "neutral",
@@ -220,9 +250,50 @@ export function compareBuildCandidates({
 
   for (const item of itemResults) {
     if (!item.errors.length) item.verdict = overallVerdict(item.scenarios);
+    item.base_item = parseBaseSlotItem(item.slot);
+    item.mod_diff = diffItemMods(item.base_item, item.item);
+    item.caveats = detectComparisonCaveats({
+      slot: item.slot,
+      baseItem: item.base_item,
+      candidateItem: item.item,
+      equipmentSlots: baseItemDetails,
+      mainSkill: baseMainSkill,
+      scenarios: item.scenarios,
+      modDiff: item.mod_diff,
+    });
+    // Never label a candidate as pure "upgrade" if it loses unmodeled minion/companion offensive mods.
+    if (item.verdict === "upgrade" && item.caveats.some((c) => c.code === "caveat_lost_unmodeled_offense")) {
+      item.verdict = "tradeoff";
+      for (const sc of Object.values(item.scenarios)) {
+        if (sc.verdict === "upgrade") sc.verdict = "tradeoff";
+      }
+    }
   }
   for (const tree of treeResults) {
     if (!tree.errors.length) tree.verdict = overallVerdict(tree.scenarios);
+    tree.tree_linkages = analyzeTreeDiffLinkages({
+      addedNodes: tree.added_nodes,
+      removedNodes: tree.removed_nodes,
+      passiveNodes: basePassiveNodes,
+      jewels: baseJewels,
+      equipmentSlots: baseItemDetails,
+    });
+    tree.caveats = detectComparisonCaveats({
+      equipmentSlots: baseItemDetails,
+      mainSkill: baseMainSkill,
+      scenarios: tree.scenarios,
+      treeVariant: tree,
+      treeLinkages: tree.tree_linkages,
+    });
+    if (tree.caveats.some((c) => c.code === "caveat_jewel_socket_lost")) {
+      tree.verdict = "blocked";
+      for (const sc of Object.values(tree.scenarios)) sc.verdict = "blocked";
+    } else if (tree.verdict === "upgrade" && tree.caveats.some((c) => c.code === "caveat_lost_unmodeled_offense")) {
+      tree.verdict = "tradeoff";
+      for (const sc of Object.values(tree.scenarios)) {
+        if (sc.verdict === "upgrade") sc.verdict = "tradeoff";
+      }
+    }
   }
 
   return {

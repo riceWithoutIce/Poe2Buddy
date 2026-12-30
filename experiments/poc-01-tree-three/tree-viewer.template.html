@@ -213,12 +213,13 @@ h1{
 }
 .diag-close-btn:hover{border-color:var(--line-gold);color:var(--gold-bright);background:#241c11}
 .diag-subtabs{
-  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:28px;width:100%;min-width:0;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));height:28px;width:100%;min-width:0;
   background:#0a0907;border-bottom:1px solid #352e23;
 }
+.diag-subtabs.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .diag-subtabs button{
   background:transparent;border:0;border-right:1px solid #241f18;border-radius:0;
-  color:#968c7b;font-size:11.5px;height:27px;line-height:27px;padding:0 6px;
+  color:#968c7b;font-size:11px;height:27px;line-height:27px;padding:0 4px;
   cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   transition:color .13s,background .13s;
 }
@@ -271,6 +272,173 @@ h1{
 .cmp-delta strong{font-weight:700;white-space:nowrap;color:#d6ceb8}
 .cmp-delta.pos strong{color:#6ee0aa}
 .cmp-delta.neg strong{color:#f0847d}
+.cmp-ba-list{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;min-width:0}
+.cmp-ba-row{
+  display:grid;grid-template-columns:56px 1fr 64px;align-items:center;gap:6px;
+  height:21px;padding:0 6px;background:#0b0a08;border:1px solid #201c16;border-radius:1px;
+  font-size:10.5px;font-variant-numeric:tabular-nums;
+}
+.cmp-ba-k{color:#9c9282;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-ba-flow{color:#cfc6b5;text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-ba-flow small{color:#756c5e;margin:0 3px}
+.cmp-ba-d{text-align:right;font-weight:700;white-space:nowrap;color:#d6ceb8}
+.cmp-ba-row.pos .cmp-ba-d{color:#6ee0aa}
+.cmp-ba-row.neg .cmp-ba-d{color:#f0847d}
+.cmp-vs-line{font-size:10.5px;color:#958b7a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cmp-mod-diff{
+  display:grid;gap:2px;padding:5px 7px;background:#0a0907;border:1px solid #241f18;border-radius:1px;
+  font-size:10.5px;line-height:1.36;
+}
+.cmp-mod-line{display:flex;align-items:flex-start;gap:5px;min-width:0}
+.cmp-mod-sign{flex:0 0 11px;font-weight:700;text-align:center}
+.cmp-mod-line.gain{color:#8ce2b9}
+.cmp-mod-line.gain .cmp-mod-sign{color:#50d494}
+.cmp-mod-line.loss{color:#eba09a}
+.cmp-mod-line.loss .cmp-mod-sign{color:#eb6b62}
+.cmp-mod-line span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmp-caveats{display:grid;gap:3px}
+.cmp-caveat{
+  padding:4px 7px;border-radius:1px;font-size:10.5px;line-height:1.36;
+  border:1px solid #47361c;border-left:2px solid #d49635;
+  background:rgba(30,21,10,.78);color:#e8cfa2;
+}
+.cmp-caveat.info{
+  border-color:#26424a;border-left-color:#56a3b5;
+  background:rgba(13,24,28,.78);color:#b7dbe4;
+}
+.cmp-caveat.error{
+  border-color:#692424;border-left-color:#e04f4f;
+  background:rgba(42,14,14,.85);color:#f5b4b4;
+}
+.cmp-jewel-impact{
+  padding:6px 7px;border-radius:1px;display:grid;gap:4px;
+  border:1px solid #594178;border-left:3px solid #a87be6;
+  background:linear-gradient(90deg,rgba(28,18,40,.85),rgba(11,10,13,.88));
+}
+.cmp-jewel-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  font-size:10.5px;color:#dcc7f7;font-weight:600;cursor:pointer;
+}
+.cmp-jewel-head:hover{color:#f2e6ff;text-decoration:underline}
+.cmp-jewel-counts{font-size:10px;color:#b4a4c9;font-weight:500}
+.cmp-jewel-bonus{
+  display:flex;align-items:flex-start;gap:5px;font-size:10.5px;line-height:1.35;
+}
+.cmp-jewel-bonus.neg{color:#f0a39d}
+.cmp-jewel-bonus.pos{color:#8ce2b9}
+.cmp-jewel-mul{
+  flex-shrink:0;font-size:9.5px;padding:0 4px;border-radius:1px;
+  background:#1d1529;border:1px solid #594378;color:#d6b8ff;font-variant-numeric:tabular-nums;
+}
+
+/* Scaling Weights & Affix Effectiveness Panel */
+.scale-profile-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:5px 7px;background:#0e0c09;border:1px solid #3c3224;border-radius:1px;
+}
+.scale-profile-k{font-size:10.5px;color:#9c9282;white-space:nowrap;flex-shrink:0}
+.scale-profile-sel{
+  flex:1;min-width:0;height:22px;padding:0 4px;
+  background:#18140e;border:1px solid #4d3f2a;border-radius:1px;
+  color:var(--gold-bright);font-size:11px;cursor:pointer;outline:none;
+}
+.scale-profile-sel option{background:#12100d;color:#ece2ce}
+.scale-profile-tag{
+  flex-shrink:0;font-size:9.5px;padding:1px 5px;border-radius:1px;
+  background:#17241e;border:1px solid #2d5e48;color:#82deb4;white-space:nowrap;
+}
+.scale-profile-tag.custom{background:#241c0e;border-color:#785b2c;color:#f0cf78}
+
+.weight-list{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.weight-row{
+  display:grid;grid-template-columns:minmax(0,1fr) 74px 44px;align-items:center;gap:6px;
+  padding:4px 7px;background:#0b0a08;border:1px solid #241f18;border-radius:1px;
+  font-size:11px;font-variant-numeric:tabular-nums;
+}
+.weight-row.zero{opacity:.52}
+.weight-name-wrap{display:grid;gap:3px;min-width:0}
+.weight-name{color:#dfd6c5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px}
+.weight-bar-bg{height:3px;background:#191612;overflow:hidden}
+.weight-bar-fill{height:100%;background:linear-gradient(90deg,#3d9e77,#6ee0aa)}
+.weight-bar-fill.off{background:linear-gradient(90deg,#b57a34,#f0cf78)}
+.weight-val{text-align:right;font-weight:700;color:#7de3b5;white-space:nowrap}
+.weight-val.off{color:#f0cf78}
+.weight-row.zero .weight-val{color:#7f7769;font-weight:500}
+.weight-pct{text-align:right;font-size:10px;color:#99907f;white-space:nowrap}
+
+.pool-list{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+.pool-card{
+  background:linear-gradient(180deg,#12100d,#090807);border:1px solid #30281e;border-radius:1px;
+  overflow:hidden;
+}
+.pool-head{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:6px 8px;background:transparent;border:0;color:#e6dcc9;cursor:pointer;text-align:left;
+  transition:background .12s;
+}
+.pool-head:hover{background:rgba(173,146,90,.09)}
+.pool-head-left{display:grid;gap:1px;min-width:0;flex:1}
+.pool-title{font-size:11.5px;font-weight:600;color:#ece3d0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pool-sub{font-size:10px;color:#948a7a}
+.pool-head-right{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.pool-total{font-family:var(--font-display);font-size:12.5px;font-weight:700;color:var(--gold-bright);font-variant-numeric:tabular-nums}
+.pool-status{
+  font-size:9.5px;padding:1px 5px;border-radius:1px;white-space:nowrap;
+  border:1px solid #3c3428;background:#16130e;color:#bfb6a6;
+}
+.pool-status.scarce_high{border-color:#2e6b52;background:#0e241b;color:#7de3b5}
+.pool-status.stacked{border-color:#6b5228;background:#241a0c;color:#f0c473}
+.pool-sources{
+  display:grid;gap:3px;padding:5px 7px 7px;border-top:1px solid #241f18;background:#080706;
+}
+.pool-src-row{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:3px 6px;background:#110e0a;border:1px solid #272119;border-radius:1px;
+  color:#cfc6b5;font-size:10.5px;text-align:left;cursor:pointer;
+  transition:border-color .12s,background .12s;
+}
+.pool-src-row:hover{border-color:var(--line-gold);background:#1f180f;color:#f5ebd6}
+.pool-src-main{min-width:0;flex:1;display:grid;gap:1px}
+.pool-src-name{font-weight:600;color:#e6d7b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pool-src-text{font-size:10px;color:#9bb3d6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pool-src-val{flex-shrink:0;font-weight:700;color:#7de3b5;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.affix-guide{display:grid;gap:4px}
+.affix-row{
+  padding:5px 7px;border-radius:1px;font-size:10.5px;line-height:1.38;
+  display:grid;gap:2px;background:#0b0a08;border:1px solid #262119;
+}
+.affix-row.eff{border-left:2px solid #48cf8d;color:#b8ebd2}
+.affix-row.ind{border-left:2px solid #56a3b5;color:#b7dbe4}
+.affix-row.ineff{border-left:2px solid #d95757;color:#eab0aa}
+.affix-row strong{font-size:10px;letter-spacing:.04em}
+
+/* Passive Tree Hover Tooltip & Inspector BD Relevance Badge */
+.tt-rel{
+  margin:4px 0 5px;padding:3px 7px;border-radius:1px;font-size:10.5px;line-height:1.32;
+  display:flex;align-items:center;gap:5px;
+  border:1px solid #30281e;background:#12100d;color:#cfc6b5;
+}
+.tt-rel.core{border-color:#2d6e52;border-left:3px solid #48cf8d;background:rgba(14,36,27,.9);color:#9bf2c8}
+.tt-rel.defence{border-color:#264a54;border-left:3px solid #56b3c7;background:rgba(13,27,32,.9);color:#b7e3ed}
+.tt-rel.indirect{border-color:#6e5528;border-left:3px solid #e0a846;background:rgba(34,24,11,.9);color:#f2d49b}
+.tt-rel.ineffective{border-color:#632828;border-left:3px solid #d95757;background:rgba(38,14,14,.9);color:#f2b0aa}
+.tt-rel.jewel-rad{border-color:#594178;border-left:3px solid #a87be6;background:rgba(28,18,40,.9);color:#dfc9fa}
+.pinned-card.is-compare{
+  width:704px;max-width:calc(100vw - 24px);
+}
+.compare-modal-wrap{padding:8px 10px 10px;display:grid;gap:8px;background:#080705}
+.compare-modal-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;
+}
+.compare-col-label{
+  font-family:var(--font-display);font-size:11px;letter-spacing:.06em;text-align:center;
+  padding:3px 6px;margin-bottom:5px;border-radius:1px;
+  background:#15120d;border:1px solid #3c3224;color:#bfb5a3;
+}
+.compare-col-label.cand{border-color:#3a7358;background:#0e2118;color:#8be8bc}
+.item-mod.diff-loss{background:rgba(166,44,44,.18);border-left:2px solid #d95757;padding:1px 5px;color:#f2ada7}
+.item-mod.diff-gain{background:rgba(44,148,96,.18);border-left:2px solid #48cf8d;padding:1px 5px;color:#9cf0c6}
 .cmp-meta-line{
   font-size:10.5px;color:#9b9181;line-height:1.35;
 }
@@ -481,12 +649,22 @@ h1{
 }
 .char-sub-line{height:16px;line-height:16px;font-size:10.5px;color:#9c9485;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .char-main-skill{
-  margin-top:2px;height:26px;display:inline-flex;align-items:center;gap:6px;min-width:0;
-  padding:0 6px 0 3px;background:#070706;border:1px solid #342e24;width:fit-content;max-width:100%;
+  margin-top:2px;height:26px;display:flex;align-items:center;gap:5px;min-width:0;
+  padding:0 4px 0 3px;background:#070706;border:1px solid #423728;width:100%;max-width:100%;
 }
 .char-main-skill img{width:20px;height:20px;object-fit:contain;flex-shrink:0;border:1px solid #6b5a3d;background:#050505}
 .char-main-skill span{font-size:11px;line-height:1;color:#dfd4be;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.char-main-skill small{color:#8bc4b7;font-size:10px;margin-left:3px}
+.char-main-skill small{color:#8bc4b7;font-size:10px;margin-left:3px;flex-shrink:0;font-variant-numeric:tabular-nums}
+.char-skill-select{
+  flex:1;min-width:0;height:22px;padding:0 2px;
+  background:transparent;border:0;color:#efe4cf;font-size:11px;cursor:pointer;outline:none;
+  text-overflow:ellipsis;
+}
+.char-skill-select option{background:#12100d;color:#ece2ce}
+.char-skill-caveat{
+  margin-top:2px;font-size:9.5px;line-height:13px;color:#e3b366;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
 
 .char-portrait-wrap{
   position:relative;width:70px;height:70px;flex-shrink:0;
@@ -1739,6 +1917,8 @@ function cleanMarkup(text) {
 }
 
 function formatRecipe(code) {
+  const key = `recipe${String(code ?? '').trim()}`;
+  if (i18nMessages[key]) return tr(key);
   return String(code ?? '').replace(/([a-z])([A-Z])/g, '$1 $2');
 }
 
@@ -3680,6 +3860,8 @@ function updateTooltip(node, _localX, _localY, rectW, rectH) {
     return;
   }
   const title = node.jewel ? (node.jewel.title || locNodeName(node)) : locNodeName(node);
+  const engName = !node.jewel && node.name ? cleanMarkup(node.name) : '';
+  const showEngSub = Boolean(engName && currentLang !== 'en' && engName.toLowerCase() !== String(title).toLowerCase());
   const typeLabel = nodeTypeLabel(node);
   const statusLabel = node.allocated
     ? `${tr('statusAllocated')} · ${locMode(node.allocation_mode)}`
@@ -3700,9 +3882,11 @@ function updateTooltip(node, _localX, _localY, rectW, rectH) {
     : '';
 
   const emptyNote = node.type === 'jewel_socket' && !node.jewel ? tr('emptySocket') : tr('noStatLines');
+  const relHtml = typeof renderNodeRelevanceHtml === 'function' ? renderNodeRelevanceHtml(node) : '';
   tooltipEl.innerHTML =
-    `<div class="tt-name">${escapeHtml(title)}</div>` +
+    `<div class="tt-name">${escapeHtml(title)}${showEngSub ? ` <small style="font-weight:400;color:#9b9180;font-size:11px">(${escapeHtml(engName)})</small>` : ''}</div>` +
     `<div class="tt-sub">${escapeHtml(typeLabel)} · ${escapeHtml(statusLabel)}</div>` +
+    relHtml +
     (jewelHtml || statsHtml || `<span class="muted">${escapeHtml(emptyNote)}</span>`) +
     skillHtml + recipeHtml + flavourHtml;
   tooltipEl.classList.add('show');
@@ -3829,7 +4013,11 @@ function selectNode(node, openDrawer = true) {
   if (openDrawer) setDetailsOpen(true);
 
   drawNodeThumbnail(node);
-  nameEl.textContent = locNodeName(node);
+  const locTitle = locNodeName(node);
+  const engTitle = node.name ? cleanMarkup(node.name) : '';
+  nameEl.textContent = (currentLang !== 'en' && engTitle && engTitle.toLowerCase() !== locTitle.toLowerCase())
+    ? `${locTitle} (${engTitle})`
+    : locTitle;
 
   const typeLabel = nodeTypeLabel(node);
   const subParts = [typeLabel];
@@ -3864,7 +4052,9 @@ function selectNode(node, openDrawer = true) {
     .filter(Boolean);
 
   const emptyNote = node.type === 'jewel_socket' ? tr('emptySocket') : tr('noStats');
+  const relBlock = typeof renderNodeRelevanceHtml === 'function' ? renderNodeRelevanceHtml(node) : '';
   bodyEl.innerHTML = `
+    ${relBlock}
     ${jewelBlock}
     ${stats ? `<div class="stat-list">${stats}</div>` : (jewelBlock ? '' : `<div class="muted">${escapeHtml(emptyNote)}</div>`)}
     ${skillBlock}
@@ -4345,7 +4535,9 @@ function positionPinnedCard() {
 
 function closePinnedCard() {
   pinnedState = null;
-  pinnedCardEl.classList.remove('show');
+  pinnedCardEl.classList.remove('show', 'is-compare');
+  const titleSpan = pinnedBarEl.querySelector('[data-i18n]');
+  if (titleSpan) titleSpan.textContent = tr('pinnedTitle');
   pinnedBodyEl.innerHTML = '';
   renderStatsPanel();
   renderGearPanel();
@@ -4588,6 +4780,9 @@ function wireCopyActions(container, { gem, group, item, jewel, stat } = {}) {
 
 function pinGemCard(key, gem, group) {
   pinnedState = { kind: 'gem', key, gem, group };
+  pinnedCardEl.classList.remove('is-compare');
+  const titleSpan = pinnedBarEl.querySelector('[data-i18n]');
+  if (titleSpan) titleSpan.textContent = tr('pinnedTitle');
   itemTooltipEl.classList.remove('show');
   pinnedBodyEl.innerHTML = renderGemCardHtml(gem, group, { pinned: true });
   wireCopyActions(pinnedBodyEl, { gem, group });
@@ -4602,6 +4797,9 @@ function pinItemCard(item) {
   if (!item) return;
   const key = item.slot || item.name;
   pinnedState = { kind: 'item', key, item };
+  pinnedCardEl.classList.remove('is-compare');
+  const titleSpan = pinnedBarEl.querySelector('[data-i18n]');
+  if (titleSpan) titleSpan.textContent = tr('pinnedTitle');
   itemTooltipEl.classList.remove('show');
   pinnedBodyEl.innerHTML = renderItemCardHtml(item, { interactive: true, inPinned: true });
   wireCopyActions(pinnedBodyEl, { item });
@@ -4616,6 +4814,9 @@ function pinJewelCard(jewel) {
   if (!jewel) return;
   const key = String(jewel.node_id);
   pinnedState = { kind: 'jewel', key, jewel };
+  pinnedCardEl.classList.remove('is-compare');
+  const titleSpan = pinnedBarEl.querySelector('[data-i18n]');
+  if (titleSpan) titleSpan.textContent = tr('pinnedTitle');
   itemTooltipEl.classList.remove('show');
   pinnedBodyEl.innerHTML = renderJewelCardHtml(jewel, { pinned: true });
   wireCopyActions(pinnedBodyEl, { jewel });
@@ -4629,6 +4830,9 @@ function pinJewelCard(jewel) {
 function pinStatCard(key, stat) {
   if (!stat) return;
   pinnedState = { kind: 'stat', key, stat };
+  pinnedCardEl.classList.remove('is-compare');
+  const titleSpan = pinnedBarEl.querySelector('[data-i18n]');
+  if (titleSpan) titleSpan.textContent = tr('pinnedTitle');
   itemTooltipEl.classList.remove('show');
   pinnedBodyEl.innerHTML = renderStatCardHtml(stat, { pinned: true });
   wireCopyActions(pinnedBodyEl, { stat });
@@ -4637,6 +4841,50 @@ function pinStatCard(key, stat) {
   renderStatsPanel();
   renderGearPanel();
   renderSkillsPanel();
+}
+
+function renderSideBySideCompareHtml(cand) {
+  const scKey = activeScenario === 'pinnacle' ? 'pinnacle' : 'mapping';
+  const sc = cand.scenarios?.[scKey] ?? Object.values(cand.scenarios ?? {})[0] ?? null;
+  const lostSet = new Set((cand.mod_diff?.lost ?? []).map((m) => String(m.text).toLowerCase()));
+  const gainSet = new Set((cand.mod_diff?.gained ?? []).map((m) => String(m.text).toLowerCase()));
+  const baseCard = cand.base_item
+    ? renderItemCardHtml(cand.base_item, { interactive: true, inPinned: true, highlightMods: { set: lostSet, cls: 'diff-loss' } })
+    : `<div class="muted" style="text-align:center;padding:12px">—</div>`;
+  const candCard = renderItemCardHtml(cand.item, { interactive: true, inPinned: true, highlightMods: { set: gainSet, cls: 'diff-gain' } });
+  const baHtml = sc ? renderBeforeAfterHtml(sc) : '';
+  const cavHtml = renderCaveatsHtml(cand.caveats ?? []);
+  return `
+    <div class="compare-modal-wrap">
+      ${baHtml}
+      ${cavHtml}
+      <div class="compare-modal-grid">
+        <div>
+          <div class="compare-col-label">${escapeHtml(tr('cmpEquippedLabel'))}</div>
+          ${baseCard}
+        </div>
+        <div>
+          <div class="compare-col-label cand">${escapeHtml(tr('cmpCandidateLabel'))}</div>
+          ${candCard}
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+function pinCompareCard(cand) {
+  if (!cand?.item) return;
+  pinnedState = { kind: 'compare', key: cand.id, cand };
+  pinnedCardEl.classList.add('is-compare');
+  const titleSpan = pinnedBarEl.querySelector('[data-i18n]');
+  if (titleSpan) titleSpan.textContent = tr('pinnedCompareTitle');
+  itemTooltipEl.classList.remove('show');
+  pinnedBodyEl.innerHTML = renderSideBySideCompareHtml(cand);
+  const cols = pinnedBodyEl.querySelectorAll('.compare-modal-grid > div');
+  if (cols[0] && cand.base_item) wireCopyActions(cols[0], { item: cand.base_item });
+  if (cols[1] && cand.item) wireCopyActions(cols[1], { item: cand.item });
+  pinnedCardEl.classList.add('show');
+  positionPinnedCard();
 }
 const overview = data.build_overview ?? {};
 const equipmentMap = overview.equipment ?? {};
@@ -4709,18 +4957,117 @@ function localizeIssue(iss) {
   return { icon: null, text: iss.message || code };
 }
 const overviewSkills = Array.isArray(overview.skills) ? overview.skills : [];
+const overviewSkillCalcs = Array.isArray(overview.skill_calculations) ? overview.skill_calculations : [];
 const overviewDependencies = Array.isArray(overview.dependencies) ? overview.dependencies : [];
 const overviewIssues = Array.isArray(overview.issues) ? overview.issues : [];
 const overviewComparisons = overview.comparisons ?? null;
+const overviewScaling = overview.scaling ?? null;
+
+const DEFENSIVE_SKILL_SET = new Set([
+  'raise shield', 'war banner', 'dread banner', 'defiance banner', 'time of need',
+  'overwhelming presence', 'magma barrier', 'blink', 'scavenged plating', 'cast on block',
+]);
 
 const LAYOUT_STORAGE_KEY = 'poe2buddy.workbench.layout';
 const DIAG_STORAGE_KEY = 'poe2buddy.workbench.diagOpen';
+const CORE_PROFILE_STORAGE_KEY = 'poe2buddy.workbench.coreProfile';
 const btnToggleDiag = document.getElementById('btn-toggle-diag');
 let activeLayout = 'split';
 let diagOpen = true;
-let activeDiagTab = 'overview'; // 'overview' | 'compare'
+let activeDiagTab = 'overview'; // 'overview' | 'compare' | 'scaling'
+let activeCoreProfileId = overviewScaling?.default_profile_id ?? overviewScaling?.profiles?.[0]?.id ?? null;
+let coreProfileCustomized = false;
+const expandedPoolKeys = new Set(['minion_companion_inc_dmg']);
+
+try {
+  const savedProfile = localStorage.getItem(CORE_PROFILE_STORAGE_KEY);
+  if (savedProfile && overviewScaling?.profiles?.some((p) => p.id === savedProfile)) {
+    activeCoreProfileId = savedProfile;
+    coreProfileCustomized = savedProfile !== overviewScaling.default_profile_id;
+  }
+} catch {}
+
+function getActiveCoreProfile() {
+  const list = Array.isArray(overviewScaling?.profiles) ? overviewScaling.profiles : [];
+  return list.find((p) => p.id === activeCoreProfileId) ?? list[0] ?? null;
+}
+
+function getBuildFlags() {
+  return overviewScaling?.build_flags ?? {
+    has_iron_reflexes: data.nodes.some((n) => n.allocated && /Iron Reflexes/i.test(n.name || '')),
+    has_fallen_formation: Boolean(equipmentMap['Body Armour'] && /The Fallen Formation/i.test(equipmentMap['Body Armour'].name || '')),
+  };
+}
+
+function findEnclosingTimeLostJewels(node) {
+  if (!node || node.ascendancy_id || node.type === 'jewel_socket' || node.type === 'class_start') return [];
+  const hits = [];
+  for (const jn of renderNodes) {
+    const spec = getJewelRadiusSpec(jn);
+    if (!spec) continue;
+    const modsText = (spec.jewel.mods ?? []).map((m) => m.text).join(' ');
+    if (!/in Radius also grant/i.test(modsText)) continue;
+    const isNot = node.type === 'notable' || node.is_notable;
+    if (isNot && !/Notable Passive Skills in Radius/i.test(modsText)) continue;
+    if (!isNot && !/Small Passive Skills in Radius/i.test(modsText)) continue;
+    const d = Math.hypot(node.x - spec.cx, node.y - spec.cy);
+    if (d <= spec.outer && d >= spec.inner) {
+      hits.push(spec.jewel.title || spec.jewel.base_name || 'Jewel');
+    }
+  }
+  return hits;
+}
+
+function renderNodeRelevanceHtml(node) {
+  if (!node || node.type === 'class_start' || node.type === 'ascendancy_start' || node.type === 'jewel_socket') return '';
+  const profile = getActiveCoreProfile();
+  if (!profile) return '';
+  const flags = getBuildFlags();
+  const full = (node.stats ?? []).map(cleanMarkup).join(' ; ');
+  if (!full) return '';
+
+  const archetype = profile.archetype || 'minion_companion';
+  const skill = profile.skill_name || 'Build';
+  const hasMinionComp = /(Minions?|Companions?|Allies in your Presence|Banner|Presence Area)/i.test(full);
+  const hasDefence = /(maximum Life|Energy Shield|Armour|Block|Resistance|Stun Threshold|Life Regeneration|Damage taken|Spirit|Attributes|Strength|Dexterity|Intelligence)/i.test(full);
+  const hasEvasion = /\bEvasion\b/i.test(full);
+  const hasPlayerAttack = /(Attack Damage|Melee Damage|Physical Damage|Attack Speed|Accuracy|Sword|Axe|Mace|Quarterstaff|Bow|Crossbow|Weapon Damage)/i.test(full) && !hasMinionComp;
+  const hasPlayerSpell = /(Spell Damage|Cast Speed|Elemental Damage|Fire Damage|Cold Damage|Lightning Damage|Chaos Damage)/i.test(full) && !hasMinionComp;
+  const hasPlayerCrit = /(Critical Hit Chance|Critical Damage Bonus)/i.test(full) && !hasMinionComp;
+
+  let tier = null, text = '';
+  if (archetype === 'minion_companion') {
+    if (hasMinionComp) { tier = 'core'; text = tr('relCoreMinion', { skill }); }
+    else if (hasEvasion && flags.has_iron_reflexes && !hasPlayerAttack && !hasPlayerSpell) { tier = 'indirect'; text = tr('relIronReflexes'); }
+    else if (hasDefence && !hasPlayerAttack && !hasPlayerSpell && !hasPlayerCrit) { tier = 'defence'; text = tr('relDefence'); }
+    else if (hasDefence && (hasPlayerAttack || hasPlayerSpell || hasPlayerCrit)) { tier = 'indirect'; text = tr('relMixedDefence', { skill }); }
+    else if (hasPlayerAttack || hasPlayerSpell || hasPlayerCrit) { tier = 'ineffective'; text = tr('relIneffectiveMinion', { skill }); }
+  } else if (archetype === 'spell_elem') {
+    if (hasPlayerSpell || hasPlayerCrit) { tier = 'core'; text = tr('relCoreSpell', { skill }); }
+    else if (hasEvasion && flags.has_iron_reflexes) { tier = 'indirect'; text = tr('relIronReflexes'); }
+    else if (hasDefence) { tier = 'defence'; text = tr('relDefence'); }
+    else if (hasPlayerAttack || hasMinionComp) { tier = 'ineffective'; text = tr('relIneffectiveSpell', { skill }); }
+  } else {
+    if (hasPlayerAttack || hasPlayerCrit) { tier = 'core'; text = tr('relCoreAttack', { skill }); }
+    else if (hasEvasion && flags.has_iron_reflexes) { tier = 'indirect'; text = tr('relIronReflexes'); }
+    else if (hasDefence) { tier = 'defence'; text = tr('relDefence'); }
+    else if (hasPlayerSpell || hasMinionComp) { tier = 'ineffective'; text = tr('relIneffectiveAttack', { skill }); }
+  }
+
+  const iconFor = { core: '✅', defence: '🛡', indirect: '🔁', ineffective: '❌' };
+  const parts = [];
+  if (tier && text) {
+    parts.push(`<div class="tt-rel ${tier}"><span>${iconFor[tier]}</span><span>${escapeHtml(text)}</span></div>`);
+  }
+  const enclosingJewels = findEnclosingTimeLostJewels(node);
+  if (enclosingJewels.length) {
+    parts.push(`<div class="tt-rel jewel-rad"><span>💎</span><span>${escapeHtml(tr('relInJewelRadius', { jewel: enclosingJewels.join(' · ') }))}</span></div>`);
+  }
+  return parts.join('');
+}
 let activeScenario = String(overview.calculations?.[0]?.scenario ?? 'mapping').toLowerCase();
 let activeWeaponTab = Number(overview.calculations?.[0]?.weapon_set ?? 1) === 2 ? 2 : 1;
+let selectedSkillGroupIdx = null; // null = follow PoB2 default for active Weapon Set
 let activeSkillFilter = 'all';
 
 try {
@@ -4814,6 +5161,7 @@ for (const btn of document.querySelectorAll('[data-scroll-sec]')) {
 
 function setWeaponTab(nextSet) {
   activeWeaponTab = Number(nextSet) === 2 ? 2 : 1;
+  selectedSkillGroupIdx = null;
   const tagEl = document.getElementById('gear-wset-tag');
   if (tagEl) tagEl.textContent = activeWeaponTab === 2 ? tr('wsShort2') : tr('wsShort1');
   if (activeWeaponTab === 2 && pinnedState?.kind === 'item' && pinnedState.key === 'Weapon 1' && equipmentMap['Weapon 1 Swap']) {
@@ -4885,10 +5233,11 @@ function raritySepKind(rarity) {
   return 'normal';
 }
 
-function renderItemCardHtml(item, { interactive = true, inPinned = false } = {}) {
+function renderItemCardHtml(item, { interactive = true, inPinned = false, highlightMods = null } = {}) {
   if (!item) {
     return `<div class="muted" style="text-align:center;padding:8px">${escapeHtml(tr('selectItemHint'))}</div>`;
   }
+  const diffClsFor = (txt) => (highlightMods?.set?.has(String(txt ?? '').trim().toLowerCase()) ? ` ${highlightMods.cls}` : '');
   const sepKind = raritySepKind(item.rarity);
   const props = [];
   if (item.slot) props.push(`<span class="item-slot-tag">${escapeHtml(locSlotName(item.slot))}</span>`);
@@ -4941,7 +5290,7 @@ function renderItemCardHtml(item, { interactive = true, inPinned = false } = {})
   }
 
   if (item.implicits?.length) {
-    sections.push(`<div class="item-section">${item.implicits.map((m) => `<div class="item-mod implicit">${escapeHtml(m.text)}</div>`).join('')}</div>`);
+    sections.push(`<div class="item-section">${item.implicits.map((m) => `<div class="item-mod implicit${diffClsFor(m.text)}">${escapeHtml(m.text)}</div>`).join('')}</div>`);
   }
 
   if (item.explicits?.length) {
@@ -4952,7 +5301,7 @@ function renderItemCardHtml(item, { interactive = true, inPinned = false } = {})
         : kind === 'desecrated'
           ? (poeSymHtml('sym_desecrated') || poeSymHtml('sym_veiled'))
           : '';
-      return `<div class="item-mod ${kind}">${sym}${escapeHtml(m.text)}</div>`;
+      return `<div class="item-mod ${kind}${diffClsFor(m.text)}">${sym}${escapeHtml(m.text)}</div>`;
     });
     sections.push(`<div class="item-section">${modHtml.join('')}</div>`);
   }
@@ -5321,8 +5670,14 @@ function renderStatsPanel() {
     </div>
   `;
 
-  const mainSkillName = m.main_skill || data.character?.main_skill || '—';
-  const mainDps = Number(m.damage);
+  const scKey = activeScenario === 'pinnacle' ? 'pinnacle' : 'mapping';
+  const skillOptionsForSc = overviewSkillCalcs.filter((s) => String(s.scenario).toLowerCase() === scKey);
+  const pickedSkillCalc = selectedSkillGroupIdx != null
+    ? skillOptionsForSc.find((s) => Number(s.group_index) === Number(selectedSkillGroupIdx))
+    : null;
+  const mainSkillName = pickedSkillCalc?.skill_name || m.main_skill || data.character?.main_skill || '—';
+  const mainDps = pickedSkillCalc ? Number(pickedSkillCalc.damage) : Number(m.damage);
+  const isMainDefensive = DEFENSIVE_SKILL_SET.has(String(mainSkillName).toLowerCase());
   const matchingSkillGroup = overviewSkills.find((g) => {
     const acts = g.active_skills?.length ? g.active_skills : (g.active_skill ? [g.active_skill] : []);
     return acts.some((a) => String(a.name ?? '').toLowerCase() === String(mainSkillName).toLowerCase());
@@ -5331,6 +5686,20 @@ function renderStatsPanel() {
     ?? matchingSkillGroup?.active_skill ?? null;
   const mainSkillIconKey = matchingActiveGem?.icon_key ?? null;
   const mainSkillIconUrl = mainSkillIconKey ? gemIconsMap[mainSkillIconKey]?.data_url : null;
+  const dpsBadgeText = Number.isFinite(mainDps) && mainDps > 0 ? fmtNum(mainDps) : tr('skillDpsUnmodeled');
+  const mainSkillControlHtml = skillOptionsForSc.length > 1
+    ? `
+      <select class="char-skill-select" id="char-skill-select" title="${escapeHtml(tr('skillSwitchTitle'))}">
+        ${skillOptionsForSc.map((s) => {
+          const isSel = pickedSkillCalc
+            ? Number(s.group_index) === Number(pickedSkillCalc.group_index)
+            : String(s.skill_name).toLowerCase() === String(mainSkillName).toLowerCase();
+          const dLabel = Number(s.damage) > 0 ? fmtNum(s.damage) : tr('skillDpsUnmodeled');
+          return `<option value="${escapeHtml(s.group_index)}"${isSel ? ' selected' : ''}>${escapeHtml(s.skill_name)} · ${escapeHtml(dLabel)}</option>`;
+        }).join('')}
+      </select>
+    `
+    : `<span>${escapeHtml(mainSkillName)}</span><small>${escapeHtml(dpsBadgeText)}</small>`;
   const classDisp = locClassName(ch.class_name || classLabelRaw);
   const ascDisp = activeAscId ? locAscName(activeAscId, ch.ascendancy || ascLabelRaw) : (ch.ascendancy || ascLabelRaw);
   const hasMultiCtx = (overview.calculations?.length ?? 0) > 1;
@@ -5359,8 +5728,9 @@ function renderStatsPanel() {
           <div class="char-sub-line">${escapeHtml(tr('allocatedCount', { n: allocCount }))}</div>
           <div class="char-main-skill">
             ${mainSkillIconUrl ? `<img src="${mainSkillIconUrl}" alt="${escapeHtml(mainSkillName)}">` : ''}
-            <span>${escapeHtml(mainSkillName)}${Number.isFinite(mainDps) && mainDps > 0 ? `<small>${fmtNum(mainDps)}</small>` : ''}</span>
+            ${mainSkillControlHtml}
           </div>
+          ${isMainDefensive ? `<div class="char-skill-caveat" title="${escapeHtml(tr('cmpCaveatDefensiveSkill', { skill: mainSkillName }))}">⚠ ${escapeHtml(tr('skillDefensiveTag'))}</div>` : ''}
         </div>
         ${heroPortraitSqHtml()}
         <div class="char-attrs-col">
@@ -5449,6 +5819,18 @@ function renderStatsPanel() {
     </div>
   `;
 
+  const skillSelEl = host.querySelector('#char-skill-select');
+  if (skillSelEl) {
+    skillSelEl.onchange = () => {
+      const nextIdx = Number(skillSelEl.value);
+      selectedSkillGroupIdx = Number.isFinite(nextIdx) ? nextIdx : null;
+      const chosen = overviewSkillCalcs.find((s) => Number(s.group_index) === nextIdx);
+      if (chosen && (chosen.weapon_set === 1 || chosen.weapon_set === 2) && chosen.weapon_set !== activeWeaponTab) {
+        activeWeaponTab = chosen.weapon_set;
+      }
+      renderWorkbench();
+    };
+  }
   for (const btn of host.querySelectorAll('[data-ctx-scenario]')) {
     btn.onclick = (e) => {
       e.stopPropagation();
@@ -5790,6 +6172,161 @@ function formatDeltaChip(label, val, unit = 'num') {
   return `<div class="cmp-delta ${cls}"><span>${escapeHtml(label)}</span><strong>${escapeHtml(formatted)}</strong></div>`;
 }
 
+function localizeCaveat(cav) {
+  const d = cav?.details ?? {};
+  const code = String(cav?.code ?? '');
+  if (code === 'caveat_main_skill_defensive') {
+    return tr('cmpCaveatDefensiveSkill', { skill: d.main_skill || '—' });
+  }
+  if (code === 'caveat_kalandra_mirror') {
+    return tr('cmpCaveatKalandra', { mirrorSlot: locSlotName(d.mirror_slot || 'Ring 1') });
+  }
+  if (code === 'caveat_scenario_divergence') {
+    const fmtSigned = (n) => `${Number(n) > 0 ? '+' : ''}${fmtNum(n)}`;
+    return tr('cmpCaveatScenarioDiv', { map: fmtSigned(d.mapping_ehp), pin: fmtSigned(d.pinnacle_ehp) });
+  }
+  if (code === 'caveat_lost_unmodeled_offense') {
+    return tr('cmpCaveatLostOffense', { n: d.count ?? 1 });
+  }
+  if (code === 'caveat_jewel_socket_lost') {
+    return tr('cmpCaveatJewelSocketLost', { jewels: (d.jewels ?? []).join(' · ') || '?' });
+  }
+  if (code === 'caveat_anoint_redundant') {
+    const names = (d.anoints ?? []).map((a) => `${a.notable} (${locSlotName(a.slot)})`).join(' · ');
+    return tr('cmpCaveatAnointRedundant', { notables: names || '?' });
+  }
+  if (code === 'caveat_jewel_radius_impact') {
+    const nDelta = (d.added_notables?.length ?? 0) - (d.removed_notables?.length ?? 0);
+    const sDelta = (d.added_small_count ?? 0) - (d.removed_small_count ?? 0);
+    const fmtD = (n) => (n > 0 ? `+${n}` : String(n));
+    return tr('cmpCaveatJewelRadiusSummary', {
+      jewel: d.jewel_title || 'Jewel',
+      radius: locRadius(d.radius || ''),
+      notableDelta: fmtD(nDelta),
+      smallDelta: fmtD(sDelta),
+    });
+  }
+  if (code === 'caveat_unmodeled_mod') {
+    return tr('cmpCaveatUnmodeled');
+  }
+  if (code === 'caveat_companion_aura_dps') {
+    return tr('cmpCaveatCompanionAura');
+  }
+  return code;
+}
+
+function renderCaveatsHtml(caveats, { excludeGlobal = false, excludeJewelSummary = false } = {}) {
+  const list = (caveats ?? []).filter((c) => {
+    if (excludeGlobal && (c.code === 'caveat_main_skill_defensive' || c.code === 'caveat_companion_aura_dps')) return false;
+    if (excludeJewelSummary && c.code === 'caveat_jewel_radius_impact') return false;
+    return true;
+  });
+  if (!list.length) return '';
+  return `<div class="cmp-caveats">${list.map((c) => `<div class="cmp-caveat${c.severity === 'error' ? ' error' : c.severity === 'info' ? ' info' : ''}">${escapeHtml(localizeCaveat(c))}</div>`).join('')}</div>`;
+}
+
+function renderTreeLinkagesHtml(linkages) {
+  if (!linkages) return '';
+  const parts = [];
+  const addNot = linkages.added_notables ?? [];
+  const remNot = linkages.removed_notables ?? [];
+  if (addNot.length || remNot.length) {
+    const fmtNot = (n) => {
+      const nodeObj = byId.get(String(n.id));
+      const loc = nodeObj ? locNodeName(nodeObj) : n.name;
+      return currentLang !== 'en' && loc && n.name && loc.toLowerCase() !== n.name.toLowerCase()
+        ? `${loc} (${n.name})`
+        : (loc || n.name);
+    };
+    const lines = [
+      ...addNot.map((n) => {
+        const lbl = fmtNot(n);
+        return `<div class="cmp-mod-line gain"><span class="cmp-mod-sign">+</span><span title="${escapeHtml(lbl)}">${escapeHtml(lbl)}</span></div>`;
+      }),
+      ...remNot.map((n) => {
+        const lbl = fmtNot(n);
+        return `<div class="cmp-mod-line loss"><span class="cmp-mod-sign">−</span><span title="${escapeHtml(lbl)}">${escapeHtml(lbl)}</span></div>`;
+      }),
+    ];
+    parts.push(`<div class="cmp-mod-diff">${lines.join('')}</div>`);
+  }
+  for (const ji of linkages.jewel_impacts ?? []) {
+    const fmtD = (n) => (n > 0 ? `+${n}` : String(n));
+    const titleStr = tr('cmpJewelRadiusImpactTitle', {
+      jewel: ji.jewel_title || 'Jewel',
+      radius: locRadius(ji.radius || ''),
+    });
+    const countsStr = tr('cmpJewelImpactCounts', {
+      notableDelta: fmtD(ji.net_notables ?? 0),
+      smallDelta: fmtD(ji.net_small ?? 0),
+    });
+    const bonusLines = (ji.scaled_bonuses ?? []).map((b) => {
+      const cls = b.count_delta < 0 ? 'neg' : 'pos';
+      const mul = `${b.count_delta > 0 ? '+' : ''}${b.count_delta}×`;
+      return `<div class="cmp-jewel-bonus ${cls}"><span class="cmp-jewel-mul">${escapeHtml(mul)}</span><span>${escapeHtml(b.total_effect)}</span></div>`;
+    }).join('');
+    parts.push(`
+      <div class="cmp-jewel-impact">
+        <div class="cmp-jewel-head" data-jump-jewel-socket="${escapeHtml(ji.socket_id)}">
+          <span>💎 ${escapeHtml(titleStr)}</span>
+          <span class="cmp-jewel-counts">${escapeHtml(countsStr)}</span>
+        </div>
+        ${bonusLines}
+      </div>
+    `);
+  }
+  return parts.join('');
+}
+
+function renderBeforeAfterHtml(sc) {
+  if (!sc) return '';
+  const baseM = sc.base_metrics ?? {};
+  const varM = sc.variant_metrics ?? {};
+  const d = sc.deltas ?? {};
+  const specs = [
+    { key: 'total_ehp', label: tr('cmpDeltaEhp'), unit: 'num' },
+    { key: 'damage', label: tr('cmpDeltaDps'), unit: 'num' },
+    { key: 'fire_resistance', label: tr('cmpDeltaFire'), unit: 'pct' },
+    { key: 'lightning_resistance', label: tr('cmpDeltaLight'), unit: 'pct' },
+    { key: 'cold_resistance', label: tr('cmpDeltaCold'), unit: 'pct' },
+    { key: 'chaos_resistance', label: tr('cmpDeltaChaos'), unit: 'pct' },
+    { key: 'life', label: tr('cmpDeltaLife'), unit: 'num' },
+    { key: 'armour', label: tr('cmpDeltaArmour'), unit: 'num' },
+    { key: 'physical_max_hit', label: tr('cmpDeltaPhysHit'), unit: 'num' },
+    { key: 'spirit_unreserved', label: tr('cmpDeltaSpirit'), unit: 'num' },
+  ];
+  const rows = [];
+  for (const s of specs) {
+    const dv = d[s.key];
+    if (dv == null || !Number.isFinite(Number(dv)) || Math.abs(Number(dv)) < 0.5) continue;
+    const n = Number(dv);
+    const cls = n > 0 ? 'pos' : 'neg';
+    const fmtVal = (v) => v == null || !Number.isFinite(Number(v)) ? '—' : (s.unit === 'pct' ? `${Math.round(Number(v))}%` : fmtNum(v));
+    const sign = n > 0 ? '+' : '';
+    const dStr = s.unit === 'pct' ? `${sign}${Math.round(n)}%` : `${sign}${Math.round(n).toLocaleString('en-US')}`;
+    rows.push(`
+      <div class="cmp-ba-row ${cls}">
+        <span class="cmp-ba-k">${escapeHtml(s.label)}</span>
+        <span class="cmp-ba-flow">${escapeHtml(fmtVal(baseM[s.key]))}<small>→</small>${escapeHtml(fmtVal(varM[s.key]))}</span>
+        <span class="cmp-ba-d">${escapeHtml(dStr)}</span>
+      </div>
+    `);
+  }
+  return rows.length ? `<div class="cmp-ba-list">${rows.slice(0, 6).join('')}</div>` : '';
+}
+
+function renderModDiffPreviewHtml(modDiff) {
+  if (!modDiff) return '';
+  const gains = (modDiff.gained ?? []).slice(0, 2);
+  const losses = (modDiff.lost ?? []).slice(0, 3);
+  if (!gains.length && !losses.length) return '';
+  const lines = [
+    ...gains.map((m) => `<div class="cmp-mod-line gain"><span class="cmp-mod-sign">+</span><span title="${escapeHtml(m.text)}">${escapeHtml(m.text)}</span></div>`),
+    ...losses.map((m) => `<div class="cmp-mod-line loss"><span class="cmp-mod-sign">−</span><span title="${escapeHtml(m.text)}">${escapeHtml(m.text)}</span></div>`),
+  ];
+  return `<div class="cmp-mod-diff">${lines.join('')}</div>`;
+}
+
 function renderCompareTabHtml() {
   const items = Array.isArray(overviewComparisons?.items) ? overviewComparisons.items : [];
   const trees = Array.isArray(overviewComparisons?.trees) ? overviewComparisons.trees : [];
@@ -5797,21 +6334,11 @@ function renderCompareTabHtml() {
     return `<div class="issue-item info">${escapeHtml(tr('cmpEmpty'))}</div>`;
   }
   const scKey = activeScenario === 'pinnacle' ? 'pinnacle' : 'mapping';
-  const buildDeltasGrid = (d) => {
-    const chips = [
-      formatDeltaChip(tr('cmpDeltaEhp'), d.total_ehp, 'num'),
-      formatDeltaChip(tr('cmpDeltaDps'), d.damage, 'num'),
-      formatDeltaChip(tr('cmpDeltaFire'), d.fire_resistance, 'pct'),
-      formatDeltaChip(tr('cmpDeltaLight'), d.lightning_resistance, 'pct'),
-      formatDeltaChip(tr('cmpDeltaCold'), d.cold_resistance, 'pct'),
-      formatDeltaChip(tr('cmpDeltaChaos'), d.chaos_resistance, 'pct'),
-      formatDeltaChip(tr('cmpDeltaLife'), d.life, 'num'),
-      formatDeltaChip(tr('cmpDeltaArmour'), d.armour, 'num'),
-      formatDeltaChip(tr('cmpDeltaPhysHit'), d.physical_max_hit, 'num'),
-      formatDeltaChip(tr('cmpDeltaSpirit'), d.spirit_unreserved, 'num'),
-    ].filter(Boolean);
-    return chips.length ? `<div class="cmp-deltas">${chips.slice(0, 6).join('')}</div>` : '';
-  };
+  const allCaveats = [...items, ...trees].flatMap((x) => x.caveats ?? []);
+  const globalDefCav = allCaveats.find((c) => c.code === 'caveat_main_skill_defensive');
+  const globalBanner = globalDefCav
+    ? `<div class="cmp-caveat">${escapeHtml(localizeCaveat(globalDefCav))}</div>`
+    : '';
 
   const itemsHtml = items.length ? `
     <div class="ledger-group">
@@ -5835,9 +6362,13 @@ function renderCompareTabHtml() {
                 </div>
                 <span class="cmp-verdict ${escapeHtml(v)}">${escapeHtml(verdictLabel(v))}</span>
               </div>
-              ${sc ? buildDeltasGrid(sc.deltas ?? {}) : ''}
+              ${cand.base_item?.name ? `<div class="cmp-vs-line">${escapeHtml(tr('cmpVsEquipped', { name: cand.base_item.name }))}</div>` : ''}
+              ${renderBeforeAfterHtml(sc)}
+              ${renderModDiffPreviewHtml(cand.mod_diff)}
+              ${renderCaveatsHtml(cand.caveats, { excludeGlobal: true })}
               ${checksHtml}
               <div class="cmp-actions">
+                <button type="button" class="cmp-btn" data-cmp-compare-item="${idx}">${escapeHtml(tr('cmpCompareSideBySide'))}</button>
                 <button type="button" class="cmp-btn" data-cmp-inspect-item="${idx}">${escapeHtml(tr('cmpViewItem'))}</button>
               </div>
             </div>
@@ -5866,7 +6397,9 @@ function renderCompareTabHtml() {
                 <span class="cmp-verdict ${escapeHtml(v)}">${escapeHtml(verdictLabel(v))}</span>
               </div>
               <div class="cmp-meta-line">${escapeHtml(tr('cmpNodesSummary', { add: (variant.added_nodes ?? []).length, rem: (variant.removed_nodes ?? []).length, net: netStr }))}</div>
-              ${sc ? buildDeltasGrid(sc.deltas ?? {}) : ''}
+              ${renderBeforeAfterHtml(sc)}
+              ${renderTreeLinkagesHtml(variant.tree_linkages)}
+              ${renderCaveatsHtml(variant.caveats, { excludeGlobal: true, excludeJewelSummary: Boolean(variant.tree_linkages?.jewel_impacts?.length) })}
               <div class="cmp-actions">
                 <button type="button" class="cmp-btn${isPreview ? ' is-active' : ''}" data-cmp-preview-tree="${escapeHtml(variant.id)}">${escapeHtml(isPreview ? tr('cmpExitPreview') : tr('cmpPreviewTree'))}</button>
               </div>
@@ -5881,7 +6414,185 @@ function renderCompareTabHtml() {
     ? `<div class="cmp-verified-note">✓ ${escapeHtml(tr('cmpRestoredOk'))}</div>`
     : '';
 
-  return `${itemsHtml}${treesHtml}${verifiedNote}`;
+  return `${globalBanner}${itemsHtml}${treesHtml}${verifiedNote}`;
+}
+
+function localizeProbeName(key, hasIr) {
+  if (key === 'fire_res_10') return tr('probeFireRes');
+  if (key === 'cold_res_10') return tr('probeColdRes');
+  if (key === 'lightning_res_10') return tr('probeLightRes');
+  if (key === 'chaos_res_10') return tr('probeChaosRes');
+  if (key === 'life_100') return tr('probeLife100');
+  if (key === 'es_100') return tr('probeEs100');
+  if (key === 'armour_1000') return tr('probeArmour1000');
+  if (key === 'evasion_1000') return hasIr ? tr('probeEvasionIr1000') : tr('probeEvasion1000');
+  if (key === 'block_5') return tr('probeBlock5');
+  if (key === 'inc_dmg_20') return tr('probeIncDmg20');
+  if (key === 'attack_speed_10') return tr('probeAtkSpd10');
+  if (key === 'crit_chance_30') return tr('probeCritChance30');
+  if (key === 'crit_bonus_20') return tr('probeCritBonus20');
+  if (key === 'flat_phys_10') return tr('probeFlatPhys10');
+  if (key === 'flat_light_10') return tr('probeFlatLight10');
+  return key;
+}
+
+function localizePoolName(key) {
+  if (key === 'minion_companion_inc_dmg') return tr('scalePoolIncDmg');
+  if (key === 'minion_crit_chance') return tr('scalePoolCritChance');
+  if (key === 'minion_crit_bonus') return tr('scalePoolCritBonus');
+  if (key === 'allies_flat_dmg') return tr('scalePoolFlat');
+  if (key === 'minion_speed_more') return tr('scalePoolSpeedMore');
+  if (key === 'presence_banner_aura') return tr('scalePoolAura');
+  return key;
+}
+
+function localizePoolStatus(status) {
+  if (status === 'scarce_high') return tr('scaleStatusScarce');
+  if (status === 'stacked') return tr('scaleStatusStacked');
+  return tr('scaleStatusGrowing');
+}
+
+function renderScalingTabHtml() {
+  if (!overviewScaling) return `<div class="issue-item info">${escapeHtml(tr('cmpEmpty'))}</div>`;
+  const scKey = activeScenario === 'pinnacle' ? 'pinnacle' : 'mapping';
+  const defKey = `${scKey}:ws${activeWeaponTab}`;
+  const defData = overviewScaling.defence_weights?.[defKey] ?? Object.values(overviewScaling.defence_weights ?? {})[0] ?? null;
+  const profiles = overviewScaling.profiles ?? [];
+  const profile = getActiveCoreProfile();
+  const flags = getBuildFlags();
+
+  const profileBarHtml = profiles.length ? `
+    <div class="scale-profile-bar">
+      <span class="scale-profile-k">${escapeHtml(tr('scaleCoreLabel'))}</span>
+      <select class="scale-profile-sel" id="scale-profile-select">
+        ${profiles.map((p) => `<option value="${escapeHtml(p.id)}"${p.id === profile?.id ? ' selected' : ''}>${escapeHtml(p.skill_name)}${p.pob_dps_modeled ? ` · ${fmtNum(p.mapping_dps)}` : ''}</option>`).join('')}
+      </select>
+      <span class="scale-profile-tag${coreProfileCustomized ? ' custom' : ''}">${escapeHtml(coreProfileCustomized ? tr('scaleCustomTag') : tr('scaleAutoTag'))}</span>
+    </div>
+  ` : '';
+
+  const unmodeledNotice = profile && !profile.pob_dps_modeled
+    ? `<div class="cmp-caveat info">${escapeHtml(tr('scaleUnmodeledNotice', { skill: profile.skill_name }))}</div>`
+    : '';
+
+  // 1) PoB2-Tested Defence Marginal Weights
+  const defWeights = defData?.weights ?? [];
+  const maxDef = Math.max(1, ...defWeights.map((w) => Math.max(0, Number(w.delta_ehp) || 0)));
+  const defHtml = defWeights.length ? `
+    <div class="ledger-group">
+      <div class="ledger-heading">${escapeHtml(tr('scaleDefTitle'))}</div>
+      <div class="weight-list">
+        ${defWeights.map((w) => {
+          const d = Number(w.delta_ehp) || 0;
+          const isZero = d <= 0.5;
+          const barW = isZero ? 0 : Math.max(5, Math.min(100, (d / maxDef) * 100));
+          return `
+            <div class="weight-row${isZero ? ' zero' : ''}" title="${escapeHtml(w.mod)}">
+              <div class="weight-name-wrap">
+                <span class="weight-name">${escapeHtml(localizeProbeName(w.key, flags.has_iron_reflexes))}</span>
+                <div class="weight-bar-bg"><div class="weight-bar-fill" style="width:${barW.toFixed(1)}%"></div></div>
+              </div>
+              <span class="weight-val">${isZero ? escapeHtml(tr('scaleCappedZero')) : `+${fmtNum(d)}`}</span>
+              <span class="weight-pct">${isZero ? '—' : `+${Number(w.pct_ehp || 0).toFixed(1)}%`}</span>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  // 2) Offense section: either PoB2-tested Offense Weights (for modeled skills) OR Expandable Archetype Pools (for Summon Squire / Minion)
+  let offenseHtml = '';
+  const offKey = profile ? `${profile.id}:${scKey}` : null;
+  const offData = offKey ? overviewScaling.offense_weights?.[offKey] : null;
+  if (profile?.pob_dps_modeled && offData?.weights?.length) {
+    const maxOff = Math.max(0.1, ...offData.weights.map((w) => Math.max(0, Number(w.pct_damage) || 0)));
+    offenseHtml = `
+      <div class="ledger-group">
+        <div class="ledger-heading">${escapeHtml(tr('scaleOffTestedTitle'))} · ${escapeHtml(profile.skill_name)}</div>
+        <div class="weight-list">
+          ${offData.weights.map((w) => {
+            const p = Number(w.pct_damage) || 0;
+            const isZero = p <= 0.05;
+            const barW = isZero ? 0 : Math.max(5, Math.min(100, (p / maxOff) * 100));
+            return `
+              <div class="weight-row${isZero ? ' zero' : ''}" title="${escapeHtml(w.mod)}">
+                <div class="weight-name-wrap">
+                  <span class="weight-name">${escapeHtml(localizeProbeName(w.key, false))}</span>
+                  <div class="weight-bar-bg"><div class="weight-bar-fill off" style="width:${barW.toFixed(1)}%"></div></div>
+                </div>
+                <span class="weight-val off">${isZero ? '0' : `+${fmtNum(w.delta_damage)}`}</span>
+                <span class="weight-pct">${isZero ? '—' : `+${p.toFixed(1)}%`}</span>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  } else {
+    const pools = overviewScaling.archetype_pools ?? [];
+    offenseHtml = pools.length ? `
+      <div class="ledger-group">
+        <div class="ledger-heading">${escapeHtml(tr('scalePoolsTitle'))}</div>
+        <div class="pool-list">
+          ${pools.map((pool) => {
+            const isOpen = expandedPoolKeys.has(pool.key);
+            const totalStr = pool.unit === 'list' ? `${pool.sources.length}` : `+${Math.round(pool.total)}%`;
+            const srcRows = isOpen ? `
+              <div class="pool-sources">
+                ${pool.sources.map((src, sIdx) => {
+                  const mulTag = src.multiplier > 1 ? ` (${src.multiplier}×)` : '';
+                  const effStr = src.effective_value != null ? `+${Math.round(src.effective_value)}%` : '↗';
+                  return `
+                    <button type="button" class="pool-src-row" data-pool-key="${escapeHtml(pool.key)}" data-pool-src-idx="${sIdx}">
+                      <span class="pool-src-main">
+                        <span class="pool-src-name">${escapeHtml(src.source_name)}${escapeHtml(mulTag)}</span>
+                        <span class="pool-src-text" title="${escapeHtml(src.text)}">${escapeHtml(src.text)}</span>
+                      </span>
+                      <span class="pool-src-val">${escapeHtml(effStr)}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            ` : '';
+            return `
+              <div class="pool-card">
+                <button type="button" class="pool-head" data-pool-toggle="${escapeHtml(pool.key)}" aria-expanded="${isOpen}">
+                  <span class="pool-head-left">
+                    <span class="pool-title">${isOpen ? '▾' : '▸'} ${escapeHtml(localizePoolName(pool.key))}</span>
+                    <span class="pool-sub">${escapeHtml(tr('scaleSourcesCount', { n: pool.sources.length }))}</span>
+                  </span>
+                  <span class="pool-head-right">
+                    <span class="pool-status ${escapeHtml(pool.status)}">${escapeHtml(localizePoolStatus(pool.status))}</span>
+                    <span class="pool-total">${escapeHtml(totalStr)}</span>
+                  </span>
+                </button>
+                ${srcRows}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    ` : '';
+  }
+
+  // 3) Affix Effectiveness Quick Guide tailored to selected archetype
+  const arch = profile?.archetype || 'minion_companion';
+  const effText = arch === 'spell_elem' ? tr('affixSpellEff') : arch === 'minion_companion' ? tr('affixMinionEff') : tr('affixAttackEff');
+  const indText = arch === 'spell_elem' ? tr('affixSpellInd') : arch === 'minion_companion' ? tr('affixMinionInd') : tr('affixAttackInd');
+  const ineffText = arch === 'spell_elem' ? tr('affixSpellIneff') : arch === 'minion_companion' ? tr('affixMinionIneff') : tr('affixAttackIneff');
+  const guideHtml = `
+    <div class="ledger-group">
+      <div class="ledger-heading">${escapeHtml(tr('scaleAffixGuideTitle'))}</div>
+      <div class="affix-guide">
+        <div class="affix-row eff"><strong>✅ ${escapeHtml(tr('affixEffectiveTag'))}</strong><span>${escapeHtml(effText)}</span></div>
+        <div class="affix-row ind"><strong>🔁 ${escapeHtml(tr('affixIndirectTag'))}</strong><span>${escapeHtml(indText)}</span></div>
+        <div class="affix-row ineff"><strong>❌ ${escapeHtml(tr('affixIneffectiveTag'))}</strong><span>${escapeHtml(ineffText)}</span></div>
+      </div>
+    </div>
+  `;
+
+  return `${profileBarHtml}${unmodeledNotice}${defHtml}${offenseHtml}${guideHtml}`;
 }
 
 function renderDiagPanel() {
@@ -5979,16 +6690,21 @@ function renderDiagPanel() {
   ` : '';
 
   const cmpTotal = (overviewComparisons?.items?.length ?? 0) + (overviewComparisons?.trees?.length ?? 0);
-  const subtabsHtml = cmpTotal > 0 ? `
-      <div class="diag-subtabs" role="tablist">
+  const hasScaling = Boolean(overviewScaling);
+  const tabCount = 1 + (cmpTotal > 0 ? 1 : 0) + (hasScaling ? 1 : 0);
+  const subtabsHtml = tabCount > 1 ? `
+      <div class="diag-subtabs${tabCount === 2 ? ' cols-2' : ''}" role="tablist">
         <button type="button" data-diag-tab="overview" aria-pressed="${activeDiagTab === 'overview'}">${escapeHtml(tr('diagTabOverview'))}</button>
-        <button type="button" data-diag-tab="compare" aria-pressed="${activeDiagTab === 'compare'}">${escapeHtml(tr('diagTabCompare', { n: cmpTotal }))}</button>
+        ${cmpTotal > 0 ? `<button type="button" data-diag-tab="compare" aria-pressed="${activeDiagTab === 'compare'}">${escapeHtml(tr('diagTabCompare', { n: cmpTotal }))}</button>` : ''}
+        ${hasScaling ? `<button type="button" data-diag-tab="scaling" aria-pressed="${activeDiagTab === 'scaling'}">${escapeHtml(tr('diagTabScaling'))}</button>` : ''}
       </div>
   ` : '';
 
-  const bodyContent = activeDiagTab === 'compare' && cmpTotal > 0
-    ? renderCompareTabHtml()
-    : `
+  const bodyContent = activeDiagTab === 'scaling' && hasScaling
+    ? renderScalingTabHtml()
+    : activeDiagTab === 'compare' && cmpTotal > 0
+      ? renderCompareTabHtml()
+      : `
       <div class="ledger-group">
         <div class="ledger-heading">${escapeHtml(tr('diagTitle'))}</div>
         <div class="issue-list">${issueHtml}</div>
@@ -6022,6 +6738,18 @@ function renderDiagPanel() {
     </div>
   `;
 
+  const skillSelEl = host.querySelector('#char-skill-select');
+  if (skillSelEl) {
+    skillSelEl.onchange = () => {
+      const nextIdx = Number(skillSelEl.value);
+      selectedSkillGroupIdx = Number.isFinite(nextIdx) ? nextIdx : null;
+      const chosen = overviewSkillCalcs.find((s) => Number(s.group_index) === nextIdx);
+      if (chosen && (chosen.weapon_set === 1 || chosen.weapon_set === 2) && chosen.weapon_set !== activeWeaponTab) {
+        activeWeaponTab = chosen.weapon_set;
+      }
+      renderWorkbench();
+    };
+  }
   for (const btn of host.querySelectorAll('[data-ctx-scenario]')) {
     btn.onclick = (e) => {
       e.stopPropagation();
@@ -6034,6 +6762,45 @@ function renderDiagPanel() {
       setWeaponTab(btn.dataset.ctxWs);
     };
   }
+  const scaleSel = host.querySelector('#scale-profile-select');
+  if (scaleSel) {
+    scaleSel.onchange = () => {
+      activeCoreProfileId = scaleSel.value;
+      coreProfileCustomized = activeCoreProfileId !== overviewScaling?.default_profile_id;
+      try { localStorage.setItem(CORE_PROFILE_STORAGE_KEY, activeCoreProfileId); } catch {}
+      renderDiagPanel();
+      if (selected) selectNode(selected, !drawerRight.classList.contains('collapsed'));
+    };
+  }
+  for (const btn of host.querySelectorAll('[data-pool-toggle]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const k = btn.dataset.poolToggle;
+      if (expandedPoolKeys.has(k)) expandedPoolKeys.delete(k);
+      else expandedPoolKeys.add(k);
+      renderDiagPanel();
+    };
+  }
+  for (const btn of host.querySelectorAll('[data-pool-src-idx]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const pool = (overviewScaling?.archetype_pools ?? []).find((p) => p.key === btn.dataset.poolKey);
+      const src = pool?.sources?.[Number(btn.dataset.poolSrcIdx)];
+      if (!src) return;
+      if (src.source_type === 'equipment' && src.slot && equipmentMap[src.slot]) {
+        pinItemCard(equipmentMap[src.slot]);
+      } else if (src.source_type === 'jewel' && src.source_id) {
+        const j = overviewJewels.find((x) => String(x.node_id) === String(src.source_id));
+        if (j) pinJewelCard(j);
+        jumpToTreeNode(src.source_id, 3000);
+      } else if (src.source_type === 'passive' && src.source_id) {
+        jumpToTreeNode(src.source_id, 3000);
+      } else if (src.source_type === 'skill') {
+        const target = document.getElementById('sec-skills');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    };
+  }
   for (const btn of host.querySelectorAll('[data-diag-tab]')) {
     btn.onclick = (e) => {
       e.stopPropagation();
@@ -6041,11 +6808,27 @@ function renderDiagPanel() {
       renderDiagPanel();
     };
   }
+  for (const btn of host.querySelectorAll('[data-cmp-compare-item]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const cand = overviewComparisons?.items?.[Number(btn.dataset.cmpCompareItem)];
+      if (cand) pinCompareCard(cand);
+    };
+  }
   for (const btn of host.querySelectorAll('[data-cmp-inspect-item]')) {
     btn.onclick = (e) => {
       e.stopPropagation();
       const cand = overviewComparisons?.items?.[Number(btn.dataset.cmpInspectItem)];
       if (cand?.item) pinItemCard(cand.item);
+    };
+  }
+  for (const btn of host.querySelectorAll('[data-jump-jewel-socket]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const sid = btn.dataset.jumpJewelSocket;
+      const j = overviewJewels.find((x) => String(x.node_id) === String(sid));
+      if (j) pinJewelCard(j);
+      jumpToTreeNode(sid, 3000);
     };
   }
   for (const btn of host.querySelectorAll('[data-cmp-preview-tree]')) {
@@ -6093,6 +6876,14 @@ function renderWorkbench() {
   } else if (pinnedState?.kind === 'jewel') {
     pinnedBodyEl.innerHTML = renderJewelCardHtml(pinnedState.jewel, { pinned: true });
     wireCopyActions(pinnedBodyEl, { jewel: pinnedState.jewel });
+    positionPinnedCard();
+  } else if (pinnedState?.kind === 'compare') {
+    const titleSpan = pinnedBarEl.querySelector('[data-i18n]');
+    if (titleSpan) titleSpan.textContent = tr('pinnedCompareTitle');
+    pinnedBodyEl.innerHTML = renderSideBySideCompareHtml(pinnedState.cand);
+    const cols = pinnedBodyEl.querySelectorAll('.compare-modal-grid > div');
+    if (cols[0] && pinnedState.cand.base_item) wireCopyActions(cols[0], { item: pinnedState.cand.base_item });
+    if (cols[1] && pinnedState.cand.item) wireCopyActions(cols[1], { item: pinnedState.cand.item });
     positionPinnedCard();
   } else if (pinnedState?.kind === 'stat') {
     const fresh = currentStatDetailMap.get(pinnedState.key) ?? pinnedState.stat;

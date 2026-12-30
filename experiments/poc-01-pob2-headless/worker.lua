@@ -496,6 +496,147 @@ local function handle(request)
             constraint_checks = constraintChecks(before, after),
             restored = true
         })
+    elseif request.operation == "evaluate_skills" then
+        if not active then
+            return reply(request, "needs_input", {}, {}, { "load_build must succeed first" })
+        end
+        local scList = type(request.scenarios) == "table" and #request.scenarios > 0 and request.scenarios or { "mapping", "pinnacle" }
+        local skillsTab = build.skillsTab
+        local origGroup = build.mainSocketGroup
+        local origWs = build.itemsTab and build.itemsTab.activeItemSet and build.itemsTab.activeItemSet.weaponSet or 1
+        local results = {}
+        if skillsTab and skillsTab.socketGroupList then
+            for idx, group in ipairs(skillsTab.socketGroupList) do
+                if group.enabled ~= false and group.gemList and #group.gemList > 0 then
+                    local activeName = nil
+                    for _, gem in ipairs(group.gemList) do
+                        local ge = gem.grantedEffect
+                        local isSup = (ge and ge.support == true)
+                            or (gem.gemData and gem.gemData.grantedEffect and gem.gemData.grantedEffect.support == true)
+                            or false
+                        if gem.enabled ~= false and not isSup then
+                            activeName = (ge and ge.name) or gem.nameSpec
+                            break
+                        end
+                    end
+                    if activeName then
+                        local ws = group.set1 ~= false and 1 or (group.set2 ~= false and 2 or 1)
+                        for _, sc in ipairs(scList) do
+                            local okCalc, m = pcall(function()
+                                applyScenario(sc, {
+                                    preserve_config = request.preserve_config,
+                                    weapon_set = ws,
+                                    main_socket_group = idx,
+                                })
+                                return metrics()
+                            end)
+                            if okCalc and m then
+                                table.insert(results, {
+                                    group_index = idx,
+                                    skill_name = m.main_skill or activeName,
+                                    scenario = sc,
+                                    weapon_set = m.weapon_set or ws,
+                                    damage = m.damage,
+                                    total_ehp = m.total_ehp,
+                                })
+                            end
+                        end
+                    end
+                end
+            end
+        end
+        applyScenario(request.scenario or "mapping", {
+            preserve_config = request.preserve_config,
+            weapon_set = origWs,
+            main_socket_group = origGroup,
+        })
+        return reply(request, "ok", { skill_calculations = results })
+    elseif request.operation == "stat_weights" then
+        if not active then
+            return reply(request, "needs_input", {}, {}, { "load_build must succeed first" })
+        end
+        local probes = type(request.probes) == "table" and request.probes or {}
+        if #probes == 0 then
+            return reply(request, "needs_input", {}, {}, { "probes array is required" })
+        end
+        local origGroup = build.mainSocketGroup
+        local origWs = build.itemsTab and build.itemsTab.activeItemSet and build.itemsTab.activeItemSet.weaponSet or 1
+        applyScenario(request.scenario, request)
+        local base = metrics()
+        local configTab = build.configTab
+        local configSet = configTab.configSets and configTab.configSets[configTab.activeConfigSetId]
+        local hadList = configSet and type(configSet.customModsList) == "table"
+        local origList = {}
+        if hadList then
+            for i, blk in ipairs(configSet.customModsList) do origList[i] = blk end
+        end
+        local origLegacy = configSet and configSet.input and configSet.input.customMods or ""
+        local weights = {}
+        for _, probe in ipairs(probes) do
+            if type(probe) == "table" and type(probe.mod) == "string" and probe.mod ~= "" then
+                if configSet then
+                    if not hadList then
+                        configSet.customModsList = {}
+                        if origLegacy ~= "" then
+                            table.insert(configSet.customModsList, { title = "Default", enabled = true, text = origLegacy })
+                        end
+                    end
+                    table.insert(configSet.customModsList, { title = "__probe", enabled = true, text = probe.mod })
+                end
+                local okProbe, after = pcall(function()
+                    configTab:BuildModList()
+                    wipeGlobalCache()
+                    build.calcsTab:BuildOutput()
+                    return metrics()
+                end)
+                if configSet then
+                    configSet.customModsList = {}
+                    for i, blk in ipairs(origList) do configSet.customModsList[i] = blk end
+                    if not hadList then configSet.customModsList = nil end
+                end
+                if okProbe and after then
+                    local dEhp = (after.total_ehp or 0) - (base.total_ehp or 0)
+                    local dDmg = (after.damage or 0) - (base.damage or 0)
+                    local pctEhp = (base.total_ehp and base.total_ehp > 0) and (dEhp / base.total_ehp * 100) or 0
+                    local pctDmg = (base.damage and base.damage > 0) and (dDmg / base.damage * 100) or 0
+                    table.insert(weights, {
+                        key = probe.key,
+                        kind = probe.kind or "defence",
+                        mod = probe.mod,
+                        delta_ehp = dEhp,
+                        pct_ehp = pctEhp,
+                        delta_damage = dDmg,
+                        pct_damage = pctDmg,
+                        delta_phys_hit = (after.physical_max_hit or 0) - (base.physical_max_hit or 0),
+                        delta_fire_hit = (after.fire_max_hit or 0) - (base.fire_max_hit or 0),
+                        delta_cold_hit = (after.cold_max_hit or 0) - (base.cold_max_hit or 0),
+                        delta_light_hit = (after.lightning_max_hit or 0) - (base.lightning_max_hit or 0),
+                        delta_chaos_hit = (after.chaos_max_hit or 0) - (base.chaos_max_hit or 0),
+                        delta_life = (after.life or 0) - (base.life or 0),
+                        delta_armour = (after.armour or 0) - (base.armour or 0),
+                    })
+                end
+            end
+        end
+        if configSet then
+            configSet.customModsList = {}
+            for i, blk in ipairs(origList) do configSet.customModsList[i] = blk end
+            if not hadList then configSet.customModsList = nil end
+        end
+        applyScenario(request.scenario or "mapping", {
+            preserve_config = request.preserve_config,
+            weapon_set = origWs,
+            main_socket_group = origGroup,
+        })
+        return reply(request, "ok", {
+            scenario = request.scenario or "mapping",
+            weapon_set = base.weapon_set or 1,
+            main_skill = base.main_skill,
+            main_skill_group = base.main_skill_group,
+            base_ehp = base.total_ehp,
+            base_damage = base.damage,
+            weights = weights,
+        })
     elseif request.operation == "restore" then
         if not active then
             return reply(request, "needs_input", {}, {}, { "load_build must succeed first" })
