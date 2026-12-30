@@ -75,3 +75,15 @@ test("every i18n key referenced in tree-viewer.template.html exists in messages.
   const missing = [...referenced].filter((k) => !Object.prototype.hasOwnProperty.call(table.messages, k));
   assert.deepEqual(missing, [], `Missing keys in src/i18n/messages.json: ${missing.join(", ")}`);
 });
+
+test("every Layer-1 item property label has a localized prop* entry in messages.json", () => {
+  const table = loadMessageTable();
+  const requiredProps = [
+    "propArmour", "propEvasion", "propEnergyShield", "propRunicWard", "propWard",
+    "propSpirit", "propQuality", "propBlockChance", "propPhysicalDamage", "propElementalDamage",
+    "propCriticalHitChance", "propAttacksPerSecond", "propWeaponRange",
+    "propCharmSlots", "propCatalyst", "propCatalystQuality",
+  ];
+  const missing = requiredProps.filter((k) => !table.messages[k]);
+  assert.deepEqual(missing, [], `Missing Layer-1 property i18n keys: ${missing.join(", ")}`);
+});

@@ -8,6 +8,7 @@ import { normalizeOfficialTree, mergeAllocations } from "../../src/passive-tree/
 import { parsePobItem } from "../../src/build-model/parse-item.mjs";
 import { loadPob2GemCatalog } from "../../src/pob2/gem-catalog.mjs";
 import { loadMessageTable } from "../../src/i18n/i18n.mjs";
+import { MOD_TRANSLATION_RULES, GEM_TAG_TRANSLATIONS } from "../../src/i18n/game-i18n.mjs";
 
 const here = resolve(fileURLToPath(new URL(".", import.meta.url)));
 const root = resolve(here, "../..");
@@ -105,9 +106,22 @@ async function loadOptionalLocale(code) {
 }
 
 const localePacks = {};
+const gameLocalePacks = {};
 for (const code of ["zh-CN", "zh-TW"]) {
   const pack = await loadOptionalLocale(code);
   if (pack) localePacks[code] = pack;
+  const gameFile = resolve(localesDir, `game-${code}.json`);
+  if (existsSync(gameFile)) {
+    const raw = await readFile(gameFile);
+    const parsed = JSON.parse(raw.toString("utf8"));
+    gameLocalePacks[code] = {
+      code,
+      source: parsed.source ?? `.local/poc-01/official-tree/locales/game-${code}.json`,
+      hash: hashBytes(raw),
+      entities: parsed.entities ?? {},
+      descriptions: parsed.descriptions ?? {},
+    };
+  }
 }
 
 const backgroundImage = existsSync(backgroundPath) ? await readFile(backgroundPath) : null;
@@ -119,6 +133,40 @@ const masteryCoords = existsSync(pobTreeLuaPath) && masteryBgImage
 
 const tree = normalizeOfficialTree(official, { revision: "main" });
 const merged = mergeAllocations(tree, base);
+
+const stripTreeMarkup = (text) =>
+  String(text ?? "")
+    .replace(/<[a-z]+>\{([^}]+)\}/gi, "$1")
+    .replace(/<[^>]+>/g, "")
+    .replace(/\[([^\]|]+)\|([^\]]+)\]/g, "$2")
+    .replace(/\[([^\]]+)\]/g, "$1")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+
+const rawVariantsBySkill = new Map();
+for (const rawNode of Object.values(official.nodes ?? {})) {
+  if (rawNode?.skill != null && Array.isArray(rawNode.variantEffects) && rawNode.variantEffects.length) {
+    rawVariantsBySkill.set(String(rawNode.skill), rawNode.variantEffects);
+  }
+}
+
+function matchVariantEffectId(pobId, nodeStats) {
+  const variants = rawVariantsBySkill.get(String(pobId));
+  if (!variants?.length || !Array.isArray(nodeStats) || !nodeStats.length) return undefined;
+  const statSet = new Set(nodeStats.map(stripTreeMarkup));
+  let bestId = undefined;
+  let bestScore = 0;
+  for (const ve of variants) {
+    if (ve?.effect == null || !Array.isArray(ve.stats) || !ve.stats.length) continue;
+    const score = ve.stats.reduce((acc, s) => acc + (statSet.has(stripTreeMarkup(s)) ? 1 : 0), 0);
+    if (score > bestScore) {
+      bestScore = score;
+      bestId = String(ve.effect);
+    }
+  }
+  return bestScore > 0 ? bestId : undefined;
+}
 
 // Resolve active class & ascendancy metadata from official tree classes list.
 const ascendancyMetaById = new Map();
@@ -1026,8 +1074,11 @@ const compact = {
   build_overview: buildOverview,
   ui_chrome: uiChrome,
   i18n: loadMessageTable(),
+  mod_rules: MOD_TRANSLATION_RULES,
+  gem_tags_i18n: GEM_TAG_TRANSLATIONS,
   source: merged.source,
   locale_packs: localePacks,
+  game_locale_packs: gameLocalePacks,
   bounds: mainBounds,
   main_bounds: mainBounds,
   icon_atlas: {
@@ -1089,6 +1140,7 @@ const compact = {
     const size = nodeSize(node);
     const jewel = jewelByNodeId.get(node.pob_id) ?? undefined;
     const stats = node.allocated && node.pob_stats?.length ? node.pob_stats : node.stats;
+    const variantEffectId = matchVariantEffectId(node.pob_id, stats);
     return {
       official_id: node.official_id,
       pob_id: node.pob_id,
@@ -1103,6 +1155,7 @@ const compact = {
       icon_size: size.icon,
       can_allocate: canAllocate,
       stats,
+      variant_effect_id: variantEffectId,
       jewel,
       flavour_text: node.flavour_text.length ? node.flavour_text : undefined,
       recipe: node.recipe.length ? node.recipe : undefined,

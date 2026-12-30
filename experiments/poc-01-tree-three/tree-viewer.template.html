@@ -99,21 +99,23 @@ h1{
 }
 .diag-toggle-btn.has-error .diag-dot{background:#d44646}
 .diag-toggle-btn.is-ok .diag-dot{background:#5cb096}
-.lang-switch,.layout-switch{
+.lang-switch,.layout-switch,.gtext-switch{
   display:inline-flex;align-items:stretch;height:26px;
   background:#0a0907;border:1px solid var(--line-iron);border-radius:1px;padding:0;gap:0;
   box-shadow:inset 0 1px 4px rgba(0,0,0,.85);
 }
-.lang-switch button,.layout-switch button{
+.lang-switch button,.layout-switch button,.gtext-switch button{
   background:transparent;color:var(--dim);border:0;border-right:1px solid #241e16;border-radius:0;
   padding:0 8px;height:24px;line-height:24px;font-size:11.5px;cursor:pointer;white-space:nowrap;text-align:center;
   transition:background .15s,color .15s,box-shadow .15s;
 }
 .layout-switch button{min-width:82px}
 .lang-switch button{min-width:44px}
-.lang-switch button:last-child,.layout-switch button:last-child{border-right:0}
-.lang-switch button:hover,.layout-switch button:hover{color:var(--text);background:#17130e}
-.lang-switch button[aria-pressed="true"],.layout-switch button[aria-pressed="true"]{
+.gtext-switch button{min-width:42px;padding:0 6px}
+.gtext-switch.is-en{opacity:.42;pointer-events:none}
+.lang-switch button:last-child,.layout-switch button:last-child,.gtext-switch button:last-child{border-right:0}
+.lang-switch button:hover,.layout-switch button:hover,.gtext-switch button:hover{color:var(--text);background:#17130e}
+.lang-switch button[aria-pressed="true"],.layout-switch button[aria-pressed="true"],.gtext-switch button[aria-pressed="true"]{
   background:linear-gradient(180deg,#261d12,#17120b);
   color:var(--gold-bright);
   box-shadow:inset 0 -2px 0 var(--gold),inset 0 1px 0 rgba(243,222,160,.12);
@@ -1691,6 +1693,10 @@ h1{
     </div>
     <button type="button" id="btn-toggle-diag" class="diag-toggle-btn" aria-pressed="true" data-i18n-title="toggleDiagTitle"><span class="diag-dot"></span><span data-i18n="toggleDiag">Diagnosis</span></button>
     <div id="lang-switch" class="lang-switch" role="group" aria-label="Language"></div>
+    <div id="game-text-switch" class="gtext-switch" role="group" data-i18n-title="gameTextToggleTitle">
+      <button type="button" data-gtext-mode="translated" data-i18n="gameTextTranslated" aria-pressed="true">Loc</button>
+      <button type="button" data-gtext-mode="original" data-i18n="gameTextOriginal" aria-pressed="false">Raw</button>
+    </div>
     <span class="badge" id="char-badge"></span>
     <span class="badge" id="alloc-badge"></span>
   </div>
@@ -1917,6 +1923,9 @@ function cleanMarkup(text) {
 }
 
 function formatRecipe(code) {
+  if (!isGameTextLocalized()) {
+    return String(code ?? '').replace(/([a-z])([A-Z])/g, '$1 $2');
+  }
   const key = `recipe${String(code ?? '').trim()}`;
   if (i18nMessages[key]) return tr(key);
   return String(code ?? '').replace(/([a-z])([A-Z])/g, '$1 $2');
@@ -1940,11 +1949,189 @@ const i18nFallbackMap = i18nTable.meta?.fallbackOrder ?? {};
 const i18nMessages = i18nTable.messages ?? {};
 
 const LANG_STORAGE_KEY = 'poe2buddy.tree.lang';
+const GAME_TEXT_STORAGE_KEY = 'poe2buddy.tree.gameTextMode';
 let currentLang = i18nTable.meta?.defaultLocale ?? 'zh-CN';
+let gameTextMode = 'translated';
 try {
   const saved = localStorage.getItem(LANG_STORAGE_KEY);
   if (saved && i18nLocaleSet.has(saved)) currentLang = saved;
+  const savedGText = localStorage.getItem(GAME_TEXT_STORAGE_KEY);
+  if (savedGText === 'translated' || savedGText === 'original') gameTextMode = savedGText;
 } catch {}
+
+function isGameTextLocalized() {
+  return currentLang !== 'en' && gameTextMode === 'translated';
+}
+
+const compiledModRules = (Array.isArray(data.mod_rules) ? data.mod_rules : []).map((r) => ({
+  re: new RegExp(r.p, 'i'),
+  c: r.c,
+  t: r.t,
+}));
+
+const treeNodeLocByEnName = {};
+for (const [code, pack] of Object.entries(data.locale_packs ?? {})) {
+  const map = new Map();
+  for (const n of data.nodes ?? []) {
+    if (!n.name) continue;
+    const entry = pack?.nodes?.[String(n.pob_id)];
+    if (entry?.name) {
+      const k = cleanMarkup(n.name).toLowerCase();
+      if (!map.has(k) || n.type === 'keystone' || n.type === 'notable' || n.is_notable) {
+        map.set(k, cleanMarkup(entry.name));
+      }
+    }
+  }
+  treeNodeLocByEnName[code] = map;
+}
+
+function locPropLabel(label) {
+  const raw = String(label ?? '').trim();
+  const keyMap = {
+    'Armour': 'propArmour',
+    'Evasion': 'propEvasion',
+    'Energy Shield': 'propEnergyShield',
+    'Runic Ward': 'propRunicWard',
+    'Ward': 'propWard',
+    'Spirit': 'propSpirit',
+    'Quality': 'propQuality',
+    'Block Chance': 'propBlockChance',
+    'Physical Damage': 'propPhysicalDamage',
+    'Elemental Damage': 'propElementalDamage',
+    'Critical Hit Chance': 'propCriticalHitChance',
+    'Attacks per Second': 'propAttacksPerSecond',
+    'Weapon Range': 'propWeaponRange',
+    'Charm Slots': 'propCharmSlots',
+    'Catalyst': 'propCatalyst',
+    'CatalystQuality': 'propCatalystQuality',
+  };
+  const key = keyMap[raw];
+  return key ? tr(key) : raw;
+}
+
+function locGameEntity(name) {
+  const clean = String(name ?? '').trim();
+  if (!clean || !isGameTextLocalized()) return clean;
+  const order = currentLang === 'zh-TW' ? ['zh-TW', 'zh-CN'] : ['zh-CN'];
+  for (const code of order) {
+    const hit = data.game_locale_packs?.[code]?.entities?.[clean];
+    if (hit) return hit;
+    const nodeHit = treeNodeLocByEnName[code]?.get(clean.toLowerCase());
+    if (nodeHit) return nodeHit;
+  }
+  return clean;
+}
+
+function locGameTag(tag) {
+  const clean = String(tag ?? '').trim();
+  if (!clean || !isGameTextLocalized()) return clean;
+  const tbl = data.gem_tags_i18n ?? {};
+  const isTw = currentLang === 'zh-TW';
+  if (tbl[clean]) return isTw ? tbl[clean].t : tbl[clean].c;
+  if (/[,/]/.test(clean)) {
+    return clean
+      .split(/(\s*[,/]\s*)/)
+      .map((part) => {
+        if (/^\s*[,/]\s*$/.test(part)) return part;
+        const hit = tbl[part.trim()];
+        return hit ? (isTw ? hit.t : hit.c) : part;
+      })
+      .join('');
+  }
+  return clean;
+}
+
+function locGameDesc(gemName, fallbackDesc) {
+  const fallback = String(fallbackDesc ?? '').trim();
+  if (!isGameTextLocalized()) return fallback;
+  const clean = String(gemName ?? '').trim();
+  const order = currentLang === 'zh-TW' ? ['zh-TW', 'zh-CN'] : ['zh-CN'];
+  for (const code of order) {
+    const hit = data.game_locale_packs?.[code]?.descriptions?.[clean];
+    if (hit) return hit;
+  }
+  return fallback;
+}
+
+function locTreeVariantLabel(label) {
+  const raw = String(label ?? '').trim();
+  if (!raw || !isGameTextLocalized()) return raw;
+  const m = raw.match(/^(.+?)\s*\(([+-]?\d+)\s*pts?\)$/i);
+  if (m) {
+    const nameLoc = locGameEntity(m[1].trim());
+    return `${nameLoc} (${m[2]} ${currentLang === 'zh-TW' ? '點' : '点'})`;
+  }
+  return locGameEntity(raw);
+}
+
+function locGameMod(line) {
+  const raw = cleanMarkup(line);
+  if (!raw || !isGameTextLocalized()) return raw;
+  const isTw = currentLang === 'zh-TW';
+
+  const bondedMatch = raw.match(/^Bonded:\s*(.+)$/i);
+  if (bondedMatch) return `${isTw ? '羈絆：' : '羁绊：'}${locGameMod(bondedMatch[1])}`;
+
+  const grantsLvMatch = raw.match(/^Grants Skill:\s*Level\s+(\d+)\s+(.+)$/i);
+  if (grantsLvMatch) {
+    const sk = locGameEntity(grantsLvMatch[2].trim());
+    return isTw ? `賦予技能：等級 ${grantsLvMatch[1]} ${sk}` : `赋予技能：等级 ${grantsLvMatch[1]} ${sk}`;
+  }
+  const grantsPlainMatch = raw.match(/^Grants Skill:\s*(.+)$/i);
+  if (grantsPlainMatch) {
+    const sk = locGameEntity(grantsPlainMatch[1].trim());
+    return isTw ? `賦予技能：${sk}` : `赋予技能：${sk}`;
+  }
+
+  const allocMatch = raw.match(/^Allocates\s+(.+)$/i);
+  if (allocMatch) {
+    const notLoc = locGameEntity(allocMatch[1].trim());
+    return isTw ? `塗油配置：${notLoc}` : `涂油配置：${notLoc}`;
+  }
+
+  const notableRadMatch = raw.match(/^Notable Passive Skills in Radius also grant\s+(.+)$/i);
+  if (notableRadMatch) {
+    return `${isTw ? '範圍內核心大點額外賦予：' : '范围内核心大点额外赋予：'}${locGameMod(notableRadMatch[1])}`;
+  }
+  const smallRadMatch = raw.match(/^Small Passive Skills in Radius also grant\s+(.+)$/i);
+  if (smallRadMatch) {
+    return `${isTw ? '範圍內小型天賦額外賦予：' : '范围内小型天赋额外赋予：'}${locGameMod(smallRadMatch[1])}`;
+  }
+  const fromNothingMatch = raw.match(/^Passives in Radius of (.+?) can be Allocated(?:\s+without being connected to your tree)?$/i);
+  if (fromNothingMatch) {
+    const ksLoc = locGameEntity(fromNothingMatch[1].trim());
+    const suffix = /without being connected/i.test(raw) ? (isTw ? '（無需相連）' : '（无需相连）') : '';
+    return isTw ? `${ksLoc} 範圍內的天賦可直接配置${suffix}` : `${ksLoc} 范围内的天赋可直接分配${suffix}`;
+  }
+
+  for (const rule of compiledModRules) {
+    if (rule.re.test(raw)) return raw.replace(rule.re, isTw ? rule.t : rule.c);
+  }
+  const ent = locGameEntity(raw);
+  if (ent && ent !== raw) return ent;
+  return raw;
+}
+
+const gameTextSwitchEl = document.getElementById('game-text-switch');
+function syncGameTextSwitchUi() {
+  if (!gameTextSwitchEl) return;
+  gameTextSwitchEl.classList.toggle('is-en', currentLang === 'en');
+  for (const btn of gameTextSwitchEl.querySelectorAll('[data-gtext-mode]')) {
+    btn.setAttribute('aria-pressed', String(btn.dataset.gtextMode === gameTextMode));
+  }
+}
+if (gameTextSwitchEl) {
+  for (const btn of gameTextSwitchEl.querySelectorAll('[data-gtext-mode]')) {
+    btn.onclick = () => {
+      const next = btn.dataset.gtextMode === 'original' ? 'original' : 'translated';
+      if (gameTextMode === next) return;
+      gameTextMode = next;
+      try { localStorage.setItem(GAME_TEXT_STORAGE_KEY, gameTextMode); } catch {}
+      syncGameTextSwitchUi();
+      applyLanguage(currentLang);
+    };
+  }
+}
 
 function tr(key, params = null) {
   const row = i18nMessages[key];
@@ -2019,18 +2206,51 @@ if (langSwitchEl) {
 
 // Optional localized game-data lookup (falls back cleanly to official international English).
 function activeLocalePack() {
+  if (!isGameTextLocalized()) return null;
+  if (currentLang === 'zh-TW') {
+    return data.locale_packs?.['zh-TW'] ?? data.locale_packs?.['zh-CN'] ?? null;
+  }
   return data.locale_packs?.[currentLang] ?? null;
 }
 function locNodeName(node) {
   const pack = activeLocalePack();
   const entry = pack?.nodes?.[String(node.pob_id)] ?? (node.official_id ? pack?.nodes?.[node.official_id] : null);
-  return cleanMarkup(entry?.name || node.name || node.official_id || tr('unnamedNode'));
+  const rawName = entry?.name || node.name || '';
+  if (isGameTextLocalized() && (node.kind === 'jewel_socket' || /^jewel socket$/i.test(String(rawName).trim()))) {
+    return tr('typeJewel');
+  }
+  return cleanMarkup(rawName || node.official_id || tr('unnamedNode'));
 }
 function locNodeStats(node) {
   const pack = activeLocalePack();
   const entry = pack?.nodes?.[String(node.pob_id)] ?? (node.official_id ? pack?.nodes?.[node.official_id] : null);
-  const list = Array.isArray(entry?.stats) && entry.stats.length ? entry.stats : (node.stats ?? []);
-  return list.map(cleanMarkup);
+  const fallbackCn = (isGameTextLocalized() && currentLang === 'zh-TW')
+    ? (data.locale_packs?.['zh-CN']?.nodes?.[String(node.pob_id)] ?? null)
+    : null;
+  if (node.variant_effect_id) {
+    const vList = entry?.variant_effects?.[String(node.variant_effect_id)]
+      ?? fallbackCn?.variant_effects?.[String(node.variant_effect_id)];
+    if (Array.isArray(vList) && vList.length) {
+      const cleanedV = vList.map(cleanMarkup);
+      const baseList = Array.isArray(entry?.stats) ? entry.stats.map(cleanMarkup) : [];
+      if (baseList.length && cleanedV.length < (node.stats?.length ?? 0)) {
+        const merged = [...baseList];
+        for (const line of cleanedV) if (!merged.includes(line)) merged.push(line);
+        return merged;
+      }
+      return cleanedV;
+    }
+  }
+  if (Array.isArray(entry?.stats) && entry.stats.length) {
+    const locBase = entry.stats.map(cleanMarkup);
+    const enStats = Array.isArray(node.stats) ? node.stats : [];
+    if (enStats.length > locBase.length) {
+      return [...locBase, ...enStats.slice(locBase.length).map((s) => locGameMod(s))];
+    }
+    return locBase;
+  }
+  const enList = (node.stats ?? []).map(cleanMarkup);
+  return isGameTextLocalized() ? enList.map((s) => locGameMod(s)) : enList;
 }
 function locNodeFlavour(node) {
   const pack = activeLocalePack();
@@ -2039,11 +2259,13 @@ function locNodeFlavour(node) {
 }
 function locAscName(ascId, fallback) {
   const pack = activeLocalePack();
-  return pack?.ascendancies?.[ascId] || fallback || ascId;
+  const fallbackCn = (isGameTextLocalized() && currentLang === 'zh-TW') ? data.locale_packs?.['zh-CN'] : null;
+  return pack?.ascendancies?.[ascId] || fallbackCn?.ascendancies?.[ascId] || fallback || ascId;
 }
 function locClassName(name) {
   const pack = activeLocalePack();
-  return pack?.classes?.[name] || name;
+  const fallbackCn = (isGameTextLocalized() && currentLang === 'zh-TW') ? data.locale_packs?.['zh-CN'] : null;
+  return pack?.classes?.[name] || fallbackCn?.classes?.[name] || name;
 }
 function locMode(mode) {
   if (mode === 'weapon_set_1') return tr('modeSet1');
@@ -3818,7 +4040,7 @@ function renderJewelHtml(node, compact = false) {
   if (jewel.limited_to) metaParts.push(`${tr('limitedLabel')}: ${jewel.limited_to}`);
   const allMods = [...(jewel.implicit_mods ?? []), ...(jewel.mods ?? [])];
   const modsHtml = allMods.slice(0, compact ? 6 : 20)
-    .map((m) => `<span class="jewel-mod ${escapeHtml(m.kind || 'explicit')}">${escapeHtml(cleanMarkup(m.text))}</span>`)
+    .map((m) => `<span class="jewel-mod ${escapeHtml(m.kind || 'explicit')}">${escapeHtml(locGameMod(m.text))}</span>`)
     .join('');
   const corruptedHtml = jewel.corrupted ? `<div class="jewel-corrupted">${escapeHtml(tr('corruptedLabel'))}</div>` : '';
 
@@ -3830,24 +4052,26 @@ function renderJewelHtml(node, compact = false) {
     const allocNotables = notables.filter((n) => n.allocated).length;
     const allocAll = affected.filter((n) => n.allocated).length;
     const covText = tr('radiusCoverage', { allocNot: allocNotables, totalNot: notables.length, allocAll });
-    const centerText = jewel.radius_center ? `${tr('radiusCenteredAt', { name: jewel.radius_center.name })} · ` : '';
+    const centerText = jewel.radius_center ? `${tr('radiusCenteredAt', { name: locGameEntity(jewel.radius_center.name) })} · ` : '';
     const jumpBtn = !compact && jewel.radius_center
       ? `<button type="button" id="btn-jump-jewel-center">${escapeHtml(tr('jumpToCenter'))}</button>`
       : '';
     radiusSummaryHtml = `<div class="jewel-radius-summary"><span>${escapeHtml(centerText + covText)}</span>${jumpBtn}</div>`;
   }
 
+  const dispTitle = String(jewel.rarity).toUpperCase() === 'UNIQUE' ? locGameEntity(jewel.title || jewel.base_name) : (jewel.title || locGameEntity(jewel.base_name));
+  const dispBase = locGameEntity(jewel.base_name);
   if (compact) {
     return `<div class="tt-jewel ${cls}">` +
-      (jewel.base_name ? `<div class="jewel-base">${escapeHtml(jewel.base_name)}</div>` : '') +
+      (jewel.base_name ? `<div class="jewel-base">${escapeHtml(dispBase)}</div>` : '') +
       (metaParts.length ? `<div class="jewel-meta">${metaParts.map((x) => `<span>${escapeHtml(x)}</span>`).join('')}</div>` : '') +
       modsHtml + corruptedHtml + radiusSummaryHtml +
       `</div>`;
   }
   return `<div><div class="section-title">${escapeHtml(tr('socketedJewel'))}</div>` +
     `<div class="jewel-box ${cls}">` +
-    `<div class="jewel-title">${escapeHtml(jewel.title || jewel.base_name || tr('socketedJewel'))}</div>` +
-    (jewel.base_name && jewel.base_name !== jewel.title ? `<div class="jewel-base">${escapeHtml(jewel.base_name)}</div>` : '') +
+    `<div class="jewel-title">${escapeHtml(dispTitle || tr('socketedJewel'))}</div>` +
+    (jewel.base_name && jewel.base_name !== jewel.title ? `<div class="jewel-base">${escapeHtml(dispBase)}</div>` : '') +
     (metaParts.length ? `<div class="jewel-meta">${metaParts.map((x) => `<span>${escapeHtml(x)}</span>`).join('')}</div>` : '') +
     (modsHtml || `<span class="muted">${escapeHtml(tr('noStats'))}</span>`) +
     corruptedHtml + radiusSummaryHtml + `</div></div>`;
@@ -3859,9 +4083,9 @@ function updateTooltip(node, _localX, _localY, rectW, rectH) {
     tooltipEl.classList.remove('show');
     return;
   }
-  const title = node.jewel ? (node.jewel.title || locNodeName(node)) : locNodeName(node);
+  const title = node.jewel ? (locGameEntity(node.jewel.title) || locNodeName(node)) : locNodeName(node);
   const engName = !node.jewel && node.name ? cleanMarkup(node.name) : '';
-  const showEngSub = Boolean(engName && currentLang !== 'en' && engName.toLowerCase() !== String(title).toLowerCase());
+  const showEngSub = Boolean(engName && isGameTextLocalized() && engName.toLowerCase() !== String(title).toLowerCase());
   const typeLabel = nodeTypeLabel(node);
   const statusLabel = node.allocated
     ? `${tr('statusAllocated')} · ${locMode(node.allocation_mode)}`
@@ -4015,7 +4239,7 @@ function selectNode(node, openDrawer = true) {
   drawNodeThumbnail(node);
   const locTitle = locNodeName(node);
   const engTitle = node.name ? cleanMarkup(node.name) : '';
-  nameEl.textContent = (currentLang !== 'en' && engTitle && engTitle.toLowerCase() !== locTitle.toLowerCase())
+  nameEl.textContent = (isGameTextLocalized() && engTitle && engTitle.toLowerCase() !== locTitle.toLowerCase())
     ? `${locTitle} (${engTitle})`
     : locTitle;
 
@@ -4341,6 +4565,7 @@ function applyLanguage(lang) {
 
   populateAscSelects();
   syncAscendancyUi();
+  syncGameTextSwitchUi();
   if (typeof renderWorkbench === 'function') {
     renderWorkbench();
   }
@@ -4595,8 +4820,8 @@ function renderGemCardHtml(gem, group, { pinned = false } = {}) {
   const attrCls = `attr-${d.attr_color || 'meta'}`;
   const iconUrl = gem.icon_key ? gemIconsMap[gem.icon_key]?.data_url : null;
   const subParts = [isSup ? tr('gemSupportType') : tr('gemActiveType')];
-  if (d.gem_type && d.gem_type !== 'Support') subParts.push(d.gem_type);
-  if (d.gem_family) subParts.push(d.gem_family);
+  if (d.gem_type && d.gem_type !== 'Support') subParts.push(locGameTag(d.gem_type));
+  if (d.gem_family) subParts.push(locGameTag(d.gem_family));
   if (d.tier) subParts.push(tr('gemTier', { n: d.tier }));
   if (!isSup && gem.level != null) subParts.push(gem.quality ? `Lv.${gem.level} / Q${gem.quality}%` : `Lv.${gem.level}`);
 
@@ -4607,22 +4832,22 @@ function renderGemCardHtml(gem, group, { pinned = false } = {}) {
   if (d.cast_time && !isSup) props.push(`<span>${escapeHtml(tr('gemCastTime'))}: <strong>${escapeHtml(d.cast_time)}s</strong></span>`);
   if (d.cooldown) props.push(`<span>${escapeHtml(tr('gemCooldown'))}: <strong>${escapeHtml(d.cooldown)}s</strong></span>`);
   if (d.crit_chance) props.push(`<span>${escapeHtml(tr('gemCrit'))}: <strong>${escapeHtml(d.crit_chance)}%</strong></span>`);
-  if (d.weapon_req) props.push(`<span>${escapeHtml(tr('gemWeaponReq'))}: <strong>${escapeHtml(d.weapon_req)}</strong></span>`);
+  if (d.weapon_req) props.push(`<span>${escapeHtml(tr('gemWeaponReq'))}: <strong>${escapeHtml(locGameTag(d.weapon_req))}</strong></span>`);
   if (group?.slot) props.push(`<span>${escapeHtml(tr('slotLabel'))}: <strong>${escapeHtml(locSlotName(group.slot))}</strong></span>`);
 
   const tagsHtml = d.tags?.length
-    ? `<div class="gem-tags">${d.tags.map((t) => `<span class="gem-tag">${escapeHtml(t)}</span>`).join('')}</div>`
+    ? `<div class="gem-tags">${d.tags.map((t) => `<span class="gem-tag">${escapeHtml(locGameTag(t))}</span>`).join('')}</div>`
     : '';
 
   let linkInfo = '';
   if (group) {
     if (isSup) {
-      const actives = (group.active_skills?.length ? group.active_skills : (group.active_skill ? [group.active_skill] : [])).map((a) => a.name);
+      const actives = (group.active_skills?.length ? group.active_skills : (group.active_skill ? [group.active_skill] : [])).map((a) => locGameEntity(a.name));
       if (actives.length) {
         linkInfo = `<div class="gem-links-box"><strong>${escapeHtml(tr('gemSupporting'))}:</strong> ${escapeHtml(actives.join(' · '))}</div>`;
       }
     } else if ((group.supports ?? []).length) {
-      linkInfo = `<div class="gem-links-box"><strong>${escapeHtml(tr('gemLinkedSupports'))}:</strong> ${escapeHtml(group.supports.map((s) => s.name).join(' · '))}</div>`;
+      linkInfo = `<div class="gem-links-box"><strong>${escapeHtml(tr('gemLinkedSupports'))}:</strong> ${escapeHtml(group.supports.map((s) => locGameEntity(s.name)).join(' · '))}</div>`;
     }
   }
 
@@ -4643,7 +4868,7 @@ function renderGemCardHtml(gem, group, { pinned = false } = {}) {
         <div class="hd-m">
           ${iconUrl ? `<img class="gem-head-art" src="${iconUrl}" alt="${escapeHtml(gem.name)}">` : ''}
           <div class="gem-head-text">
-            <div class="gem-title">${escapeHtml(gem.name)}</div>
+            <div class="gem-title" title="${escapeHtml(gem.name)}">${escapeHtml(locGameEntity(gem.name))}</div>
             <div class="gem-sub">${escapeHtml(subParts.join(' · '))}</div>
           </div>
         </div>
@@ -4652,7 +4877,7 @@ function renderGemCardHtml(gem, group, { pinned = false } = {}) {
       <div class="gem-body">
         ${tagsHtml}
         ${props.length ? `<div class="gem-props">${props.join('')}</div>${poeSepHtml('gem')}` : poeSepHtml('gem')}
-        <div class="gem-desc">${escapeHtml(d.description || tr('gemNoDesc'))}</div>
+        <div class="gem-desc">${escapeHtml(locGameDesc(gem.name, d.description) || tr('gemNoDesc'))}</div>
         ${linkInfo}
         ${footer}
       </div>
@@ -4685,7 +4910,7 @@ function renderJewelCardHtml(jewel, { pinned = false } = {}) {
   if (jewel.mods?.length) {
     sections.push(`<div class="item-section">${jewel.mods.map((m) => {
       const kind = m.kind && m.kind !== 'explicit' ? m.kind : '';
-      return `<div class="item-mod ${kind}">${escapeHtml(cleanMarkup(m.text))}</div>`;
+      return `<div class="item-mod ${kind}">${escapeHtml(locGameMod(m.text))}</div>`;
     }).join('')}</div>`);
   }
   if (jewel.corrupted) {
@@ -4695,14 +4920,16 @@ function renderJewelCardHtml(jewel, { pinned = false } = {}) {
     ? `<div class="copy-bar"><button type="button" class="copy-btn" data-copy-action="jewel-name">${escapeHtml(tr('copyName'))}</button><button type="button" class="copy-btn" data-copy-action="jewel-full">${escapeHtml(tr('copyFull'))}</button>${jewel.node_id ? `<button type="button" class="copy-btn" data-jump-node="${escapeHtml(jewel.node_id)}">${escapeHtml(tr('jumpJewel'))}</button>` : ''}</div>`
     : `<div class="hover-pin-hint">${escapeHtml(tr('hoverPinHint'))}</div>`;
 
+  const dispTitle = String(jewel.rarity).toUpperCase() === 'UNIQUE' ? locGameEntity(jewel.title || jewel.base_name) : (jewel.title || locGameEntity(jewel.base_name));
+  const dispBase = locGameEntity(jewel.base_name);
   const showBase = jewel.base_name && jewel.base_name !== jewel.title;
   return `
     <div class="item-card ${rarityClass(jewel.rarity)}">
       <div class="item-head">
         <span class="hd-l"></span>
         <div class="hd-m">
-          <div class="item-title">${escapeHtml(jewel.title || jewel.base_name)}</div>
-          ${showBase ? `<div class="item-base">${escapeHtml(jewel.base_name)}</div>` : ''}
+          <div class="item-title">${escapeHtml(dispTitle)}</div>
+          ${showBase ? `<div class="item-base">${escapeHtml(dispBase)}</div>` : ''}
         </div>
         <span class="hd-r"></span>
       </div>
@@ -5027,7 +5254,7 @@ function renderNodeRelevanceHtml(node) {
   if (!full) return '';
 
   const archetype = profile.archetype || 'minion_companion';
-  const skill = profile.skill_name || 'Build';
+  const skill = locGameEntity(profile.skill_name || 'Build');
   const hasMinionComp = /(Minions?|Companions?|Allies in your Presence|Banner|Presence Area)/i.test(full);
   const hasDefence = /(maximum Life|Energy Shield|Armour|Block|Resistance|Stun Threshold|Life Regeneration|Damage taken|Spirit|Attributes|Strength|Dexterity|Intelligence)/i.test(full);
   const hasEvasion = /\bEvasion\b/i.test(full);
@@ -5061,7 +5288,7 @@ function renderNodeRelevanceHtml(node) {
   }
   const enclosingJewels = findEnclosingTimeLostJewels(node);
   if (enclosingJewels.length) {
-    parts.push(`<div class="tt-rel jewel-rad"><span>💎</span><span>${escapeHtml(tr('relInJewelRadius', { jewel: enclosingJewels.join(' · ') }))}</span></div>`);
+    parts.push(`<div class="tt-rel jewel-rad"><span>💎</span><span>${escapeHtml(tr('relInJewelRadius', { jewel: enclosingJewels.map(locGameEntity).join(' · ') }))}</span></div>`);
   }
   return parts.join('');
 }
@@ -5242,7 +5469,7 @@ function renderItemCardHtml(item, { interactive = true, inPinned = false, highli
   const props = [];
   if (item.slot) props.push(`<span class="item-slot-tag">${escapeHtml(locSlotName(item.slot))}</span>`);
   for (const p of item.properties ?? []) {
-    props.push(`<span>${escapeHtml(p.label)}: <strong>${escapeHtml(p.value)}</strong></span>`);
+    props.push(`<span>${escapeHtml(locPropLabel(p.label))}: <strong>${escapeHtml(p.value)}</strong></span>`);
   }
   if (item.item_level) props.push(`<span>${escapeHtml(tr('itemLevelLabel'))}: <strong>${escapeHtml(item.item_level)}</strong></span>`);
   if (item.level_req) props.push(`<span>${escapeHtml(tr('reqLvLabel'))}: <strong>${escapeHtml(item.level_req)}</strong></span>`);
@@ -5257,10 +5484,11 @@ function renderItemCardHtml(item, { interactive = true, inPinned = false, highli
     const chips = socketEntries.map((s) => {
       const rUrl = s.icon_key ? runeIconsMap[s.icon_key]?.data_url : null;
       const isFilled = Boolean(s.rune_name);
+      const dispRune = s.rune_name ? locGameEntity(s.rune_name) : tr('emptySocketShort');
       return `
-        <span class="item-socket-chip${isFilled ? '' : ' empty-sock'}">
+        <span class="item-socket-chip${isFilled ? '' : ' empty-sock'}" title="${escapeHtml(s.rune_name || '')}">
           <span class="item-socket-well">${rUrl ? `<img src="${rUrl}" alt="${escapeHtml(s.rune_name || '')}">` : ''}</span>
-          <span>${escapeHtml(s.rune_name || tr('emptySocketShort'))}</span>
+          <span>${escapeHtml(dispRune)}</span>
         </span>
       `;
     }).join('');
@@ -5273,24 +5501,24 @@ function renderItemCardHtml(item, { interactive = true, inPinned = false, highli
       if (interactive && e.anoint) {
         const link = (item.anoint_links ?? []).find((a) => a.name.toLowerCase() === e.anoint.toLowerCase());
         if (link?.pob_id) {
-          extra = `<button type="button" class="anoint-jump-btn" data-jump-node="${escapeHtml(link.pob_id)}">${escapeHtml(tr('jumpAnoint', { name: link.name }))}</button>`;
+          extra = `<button type="button" class="anoint-jump-btn" data-jump-node="${escapeHtml(link.pob_id)}">${escapeHtml(tr('jumpAnoint', { name: locGameEntity(link.name) }))}</button>`;
         }
       }
-      return `<div class="item-mod enchant">${escapeHtml(e.text)}</div>${extra}`;
+      return `<div class="item-mod enchant">${escapeHtml(locGameMod(e.text))}</div>${extra}`;
     });
     sections.push(`<div class="item-section">${lines.join('')}</div>`);
   }
 
   if (item.rune_mods?.length) {
-    sections.push(`<div class="item-section">${item.rune_mods.map((m) => `<div class="item-mod rune">${escapeHtml(m.text)}</div>`).join('')}</div>`);
+    sections.push(`<div class="item-section">${item.rune_mods.map((m) => `<div class="item-mod rune">${escapeHtml(locGameMod(m.text))}</div>`).join('')}</div>`);
   }
 
   if (item.granted_skills?.length) {
-    sections.push(`<div class="item-section">${item.granted_skills.map((s) => `<div class="item-mod granted">${escapeHtml(s)}</div>`).join('')}</div>`);
+    sections.push(`<div class="item-section">${item.granted_skills.map((s) => `<div class="item-mod granted">${escapeHtml(locGameMod(s))}</div>`).join('')}</div>`);
   }
 
   if (item.implicits?.length) {
-    sections.push(`<div class="item-section">${item.implicits.map((m) => `<div class="item-mod implicit${diffClsFor(m.text)}">${escapeHtml(m.text)}</div>`).join('')}</div>`);
+    sections.push(`<div class="item-section">${item.implicits.map((m) => `<div class="item-mod implicit${diffClsFor(m.text)}">${escapeHtml(locGameMod(m.text))}</div>`).join('')}</div>`);
   }
 
   if (item.explicits?.length) {
@@ -5301,14 +5529,17 @@ function renderItemCardHtml(item, { interactive = true, inPinned = false, highli
         : kind === 'desecrated'
           ? (poeSymHtml('sym_desecrated') || poeSymHtml('sym_veiled'))
           : '';
-      return `<div class="item-mod ${kind}${diffClsFor(m.text)}">${sym}${escapeHtml(m.text)}</div>`;
+      return `<div class="item-mod ${kind}${diffClsFor(m.text)}">${sym}${escapeHtml(locGameMod(m.text))}</div>`;
     });
     sections.push(`<div class="item-section">${modHtml.join('')}</div>`);
   }
 
   if (item.corrupted || item.mirrored) {
     const flags = [];
-    if (item.corrupted) flags.push(`<span class="item-flag-corrupt">${poeSymHtml('sym_vaal')}${escapeHtml(item.corrupted_label || tr('corruptedLabel'))}</span>`);
+    const corruptText = (!item.corrupted_label || /^corrupted$/i.test(String(item.corrupted_label).trim()))
+      ? tr('corruptedLabel')
+      : locGameMod(item.corrupted_label);
+    if (item.corrupted) flags.push(`<span class="item-flag-corrupt">${poeSymHtml('sym_vaal')}${escapeHtml(corruptText)}</span>`);
     if (item.mirrored) flags.push(`<span class="item-flag-mirror">${escapeHtml(tr('mirroredLabel'))}</span>`);
     sections.push(`<div class="item-flags">${flags.join('')}</div>`);
   }
@@ -5317,14 +5548,16 @@ function renderItemCardHtml(item, { interactive = true, inPinned = false, highli
     ? `<div class="copy-bar"><button type="button" class="copy-btn" data-copy-action="item-name">${escapeHtml(tr('copyName'))}</button><button type="button" class="copy-btn" data-copy-action="item-pob">${escapeHtml(tr('copyPob'))}</button>${!inPinned ? `<button type="button" class="copy-btn" data-copy-action="pin-item">📌 ${escapeHtml(tr('pinCard'))}</button>` : ''}</div>`
     : `<div class="hover-pin-hint">${escapeHtml(tr('hoverPinHint'))}</div>`;
 
+  const dispName = String(item.rarity).toUpperCase() === 'UNIQUE' ? locGameEntity(item.name) : item.name;
+  const dispBase = locGameEntity(item.base_type);
   const showBase = item.base_type && item.base_type.toLowerCase() !== String(item.name ?? '').toLowerCase();
   return `
     <div class="item-card ${rarityClass(item.rarity)}">
       <div class="item-head">
         <span class="hd-l"></span>
         <div class="hd-m">
-          <div class="item-title">${escapeHtml(item.name)}</div>
-          ${showBase ? `<div class="item-base">${escapeHtml(item.base_type)}</div>` : ''}
+          <div class="item-title" title="${escapeHtml(item.name)}">${escapeHtml(dispName)}</div>
+          ${showBase ? `<div class="item-base" title="${escapeHtml(item.base_type)}">${escapeHtml(dispBase)}</div>` : ''}
         </div>
         <span class="hd-r"></span>
       </div>
@@ -5357,9 +5590,10 @@ function collectGearPropSources(propName) {
   const list = [];
   for (const [slot, item] of Object.entries(equipmentMap)) {
     if (!isSlotActiveForWeaponSet(slot)) continue;
+    const itemDisp = String(item.rarity).toUpperCase() === 'UNIQUE' ? locGameEntity(item.name) : item.name;
     for (const p of item.properties ?? []) {
       if (p.label.toLowerCase() === propName.toLowerCase()) {
-        list.push({ label: `${locSlotName(slot)} · ${item.name}`, val: p.value });
+        list.push({ label: `${locSlotName(slot)} · ${itemDisp}`, val: p.value });
       }
     }
   }
@@ -5370,6 +5604,7 @@ function collectGearModSources(regex) {
   const list = [];
   for (const [slot, item] of Object.entries(equipmentMap)) {
     if (!isSlotActiveForWeaponSet(slot)) continue;
+    const itemDisp = String(item.rarity).toUpperCase() === 'UNIQUE' ? locGameEntity(item.name) : item.name;
     const allMods = [
       ...(item.enchants ?? []),
       ...(item.rune_mods ?? []),
@@ -5378,7 +5613,7 @@ function collectGearModSources(regex) {
     ];
     for (const mod of allMods) {
       if (regex.test(mod.text)) {
-        list.push({ label: `${locSlotName(slot)} · ${item.name}`, val: mod.text });
+        list.push({ label: `${locSlotName(slot)} · ${itemDisp}`, val: locGameMod(mod.text) });
         break;
       }
     }
@@ -5695,11 +5930,11 @@ function renderStatsPanel() {
             ? Number(s.group_index) === Number(pickedSkillCalc.group_index)
             : String(s.skill_name).toLowerCase() === String(mainSkillName).toLowerCase();
           const dLabel = Number(s.damage) > 0 ? fmtNum(s.damage) : tr('skillDpsUnmodeled');
-          return `<option value="${escapeHtml(s.group_index)}"${isSel ? ' selected' : ''}>${escapeHtml(s.skill_name)} · ${escapeHtml(dLabel)}</option>`;
+          return `<option value="${escapeHtml(s.group_index)}"${isSel ? ' selected' : ''}>${escapeHtml(locGameEntity(s.skill_name))} · ${escapeHtml(dLabel)}</option>`;
         }).join('')}
       </select>
     `
-    : `<span>${escapeHtml(mainSkillName)}</span><small>${escapeHtml(dpsBadgeText)}</small>`;
+    : `<span>${escapeHtml(locGameEntity(mainSkillName))}</span><small>${escapeHtml(dpsBadgeText)}</small>`;
   const classDisp = locClassName(ch.class_name || classLabelRaw);
   const ascDisp = activeAscId ? locAscName(activeAscId, ch.ascendancy || ascLabelRaw) : (ch.ascendancy || ascLabelRaw);
   const hasMultiCtx = (overview.calculations?.length ?? 0) > 1;
@@ -6065,9 +6300,9 @@ function renderSkillsPanel() {
       const pinnedCls = pinnedState?.kind === 'gem' && pinnedState.key === gKey ? ' is-pinned' : '';
       return `
         <div class="skill-active-row">
-          <div class="skill-active-main${pinnedCls}" data-gem-key="${escapeHtml(gKey)}">
+          <div class="skill-active-main${pinnedCls}" data-gem-key="${escapeHtml(gKey)}" title="${escapeHtml(a.name)}">
             ${iconUrl ? `<span class="skill-icon-wrap"><img class="skill-icon" src="${iconUrl}" alt="${escapeHtml(a.name)}"></span>` : ''}
-            <span class="skill-active-name">${escapeHtml(a.name)}</span>
+            <span class="skill-active-name">${escapeHtml(locGameEntity(a.name))}</span>
             <span class="skill-lv">${escapeHtml(lvLabel)}</span>
           </div>
           ${idx === 0 ? badgeHtml : ''}
@@ -6084,7 +6319,7 @@ function renderSkillsPanel() {
           const gKey = `sup:${g.id || gIdx}:${sIdx}:${s.name}`;
           gemLookup.set(gKey, { gem: s, group: g });
           const pinnedCls = pinnedState?.kind === 'gem' && pinnedState.key === gKey ? ' is-pinned' : '';
-          return `<div class="support-chip${pinnedCls}" data-gem-key="${escapeHtml(gKey)}">${sIcon ? `<img class="support-icon" src="${sIcon}" alt="">` : ''}<span>${escapeHtml(s.name)}</span>${extra}</div>`;
+          return `<div class="support-chip${pinnedCls}" data-gem-key="${escapeHtml(gKey)}" title="${escapeHtml(s.name)}">${sIcon ? `<img class="support-icon" src="${sIcon}" alt="">` : ''}<span>${escapeHtml(locGameEntity(s.name))}</span>${extra}</div>`;
         }).join('')}</div>`
       : '';
 
@@ -6176,7 +6411,7 @@ function localizeCaveat(cav) {
   const d = cav?.details ?? {};
   const code = String(cav?.code ?? '');
   if (code === 'caveat_main_skill_defensive') {
-    return tr('cmpCaveatDefensiveSkill', { skill: d.main_skill || '—' });
+    return tr('cmpCaveatDefensiveSkill', { skill: locGameEntity(d.main_skill || '—') });
   }
   if (code === 'caveat_kalandra_mirror') {
     return tr('cmpCaveatKalandra', { mirrorSlot: locSlotName(d.mirror_slot || 'Ring 1') });
@@ -6263,7 +6498,7 @@ function renderTreeLinkagesHtml(linkages) {
     const bonusLines = (ji.scaled_bonuses ?? []).map((b) => {
       const cls = b.count_delta < 0 ? 'neg' : 'pos';
       const mul = `${b.count_delta > 0 ? '+' : ''}${b.count_delta}×`;
-      return `<div class="cmp-jewel-bonus ${cls}"><span class="cmp-jewel-mul">${escapeHtml(mul)}</span><span>${escapeHtml(b.total_effect)}</span></div>`;
+      return `<div class="cmp-jewel-bonus ${cls}"><span class="cmp-jewel-mul">${escapeHtml(mul)}</span><span title="${escapeHtml(b.total_effect)}">${escapeHtml(locGameMod(b.total_effect))}</span></div>`;
     }).join('');
     parts.push(`
       <div class="cmp-jewel-impact">
@@ -6321,8 +6556,14 @@ function renderModDiffPreviewHtml(modDiff) {
   const losses = (modDiff.lost ?? []).slice(0, 3);
   if (!gains.length && !losses.length) return '';
   const lines = [
-    ...gains.map((m) => `<div class="cmp-mod-line gain"><span class="cmp-mod-sign">+</span><span title="${escapeHtml(m.text)}">${escapeHtml(m.text)}</span></div>`),
-    ...losses.map((m) => `<div class="cmp-mod-line loss"><span class="cmp-mod-sign">−</span><span title="${escapeHtml(m.text)}">${escapeHtml(m.text)}</span></div>`),
+    ...gains.map((m) => {
+      const txt = locGameMod(m.text);
+      return `<div class="cmp-mod-line gain"><span class="cmp-mod-sign">+</span><span title="${escapeHtml(m.text)}">${escapeHtml(txt)}</span></div>`;
+    }),
+    ...losses.map((m) => {
+      const txt = locGameMod(m.text);
+      return `<div class="cmp-mod-line loss"><span class="cmp-mod-sign">−</span><span title="${escapeHtml(m.text)}">${escapeHtml(txt)}</span></div>`;
+    }),
   ];
   return `<div class="cmp-mod-diff">${lines.join('')}</div>`;
 }
@@ -6353,16 +6594,22 @@ function renderCompareTabHtml() {
             return `<div class="issue-item${cls}"><span>${escapeHtml(loc.text)}</span></div>`;
           }).join('');
           const rarCls = rarityClass(cand.item?.rarity);
+          const candDispName = String(cand.item?.rarity).toUpperCase() === 'UNIQUE'
+            ? locGameEntity(cand.item?.name || cand.label)
+            : (cand.item?.name || cand.label);
+          const baseDispName = String(cand.base_item?.rarity).toUpperCase() === 'UNIQUE'
+            ? locGameEntity(cand.base_item?.name)
+            : cand.base_item?.name;
           return `
             <div class="cmp-card">
               <div class="cmp-head">
                 <div class="cmp-title-wrap">
                   ${cand.slot ? `<span class="cmp-slot-pill">${escapeHtml(locSlotName(cand.slot))}</span>` : ''}
-                  <span class="cmp-title ${rarCls}" title="${escapeHtml(cand.item?.name || cand.label)}">${escapeHtml(cand.item?.name || cand.label)}</span>
+                  <span class="cmp-title ${rarCls}" title="${escapeHtml(cand.item?.name || cand.label)}">${escapeHtml(candDispName)}</span>
                 </div>
                 <span class="cmp-verdict ${escapeHtml(v)}">${escapeHtml(verdictLabel(v))}</span>
               </div>
-              ${cand.base_item?.name ? `<div class="cmp-vs-line">${escapeHtml(tr('cmpVsEquipped', { name: cand.base_item.name }))}</div>` : ''}
+              ${baseDispName ? `<div class="cmp-vs-line">${escapeHtml(tr('cmpVsEquipped', { name: baseDispName }))}</div>` : ''}
               ${renderBeforeAfterHtml(sc)}
               ${renderModDiffPreviewHtml(cand.mod_diff)}
               ${renderCaveatsHtml(cand.caveats, { excludeGlobal: true })}
@@ -6392,7 +6639,7 @@ function renderCompareTabHtml() {
             <div class="cmp-card${isPreview ? ' is-preview' : ''}">
               <div class="cmp-head">
                 <div class="cmp-title-wrap">
-                  <span class="cmp-title" title="${escapeHtml(variant.label)}">${escapeHtml(variant.label)}</span>
+                  <span class="cmp-title" title="${escapeHtml(variant.label)}">${escapeHtml(locTreeVariantLabel(variant.label))}</span>
                 </div>
                 <span class="cmp-verdict ${escapeHtml(v)}">${escapeHtml(verdictLabel(v))}</span>
               </div>
@@ -6465,14 +6712,14 @@ function renderScalingTabHtml() {
     <div class="scale-profile-bar">
       <span class="scale-profile-k">${escapeHtml(tr('scaleCoreLabel'))}</span>
       <select class="scale-profile-sel" id="scale-profile-select">
-        ${profiles.map((p) => `<option value="${escapeHtml(p.id)}"${p.id === profile?.id ? ' selected' : ''}>${escapeHtml(p.skill_name)}${p.pob_dps_modeled ? ` · ${fmtNum(p.mapping_dps)}` : ''}</option>`).join('')}
+        ${profiles.map((p) => `<option value="${escapeHtml(p.id)}"${p.id === profile?.id ? ' selected' : ''}>${escapeHtml(locGameEntity(p.skill_name))}${p.pob_dps_modeled ? ` · ${fmtNum(p.mapping_dps)}` : ''}</option>`).join('')}
       </select>
       <span class="scale-profile-tag${coreProfileCustomized ? ' custom' : ''}">${escapeHtml(coreProfileCustomized ? tr('scaleCustomTag') : tr('scaleAutoTag'))}</span>
     </div>
   ` : '';
 
   const unmodeledNotice = profile && !profile.pob_dps_modeled
-    ? `<div class="cmp-caveat info">${escapeHtml(tr('scaleUnmodeledNotice', { skill: profile.skill_name }))}</div>`
+    ? `<div class="cmp-caveat info">${escapeHtml(tr('scaleUnmodeledNotice', { skill: locGameEntity(profile.skill_name) }))}</div>`
     : '';
 
   // 1) PoB2-Tested Defence Marginal Weights
@@ -6509,7 +6756,7 @@ function renderScalingTabHtml() {
     const maxOff = Math.max(0.1, ...offData.weights.map((w) => Math.max(0, Number(w.pct_damage) || 0)));
     offenseHtml = `
       <div class="ledger-group">
-        <div class="ledger-heading">${escapeHtml(tr('scaleOffTestedTitle'))} · ${escapeHtml(profile.skill_name)}</div>
+        <div class="ledger-heading">${escapeHtml(tr('scaleOffTestedTitle'))} · ${escapeHtml(locGameEntity(profile.skill_name))}</div>
         <div class="weight-list">
           ${offData.weights.map((w) => {
             const p = Number(w.pct_damage) || 0;
@@ -6546,8 +6793,8 @@ function renderScalingTabHtml() {
                   return `
                     <button type="button" class="pool-src-row" data-pool-key="${escapeHtml(pool.key)}" data-pool-src-idx="${sIdx}">
                       <span class="pool-src-main">
-                        <span class="pool-src-name">${escapeHtml(src.source_name)}${escapeHtml(mulTag)}</span>
-                        <span class="pool-src-text" title="${escapeHtml(src.text)}">${escapeHtml(src.text)}</span>
+                        <span class="pool-src-name" title="${escapeHtml(src.source_name)}">${escapeHtml(locGameEntity(src.source_name))}${escapeHtml(mulTag)}</span>
+                        <span class="pool-src-text" title="${escapeHtml(src.text)}">${escapeHtml(locGameMod(src.text))}</span>
                       </span>
                       <span class="pool-src-val">${escapeHtml(effStr)}</span>
                     </button>
@@ -6644,20 +6891,22 @@ function renderDiagPanel() {
   };
   const depHtml = overviewDependencies.length
     ? overviewDependencies.map((dep, idx) => {
-        let labelHtml = `${escapeHtml(dep.source_name || '')}<small>→</small>${escapeHtml(dep.target_name || '')}`;
+        const srcDisp = locGameEntity(dep.source_name || '');
+        const tgtDisp = locGameEntity(dep.target_name || '');
+        let labelHtml = `${escapeHtml(srcDisp)}<small>→</small>${escapeHtml(tgtDisp)}`;
         let actionLabel = dep.target_node_id || dep.source_node_id ? tr('depActionTree') : tr('depActionGear');
         if (dep.kind === 'keystone_transform') {
           const effectText = dep.target_name === 'keystone_iron_reflexes'
             ? tr('depKeystoneIronReflexes')
             : tr('depKeystoneGeneric');
-          labelHtml = `${escapeHtml(dep.source_name)}<small>·</small>${escapeHtml(effectText)}`;
+          labelHtml = `${escapeHtml(srcDisp)}<small>·</small>${escapeHtml(effectText)}`;
           actionLabel = tr('depActionTree');
         } else if (dep.kind === 'jewel_socket') {
           const rStr = dep.radius ? locRadius(dep.radius) : '';
-          const tgt = dep.target_type === 'keystone' ? dep.target_name : rStr;
+          const tgt = dep.target_type === 'keystone' ? tgtDisp : rStr;
           labelHtml = tgt
-            ? `${escapeHtml(dep.source_name)}<small>→</small>${escapeHtml(tgt)}`
-            : escapeHtml(dep.source_name);
+            ? `${escapeHtml(srcDisp)}<small>→</small>${escapeHtml(tgt)}`
+            : escapeHtml(srcDisp);
           actionLabel = tr('depActionTree');
         } else if (dep.kind === 'granted_skill') {
           actionLabel = tr('depActionGear');

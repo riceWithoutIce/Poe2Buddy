@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Caches PoE2 Passive Skill Tree locale packs (zh-CN, zh-TW) from poe2db.tw public 0.5 data
+ * Caches PoE2 Passive Skill Tree locale packs (zh-CN, zh-TW) from poe2db.tw public 1.0 data
  * into gitignored `.local/poc-01/official-tree/locales/{zh-CN,zh-TW}.json`.
  */
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -15,13 +15,22 @@ const outDir = resolve(root, ".local/poc-01/official-tree/locales");
 const cleanMarkup = (text) =>
   String(text ?? "")
     .replace(/<[a-z]+>\{([^}]+)\}/gi, "$1")
+    .replace(/<[^>]+>/g, "")
     .replace(/\[([^\]|]+)\|([^\]]+)\]/g, "$2")
     .replace(/\[([^\]]+)\]/g, "$1")
+    .replace(/\s+/g, " ")
     .trim();
 
 const isPlaceholder = (value) => {
   const s = String(value ?? "").trim();
-  return !s || /^WIP$/i.test(s) || /^TBD$/i.test(s);
+  return (
+    !s ||
+    /^WIP$/i.test(s) ||
+    /^TBD$/i.test(s) ||
+    /^DNT[-_ ]?UNUSED/i.test(s) ||
+    /^\[DNT\]/i.test(s) ||
+    /^Ascendancy[A-Za-z0-9_]+$/.test(s)
+  );
 };
 
 const official = JSON.parse(await readFile(officialPath, "utf8"));
@@ -31,8 +40,8 @@ for (const n of Object.values(official.nodes ?? {})) {
 }
 
 const targets = [
-  { code: "zh-CN", url: "https://poe2db.tw/data/passive-skill-tree/0.5/data_cn.json" },
-  { code: "zh-TW", url: "https://poe2db.tw/data/passive-skill-tree/0.5/data_tw.json" },
+  { code: "zh-CN", url: "https://poe2db.tw/data/passive-skill-tree/1.0/data_cn.json" },
+  { code: "zh-TW", url: "https://poe2db.tw/data/passive-skill-tree/1.0/data_tw.json" },
 ];
 
 await mkdir(outDir, { recursive: true });
@@ -46,21 +55,35 @@ for (const { code, url } of targets) {
 
   const nodes = {};
   let matched = 0;
+  let variantCount = 0;
   for (const n of Object.values(raw.nodes ?? {})) {
     const sid = n?.skill != null ? String(n.skill) : null;
     if (!sid || !officialBySkill.has(sid)) continue;
     const name = !isPlaceholder(n.name) ? cleanMarkup(n.name) : null;
     const stats = Array.isArray(n.stats)
-      ? n.stats.map(cleanMarkup).filter(Boolean)
+      ? n.stats.map(cleanMarkup).filter((s) => s && !isPlaceholder(s))
       : [];
     const flavour = Array.isArray(n.flavourText)
       ? n.flavourText.map(cleanMarkup).filter(Boolean)
       : [];
-    if (!name && !stats.length && !flavour.length) continue;
+    const variantEffects = {};
+    if (Array.isArray(n.variantEffects)) {
+      for (const ve of n.variantEffects) {
+        if (ve?.effect == null || !Array.isArray(ve.stats)) continue;
+        const vStats = ve.stats.map(cleanMarkup).filter((s) => s && !isPlaceholder(s));
+        if (vStats.length) {
+          variantEffects[String(ve.effect)] = vStats;
+          variantCount += 1;
+        }
+      }
+    }
+    const hasVariants = Object.keys(variantEffects).length > 0;
+    if (!name && !stats.length && !flavour.length && !hasVariants) continue;
     const entry = {};
     if (name) entry.name = name;
     if (stats.length) entry.stats = stats;
     if (flavour.length) entry.flavour_text = flavour;
+    if (hasVariants) entry.variant_effects = variantEffects;
     nodes[sid] = entry;
     matched += 1;
   }
@@ -93,5 +116,5 @@ for (const { code, url } of targets) {
   };
   const outPath = resolve(outDir, `${code}.json`);
   await writeFile(outPath, JSON.stringify(pack) + "\n", "utf8");
-  console.log(`${code}: wrote ${matched} nodes, ${Object.keys(classes).length} classes, ${Object.keys(ascendancies).length} ascendancies -> ${outPath}`);
+  console.log(`${code}: wrote ${matched} nodes (${variantCount} variants), ${Object.keys(classes).length} classes, ${Object.keys(ascendancies).length} ascendancies -> ${outPath}`);
 }

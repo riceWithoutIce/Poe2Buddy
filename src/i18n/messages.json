@@ -1914,6 +1914,101 @@
       "en": "Potent Liquid Melancholy",
       "zh-CN": "强效液态忧郁",
       "zh-TW": "強效液態憂鬱"
+    },
+    "gameTextTranslated": {
+      "en": "Loc",
+      "zh-CN": "译文",
+      "zh-TW": "譯文"
+    },
+    "gameTextOriginal": {
+      "en": "Raw",
+      "zh-CN": "原文",
+      "zh-TW": "原文"
+    },
+    "gameTextToggleTitle": {
+      "en": "Toggle game terms & modifiers between localized text and original English",
+      "zh-CN": "切换游戏装备/技能/词缀显示：中文译文 / 国际服英文原文",
+      "zh-TW": "切換遊戲裝備/技能/詞綴顯示：中文譯文 / 國際服英文原文"
+    },
+    "propArmour": {
+      "en": "Armour",
+      "zh-CN": "护甲",
+      "zh-TW": "護甲"
+    },
+    "propEvasion": {
+      "en": "Evasion",
+      "zh-CN": "闪避",
+      "zh-TW": "閃避"
+    },
+    "propEnergyShield": {
+      "en": "Energy Shield",
+      "zh-CN": "能量护盾",
+      "zh-TW": "能量護盾"
+    },
+    "propRunicWard": {
+      "en": "Runic Ward",
+      "zh-CN": "符文结界",
+      "zh-TW": "符文結界"
+    },
+    "propWard": {
+      "en": "Ward",
+      "zh-CN": "结界",
+      "zh-TW": "結界"
+    },
+    "propSpirit": {
+      "en": "Spirit",
+      "zh-CN": "精魂",
+      "zh-TW": "精魂"
+    },
+    "propQuality": {
+      "en": "Quality",
+      "zh-CN": "品质",
+      "zh-TW": "品質"
+    },
+    "propBlockChance": {
+      "en": "Block Chance",
+      "zh-CN": "格挡几率",
+      "zh-TW": "格擋機率"
+    },
+    "propPhysicalDamage": {
+      "en": "Physical Damage",
+      "zh-CN": "物理伤害",
+      "zh-TW": "物理傷害"
+    },
+    "propElementalDamage": {
+      "en": "Elemental Damage",
+      "zh-CN": "元素伤害",
+      "zh-TW": "元素傷害"
+    },
+    "propCriticalHitChance": {
+      "en": "Crit Chance",
+      "zh-CN": "暴击几率",
+      "zh-TW": "暴擊機率"
+    },
+    "propAttacksPerSecond": {
+      "en": "Attacks/s",
+      "zh-CN": "每秒攻击",
+      "zh-TW": "每秒攻擊"
+    },
+    "propWeaponRange": {
+      "en": "Weapon Range",
+      "zh-CN": "武器范围",
+      "zh-TW": "武器範圍"
+    },
+    "propCharmSlots": {
+      "en": "Charm Slots",
+      "zh-CN": "护符插槽",
+      "zh-TW": "護符插槽"
+    },
+    "propCatalyst": {
+      "en": "Catalyst",
+      "zh-CN": "催化剂",
+      "zh-TW": "催化劑"
+    },
+    "propCatalystQuality": {
+      "en": "Catalyst Quality",
+      "zh-CN": "催化品质",
+      "zh-TW": "催化品質"
     }
   }
 }
