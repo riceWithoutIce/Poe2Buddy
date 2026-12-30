@@ -1189,6 +1189,136 @@
       "en": "Offline Three.js viewer · Not affiliated with or endorsed by Grinding Gear Games.",
       "zh-CN": "离线查看器 · 游戏节点与词缀沿用国际服英文 · 与 Grinding Gear Games 无关联。",
       "zh-TW": "離線檢視器 · 遊戲節點與詞綴沿用國際服英文 · 與 Grinding Gear Games 無關聯。"
+    },
+    "ctxScenarioMapping": {
+      "en": "Mapping",
+      "zh-CN": "刷图场景",
+      "zh-TW": "刷圖場景"
+    },
+    "ctxScenarioPinnacle": {
+      "en": "Pinnacle",
+      "zh-CN": "攻坚首领",
+      "zh-TW": "攻堅首領"
+    },
+    "ctxWs1": {
+      "en": "WS I",
+      "zh-CN": "武器组 I",
+      "zh-TW": "武器組 I"
+    },
+    "ctxWs2": {
+      "en": "WS II",
+      "zh-CN": "武器组 II",
+      "zh-TW": "武器組 II"
+    },
+    "issueWsEhpDrop": {
+      "en": "WS II EHP drops {pct}% ({ws1} -> {ws2}, Block {b1}% -> {b2}%)",
+      "zh-CN": "武器组 II 等效生命下降 {pct}%（{ws1} -> {ws2}，格挡 {b1}% -> {b2}%）",
+      "zh-TW": "武器組 II 等效生命下降 {pct}%（{ws1} -> {ws2}，格擋 {b1}% -> {b2}%）"
+    },
+    "issueWsSpiritTight": {
+      "en": "WS II has only {free} / {total} unreserved Spirit left",
+      "zh-CN": "武器组 II 仅剩 {free} / {total} 未保留精魂",
+      "zh-TW": "武器組 II 僅剩 {free} / {total} 未保留精魂"
+    },
+    "issueResOpenSlots": {
+      "en": "No elemental resistance on: {slots}",
+      "zh-CN": "以下部位未提供元素抗性：{slots}",
+      "zh-TW": "以下部位未提供元素抗性：{slots}"
+    },
+    "issueAnointRedundant": {
+      "en": "Anoint {notable} on {slot} is already allocated on the tree",
+      "zh-CN": "{slot} 的涂油 {notable} 与天赋树重复分配",
+      "zh-TW": "{slot} 的塗油 {notable} 與天賦樹重複配置"
+    },
+    "depSectionTitle": {
+      "en": "Build Dependencies",
+      "zh-CN": "关键联动与依赖",
+      "zh-TW": "關鍵聯動與依賴"
+    },
+    "depEmpty": {
+      "en": "No anoint, item-skill, or keystone links detected.",
+      "zh-CN": "未检测到涂油、装备技能或基石联动。",
+      "zh-TW": "未偵測到塗油、裝備技能或基石聯動。"
+    },
+    "depKindAnoint": {
+      "en": "Anoint",
+      "zh-CN": "涂油",
+      "zh-TW": "塗油"
+    },
+    "depKindGranted": {
+      "en": "Item Skill",
+      "zh-CN": "装备技能",
+      "zh-TW": "裝備技能"
+    },
+    "depKindJewel": {
+      "en": "Jewel",
+      "zh-CN": "珠宝范围",
+      "zh-TW": "珠寶範圍"
+    },
+    "depKindKeystone": {
+      "en": "Keystone",
+      "zh-CN": "基石机制",
+      "zh-TW": "基石機制"
+    },
+    "depKindSpirit": {
+      "en": "Spirit",
+      "zh-CN": "精魂保留",
+      "zh-TW": "精魂保留"
+    },
+    "depKeystoneIronReflexes": {
+      "en": "Evasion -> Armour",
+      "zh-CN": "闪避全部转为护甲",
+      "zh-TW": "閃避全部轉為護甲"
+    },
+    "depKeystoneGeneric": {
+      "en": "Core transform",
+      "zh-CN": "核心机制转换",
+      "zh-TW": "核心機制轉換"
+    },
+    "depActionTree": {
+      "en": "Tree ↗",
+      "zh-CN": "天赋 ↗",
+      "zh-TW": "天賦 ↗"
+    },
+    "depActionGear": {
+      "en": "Item ↗",
+      "zh-CN": "装备 ↗",
+      "zh-TW": "裝備 ↗"
+    },
+    "evContextsCount": {
+      "en": "Contexts",
+      "zh-CN": "预计算场景",
+      "zh-TW": "預計算場景"
+    },
+    "evContextsValue": {
+      "en": "{n} snapshots (Mapping/Pinnacle × WS I/II)",
+      "zh-CN": "{n} 组快照（刷图/攻坚 × 武器组 I/II）",
+      "zh-TW": "{n} 組快照（刷圖/攻堅 × 武器組 I/II）"
+    },
+    "secDiagTitle": {
+      "en": "Diagnosis",
+      "zh-CN": "BD 诊断",
+      "zh-TW": "BD 診斷"
+    },
+    "toggleDiag": {
+      "en": "Diagnosis",
+      "zh-CN": "BD 诊断",
+      "zh-TW": "BD 診斷"
+    },
+    "toggleDiagTitle": {
+      "en": "Toggle Build Diagnosis pane",
+      "zh-CN": "展开或收起 BD 诊断面板",
+      "zh-TW": "展開或收起 BD 診斷面板"
+    },
+    "diagIssueCount": {
+      "en": "{n} Alerts",
+      "zh-CN": "{n} 项提醒",
+      "zh-TW": "{n} 項提醒"
+    },
+    "diagSummaryCtx": {
+      "en": "Active Context",
+      "zh-CN": "当前对照场景",
+      "zh-TW": "目前對照場景"
     }
   }
 }

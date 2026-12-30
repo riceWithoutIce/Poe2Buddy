@@ -77,10 +77,28 @@ h1{
   box-shadow:inset 0 1px 0 rgba(255,232,175,.08);
   transition:border-color .15s,color .15s,background .15s;
 }
-.icon-btn:hover,.icon-btn[aria-expanded="true"]{
+.icon-btn:hover,.icon-btn[aria-expanded="true"],.icon-btn[aria-pressed="true"]{
   border-color:var(--line-gold);color:var(--gold-bright);
   background:linear-gradient(180deg,#2a2115,#16110b);
 }
+.diag-toggle-btn{
+  min-width:86px;height:26px;padding:0 9px;font-size:11.5px;
+  background:linear-gradient(180deg,#1a150f,#0f0c09);
+  color:var(--dim);border:1px solid var(--line-iron);border-radius:1px;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  white-space:nowrap;transition:border-color .15s,color .15s,background .15s,box-shadow .15s;
+}
+.diag-toggle-btn:hover{color:var(--text);border-color:var(--line-bronze);background:#1f1912}
+.diag-toggle-btn[aria-pressed="true"]{
+  color:var(--gold-bright);border-color:var(--line-gold);
+  background:linear-gradient(180deg,#261d12,#17120b);
+  box-shadow:inset 0 -2px 0 var(--gold),inset 0 1px 0 rgba(243,222,160,.12);
+}
+.diag-toggle-btn .diag-dot{
+  width:6px;height:6px;border-radius:50%;background:#cf9032;flex-shrink:0;
+}
+.diag-toggle-btn.has-error .diag-dot{background:#d44646}
+.diag-toggle-btn.is-ok .diag-dot{background:#5cb096}
 .lang-switch,.layout-switch{
   display:inline-flex;align-items:stretch;height:26px;
   background:#0a0907;border:1px solid var(--line-iron);border-radius:1px;padding:0;gap:0;
@@ -135,6 +153,8 @@ h1{
   min-height:0;
 }
 .workspace[data-layout="tree"] .build-pane{display:none}
+.workspace[data-layout="tree"] .diag-pane{display:none}
+.workspace.diag-closed .diag-pane{display:none}
 .workspace[data-layout="build"] .stage{display:none}
 .workspace[data-layout="build"] .build-pane{
   flex:1 1 auto;
@@ -144,6 +164,54 @@ h1{
   border-right:0;
   box-shadow:none;
 }
+
+/* Build Diagnosis & Dependencies Dock — Docked Right Beside Character/Inventory Pane */
+.diag-pane{
+  flex:0 0 360px;
+  width:360px;
+  min-width:360px;
+  max-width:360px;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  background-color:#0c0c0b;
+  background-image:var(--poe-theme-stone-tile);
+  background-size:256px 256px;
+  border-right:1px solid var(--line-bronze);
+  box-shadow:inset -1px 0 0 rgba(222,192,120,.1),4px 0 18px rgba(0,0,0,.65);
+  z-index:21;
+  min-height:0;
+}
+.diag-scroll{
+  flex:1;min-height:0;overflow-y:auto;padding:10px 11px 20px;
+  scrollbar-width:thin;
+  scrollbar-color:#54432a #090806;
+}
+.diag-scroll::-webkit-scrollbar{width:6px;height:6px}
+.diag-scroll::-webkit-scrollbar-track{background:#090806}
+.diag-scroll::-webkit-scrollbar-thumb{background:#473924;border-radius:1px;border:1px solid #17130e}
+.diag-scroll::-webkit-scrollbar-thumb:hover{background:#7d643b}
+.diag-body{
+  padding:9px 10px 12px;width:100%;min-width:0;
+  background:rgba(7,7,6,.86);
+  display:grid;grid-template-columns:minmax(0,1fr);gap:11px;
+}
+.diag-ctx-strip{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;
+  padding:6px 7px;background:#090807;border:1px solid #2e271d;border-radius:1px;
+}
+.diag-ctx-cell{display:grid;gap:1px;min-width:0;text-align:center}
+.diag-ctx-k{font-size:9.5px;color:#8c8374;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.diag-ctx-v{font-family:var(--font-display);font-size:12.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#f0e6d2;white-space:nowrap}
+.diag-ctx-v.ehp{color:#8ecdc0}
+.diag-ctx-v.gold{color:var(--gold-bright)}
+.diag-close-btn{
+  position:absolute;left:7px;top:4px;z-index:3;
+  width:20px;height:20px;line-height:17px;padding:0;text-align:center;
+  background:rgba(14,12,10,.88);border:1px solid #443826;border-radius:1px;
+  color:#afa592;cursor:pointer;font-size:13px;
+}
+.diag-close-btn:hover{border-color:var(--line-gold);color:var(--gold-bright);background:#241c11}
 
 .pane-nav{
   display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0;height:34px;
@@ -279,6 +347,27 @@ h1{
   border-bottom:1px solid #3f3628;
   text-shadow:0 1px 3px #000;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.char-context-bar{
+  display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);align-items:center;
+  height:30px;padding:0;width:100%;min-width:0;
+  background:linear-gradient(180deg,#16130f,#0c0a08);
+  border-bottom:1px solid #3c3427;
+}
+.ctx-seg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:100%;min-width:0}
+.ctx-sep{height:18px;background:#3a3124}
+.ctx-seg button{
+  background:transparent;border:0;border-right:1px solid #241f18;border-radius:0;
+  color:#968c7b;font-size:11px;height:29px;line-height:29px;padding:0 4px;
+  cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:color .13s,background .13s;
+}
+.ctx-seg button:last-child{border-right:0}
+.ctx-seg button:hover{color:#e6d9be;background:rgba(173,146,90,.09)}
+.ctx-seg button[aria-pressed="true"]{
+  color:var(--gold-bright);
+  background:linear-gradient(180deg,#2b2215,#17120b);
+  box-shadow:inset 0 -2px 0 var(--gold);
 }
 .char-triad{
   display:grid;grid-template-columns:minmax(0,1fr) 70px minmax(0,1fr);gap:8px;align-items:center;
@@ -471,7 +560,34 @@ h1{
   display:flex;align-items:center;gap:7px;
 }
 .issue-item.error{border-color:#5e2323;border-left-color:#d44646;background:linear-gradient(90deg,rgba(38,14,14,.85),rgba(14,10,10,.85));color:#f2b6b6}
+.issue-item.info{border-color:#26424a;border-left-color:#56a3b5;background:linear-gradient(90deg,rgba(14,25,29,.85),rgba(10,12,13,.85));color:#b8dce4}
 .issue-item.ok{border-color:#284a3c;border-left-color:#5cb096;background:linear-gradient(90deg,rgba(14,26,21,.85),rgba(10,12,11,.85));color:#a9decc}
+
+/* Interactive Build Dependencies Ledger */
+.dep-list{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin-top:2px;min-width:0}
+.dep-row{
+  display:flex;align-items:center;justify-content:space-between;gap:7px;
+  height:28px;padding:0 8px;width:100%;min-width:0;
+  background:linear-gradient(90deg,rgba(18,16,13,.9),rgba(10,10,9,.9));
+  border:1px solid #2b251c;border-radius:1px;
+  color:#d9d0be;font-size:11px;text-align:left;cursor:pointer;
+  transition:border-color .13s,background .13s;
+}
+.dep-row:hover{border-color:var(--line-gold);background:rgba(36,28,17,.92)}
+.dep-row-left{display:flex;align-items:center;gap:6px;min-width:0;flex:1}
+.dep-tag{
+  flex:0 0 58px;height:18px;line-height:16px;text-align:center;
+  font-size:9.5px;border-radius:1px;border:1px solid #443826;
+  background:#15120d;color:#d6be8c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.dep-tag.anoint{border-color:#3a6a7d;color:#8ad0ea;background:#0e1c22}
+.dep-tag.granted_skill{border-color:#785d2e;color:#f0cf78;background:#21190c}
+.dep-tag.jewel_socket{border-color:#5c447a;color:#c7a4f2;background:#1a1224}
+.dep-tag.keystone_transform{border-color:#7d3f36;color:#f09c8e;background:#241210}
+.dep-tag.spirit_reservation{border-color:#2e6b5b;color:#87dbc3;background:#0f211c}
+.dep-text{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1;color:#e5dcc9}
+.dep-text small{color:#8e8474;margin:0 3px}
+.dep-action{flex-shrink:0;font-size:10px;color:#b89c62;white-space:nowrap}
 
 /* ================================================================
    PoE2 In-Game Inventory Altar (#sec-gear) — Pitch-Black Slots & Round Sockets
@@ -999,6 +1115,9 @@ h1{
   .workspace[data-layout="split"] .build-pane{
     flex:0 0 46vh;min-width:0;max-width:none;width:100%;border-right:0;border-bottom:1px solid var(--line-bronze);
   }
+  .workspace[data-layout="split"] .diag-pane{
+    flex:0 0 34vh;min-width:0;max-width:none;width:100%;border-right:0;border-bottom:1px solid var(--line-bronze);
+  }
   .workspace[data-layout="split"] .pane-grid{max-width:448px;margin:0 auto}
 }
 #tree{position:absolute;inset:0;overflow:hidden}
@@ -1295,6 +1414,7 @@ h1{
       <button type="button" data-layout-btn="tree" data-i18n="layoutTree" aria-pressed="false">Tree Only</button>
       <button type="button" data-layout-btn="build" data-i18n="layoutBuild" aria-pressed="false">Wide View</button>
     </div>
+    <button type="button" id="btn-toggle-diag" class="diag-toggle-btn" aria-pressed="true" data-i18n-title="toggleDiagTitle"><span class="diag-dot"></span><span data-i18n="toggleDiag">Diagnosis</span></button>
     <div id="lang-switch" class="lang-switch" role="group" aria-label="Language"></div>
     <span class="badge" id="char-badge"></span>
     <span class="badge" id="alloc-badge"></span>
@@ -1343,6 +1463,19 @@ h1{
           <div id="wb-evidence" class="wb-body"></div>
         </section>
       </div>
+    </div>
+  </aside>
+
+  <aside id="diag-pane" class="diag-pane" aria-label="Build Diagnosis">
+    <div id="diag-scroll" class="diag-scroll">
+      <section id="sec-diag" class="wb-card">
+        <div class="wb-head">
+          <button type="button" id="btn-close-diag" class="diag-close-btn" data-i18n-title="hidePanelTitle" aria-label="Hide panel">×</button>
+          <div class="crown-plaque"><h2 data-i18n="secDiagTitle">Diagnosis</h2></div>
+          <small id="diag-issue-tag" class="crown-meta"></small>
+        </div>
+        <div id="wb-diag" class="wb-body"></div>
+      </section>
     </div>
   </aside>
 
@@ -1586,7 +1719,7 @@ function locRadius(radius) {
 }
 function locScenario(scenario) {
   const s = String(scenario ?? 'mapping').toLowerCase();
-  if (s.includes('boss')) return tr('scenarioBoss');
+  if (s.includes('boss') || s.includes('pinnacle')) return tr('scenarioBoss');
   if (s.includes('map')) return tr('scenarioMapping');
   return scenario || 'Mapping';
 }
@@ -3933,9 +4066,11 @@ function positionPinnedCard() {
     return;
   }
   if (activeLayout === 'split' && window.innerWidth > 960) {
-    const paneRight = buildPaneEl.getBoundingClientRect().right;
-    const w = pinnedCardEl.offsetWidth || 348;
-    const left = Math.min(paneRight + 16, Math.max(12, window.innerWidth - w - 16));
+    const stageRect = treeEl.getBoundingClientRect();
+    const w = pinnedCardEl.offsetWidth || 352;
+    const desired = stageRect.left + 16;
+    const maxL = Math.max(12, stageRect.right - w - 12);
+    const left = Math.min(desired, maxL);
     pinnedCardEl.style.left = `${Math.round(left)}px`;
     pinnedCardEl.style.top = '96px';
     pinnedCardEl.style.right = 'auto';
@@ -4285,19 +4420,89 @@ function localizeIssue(iss) {
   if (code === 'fire_resistance_uncapped') return { icon: 'fire', text: tr('issueResUncapped', { elem: tr('mhFire'), cur: d.current ?? '?', cap, gap: Math.max(0, cap - cur) }) };
   if (code === 'cold_resistance_uncapped') return { icon: 'cold', text: tr('issueResUncapped', { elem: tr('mhCold'), cur: d.current ?? '?', cap, gap: Math.max(0, cap - cur) }) };
   if (code === 'lightning_resistance_uncapped') return { icon: 'light', text: tr('issueResUncapped', { elem: tr('mhLight'), cur: d.current ?? '?', cap, gap: Math.max(0, cap - cur) }) };
-  if (code === 'strength_deficit') return { icon: 'str', text: tr('issueAttrDeficit', { attr: tr('statStr'), cur: d.current ?? '?', req: d.required ?? '?', gap: Math.max(0, req - cur) }) };
-  if (code === 'dexterity_deficit') return { icon: 'dex', text: tr('issueAttrDeficit', { attr: tr('statDex'), cur: d.current ?? '?', req: d.required ?? '?', gap: Math.max(0, req - cur) }) };
-  if (code === 'intelligence_deficit') return { icon: 'int', text: tr('issueAttrDeficit', { attr: tr('statInt'), cur: d.current ?? '?', req: d.required ?? '?', gap: Math.max(0, req - cur) }) };
-  if (code === 'spirit_deficit') return { icon: 'spirit', text: tr('issueSpiritDeficit', { free: d.unreserved ?? d.current ?? '?' }) };
+  if (code === 'strength_deficit' || (code === 'attribute_insufficient' && d.attribute === 'strength')) return { icon: 'str', text: tr('issueAttrDeficit', { attr: tr('statStr'), cur: d.current ?? '?', req: d.required ?? '?', gap: Math.max(0, req - cur) }) };
+  if (code === 'dexterity_deficit' || (code === 'attribute_insufficient' && d.attribute === 'dexterity')) return { icon: 'dex', text: tr('issueAttrDeficit', { attr: tr('statDex'), cur: d.current ?? '?', req: d.required ?? '?', gap: Math.max(0, req - cur) }) };
+  if (code === 'intelligence_deficit' || (code === 'attribute_insufficient' && d.attribute === 'intelligence')) return { icon: 'int', text: tr('issueAttrDeficit', { attr: tr('statInt'), cur: d.current ?? '?', req: d.required ?? '?', gap: Math.max(0, req - cur) }) };
+  if (code === 'spirit_deficit' || code === 'spirit_insufficient') return { icon: 'spirit', text: tr('issueSpiritDeficit', { free: d.unreserved ?? d.current ?? '?' }) };
+  if (code === 'weapon_set_ehp_drop') {
+    return {
+      icon: 'block',
+      text: tr('issueWsEhpDrop', {
+        pct: d.drop_pct ?? '?',
+        ws1: fmtNum(d.ws1_ehp),
+        ws2: fmtNum(d.ws2_ehp),
+        b1: d.ws1_block ?? 0,
+        b2: d.ws2_block ?? 0,
+      }),
+    };
+  }
+  if (code === 'ws2_spirit_tight') {
+    return { icon: 'spirit', text: tr('issueWsSpiritTight', { free: d.free ?? '?', total: d.total ?? '?' }) };
+  }
+  if (code === 'resistance_upgrade_slots') {
+    const slotNames = (d.slots ?? []).map((s) => locSlotName(s.slot)).join(' · ');
+    return { icon: 'fire', text: tr('issueResOpenSlots', { slots: slotNames || '?' }) };
+  }
+  if (code === 'anoint_redundant') {
+    return { icon: 'ward', text: tr('issueAnointRedundant', { slot: locSlotName(d.slot || 'Amulet'), notable: d.notable || '?' }) };
+  }
   return { icon: null, text: iss.message || code };
 }
 const overviewSkills = Array.isArray(overview.skills) ? overview.skills : [];
+const overviewDependencies = Array.isArray(overview.dependencies) ? overview.dependencies : [];
 const overviewIssues = Array.isArray(overview.issues) ? overview.issues : [];
 
 const LAYOUT_STORAGE_KEY = 'poe2buddy.workbench.layout';
+const DIAG_STORAGE_KEY = 'poe2buddy.workbench.diagOpen';
+const btnToggleDiag = document.getElementById('btn-toggle-diag');
 let activeLayout = 'split';
-let activeWeaponTab = 1;
+let diagOpen = true;
+let activeScenario = String(overview.calculations?.[0]?.scenario ?? 'mapping').toLowerCase();
+let activeWeaponTab = Number(overview.calculations?.[0]?.weapon_set ?? 1) === 2 ? 2 : 1;
 let activeSkillFilter = 'all';
+
+try {
+  const savedDiag = localStorage.getItem(DIAG_STORAGE_KEY);
+  if (savedDiag === 'false') diagOpen = false;
+} catch {}
+
+function setDiagOpen(open) {
+  diagOpen = Boolean(open);
+  workspaceEl.classList.toggle('diag-closed', !diagOpen);
+  if (btnToggleDiag) btnToggleDiag.setAttribute('aria-pressed', String(diagOpen));
+  try { localStorage.setItem(DIAG_STORAGE_KEY, String(diagOpen)); } catch {}
+  requestAnimationFrame(() => {
+    resize();
+    if (typeof positionPinnedCard === 'function') positionPinnedCard();
+  });
+}
+
+if (btnToggleDiag) btnToggleDiag.onclick = () => {
+  if (activeLayout === 'tree') {
+    setLayoutMode('split');
+    setDiagOpen(true);
+    return;
+  }
+  setDiagOpen(!diagOpen);
+};
+const btnCloseDiag = document.getElementById('btn-close-diag');
+if (btnCloseDiag) btnCloseDiag.onclick = () => setDiagOpen(false);
+
+function getActiveCalculation() {
+  const list = Array.isArray(overview.calculations) ? overview.calculations : [];
+  if (!list.length) return null;
+  return list.find((c) => String(c.scenario ?? 'mapping').toLowerCase() === activeScenario && Number(c.weapon_set ?? 1) === activeWeaponTab)
+    ?? list.find((c) => String(c.scenario ?? 'mapping').toLowerCase() === activeScenario)
+    ?? list.find((c) => Number(c.weapon_set ?? 1) === activeWeaponTab)
+    ?? list[0];
+}
+
+function setScenario(nextScenario) {
+  const norm = String(nextScenario ?? 'mapping').toLowerCase() === 'pinnacle' ? 'pinnacle' : 'mapping';
+  if (activeScenario === norm) return;
+  activeScenario = norm;
+  renderWorkbench();
+}
 let selectedGearSlot = equipmentMap['Amulet']
   ? 'Amulet'
   : (equipmentMap['Weapon 1'] ? 'Weapon 1' : Object.keys(equipmentMap)[0] ?? null);
@@ -4353,9 +4558,8 @@ function setWeaponTab(nextSet) {
     pinItemCard(equipmentMap['Weapon 1 Swap']);
   } else if (activeWeaponTab === 1 && pinnedState?.kind === 'item' && pinnedState.key === 'Weapon 1 Swap' && equipmentMap['Weapon 1']) {
     pinItemCard(equipmentMap['Weapon 1']);
-  } else {
-    renderGearPanel();
   }
+  renderWorkbench();
 }
 
 function fmtNum(val) {
@@ -4530,13 +4734,21 @@ function positionItemTooltip(clientX, clientY) {
   itemTooltipEl.style.top = `${Math.round(top)}px`;
 }
 
+function isSlotActiveForWeaponSet(slot) {
+  if (activeWeaponTab === 2) {
+    if (slot === 'Weapon 1' || slot === 'Weapon 2') return false;
+    return true;
+  }
+  return !slot.includes('Swap');
+}
+
 function collectGearPropSources(propName) {
   const list = [];
   for (const [slot, item] of Object.entries(equipmentMap)) {
-    if (slot.includes('Swap')) continue;
+    if (!isSlotActiveForWeaponSet(slot)) continue;
     for (const p of item.properties ?? []) {
       if (p.label.toLowerCase() === propName.toLowerCase()) {
-        list.push({ label: `${slot} · ${item.name}`, val: p.value });
+        list.push({ label: `${locSlotName(slot)} · ${item.name}`, val: p.value });
       }
     }
   }
@@ -4546,7 +4758,7 @@ function collectGearPropSources(propName) {
 function collectGearModSources(regex) {
   const list = [];
   for (const [slot, item] of Object.entries(equipmentMap)) {
-    if (slot.includes('Swap')) continue;
+    if (!isSlotActiveForWeaponSet(slot)) continue;
     const allMods = [
       ...(item.enchants ?? []),
       ...(item.rune_mods ?? []),
@@ -4555,7 +4767,7 @@ function collectGearModSources(regex) {
     ];
     for (const mod of allMods) {
       if (regex.test(mod.text)) {
-        list.push({ label: `${slot} · ${item.name}`, val: mod.text });
+        list.push({ label: `${locSlotName(slot)} · ${item.name}`, val: mod.text });
         break;
       }
     }
@@ -4568,7 +4780,7 @@ let currentStatDetailMap = new Map();
 function renderStatsPanel() {
   const host = document.getElementById('wb-stats');
   const ch = overview.character ?? {};
-  const calc = overview.calculations?.[0] ?? null;
+  const calc = getActiveCalculation();
   const m = calc?.metrics ?? {};
   const res = ch.resources ?? {};
   const attr = ch.attributes ?? {};
@@ -4576,13 +4788,13 @@ function renderStatsPanel() {
   const def = ch.defences ?? {};
 
   const scenarioLabel = calc
-    ? tr('scenarioTag', { scenario: locScenario(calc.scenario), ws: calc.weapon_set ?? 1 })
+    ? tr('scenarioTag', { scenario: locScenario(calc.scenario), ws: calc.weapon_set ?? activeWeaponTab })
     : `Tree ${data.tree_version ?? ''}`;
   document.getElementById('stats-scenario-tag').textContent = scenarioLabel;
 
-  const spiritTotal = Number(res.spirit ?? m.spirit ?? 0);
-  const spiritResv = Number(res.spirit_reserved ?? m.spirit_reserved ?? 0);
-  const spiritFree = Number(res.spirit_unreserved ?? m.spirit_unreserved ?? Math.max(0, spiritTotal - spiritResv));
+  const spiritTotal = Number(m.spirit ?? res.spirit ?? 0);
+  const spiritResv = Number(m.spirit_reserved ?? res.spirit_reserved ?? 0);
+  const spiritFree = Number(m.spirit_unreserved ?? res.spirit_unreserved ?? Math.max(0, spiritTotal - spiritResv));
   const resvPct = spiritTotal > 0 ? Math.min(100, (spiritResv / spiritTotal) * 100) : 0;
   const freePct = spiritTotal > 0 ? Math.min(100 - resvPct, (spiritFree / spiritTotal) * 100) : 0;
   const moveMult = Number(m.movement_speed);
@@ -4590,18 +4802,22 @@ function renderStatsPanel() {
     ? `${Math.round((moveMult - 1) * 100) >= 0 ? '+' : ''}${Math.round((moveMult - 1) * 100)}%`
     : '—';
 
-  const lifeVal = res.life ?? m.life;
-  const lifeUnres = res.life_unreserved ?? m.life_unreserved ?? lifeVal;
-  const esVal = res.energy_shield ?? m.energy_shield;
-  const wardVal = res.ward ?? m.ward;
-  const manaVal = res.mana ?? m.mana;
-  const manaUnres = res.mana_unreserved ?? m.mana_unreserved ?? manaVal;
-  const strCur = Number(attr.strength ?? m.strength ?? 0);
-  const strReq = Number(req.strength ?? m.required_strength ?? 0);
-  const dexCur = Number(attr.dexterity ?? m.dexterity ?? 0);
-  const dexReq = Number(req.dexterity ?? m.required_dexterity ?? 0);
-  const intCur = Number(attr.intelligence ?? m.intelligence ?? 0);
-  const intReq = Number(req.intelligence ?? m.required_intelligence ?? 0);
+  const lifeVal = m.life ?? res.life;
+  const lifeUnres = m.life_unreserved ?? res.life_unreserved ?? lifeVal;
+  const esVal = m.energy_shield ?? res.energy_shield;
+  const wardVal = m.ward ?? res.ward;
+  const manaVal = m.mana ?? res.mana;
+  const manaUnres = m.mana_unreserved ?? res.mana_unreserved ?? manaVal;
+  const strCur = Number(m.strength ?? attr.strength ?? 0);
+  const strReq = Number(m.required_strength ?? req.strength ?? 0);
+  const dexCur = Number(m.dexterity ?? attr.dexterity ?? 0);
+  const dexReq = Number(m.required_dexterity ?? req.dexterity ?? 0);
+  const intCur = Number(m.intelligence ?? attr.intelligence ?? 0);
+  const intReq = Number(m.required_intelligence ?? req.intelligence ?? 0);
+  const armourVal = m.armour ?? def.armour;
+  const evasionVal = m.evasion ?? def.evasion;
+  const blockVal = m.block ?? def.block;
+  const totalEhpVal = m.total_ehp ?? def.total_ehp;
   const hasIronReflexes = data.nodes.some((n) => n.allocated && /Iron Reflexes/i.test(n.name || ''));
 
   const spiritSources = [
@@ -4692,19 +4908,19 @@ function renderStatsPanel() {
       note: tr('statEnduranceNote'),
     }],
     ['ehp', {
-      icon: 'ward', title: tr('statEhp'), subtitle: scenarioLabel, value: fmtNum(def.total_ehp ?? m.total_ehp),
+      icon: 'ward', title: tr('statEhp'), subtitle: scenarioLabel, value: fmtNum(totalEhpVal),
       kv: [
         { k: tr('statBaseline'), v: tr('scenarioBaselineDetail', { scenario: locScenario(calc?.scenario), enemy: calc?.enemy || tr('none') }) },
         { k: tr('statLifePoolSum'), v: fmtNum(Number(lifeVal || 0) + Number(esVal || 0) + Number(wardVal || 0)) },
-        { k: tr('statBlock'), v: `${fmtNum(def.block ?? m.block)}%` },
+        { k: tr('statBlock'), v: `${fmtNum(blockVal)}%` },
       ],
       note: tr('statEhpNote'),
     }],
     ['armour', {
-      icon: 'armour', title: tr('statArmour'), subtitle: tr('defPanelTitle'), value: fmtNum(def.armour ?? m.armour),
+      icon: 'armour', title: tr('statArmour'), subtitle: tr('defPanelTitle'), value: fmtNum(armourVal),
       kv: [
-        { k: tr('statTotalArmour'), v: fmtNum(def.armour ?? m.armour) },
-        { k: tr('statPhysMaxHit'), v: fmtNum(def.max_hit?.physical ?? m.physical_max_hit) },
+        { k: tr('statTotalArmour'), v: fmtNum(armourVal) },
+        { k: tr('statPhysMaxHit'), v: fmtNum(m.physical_max_hit ?? def.max_hit?.physical) },
       ],
       note: tr('statArmourNote'),
       sources: [
@@ -4713,19 +4929,19 @@ function renderStatsPanel() {
       ],
     }],
     ['evasion', {
-      icon: 'evasion', title: tr('statEvasion'), subtitle: tr('defPanelTitle'), value: fmtNum(def.evasion ?? m.evasion),
+      icon: 'evasion', title: tr('statEvasion'), subtitle: tr('defPanelTitle'), value: fmtNum(evasionVal),
       kv: [
-        { k: tr('statEvasionRating'), v: fmtNum(def.evasion ?? m.evasion) },
+        { k: tr('statEvasionRating'), v: fmtNum(evasionVal) },
         ...(hasIronReflexes ? [{ k: tr('statKeystone'), v: tr('statIronReflexesNote') }] : []),
       ],
       note: tr('statBlockNote'),
       sources: collectGearPropSources('Evasion').slice(0, 4),
     }],
     ['block', {
-      icon: 'block', title: tr('statBlock'), subtitle: tr('defPanelTitle'), value: `${fmtNum(def.block ?? m.block)}%`,
+      icon: 'block', title: tr('statBlock'), subtitle: tr('defPanelTitle'), value: `${fmtNum(blockVal)}%`,
       kv: [
-        { k: tr('statBlockChance'), v: `${fmtNum(def.block ?? m.block)}%` },
-        { k: tr('statEvasionRating'), v: fmtNum(def.evasion ?? m.evasion) },
+        { k: tr('statBlockChance'), v: `${fmtNum(blockVal)}%` },
+        { k: tr('statEvasionRating'), v: fmtNum(evasionVal) },
         ...(hasIronReflexes ? [{ k: tr('statKeystone'), v: tr('statIronReflexesNote') }] : []),
       ],
       note: tr('statBlockNote'),
@@ -4758,27 +4974,27 @@ function renderStatsPanel() {
     {
       key: 'def_phys', cls: 'phys', icon: 'phys', label: tr('mhPhys'),
       resVal: null, overcap: 0, isElem: false,
-      hit: Number(def.max_hit?.physical ?? m.physical_max_hit ?? 0), color: '#c4b8a3',
+      hit: Number(m.physical_max_hit ?? def.max_hit?.physical ?? 0), color: '#c4b8a3',
     },
     {
       key: 'def_fire', cls: 'fire', icon: 'fire', label: tr('mhFire'),
-      resVal: def.fire_resistance ?? m.fire_resistance, overcap: m.fire_resistance_overcap, isElem: true,
-      hit: Number(def.max_hit?.fire ?? m.fire_max_hit ?? 0), color: '#f07167',
+      resVal: m.fire_resistance ?? def.fire_resistance, overcap: m.fire_resistance_overcap, isElem: true,
+      hit: Number(m.fire_max_hit ?? def.max_hit?.fire ?? 0), color: '#f07167',
     },
     {
       key: 'def_cold', cls: 'cold', icon: 'cold', label: tr('mhCold'),
-      resVal: def.cold_resistance ?? m.cold_resistance, overcap: m.cold_resistance_overcap, isElem: true,
-      hit: Number(def.max_hit?.cold ?? m.cold_max_hit ?? 0), color: '#64b8ff',
+      resVal: m.cold_resistance ?? def.cold_resistance, overcap: m.cold_resistance_overcap, isElem: true,
+      hit: Number(m.cold_max_hit ?? def.max_hit?.cold ?? 0), color: '#64b8ff',
     },
     {
       key: 'def_light', cls: 'light', icon: 'light', label: tr('mhLight'),
-      resVal: def.lightning_resistance ?? m.lightning_resistance, overcap: m.lightning_resistance_overcap, isElem: true,
-      hit: Number(def.max_hit?.lightning ?? m.lightning_max_hit ?? 0), color: '#f5cc58',
+      resVal: m.lightning_resistance ?? def.lightning_resistance, overcap: m.lightning_resistance_overcap, isElem: true,
+      hit: Number(m.lightning_max_hit ?? def.max_hit?.lightning ?? 0), color: '#f5cc58',
     },
     {
       key: 'def_chaos', cls: 'chaos', icon: 'chaos', label: tr('mhChaos'),
-      resVal: def.chaos_resistance ?? m.chaos_resistance, overcap: m.chaos_resistance_overcap, isElem: false,
-      hit: Number(def.max_hit?.chaos ?? m.chaos_max_hit ?? 0), color: '#c08df7',
+      resVal: m.chaos_resistance ?? def.chaos_resistance, overcap: m.chaos_resistance_overcap, isElem: false,
+      hit: Number(m.chaos_max_hit ?? def.max_hit?.chaos ?? 0), color: '#c08df7',
     },
   ];
   const maxHitPeak = Math.max(1, ...defRows.map((x) => x.hit));
@@ -4843,25 +5059,37 @@ function renderStatsPanel() {
     </div>
   `;
 
-  const issueHtml = overviewIssues.length
-    ? overviewIssues.map((iss) => {
-        const cls = iss.severity === 'error' ? ' error' : '';
-        const loc = localizeIssue(iss);
-        return `<div class="issue-item${cls}">${loc.icon ? statIconHtml(loc.icon, 15) : ''}<span>${escapeHtml(loc.text)}</span></div>`;
-      }).join('')
-    : `<div class="issue-item ok">${escapeHtml(tr('diagNone'))}</div>`;
-
   const mainSkillName = m.main_skill || data.character?.main_skill || '—';
   const mainDps = Number(m.damage);
-  const mainGroup = overviewSkills.find((g) => g.is_main) ?? null;
-  const mainSkillIconKey = mainGroup?.active_skill?.icon_key ?? null;
+  const matchingSkillGroup = overviewSkills.find((g) => {
+    const acts = g.active_skills?.length ? g.active_skills : (g.active_skill ? [g.active_skill] : []);
+    return acts.some((a) => String(a.name ?? '').toLowerCase() === String(mainSkillName).toLowerCase());
+  }) ?? overviewSkills.find((g) => g.is_main) ?? null;
+  const matchingActiveGem = matchingSkillGroup?.active_skills?.find((a) => String(a.name ?? '').toLowerCase() === String(mainSkillName).toLowerCase())
+    ?? matchingSkillGroup?.active_skill ?? null;
+  const mainSkillIconKey = matchingActiveGem?.icon_key ?? null;
   const mainSkillIconUrl = mainSkillIconKey ? gemIconsMap[mainSkillIconKey]?.data_url : null;
   const classDisp = locClassName(ch.class_name || classLabelRaw);
   const ascDisp = activeAscId ? locAscName(activeAscId, ch.ascendancy || ascLabelRaw) : (ch.ascendancy || ascLabelRaw);
+  const hasMultiCtx = (overview.calculations?.length ?? 0) > 1;
+  const contextBarHtml = hasMultiCtx ? `
+      <div class="char-context-bar">
+        <div class="ctx-seg">
+          <button type="button" data-ctx-scenario="mapping" aria-pressed="${activeScenario === 'mapping'}">${escapeHtml(tr('ctxScenarioMapping'))}</button>
+          <button type="button" data-ctx-scenario="pinnacle" aria-pressed="${activeScenario === 'pinnacle'}">${escapeHtml(tr('ctxScenarioPinnacle'))}</button>
+        </div>
+        <div class="ctx-sep"></div>
+        <div class="ctx-seg">
+          <button type="button" data-ctx-ws="1" aria-pressed="${activeWeaponTab === 1}">${escapeHtml(tr('ctxWs1'))}</button>
+          <button type="button" data-ctx-ws="2" aria-pressed="${activeWeaponTab === 2}">${escapeHtml(tr('ctxWs2'))}</button>
+        </div>
+      </div>
+  ` : '';
 
   host.innerHTML = `
     <div class="char-sheet">
       <div class="char-namebar">${escapeHtml(classDisp)} · ${escapeHtml(ascDisp)}</div>
+      ${contextBarHtml}
 
       <div class="char-triad">
         <div class="char-triad-left">
@@ -4912,17 +5140,17 @@ function renderStatsPanel() {
           <div class="arch-niche arch-wide${isStatPinned('armour')}" data-stat-key="armour">
             <span class="arch-icon">${statIconHtml('armour', 20)}</span>
             <span class="arch-label">${escapeHtml(tr('statArmour'))}</span>
-            <span class="arch-val">${fmtNum(def.armour ?? m.armour)}</span>
+            <span class="arch-val">${fmtNum(armourVal)}</span>
           </div>
           <div class="arch-niche arch-wide${isStatPinned('evasion')}" data-stat-key="evasion">
             <span class="arch-icon">${statIconHtml('evasion', 20)}</span>
             <span class="arch-label">${escapeHtml(tr('statEvasion'))}</span>
-            <span class="arch-val">${fmtNum(def.evasion ?? m.evasion)}</span>
+            <span class="arch-val">${fmtNum(evasionVal)}</span>
           </div>
           <div class="arch-niche arch-wide${isStatPinned('block')}" data-stat-key="block">
             <span class="arch-icon">${statIconHtml('block', 20)}</span>
             <span class="arch-label">${escapeHtml(tr('statBlock'))}</span>
-            <span class="arch-val">${fmtNum(def.block ?? m.block)}%</span>
+            <span class="arch-val">${fmtNum(blockVal)}%</span>
           </div>
         </div>
       </div>
@@ -4937,7 +5165,7 @@ function renderStatsPanel() {
           <div class="ledger-heading">${escapeHtml(tr('survSectionTitle'))}</div>
           <div class="ledger-line${isStatPinned('ehp')}" data-stat-key="ehp">
             <span class="ledger-k">${statIconHtml('ward', 15)}<span>${escapeHtml(tr('statEhp'))}</span></span>
-            <span class="ledger-v ehp">${fmtNum(def.total_ehp ?? m.total_ehp)}</span>
+            <span class="ledger-v ehp">${fmtNum(totalEhpVal)}</span>
           </div>
           <div class="ledger-line${isStatPinned('ward')}" data-stat-key="ward">
             <span class="ledger-k">${statIconHtml('ward', 15)}<span>${escapeHtml(tr('statWard'))}</span></span>
@@ -4955,14 +5183,22 @@ function renderStatsPanel() {
             ${defRows.map(renderHitRow).join('')}
           </div>
         </div>
-
-        <div class="ledger-group">
-          <div class="ledger-heading">${escapeHtml(tr('diagTitle'))}</div>
-          <div class="issue-list">${issueHtml}</div>
-        </div>
       </div>
     </div>
   `;
+
+  for (const btn of host.querySelectorAll('[data-ctx-scenario]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      setScenario(btn.dataset.ctxScenario);
+    };
+  }
+  for (const btn of host.querySelectorAll('[data-ctx-ws]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      setWeaponTab(btn.dataset.ctxWs);
+    };
+  }
 
   for (const el of host.querySelectorAll('[data-stat-key]')) {
     const key = el.dataset.statKey;
@@ -5253,7 +5489,8 @@ function renderSkillsPanel() {
 function renderEvidencePanel() {
   const host = document.getElementById('wb-evidence');
   const ev = overview.evidence ?? {};
-  const calc = overview.calculations?.[0] ?? null;
+  const calc = getActiveCalculation();
+  const ctxCount = overview.calculations?.length ?? 0;
   const eng = ev.engine ?? {};
   const engineStr = eng.name ? `${eng.name} ${eng.version ?? ''}`.trim() : 'PathOfBuilding-PoE2 v0.26.0';
   document.getElementById('evidence-engine-tag').textContent = eng.version || 'v0.26.0';
@@ -5264,6 +5501,7 @@ function renderEvidencePanel() {
         <span>${escapeHtml(tr('evEngine'))}</span><strong>${escapeHtml(engineStr)}${eng.revision ? ` (${escapeHtml(String(eng.revision).slice(0, 10))})` : ''}</strong>
         <span>${escapeHtml(tr('evTree'))}</span><strong>${escapeHtml(data.tree_version || tr('unknown'))}</strong>
         <span>${escapeHtml(tr('evScenario'))}</span><strong>${escapeHtml(calc ? tr('scenarioTag', { scenario: locScenario(calc.scenario), ws: calc.weapon_set ?? 1 }) : tr('unknown'))}</strong>
+        ${ctxCount > 1 ? `<span>${escapeHtml(tr('evContextsCount'))}</span><strong>${escapeHtml(tr('evContextsValue', { n: ctxCount }))}</strong>` : ''}
         <span>${escapeHtml(tr('evHash'))}</span><strong>${escapeHtml(overview.source?.input_hash || tr('unknown'))}</strong>
       </div>
       <div>${escapeHtml(tr('evNote'))}</div>
@@ -5272,11 +5510,168 @@ function renderEvidencePanel() {
   `;
 }
 
+function renderDiagPanel() {
+  const host = document.getElementById('wb-diag');
+  if (!host) return;
+  const ch = overview.character ?? {};
+  const calc = getActiveCalculation();
+  const m = calc?.metrics ?? {};
+  const res = ch.resources ?? {};
+  const def = ch.defences ?? {};
+
+  const scenarioLabel = calc
+    ? tr('scenarioTag', { scenario: locScenario(calc.scenario), ws: calc.weapon_set ?? activeWeaponTab })
+    : `Tree ${data.tree_version ?? ''}`;
+
+  const issueTagEl = document.getElementById('diag-issue-tag');
+  if (issueTagEl) {
+    issueTagEl.textContent = overviewIssues.length
+      ? tr('diagIssueCount', { n: overviewIssues.length })
+      : scenarioLabel;
+  }
+  if (btnToggleDiag) {
+    const hasErr = overviewIssues.some((i) => i.severity === 'error');
+    btnToggleDiag.classList.toggle('has-error', hasErr);
+    btnToggleDiag.classList.toggle('is-ok', overviewIssues.length === 0);
+  }
+
+  const totalEhpVal = m.total_ehp ?? def.total_ehp;
+  const blockVal = m.block ?? def.block;
+  const spiritTotal = Number(m.spirit ?? res.spirit ?? 0);
+  const spiritResv = Number(m.spirit_reserved ?? res.spirit_reserved ?? 0);
+  const spiritFree = Number(m.spirit_unreserved ?? res.spirit_unreserved ?? Math.max(0, spiritTotal - spiritResv));
+
+  const issueHtml = overviewIssues.length
+    ? overviewIssues.map((iss) => {
+        const cls = iss.severity === 'error' ? ' error' : iss.severity === 'info' ? ' info' : '';
+        const loc = localizeIssue(iss);
+        return `<div class="issue-item${cls}">${loc.icon ? statIconHtml(loc.icon, 15) : ''}<span>${escapeHtml(loc.text)}</span></div>`;
+      }).join('')
+    : `<div class="issue-item ok">${escapeHtml(tr('diagNone'))}</div>`;
+
+  const depKindLabel = (kind) => {
+    if (kind === 'anoint') return tr('depKindAnoint');
+    if (kind === 'granted_skill') return tr('depKindGranted');
+    if (kind === 'jewel_socket') return tr('depKindJewel');
+    if (kind === 'keystone_transform') return tr('depKindKeystone');
+    if (kind === 'spirit_reservation') return tr('depKindSpirit');
+    return kind;
+  };
+  const depHtml = overviewDependencies.length
+    ? overviewDependencies.map((dep, idx) => {
+        let labelHtml = `${escapeHtml(dep.source_name || '')}<small>→</small>${escapeHtml(dep.target_name || '')}`;
+        let actionLabel = dep.target_node_id || dep.source_node_id ? tr('depActionTree') : tr('depActionGear');
+        if (dep.kind === 'keystone_transform') {
+          const effectText = dep.target_name === 'keystone_iron_reflexes'
+            ? tr('depKeystoneIronReflexes')
+            : tr('depKeystoneGeneric');
+          labelHtml = `${escapeHtml(dep.source_name)}<small>·</small>${escapeHtml(effectText)}`;
+          actionLabel = tr('depActionTree');
+        } else if (dep.kind === 'jewel_socket') {
+          const rStr = dep.radius ? locRadius(dep.radius) : '';
+          const tgt = dep.target_type === 'keystone' ? dep.target_name : rStr;
+          labelHtml = tgt
+            ? `${escapeHtml(dep.source_name)}<small>→</small>${escapeHtml(tgt)}`
+            : escapeHtml(dep.source_name);
+          actionLabel = tr('depActionTree');
+        } else if (dep.kind === 'granted_skill') {
+          actionLabel = tr('depActionGear');
+        }
+        return `
+          <button type="button" class="dep-row" data-dep-idx="${idx}" title="${escapeHtml(`${dep.source_name ?? ''} -> ${dep.target_name ?? ''}`)}">
+            <span class="dep-row-left">
+              <span class="dep-tag ${escapeHtml(dep.kind)}">${escapeHtml(depKindLabel(dep.kind))}</span>
+              <span class="dep-text">${labelHtml}</span>
+            </span>
+            <span class="dep-action">${escapeHtml(actionLabel)}</span>
+          </button>
+        `;
+      }).join('')
+    : `<div class="issue-item ok">${escapeHtml(tr('depEmpty'))}</div>`;
+
+  const hasMultiCtx = (overview.calculations?.length ?? 0) > 1;
+  const ctxBarHtml = hasMultiCtx ? `
+      <div class="char-context-bar">
+        <div class="ctx-seg">
+          <button type="button" data-ctx-scenario="mapping" aria-pressed="${activeScenario === 'mapping'}">${escapeHtml(tr('ctxScenarioMapping'))}</button>
+          <button type="button" data-ctx-scenario="pinnacle" aria-pressed="${activeScenario === 'pinnacle'}">${escapeHtml(tr('ctxScenarioPinnacle'))}</button>
+        </div>
+        <div class="ctx-sep"></div>
+        <div class="ctx-seg">
+          <button type="button" data-ctx-ws="1" aria-pressed="${activeWeaponTab === 1}">${escapeHtml(tr('ctxWs1'))}</button>
+          <button type="button" data-ctx-ws="2" aria-pressed="${activeWeaponTab === 2}">${escapeHtml(tr('ctxWs2'))}</button>
+        </div>
+      </div>
+  ` : '';
+
+  host.innerHTML = `
+    ${ctxBarHtml}
+    <div class="diag-body">
+      <div class="diag-ctx-strip" title="${escapeHtml(tr('diagSummaryCtx'))}: ${escapeHtml(scenarioLabel)}">
+        <div class="diag-ctx-cell">
+          <span class="diag-ctx-k">${escapeHtml(tr('statEhp'))}</span>
+          <span class="diag-ctx-v ehp">${fmtNum(totalEhpVal)}</span>
+        </div>
+        <div class="diag-ctx-cell">
+          <span class="diag-ctx-k">${escapeHtml(tr('statBlock'))}</span>
+          <span class="diag-ctx-v gold">${fmtNum(blockVal)}%</span>
+        </div>
+        <div class="diag-ctx-cell">
+          <span class="diag-ctx-k">${escapeHtml(tr('statSpirit'))}</span>
+          <span class="diag-ctx-v">${fmtNum(spiritFree)}/${fmtNum(spiritTotal)}</span>
+        </div>
+      </div>
+
+      <div class="ledger-group">
+        <div class="ledger-heading">${escapeHtml(tr('diagTitle'))}</div>
+        <div class="issue-list">${issueHtml}</div>
+      </div>
+
+      <div class="ledger-group">
+        <div class="ledger-heading">${escapeHtml(tr('depSectionTitle'))}</div>
+        <div class="dep-list">${depHtml}</div>
+      </div>
+    </div>
+  `;
+
+  for (const btn of host.querySelectorAll('[data-ctx-scenario]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      setScenario(btn.dataset.ctxScenario);
+    };
+  }
+  for (const btn of host.querySelectorAll('[data-ctx-ws]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      setWeaponTab(btn.dataset.ctxWs);
+    };
+  }
+  for (const btn of host.querySelectorAll('[data-dep-idx]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const dep = overviewDependencies[Number(btn.dataset.depIdx)];
+      if (!dep) return;
+      if (dep.kind === 'granted_skill' && dep.source_slot && equipmentMap[dep.source_slot]) {
+        pinItemCard(equipmentMap[dep.source_slot]);
+      } else if (dep.kind === 'jewel_socket') {
+        const j = overviewJewels.find((x) => String(x.node_id) === String(dep.source_node_id));
+        if (j) pinJewelCard(j);
+        jumpToTreeNode(dep.target_node_id || dep.source_node_id, 3000);
+      } else if (dep.target_node_id || dep.source_node_id) {
+        jumpToTreeNode(dep.target_node_id || dep.source_node_id, 3000);
+      } else if (dep.source_slot && equipmentMap[dep.source_slot]) {
+        pinItemCard(equipmentMap[dep.source_slot]);
+      }
+    };
+  }
+}
+
 function renderWorkbench() {
   renderStatsPanel();
   renderGearPanel();
   renderSkillsPanel();
   renderEvidencePanel();
+  renderDiagPanel();
   if (pinnedState?.kind === 'gem') {
     pinnedBodyEl.innerHTML = renderGemCardHtml(pinnedState.gem, pinnedState.group, { pinned: true });
     wireCopyActions(pinnedBodyEl, { gem: pinnedState.gem, group: pinnedState.group });
@@ -5300,6 +5695,7 @@ function renderWorkbench() {
 
 // --- Initialize Scene, Language & Starting Camera ---
 setLayoutMode(activeLayout);
+setDiagOpen(diagOpen);
 buildBackdrop();
 initConnectors();
 initNodes();

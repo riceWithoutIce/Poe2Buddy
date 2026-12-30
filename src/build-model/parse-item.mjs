@@ -82,6 +82,7 @@ export function parsePobItem(rawText, meta = {}) {
   const headerLines = [];
   const properties = [];
   const runes = [];
+  const grantedSkills = [];
   let sockets = null;
   let itemLevel = null;
   let levelReq = null;
@@ -144,6 +145,10 @@ export function parsePobItem(rawText, meta = {}) {
       runes.push(line.replace(/^Rune:\s*/i, "").trim());
       continue;
     }
+    if (/^Grants Skill:/i.test(line)) {
+      grantedSkills.push(resolveRangeTokens(line));
+      continue;
+    }
     const propPrefix = PROPERTY_PREFIXES.find((p) => line.startsWith(p));
     if (propPrefix) {
       properties.push({
@@ -166,7 +171,6 @@ export function parsePobItem(rawText, meta = {}) {
   const runeMods = [];
   const implicits = [];
   const explicits = [];
-  const grantedSkills = [];
   const anointNotables = [];
 
   let implicitConsumed = 0;

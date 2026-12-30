@@ -13,6 +13,47 @@ local ok, err = pcall(dofile, "HeadlessWrapper.lua")
 if not ok then error(err) end
 
 local active = nil
+local baseMainSocketGroup = nil
+
+local function selectMainSkillForWeaponSet(targetSet)
+    local skillsTab = build.skillsTab
+    if not skillsTab or not skillsTab.socketGroupList then return end
+    local baseIdx = baseMainSocketGroup or build.mainSocketGroup or 1
+    local baseGroup = skillsTab.socketGroupList[baseIdx]
+    local key = "set" .. tostring(targetSet)
+    if baseGroup and baseGroup.enabled ~= false and baseGroup[key] ~= false then
+        build.mainSocketGroup = baseIdx
+        return
+    end
+    -- Prefer a dedicated enabled active skill bound to targetSet, then any enabled active skill usable in targetSet.
+    local fallbackIdx = nil
+    for idx, group in ipairs(skillsTab.socketGroupList) do
+        if group.enabled ~= false and group[key] ~= false and group.gemList and #group.gemList > 0 then
+            local hasActive = false
+            for _, gem in ipairs(group.gemList) do
+                local ge = gem.grantedEffect
+                local isSup = (ge and ge.support == true)
+                    or (gem.gemData and gem.gemData.grantedEffect and gem.gemData.grantedEffect.support == true)
+                    or false
+                if gem.enabled ~= false and not isSup then
+                    hasActive = true
+                    break
+                end
+            end
+            if hasActive then
+                local otherKey = targetSet == 2 and "set1" or "set2"
+                if group[otherKey] == false then
+                    build.mainSocketGroup = idx
+                    return
+                end
+                if not fallbackIdx then fallbackIdx = idx end
+            end
+        end
+    end
+    if fallbackIdx then
+        build.mainSocketGroup = fallbackIdx
+    end
+end
 
 local function metric(output, name)
     local value = output and output[name]
@@ -40,7 +81,9 @@ local function metrics()
         main_skill = activeEffect and activeEffect.grantedEffect and activeEffect.grantedEffect.name
             or nil,
         main_skill_group = build.mainSocketGroup,
-        weapon_set = build.itemsTab and build.itemsTab.activeItemSet and build.itemsTab.activeItemSet.weaponSet or 1,
+        weapon_set = (build.calcsTab and build.calcsTab.mainEnv and build.calcsTab.mainEnv.weaponSet)
+            or (build.itemsTab and build.itemsTab.activeItemSet and build.itemsTab.activeItemSet.weaponSet)
+            or 1,
         enemy = build.configTab.input.enemyIsBoss,
         frenzy = metric(output, "FrenzyCharges"),
         frenzy_charges = metric(output, "FrenzyCharges"),
@@ -253,6 +296,12 @@ local function applyScenario(scenario, request)
     if request and (request.weapon_set == 1 or request.weapon_set == 2) and build.itemsTab and build.itemsTab.activeItemSet then
         build.itemsTab.activeItemSet.weaponSet = request.weapon_set
         build.itemsTab.buildFlag = true
+        build.buildFlag = true
+        if type(request.main_socket_group) == "number" then
+            build.mainSocketGroup = request.main_socket_group
+        else
+            selectMainSkillForWeaponSet(request.weapon_set)
+        end
     end
     if not preserve or scenario ~= nil then
         input.enemyIsBoss = scenario == "pinnacle" and "Pinnacle" or "None"
@@ -324,6 +373,7 @@ local function handle(request)
         end
         newBuild()
         loadBuildFromXML(request.build_xml, "poc-01")
+        baseMainSocketGroup = build.mainSocketGroup
         applyScenario(request.scenario, request)
         active = request.build_xml
         return reply(request, "ok", { metrics = metrics(), snapshot = snapshot(), loaded = true })

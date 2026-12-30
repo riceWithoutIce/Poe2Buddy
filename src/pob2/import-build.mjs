@@ -44,24 +44,62 @@ export function importPob2Build({
   preserveConfig = true,
   conditions = null,
   weaponSet = null,
+  multiContext = false,
+  scenarios = ["mapping", "pinnacle"],
+  weaponSets = [1, 2],
   officialTree = null,
   importedAt = new Date().toISOString(),
 } = {}) {
   const decoded = decodePob2Input(input);
-  const request = {
+  const baseWs = weaponSet === 1 || weaponSet === 2 ? weaponSet : 1;
+  const loadReq = {
     request_id: "import-load",
     operation: "load_build",
     scenario,
     preserve_config: preserveConfig,
     build_xml: decoded.build_xml,
   };
-  if (conditions && typeof conditions === "object") request.conditions = conditions;
-  if (weaponSet === 1 || weaponSet === 2) request.weapon_set = weaponSet;
+  if (conditions && typeof conditions === "object") loadReq.conditions = conditions;
+  if (weaponSet === 1 || weaponSet === 2 || multiContext) loadReq.weapon_set = baseWs;
 
-  const [loadResponse] = runPob2Requests([request], { engineRoot });
+  const requests = [loadReq];
+  const extraSpecs = [];
+  if (multiContext) {
+    for (const sc of scenarios) {
+      for (const ws of weaponSets) {
+        if (sc === scenario && ws === baseWs) continue;
+        const reqId = `calc-${sc}-ws${ws}`;
+        const calcReq = {
+          request_id: reqId,
+          operation: "calculate",
+          scenario: sc,
+          preserve_config: preserveConfig,
+          weapon_set: ws,
+        };
+        if (conditions && typeof conditions === "object") calcReq.conditions = conditions;
+        requests.push(calcReq);
+        extraSpecs.push({ scenario: sc, weapon_set: ws });
+      }
+    }
+  }
+
+  const responses = runPob2Requests(requests, { engineRoot });
+  const loadResponse = responses[0];
   if (loadResponse.status !== "ok") {
     const details = (loadResponse.errors ?? []).join("; ") || loadResponse.status;
     throw new Error(`PoB2 load_build failed (${loadResponse.status}): ${details}`);
+  }
+
+  const extraCalculations = [];
+  for (let i = 0; i < extraSpecs.length; i++) {
+    const resp = responses[i + 1];
+    if (resp?.status === "ok" && resp.result?.metrics) {
+      extraCalculations.push({
+        scenario: extraSpecs[i].scenario,
+        weapon_set: extraSpecs[i].weapon_set,
+        metrics: resp.result.metrics,
+      });
+    }
   }
 
   const buildModel = buildModelFromPob2Load({
@@ -70,6 +108,7 @@ export function importPob2Build({
     inputFormat: decoded.input_format,
     rawInputHash: decoded.raw_input_hash,
     loadResponse,
+    extraCalculations,
     officialTree,
     importedAt,
   });
@@ -78,6 +117,7 @@ export function importPob2Build({
   return {
     decoded,
     loadResponse,
+    responses,
     buildModel,
     diagnostics,
   };

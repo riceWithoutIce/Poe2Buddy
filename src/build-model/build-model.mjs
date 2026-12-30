@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { mergeAllocations } from "../passive-tree/tree-normalizer.mjs";
+import { analyzeBuild } from "./analyze-build.mjs";
 
 const sha256 = (value) =>
   "sha256:" + createHash("sha256").update(value, "utf8").digest("hex");
@@ -178,6 +179,7 @@ export function buildModelFromPob2Load({
   inputFormat = "pob2_xml",
   rawInputHash = null,
   loadResponse,
+  extraCalculations = [],
   officialTree = null,
   importedAt = new Date().toISOString(),
 }) {
@@ -276,8 +278,34 @@ export function buildModelFromPob2Load({
 
   const evidenceId = "evidence:import:pob2";
   const scenario = loadResponse.calculation_context?.scenario ?? "mapping";
+  const primaryWs = metrics.weapon_set ?? snapshot.weapon_set ?? 1;
+  const calculations = [{
+    id: `calc:${scenario}:ws${primaryWs}`,
+    scenario,
+    weapon_set: primaryWs,
+    enemy: metrics.enemy ?? null,
+    metrics,
+    config: snapshot.config ?? {},
+    evidence_id: evidenceId,
+  }];
+  for (const extra of extraCalculations ?? []) {
+    if (!extra?.metrics) continue;
+    const sc = extra.scenario ?? "mapping";
+    const ws = extra.weapon_set ?? extra.metrics.weapon_set ?? 1;
+    const id = `calc:${sc}:ws${ws}`;
+    if (calculations.some((c) => c.id === id)) continue;
+    calculations.push({
+      id,
+      scenario: sc,
+      weapon_set: ws,
+      enemy: extra.metrics.enemy ?? null,
+      metrics: extra.metrics,
+      config: extra.config ?? snapshot.config ?? {},
+      evidence_id: evidenceId,
+    });
+  }
 
-  return {
+  const model = {
     schema_version: "0.1",
     identity: {
       build_id: inputHash,
@@ -290,20 +318,12 @@ export function buildModelFromPob2Load({
       id: `equipment-set:${snapshot.active_item_set?.id ?? 1}`,
       title: snapshot.active_item_set?.title ?? "Default",
       active: true,
-      weapon_set: snapshot.weapon_set ?? 1,
+      weapon_set: primaryWs,
       slots: normalizeItems(snapshot.items, snapshot.item_details),
     }],
     skill_sets: normalizeSkillGroups(snapshot, metrics),
     passive_tree: passiveTree,
-    calculations: [{
-      id: `calc:${scenario}:ws${snapshot.weapon_set ?? 1}`,
-      scenario,
-      weapon_set: snapshot.weapon_set ?? 1,
-      enemy: metrics.enemy ?? null,
-      metrics,
-      config: snapshot.config ?? {},
-      evidence_id: evidenceId,
-    }],
+    calculations,
     dependencies: [],
     issues: diagnostics,
     recommendations: [],
@@ -324,6 +344,11 @@ export function buildModelFromPob2Load({
       xml_hash: xmlHash,
     },
   };
+
+  const analysis = analyzeBuild(model);
+  model.dependencies = analysis.dependencies;
+  model.issues = [...model.issues, ...analysis.diagnostics];
+  return model;
 }
 
 export function validateBuildModel(model) {

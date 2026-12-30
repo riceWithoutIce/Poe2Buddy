@@ -63,9 +63,12 @@ const skillsImage = await readFile(skillsImagePath);
 const frameAtlas = JSON.parse(await readFile(frameJsonPath, "utf8"));
 const frameImage = await readFile(frameImagePath);
 const base = JSON.parse(await readFile(reportSnapshot, "utf8"));
+const buildModelEarly = existsSync(explicitBuildModel)
+  ? JSON.parse(await readFile(explicitBuildModel, "utf8"))
+  : null;
 
-const className = base.character?.class_name ?? "Duelist";
-const ascendancyName = base.character?.ascendancy ?? null;
+const className = base.character?.class_name ?? buildModelEarly?.character?.class_name ?? "Duelist";
+const ascendancyName = base.character?.ascendancy ?? buildModelEarly?.character?.ascendancy ?? null;
 const backgroundKey = String(className).toLowerCase().replace(/\s+/g, "-");
 const backgroundPath = resolve(pobTreeDir, `background-${backgroundKey}.webp`);
 const groupBgPath = resolve(pobTreeDir, "group-background.webp");
@@ -844,11 +847,12 @@ const buildOverview = {
   stat_icons: statIcons,
   jewels: parsedJewels,
   skills: skillGroups,
+  dependencies: buildModel?.dependencies ?? [],
   issues: buildModel?.issues ?? [],
   evidence: buildModel?.evidence?.[0] ?? null,
-  source: buildModel?.source ?? {
-    input_hash: base.build_hash ?? null,
-    tree_version: merged.tree_version,
+  source: {
+    input_hash: buildModel?.identity?.raw_input_hash ?? buildModel?.source?.input_hash ?? base.build_hash ?? null,
+    tree_version: buildModel?.passive_tree?.tree_version ?? merged.tree_version,
   },
 };
 
