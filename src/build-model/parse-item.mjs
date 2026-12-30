@@ -26,6 +26,7 @@ export function resolveRangeTokens(line) {
 
 const PROPERTY_PREFIXES = [
   "Armour:",
+  "Evasion Rating:",
   "Evasion:",
   "Energy Shield:",
   "Runic Ward:",
@@ -34,6 +35,9 @@ const PROPERTY_PREFIXES = [
   "Block Chance:",
   "Physical Damage:",
   "Elemental Damage:",
+  "Fire Damage:",
+  "Cold Damage:",
+  "Lightning Damage:",
   "Chaos Damage:",
   "Critical Hit Chance:",
   "Attacks per Second:",
@@ -86,6 +90,9 @@ export function parsePobItem(rawText, meta = {}) {
   let sockets = null;
   let itemLevel = null;
   let levelReq = null;
+  let strReq = null;
+  let dexReq = null;
+  let intReq = null;
   let implicitsCount = 0;
   let corrupted = false;
   let corruptedLabel = null;
@@ -137,6 +144,30 @@ export function parsePobItem(rawText, meta = {}) {
       levelReq = Number(line.replace(/^LevelReq:\s*/i, "").trim()) || null;
       continue;
     }
+    if (/^StrReq:\s*/i.test(line)) {
+      strReq = Number(line.replace(/^StrReq:\s*/i, "").trim()) || null;
+      continue;
+    }
+    if (/^DexReq:\s*/i.test(line)) {
+      dexReq = Number(line.replace(/^DexReq:\s*/i, "").trim()) || null;
+      continue;
+    }
+    if (/^IntReq:\s*/i.test(line)) {
+      intReq = Number(line.replace(/^IntReq:\s*/i, "").trim()) || null;
+      continue;
+    }
+    if (/^Requires:\s*/i.test(line)) {
+      const reqStr = line.replace(/^Requires:\s*/i, "");
+      const lvM = reqStr.match(/Level\s+(\d+)/i);
+      const sM = reqStr.match(/(\d+)\s*Str/i);
+      const dM = reqStr.match(/(\d+)\s*Dex/i);
+      const iM = reqStr.match(/(\d+)\s*Int/i);
+      if (lvM) levelReq = Number(lvM[1]);
+      if (sM) strReq = Number(sM[1]);
+      if (dM) dexReq = Number(dM[1]);
+      if (iM) intReq = Number(iM[1]);
+      continue;
+    }
     if (/^Sockets:\s*/i.test(line)) {
       sockets = line.replace(/^Sockets:\s*/i, "").trim();
       continue;
@@ -151,8 +182,10 @@ export function parsePobItem(rawText, meta = {}) {
     }
     const propPrefix = PROPERTY_PREFIXES.find((p) => line.startsWith(p));
     if (propPrefix) {
+      const rawLabel = propPrefix.slice(0, -1);
+      const normLabel = rawLabel === "Evasion Rating" ? "Evasion" : rawLabel;
       properties.push({
-        label: propPrefix.slice(0, -1),
+        label: normLabel,
         value: line.slice(propPrefix.length).trim(),
       });
       continue;
@@ -224,6 +257,12 @@ export function parsePobItem(rawText, meta = {}) {
     base_type: baseType,
     item_level: itemLevel,
     level_req: levelReq,
+    requirements: {
+      level: levelReq,
+      str: strReq,
+      dex: dexReq,
+      int: intReq,
+    },
     sockets,
     runes,
     properties,

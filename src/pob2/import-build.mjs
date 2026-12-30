@@ -49,6 +49,7 @@ export function importPob2Build({
   scenarios = ["mapping", "pinnacle"],
   weaponSets = [1, 2],
   officialTree = null,
+  companionItems = null,
   importedAt = new Date().toISOString(),
 } = {}) {
   const decoded = decodePob2Input(input);
@@ -128,6 +129,7 @@ export function importPob2Build({
     extraCalculations,
     skillCalculations,
     officialTree,
+    companionItems,
     importedAt,
   });
   const diagnostics = validateBuildModel(buildModel);

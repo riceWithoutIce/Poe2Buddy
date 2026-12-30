@@ -481,11 +481,15 @@ h1{
 .tree-diff-banner button:hover{background:#224032;color:#fff}
 
 .pane-nav{
-  display:grid;grid-template-columns:repeat(4,1fr);gap:0;padding:0;height:34px;
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;padding:0;height:34px;
   background:linear-gradient(180deg,#181816,#0d0d0c);
   border-bottom:1px solid #342f26;flex-shrink:0;
   overflow:hidden;
 }
+.pane-nav.has-companions{grid-template-columns:repeat(5,minmax(0,1fr))}
+.pane-nav button[hidden]{display:none}
+.workspace[data-layout="build"] .pane-nav{display:none}
+.workspace[data-layout="split"] .pane-grid > .wb-card:not(.is-tab-active){display:none}
 .pane-nav button{
   background:transparent;color:#a0988a;border:0;border-radius:0;
   padding:0 4px;height:33px;line-height:33px;font-family:var(--font-display);font-size:12px;letter-spacing:.04em;
@@ -948,6 +952,265 @@ h1{
 }
 .slot-btn.tall img.slot-art{max-width:92%;max-height:94%}
 .slot-btn.compact img.slot-art{max-width:88%;max-height:88%}
+
+/* ================================================================
+   Dedicated Companions & Minions Panel (#sec-companions)
+   ================================================================ */
+#sec-companions[hidden]{display:none}
+.comp-wrap{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:10px;
+  padding:10px 11px 12px;background:#0a0a09;min-width:0;width:100%;
+}
+.comp-switcher{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));gap:4px;min-width:0;
+}
+.comp-switch-btn{
+  display:flex;align-items:center;justify-content:center;gap:5px;
+  height:27px;padding:0 7px;min-width:0;
+  background:linear-gradient(180deg,#171512,#0c0b09);
+  border:1px solid #383024;border-radius:1px;
+  color:#a89e8c;font-size:11px;cursor:pointer;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  transition:color .14s,border-color .14s,background .14s;
+}
+.comp-switch-btn:hover{color:#efe5d0;border-color:#6d5b3e}
+.comp-switch-btn[aria-pressed="true"]{
+  color:var(--gold-bright);border-color:#b29254;
+  background:linear-gradient(180deg,#292114,#14100a);
+  box-shadow:inset 0 1px 0 rgba(242,216,154,.24);
+}
+.comp-header-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;
+  padding:7px 9px;background:linear-gradient(180deg,#16130f,#0d0c0a);
+  border:1px solid #3b3224;border-radius:1px;
+}
+.comp-head-left{display:flex;align-items:center;gap:7px;min-width:0;flex:1}
+.comp-head-title{
+  font-family:var(--font-display);font-size:13.5px;font-weight:700;color:#f2e6c8;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+.comp-kind-pill{
+  flex-shrink:0;font-size:9.5px;font-weight:700;padding:1px 6px;height:18px;line-height:16px;
+  border-radius:1px;border:1px solid #6b532d;background:#241c0f;color:#e8c784;white-space:nowrap;
+}
+.comp-kind-pill.minion{border-color:#355966;background:#102229;color:#93d6e8}
+.comp-head-meta{display:flex;align-items:center;gap:5px;flex-shrink:0}
+.comp-meta-chip{
+  font-size:10px;padding:1px 6px;height:18px;line-height:16px;border-radius:1px;
+  border:1px solid #363026;background:#11100e;color:#bfb6a4;white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+.comp-meta-chip.engine{border-color:#2c664c;background:#0e2118;color:#7de3b5}
+.comp-meta-chip.derived{border-color:#6e552a;background:#21190c;color:#eac37c}
+.comp-block{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:6px;min-width:0;
+}
+.comp-block-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;
+}
+.comp-block-title{
+  font-family:var(--font-display);font-size:11px;letter-spacing:.05em;text-transform:uppercase;
+  color:#c9b485;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.comp-block-note{
+  font-size:10px;color:#8c8475;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.comp-attr-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;min-width:0;
+}
+.comp-attr-box{
+  display:grid;gap:2px;padding:6px 7px;min-width:0;
+  background:linear-gradient(180deg,#12100d,#090807);
+  border:1px solid #332c21;border-radius:1px;
+}
+.comp-attr-box.deficit{border-color:#8c3232;background:linear-gradient(180deg,#241010,#120909)}
+.comp-attr-top{display:flex;align-items:center;justify-content:space-between;gap:4px;min-width:0}
+.comp-attr-label{
+  display:flex;align-items:center;gap:4px;font-size:10.5px;color:#a59c8c;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.comp-attr-val{
+  font-family:var(--font-display);font-size:15px;font-weight:700;color:#f3e9d2;
+  font-variant-numeric:tabular-nums;line-height:1.1;
+}
+.comp-attr-box.str .comp-attr-val{color:#f0887e}
+.comp-attr-box.dex .comp-attr-val{color:#7de0a6}
+.comp-attr-box.int .comp-attr-val{color:#7db9f5}
+.comp-attr-req{
+  font-size:9.5px;color:#8f8778;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  font-variant-numeric:tabular-nums;
+}
+.comp-attr-req.ok{color:#69c998}
+.comp-attr-req.deficit{color:#f28b82;font-weight:600}
+.comp-breakdown-line{
+  font-size:10px;color:#8c8373;line-height:1.35;padding:4px 7px;
+  background:#0d0c0a;border:1px solid #242019;border-radius:1px;
+  font-variant-numeric:tabular-nums;
+}
+.comp-stat-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;min-width:0;
+}
+.comp-stat-cell{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0;
+  height:26px;padding:0 7px;background:#0d0c0a;border:1px solid #28231b;border-radius:1px;
+  font-size:11px;font-variant-numeric:tabular-nums;
+}
+.comp-stat-cell span{
+  display:flex;align-items:center;gap:4px;color:#9d9484;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
+}
+.comp-stat-cell strong{color:#ebe2cc;font-weight:700;white-space:nowrap}
+.comp-stat-cell.wide{grid-column:1 / -1;height:auto;min-height:26px;padding:4px 7px}
+.comp-stat-cell.review strong{color:#e6ba6c;font-size:10px;font-weight:600}
+.comp-res-row{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;min-width:0;
+}
+.comp-res-chip{
+  display:flex;align-items:center;justify-content:space-between;gap:4px;
+  height:24px;padding:0 6px;background:#0d0c0a;border:1px solid #28231b;border-radius:1px;
+  font-size:11px;font-variant-numeric:tabular-nums;
+}
+.comp-res-chip.fire strong{color:#f07865}
+.comp-res-chip.cold strong{color:#6ec3f5}
+.comp-res-chip.light strong{color:#f0d265}
+.comp-res-chip.chaos strong{color:#d07ef0}
+.comp-rules-row{
+  display:flex;flex-wrap:wrap;gap:4px;
+}
+.comp-rule-pill{
+  font-size:10px;padding:2px 6px;border-radius:1px;
+  background:#15120d;border:1px solid #3c3224;color:#cbbba0;white-space:nowrap;
+}
+.comp-paperdoll-altar{
+  padding:8px;
+}
+.comp-paperdoll{
+  position:relative;z-index:1;
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-template-rows:repeat(6,36px);
+  gap:5px;
+}
+.comp-paperdoll.is-single{
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-template-rows:repeat(4,36px);
+}
+.slot-btn.is-2h-disabled{
+  background:rgba(16,13,10,.72);
+  border-style:dashed;
+  border-color:#443a2b;
+  opacity:.55;
+}
+.slot-2h-note{
+  font-size:9.5px;color:#9b8e78;text-align:center;padding:0 4px;line-height:1.2;
+}
+.comp-missing-hint{
+  font-size:10.5px;line-height:1.4;padding:6px 8px;
+  background:rgba(28,21,11,.78);border:1px solid #4c3b1f;border-left:2px solid #c9943d;
+  color:#e2caa0;border-radius:1px;
+}
+.comp-skills-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;
+  padding:6px 8px;background:#0e0d0b;border:1px solid #2b251c;border-radius:1px;
+}
+.comp-skills-gems{
+  display:flex;flex-wrap:wrap;gap:4px;min-width:0;flex:1;
+}
+.comp-gem-pill{
+  font-size:10px;padding:1px 6px;border-radius:1px;
+  background:#191611;border:1px solid #3c3428;color:#dfd4be;white-space:nowrap;
+}
+.comp-gem-pill.support{background:#12151a;border-color:#2b3847;color:#9ec2df}
+.comp-jump-btn{
+  flex-shrink:0;font-size:10px;padding:3px 7px;height:22px;line-height:14px;
+  background:#1b160f;border:1px solid #59472c;border-radius:1px;
+  color:#e5ca92;cursor:pointer;white-space:nowrap;
+}
+.comp-jump-btn:hover{background:#292014;border-color:#9e814a;color:#fff}
+
+/* Skill Row DPS/AVG Pill & Gem PoeCard Offence Breakdown */
+.skill-row-right{
+  display:flex;align-items:center;gap:5px;flex-shrink:0;margin-left:auto;
+}
+.skill-dps-pill{
+  display:inline-flex;align-items:baseline;gap:4px;
+  padding:1px 6px;height:20px;line-height:18px;border-radius:1px;
+  background:linear-gradient(180deg,#1a1610,#0f0d0a);
+  border:1px solid #4d3e26;color:#f2dfad;
+  font-size:10.5px;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.skill-dps-pill.is-avg{
+  border-color:#3a4b5c;background:linear-gradient(180deg,#111820,#0a0e13);color:#b7d9f2;
+}
+.skill-dps-pill.is-squire-review{
+  border-color:#5a4626;background:linear-gradient(180deg,#1b150d,#0e0b08);color:#e4c078;
+}
+.gem-offence-badge{
+  font-family:var(--font-body);font-size:9.5px;font-weight:600;
+  padding:1px 6px;border-radius:1px;border:1px solid #6b5227;
+  background:#22190c;color:#eac37c;white-space:nowrap;
+}
+.gem-syn-row{
+  display:flex;flex-wrap:wrap;gap:4px;padding-top:2px;
+}
+.gem-syn-chip{
+  font-size:9.5px;padding:1px 6px;border-radius:1px;
+  background:#141815;border:1px solid #2e4a3b;color:#8de0b6;white-space:nowrap;
+}
+.skill-dps-pill small{
+  font-size:9px;color:#a89b82;font-weight:600;letter-spacing:.02em;
+}
+.skill-dps-pill.is-avg small{color:#7ba8c9}
+.skill-dps-pill strong{font-weight:700}
+.skill-dps-speed{
+  font-size:9.5px;color:#8c8373;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.gem-offence-box{
+  display:grid;gap:6px;margin:4px 0;padding:7px 8px;
+  background:linear-gradient(180deg,#12100d,#0a0908);
+  border:1px solid #3c3325;border-radius:1px;
+}
+.gem-offence-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-family:var(--font-display);font-size:10.5px;letter-spacing:.04em;color:#d6be89;
+}
+.gem-offence-hero{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;
+}
+.gem-offence-kpi{
+  display:flex;flex-direction:column;gap:1px;padding:5px 7px;
+  background:#0c0b09;border:1px solid #2e271c;border-radius:1px;
+  font-variant-numeric:tabular-nums;
+}
+.gem-offence-kpi.primary{border-color:#6e552a;background:linear-gradient(180deg,#1c160d,#0e0c09)}
+.gem-offence-kpi span{font-size:9.5px;color:#9b9282;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gem-offence-kpi strong{font-family:var(--font-display);font-size:14px;color:#f5e4b8;line-height:1.15}
+.gem-offence-kpi.ref strong{font-size:12.5px;color:#b8d7eb}
+.gem-offence-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;
+}
+.gem-offence-cell{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:2px 6px;height:21px;background:#0a0908;border:1px solid #242019;border-radius:1px;
+  font-size:10.5px;font-variant-numeric:tabular-nums;
+}
+.gem-offence-cell span{color:#948b7c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gem-offence-cell strong{color:#e6dcc7;font-weight:600;white-space:nowrap}
+.gem-dmg-types{
+  display:flex;flex-wrap:wrap;gap:4px;padding-top:2px;
+}
+.gem-dmg-chip{
+  font-size:10px;padding:1px 6px;border-radius:1px;
+  background:#11100e;border:1px solid #2c2720;font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.gem-dmg-chip.physical{color:#dfd7c8;border-color:#4a443b}
+.gem-dmg-chip.fire{color:#f2886f;border-color:#5e2d24}
+.gem-dmg-chip.cold{color:#7ccbf7;border-color:#254961}
+.gem-dmg-chip.lightning{color:#f2d86e;border-color:#5e5022}
+.gem-dmg-chip.chaos{color:#d88bf5;border-color:#50275e}
+.gem-offence-note{
+  font-size:9.5px;color:#857d6e;line-height:1.35;
+}
 .slot-btn .slot-tag{
   position:absolute;bottom:2px;left:0;right:0;text-align:center;
   font-size:8.5px;color:#6e6659;letter-spacing:.05em;text-transform:uppercase;
@@ -1752,15 +2015,16 @@ h1{
 
 <div id="workspace" class="workspace" data-layout="split">
   <aside id="build-pane" class="build-pane">
-    <div class="pane-nav" role="navigation" aria-label="Build Sections">
-      <button type="button" data-scroll-sec="sec-stats" data-i18n="navStats" class="active">Stats &amp; Defences</button>
-      <button type="button" data-scroll-sec="sec-gear" data-i18n="navGear">Equipment &amp; Jewels</button>
-      <button type="button" data-scroll-sec="sec-skills" data-i18n="navSkills">Skills</button>
-      <button type="button" data-scroll-sec="sec-evidence" data-i18n="navEvidence">Evidence</button>
+    <div class="pane-nav" id="pane-nav" role="tablist" aria-label="Build Sections">
+      <button type="button" role="tab" aria-selected="true" data-scroll-sec="sec-stats" data-i18n="navStats" class="active">Stats &amp; Defences</button>
+      <button type="button" role="tab" aria-selected="false" data-scroll-sec="sec-gear" data-i18n="navGear">Equipment &amp; Jewels</button>
+      <button type="button" role="tab" aria-selected="false" data-scroll-sec="sec-companions" data-i18n="navCompanions" id="nav-btn-companions" hidden>Allies</button>
+      <button type="button" role="tab" aria-selected="false" data-scroll-sec="sec-skills" data-i18n="navSkills">Skills</button>
+      <button type="button" role="tab" aria-selected="false" data-scroll-sec="sec-evidence" data-i18n="navEvidence">Evidence</button>
     </div>
     <div id="pane-scroll" class="pane-scroll">
       <div class="pane-grid">
-        <section id="sec-stats" class="wb-card">
+        <section id="sec-stats" class="wb-card is-tab-active">
           <div class="wb-head">
             <div class="crown-plaque"><h2 data-i18n="secStatsTitle">Character</h2></div>
             <small id="stats-scenario-tag" class="crown-meta"></small>
@@ -1774,6 +2038,14 @@ h1{
             <small id="gear-wset-tag" class="crown-meta">WS I</small>
           </div>
           <div id="wb-gear" class="wb-body"></div>
+        </section>
+
+        <section id="sec-companions" class="wb-card" hidden>
+          <div class="wb-head">
+            <div class="crown-plaque"><h2 data-i18n="secCompanionsTitle">Companions &amp; Minions</h2></div>
+            <small id="companions-count-tag" class="crown-meta"></small>
+          </div>
+          <div id="wb-companions" class="wb-body"></div>
         </section>
 
         <section id="sec-skills" class="wb-card">
@@ -2109,6 +2381,10 @@ function locPropLabel(label) {
     'Block Chance': 'propBlockChance',
     'Physical Damage': 'propPhysicalDamage',
     'Elemental Damage': 'propElementalDamage',
+    'Fire Damage': 'propFireDamage',
+    'Cold Damage': 'propColdDamage',
+    'Lightning Damage': 'propLightningDamage',
+    'Chaos Damage': 'propChaosDamage',
     'Critical Hit Chance': 'propCriticalHitChance',
     'Attacks per Second': 'propAttacksPerSecond',
     'Weapon Range': 'propWeaponRange',
@@ -4886,6 +5162,7 @@ function closePinnedCard() {
   pinnedBodyEl.innerHTML = '';
   renderStatsPanel();
   renderGearPanel();
+  renderCompanionsPanel();
   renderSkillsPanel();
 }
 
@@ -4934,6 +5211,229 @@ function formatGemFullCopyText(gem, group) {
   return lines.join('\n');
 }
 
+function getSkillCalcForGem(group, gem) {
+  if (!group || !gem || gem.is_support) return null;
+  const scKey = activeScenario === 'pinnacle' ? 'pinnacle' : 'mapping';
+  const candidates = overviewSkillCalcs.filter((s) => Number(s.group_index) === Number(group.index));
+  if (!candidates.length) return null;
+  const bySc = candidates.find((s) => String(s.scenario).toLowerCase() === scKey) ?? candidates[0];
+  if (!bySc) return null;
+  const gemName = String(gem.name ?? '').toLowerCase();
+  const calcName = String(bySc.skill_name ?? '').toLowerCase();
+  if (calcName && gemName && calcName !== gemName) {
+    // Only bind the group calculation to the active skill that PoB2 actually evaluated.
+    return null;
+  }
+  return bySc;
+}
+
+function formatPrimarySkillMetric(sc) {
+  if (!sc) return null;
+  const nameLower = String(sc.skill_name ?? '').toLowerCase();
+  const totalDps = Number(sc.damage ?? 0);
+  const combinedDps = Number(sc.combined_dps ?? 0);
+  const avgDmg = Number(sc.average_damage ?? 0);
+  const dotDps = Number(sc.dot_dps ?? 0);
+  const preferAvg = sc.show_average === true || DEFENSIVE_SKILL_SET.has(nameLower);
+
+  if (preferAvg && avgDmg > 0) {
+    return { mode: 'avg', label: tr('skillMetricAvg'), value: avgDmg, display: `${tr('skillMetricAvg')} ${fmtNum(avgDmg)}` };
+  }
+  if (combinedDps > 0 && combinedDps > totalDps * 1.01) {
+    return { mode: 'combined', label: tr('skillMetricDps'), value: combinedDps, display: `${tr('skillMetricDps')} ${fmtNum(combinedDps)}` };
+  }
+  if (totalDps > 0) {
+    return { mode: 'dps', label: tr('skillMetricDps'), value: totalDps, display: `${tr('skillMetricDps')} ${fmtNum(totalDps)}` };
+  }
+  if (dotDps > 0) {
+    return { mode: 'dot', label: tr('skillMetricDps'), value: dotDps, display: `${tr('skillMetricDps')} ${fmtNum(dotDps)}` };
+  }
+  if (avgDmg > 0) {
+    return { mode: 'avg', label: tr('skillMetricAvg'), value: avgDmg, display: `${tr('skillMetricAvg')} ${fmtNum(avgDmg)}` };
+  }
+  return null;
+}
+
+function findSquireForGroup(group, gem) {
+  if (!group || !gem || gem.is_support) return null;
+  if (/^Summon Squire$/i.test(String(gem.name ?? ''))) return null;
+  return overviewCompanions.find(
+    (c) => c.kind === 'squire' && (
+      (c.skill_group_index != null && Number(c.skill_group_index) === Number(group.index))
+      || (c.skill_group_id && c.skill_group_id === group.id)
+    )
+  ) ?? null;
+}
+
+function renderSquireSkillInputsHtml(gem, squire) {
+  const effDetail = gem.effective_detail ?? gem.detail ?? {};
+  const baseLv = gem.level != null ? Number(gem.level) : null;
+  const effLv = gem.effective_level != null ? Number(gem.effective_level) : baseLv;
+  const lvBonus = (effLv != null && baseLv != null && effLv > baseLv) ? effLv - baseLv : 0;
+  const lvText = effLv != null
+    ? (lvBonus > 0 ? `Lv.${baseLv} (+${lvBonus}) → Lv.${effLv}` : `Lv.${effLv}`)
+    : '—';
+
+  const multPct = effDetail.base_multiplier_pct ?? gem.detail?.base_multiplier_pct ?? null;
+  const addAtkTime = effDetail.additional_attack_time ?? gem.detail?.additional_attack_time ?? null;
+  const wpn = squire.offence?.weapon ?? null;
+  const syn = squire.offence?.synergies ?? {};
+  const attrs = squire.attributes ?? {};
+  const minionPool = (overviewScaling?.archetype_pools ?? []).find((p) => p.key === 'minion_companion_inc_dmg') ?? null;
+
+  const cells = [];
+  cells.push(`<div class="gem-offence-cell"><span>${escapeHtml(tr('squireEffectiveLevel'))}</span><strong>${escapeHtml(lvText)}</strong></div>`);
+  if (multPct != null) {
+    cells.push(`<div class="gem-offence-cell"><span>${escapeHtml(tr('squireBaseMult'))}</span><strong>${escapeHtml(`${multPct}%`)}</strong></div>`);
+  }
+  if (addAtkTime != null && addAtkTime > 0) {
+    cells.push(`<div class="gem-offence-cell"><span>${escapeHtml(tr('squireAddAttackTime'))}</span><strong>+${escapeHtml(`${Number(addAtkTime).toFixed(2)}s`)}</strong></div>`);
+  }
+  if (wpn?.total_weapon_dps != null) {
+    const wSub = `${fmtNum(wpn.total_weapon_dps)} DPS${wpn.aps ? ` · ${Number(wpn.aps).toFixed(2)}/s` : ''}`;
+    cells.push(`<div class="gem-offence-cell"><span>${escapeHtml(tr('squireWeaponDpsShort'))}</span><strong>${escapeHtml(wSub)}</strong></div>`);
+  } else {
+    cells.push(`<div class="gem-offence-cell"><span>${escapeHtml(tr('squireWeaponDpsShort'))}</span><strong>${escapeHtml(tr('compNoWeapon'))}</strong></div>`);
+  }
+  if (attrs.strength != null || attrs.dexterity != null || attrs.intelligence != null) {
+    cells.push(`<div class="gem-offence-cell"><span>${escapeHtml(tr('squireAttrsShort'))}</span><strong>${escapeHtml(`${attrs.strength ?? 0}/${attrs.dexterity ?? 0}/${attrs.intelligence ?? 0}`)}</strong></div>`);
+  }
+  if (minionPool && Number(minionPool.total) > 0) {
+    cells.push(`<div class="gem-offence-cell"><span>${escapeHtml(tr('squirePlayerPoolBonus'))}</span><strong>+${escapeHtml(`${Math.round(minionPool.total)}%`)}</strong></div>`);
+  }
+
+  const dmgRanges = wpn?.damage_ranges ?? {};
+  const dmgTypeMap = [
+    ['physical', tr('dmgTypePhysical')],
+    ['fire', tr('dmgTypeFire')],
+    ['cold', tr('dmgTypeCold')],
+    ['lightning', tr('dmgTypeLightning')],
+    ['chaos', tr('dmgTypeChaos')],
+  ];
+  const dmgChips = dmgTypeMap
+    .filter(([k]) => Array.isArray(dmgRanges[k]) && (Number(dmgRanges[k][0]) > 0 || Number(dmgRanges[k][1]) > 0))
+    .map(([k, lbl]) => `<span class="gem-dmg-chip ${k}">${escapeHtml(lbl)} ${escapeHtml(fmtNum(dmgRanges[k][0]))}–${escapeHtml(fmtNum(dmgRanges[k][1]))}</span>`)
+    .join('');
+
+  const synChips = [];
+  if (syn.iron_will_crown_of_eyes && syn.iron_will_attack_inc_pct > 0) {
+    synChips.push(`<span class="gem-syn-chip">${escapeHtml(tr('squireSynIronWillCrown', { pct: syn.iron_will_attack_inc_pct }))}</span>`);
+  }
+  if (syn.rage_on_melee_hit > 0 || syn.max_rage_bonus > 0) {
+    synChips.push(`<span class="gem-syn-chip">${escapeHtml(tr('squireSynRage', { hit: syn.rage_on_melee_hit || 0, max: syn.max_rage_bonus || 0 }))}</span>`);
+  }
+  if (syn.gear_attack_speed_inc_pct > 0) {
+    synChips.push(`<span class="gem-syn-chip">${escapeHtml(tr('squireSynGearAspd', { pct: syn.gear_attack_speed_inc_pct }))}</span>`);
+  }
+
+  return `
+    <div class="gem-offence-box">
+      <div class="gem-offence-head">
+        <span>${escapeHtml(tr('squireSkillOffenceTitle'))}</span>
+        <span class="gem-offence-badge">${escapeHtml(tr('squireSkillUnmodeledBadge'))}</span>
+      </div>
+      <div class="gem-offence-grid">${cells.join('')}</div>
+      ${dmgChips ? `<div class="gem-dmg-types">${dmgChips}</div>` : ''}
+      ${synChips.length ? `<div class="gem-syn-row">${synChips.join('')}</div>` : ''}
+      <div class="gem-offence-note">${escapeHtml(tr('squireSkillScopeNote'))}</div>
+    </div>
+  `;
+}
+
+function renderGemOffenceBreakdownHtml(gem, group) {
+  const squire = findSquireForGroup(group, gem);
+  if (squire) {
+    return renderSquireSkillInputsHtml(gem, squire);
+  }
+  const sc = getSkillCalcForGem(group, gem);
+  const primary = formatPrimarySkillMetric(sc);
+  if (!sc || !primary) return '';
+
+  const scLabel = locScenario(sc.scenario || activeScenario);
+  const totalDps = Number(sc.damage ?? 0);
+  const combinedDps = Number(sc.combined_dps ?? 0);
+  const dotDps = Number(sc.dot_dps ?? 0);
+  const avgDmg = Number(sc.average_damage ?? 0);
+  const speed = Number(sc.speed ?? 0);
+  const timeSec = Number(sc.time ?? 0);
+  const hitChance = sc.hit_chance != null ? Number(sc.hit_chance) : null;
+  const critChance = sc.crit_chance != null ? Number(sc.crit_chance) : null;
+  const critBonus = sc.crit_bonus_pct != null ? Number(sc.crit_bonus_pct) : null;
+  const cooldown = Number(sc.cooldown ?? 0);
+
+  const primaryTitle = primary.mode === 'avg'
+    ? tr('skillAvgDamageLabel')
+    : primary.mode === 'combined'
+      ? tr('skillMetricCombinedDps')
+      : tr('skillTotalDpsLabel');
+
+  const preMitVal = primary.mode === 'avg'
+    ? Number(sc.pre_mitigation_avg_hit ?? 0)
+    : Number(sc.pre_mitigation_dps ?? 0);
+  const preMitHtml = preMitVal > 0
+    ? `<div class="gem-offence-kpi ref"><span>${escapeHtml(tr('skillPreMitRefLabel'))}</span><strong>${escapeHtml(primary.mode === 'avg' ? `${tr('skillMetricAvg')} ${fmtNum(preMitVal)}` : `${fmtNum(preMitVal)} DPS`)}</strong></div>`
+    : `<div class="gem-offence-kpi"><span>${escapeHtml(primary.mode === 'avg' ? tr('skillTotalDpsLabel') : tr('skillAvgDamageLabel'))}</span><strong>${escapeHtml(primary.mode === 'avg' ? (totalDps > 0 ? fmtNum(totalDps) : '—') : (avgDmg > 0 ? fmtNum(avgDmg) : '—'))}</strong></div>`;
+
+  const cells = [];
+  if (avgDmg > 0 && primary.mode !== 'avg') {
+    cells.push(`<div class="gem-offence-cell"><span>${escapeHtml(tr('skillAvgDamageLabel'))}</span><strong>${escapeHtml(fmtNum(avgDmg))}</strong></div>`);
+  } else if (totalDps > 0 && primary.mode === 'avg') {
+    cells.push(`<div class="gem-offence-cell"><span>${escapeHtml(tr('skillTotalDpsLabel'))}</span><strong>${escapeHtml(fmtNum(totalDps))}</strong></div>`);
+  }
+  if (speed > 0) {
+    const tStr = timeSec > 0 ? ` (${timeSec.toFixed(2)}s)` : '';
+    cells.push(`<div class="gem-offence-cell"><span>${escapeHtml(tr('skillSpeedLabel'))}</span><strong>${escapeHtml(`${speed.toFixed(2)}/s${tStr}`)}</strong></div>`);
+  }
+  if (hitChance != null && Number.isFinite(hitChance)) {
+    cells.push(`<div class="gem-offence-cell"><span>${escapeHtml(tr('skillHitChanceLabel'))}</span><strong>${escapeHtml(`${Math.round(hitChance)}%`)}</strong></div>`);
+  }
+  if (critChance != null && Number.isFinite(critChance)) {
+    const bonusStr = critBonus != null && Number.isFinite(critBonus) ? ` · +${Math.round(critBonus)}%` : '';
+    cells.push(`<div class="gem-offence-cell"><span>${escapeHtml(tr('skillCritLabel'))}</span><strong>${escapeHtml(`${critChance.toFixed(1)}%${bonusStr}`)}</strong></div>`);
+  }
+  if (dotDps > 0) {
+    const parts = [];
+    const db = sc.dot_breakdown ?? {};
+    if (db.bleed > 0) parts.push(`${tr('dotBleed')} ${fmtNum(db.bleed)}`);
+    if (db.ignite > 0) parts.push(`${tr('dotIgnite')} ${fmtNum(db.ignite)}`);
+    if (db.poison > 0) parts.push(`${tr('dotPoison')} ${fmtNum(db.poison)}`);
+    const dotVal = parts.length ? parts.join(' / ') : fmtNum(dotDps);
+    cells.push(`<div class="gem-offence-cell"><span>${escapeHtml(tr('skillDotDpsLabel'))}</span><strong>${escapeHtml(dotVal)}</strong></div>`);
+  }
+  if (cooldown > 0) {
+    cells.push(`<div class="gem-offence-cell"><span>${escapeHtml(tr('skillCooldownLabel'))}</span><strong>${escapeHtml(`${cooldown.toFixed(2)}s`)}</strong></div>`);
+  }
+
+  const dmgTypeMap = [
+    ['physical', tr('dmgTypePhysical')],
+    ['fire', tr('dmgTypeFire')],
+    ['cold', tr('dmgTypeCold')],
+    ['lightning', tr('dmgTypeLightning')],
+    ['chaos', tr('dmgTypeChaos')],
+  ];
+  const dmgTypes = sc.damage_types ?? {};
+  const dmgChips = dmgTypeMap
+    .filter(([k]) => Array.isArray(dmgTypes[k]) && (Number(dmgTypes[k][0]) > 0 || Number(dmgTypes[k][1]) > 0))
+    .map(([k, lbl]) => `<span class="gem-dmg-chip ${k}">${escapeHtml(lbl)} ${escapeHtml(fmtNum(dmgTypes[k][0]))}–${escapeHtml(fmtNum(dmgTypes[k][1]))}</span>`)
+    .join('');
+
+  return `
+    <div class="gem-offence-box">
+      <div class="gem-offence-head"><span>${escapeHtml(tr('skillOffenceTitle', { scenario: scLabel }))}</span></div>
+      <div class="gem-offence-hero">
+        <div class="gem-offence-kpi primary">
+          <span>${escapeHtml(primaryTitle)}</span>
+          <strong>${escapeHtml(fmtNum(primary.value))}</strong>
+        </div>
+        ${preMitHtml}
+      </div>
+      ${cells.length ? `<div class="gem-offence-grid">${cells.join('')}</div>` : ''}
+      ${dmgChips ? `<div class="gem-dmg-types">${dmgChips}</div>` : ''}
+      <div class="gem-offence-note">${escapeHtml(tr('skillCalcScopeNote', { scenario: scLabel }))}</div>
+    </div>
+  `;
+}
+
 function renderGemCardHtml(gem, group, { pinned = false } = {}) {
   const d = gem.detail ?? {};
   const isSup = Boolean(d.is_support ?? gem.is_support);
@@ -4980,6 +5480,8 @@ function renderGemCardHtml(gem, group, { pinned = false } = {}) {
     `,
   });
 
+  const offenceHtml = !isSup ? renderGemOffenceBreakdownHtml(gem, group) : '';
+
   return `
     <div class="gem-card ${attrCls}">
       <div class="gem-head">
@@ -4996,6 +5498,7 @@ function renderGemCardHtml(gem, group, { pinned = false } = {}) {
       <div class="gem-body">
         ${tagsHtml}
         ${props.length ? `<div class="gem-props">${props.join('')}</div>${poeSepHtml('gem')}` : poeSepHtml('gem')}
+        ${offenceHtml}
         <div class="gem-desc">${escapeHtml(locGameDesc(gem.name, d.description) || tr('gemNoDesc'))}</div>
         ${linkInfo}
         ${footer}
@@ -5180,12 +5683,13 @@ function pinGemCard(key, gem, group) {
   positionPinnedCard();
   renderStatsPanel();
   renderGearPanel();
+  renderCompanionsPanel();
   renderSkillsPanel();
 }
 
-function pinItemCard(item) {
+function pinItemCard(item, keyOverride = null) {
   if (!item) return;
-  const key = item.slot || item.name;
+  const key = keyOverride || item.slot || item.name;
   pinnedState = { kind: 'item', key, item };
   pinnedCardLangOverride = null;
   pinnedCardEl.classList.remove('is-compare');
@@ -5197,6 +5701,7 @@ function pinItemCard(item) {
   positionPinnedCard();
   renderStatsPanel();
   renderGearPanel();
+  renderCompanionsPanel();
   renderSkillsPanel();
 }
 
@@ -5214,6 +5719,7 @@ function pinJewelCard(jewel) {
   positionPinnedCard();
   renderStatsPanel();
   renderGearPanel();
+  renderCompanionsPanel();
   renderSkillsPanel();
 }
 
@@ -5230,6 +5736,7 @@ function pinStatCard(key, stat) {
   positionPinnedCard();
   renderStatsPanel();
   renderGearPanel();
+  renderCompanionsPanel();
   renderSkillsPanel();
 }
 
@@ -5343,8 +5850,33 @@ function localizeIssue(iss) {
   if (code === 'anoint_redundant') {
     return { icon: 'ward', text: tr('issueAnointRedundant', { slot: locSlotName(d.slot || 'Amulet'), notable: d.notable || '?' }) };
   }
+  if (code === 'squire_equipment_missing') {
+    return { icon: 'armour', text: tr('issueSquireGearMissing') };
+  }
+  if (code === 'squire_pob2_unmodeled') {
+    return { icon: 'phys', text: tr('issueSquireUnmodeled') };
+  }
+  if (code === 'squire_attribute_insufficient') {
+    const attrKey = d.attribute === 'strength' ? 'statStr' : d.attribute === 'dexterity' ? 'statDex' : 'statInt';
+    const iconKey = d.attribute === 'strength' ? 'str' : d.attribute === 'dexterity' ? 'dex' : 'int';
+    return { icon: iconKey, text: tr('issueSquireAttrDeficit', { attr: tr(attrKey), cur: d.current ?? '?', req: d.required ?? '?', gap: Math.max(0, req - cur) }) };
+  }
+  if (code === 'squire_level_insufficient') {
+    return { icon: 'ward', text: tr('issueSquireLevelDeficit', { cur: d.current ?? '?', req: d.required ?? '?' }) };
+  }
+  if (code === 'squire_offhand_shield_ai_risk') {
+    return { icon: 'block', text: tr('issueSquireShieldRisk', { item: locGameEntity(d.item || 'Shield') }) };
+  }
+  if (code === 'squire_item_granted_skill_ignored') {
+    return { icon: 'spirit', text: tr('issueSquireItemSkillIgnored', { skill: locGameEntity(d.skill || '?'), item: locGameEntity(d.item || '?'), slot: locSlotName(d.slot || '') }) };
+  }
+  if (code === 'companion_slot_disallowed') {
+    return { icon: 'ward', text: tr('issueCompanionSlotDisallowed', { slot: locSlotName(d.slot || ''), companion: d.companion_id || 'Companion' }) };
+  }
   return { icon: null, text: iss.message || code };
 }
+const overviewCompanions = Array.isArray(overview.companions) ? overview.companions : [];
+let activeCompanionId = overviewCompanions[0]?.id ?? null;
 const overviewSkills = Array.isArray(overview.skills) ? overview.skills : [];
 const overviewSkillCalcs = Array.isArray(overview.skill_calculations) ? overview.skill_calculations : [];
 const overviewDependencies = Array.isArray(overview.dependencies) ? overview.dependencies : [];
@@ -5531,21 +6063,34 @@ for (const btn of document.querySelectorAll('[data-layout-btn]')) {
   btn.onclick = () => setLayoutMode(btn.dataset.layoutBtn);
 }
 
-// Quick section scroll pills inside left pane
+// Tab switching inside left pane (Split View shows active tab only; Wide View shows full multi-column overview)
+let activeLeftTab = 'sec-stats';
+const LEFT_TAB_SECTIONS = ['sec-stats', 'sec-gear', 'sec-companions', 'sec-skills', 'sec-evidence'];
+
+function setActiveLeftTab(secId) {
+  let targetId = LEFT_TAB_SECTIONS.includes(secId) ? secId : 'sec-stats';
+  const targetEl = document.getElementById(targetId);
+  if (!targetEl || targetEl.hidden) targetId = 'sec-stats';
+  activeLeftTab = targetId;
+  for (const id of LEFT_TAB_SECTIONS) {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('is-tab-active', id === targetId);
+  }
+  for (const b of document.querySelectorAll('[data-scroll-sec]')) {
+    const isAct = b.dataset.scrollSec === targetId;
+    b.classList.toggle('active', isAct);
+    b.setAttribute('aria-selected', String(isAct));
+  }
+  if (activeLayout === 'build') {
+    const el = document.getElementById(targetId);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  } else {
+    paneScrollEl.scrollTop = 0;
+  }
+}
+
 for (const btn of document.querySelectorAll('[data-scroll-sec]')) {
-  btn.onclick = () => {
-    const secId = btn.dataset.scrollSec;
-    const target = document.getElementById(secId);
-    if (secId === 'sec-stats') {
-      paneScrollEl.scrollTo({ top: 0, behavior: 'smooth' });
-    } else if (target) {
-      const top = Math.max(0, target.getBoundingClientRect().top - paneScrollEl.getBoundingClientRect().top + paneScrollEl.scrollTop - 8);
-      paneScrollEl.scrollTo({ top, behavior: 'smooth' });
-    }
-    for (const b of document.querySelectorAll('[data-scroll-sec]')) {
-      b.classList.toggle('active', b === btn);
-    }
-  };
+  btn.onclick = () => setActiveLeftTab(btn.dataset.scrollSec);
 }
 
 function setWeaponTab(nextSet) {
@@ -6085,7 +6630,13 @@ function renderStatsPanel() {
     ?? matchingSkillGroup?.active_skill ?? null;
   const mainSkillIconKey = matchingActiveGem?.icon_key ?? null;
   const mainSkillIconUrl = mainSkillIconKey ? gemIconsMap[mainSkillIconKey]?.data_url : null;
-  const dpsBadgeText = Number.isFinite(mainDps) && mainDps > 0 ? fmtNum(mainDps) : tr('skillDpsUnmodeled');
+  const mainSkillCalcObj = pickedSkillCalc
+    ?? skillOptionsForSc.find((s) => String(s.skill_name ?? '').toLowerCase() === String(mainSkillName).toLowerCase())
+    ?? null;
+  const mainPrimaryMetric = formatPrimarySkillMetric(mainSkillCalcObj);
+  const dpsBadgeText = mainPrimaryMetric
+    ? mainPrimaryMetric.display
+    : (Number.isFinite(mainDps) && mainDps > 0 ? `${tr('skillMetricDps')} ${fmtNum(mainDps)}` : tr('skillDpsUnmodeled'));
   const mainSkillControlHtml = skillOptionsForSc.length > 1
     ? `
       <select class="char-skill-select" id="char-skill-select" title="${escapeHtml(tr('skillSwitchTitle'))}">
@@ -6093,7 +6644,8 @@ function renderStatsPanel() {
           const isSel = pickedSkillCalc
             ? Number(s.group_index) === Number(pickedSkillCalc.group_index)
             : String(s.skill_name).toLowerCase() === String(mainSkillName).toLowerCase();
-          const dLabel = Number(s.damage) > 0 ? fmtNum(s.damage) : tr('skillDpsUnmodeled');
+          const pm = formatPrimarySkillMetric(s);
+          const dLabel = pm ? pm.display : tr('skillDpsUnmodeled');
           return `<option value="${escapeHtml(s.group_index)}"${isSel ? ' selected' : ''}>${escapeHtml(locGameEntity(s.skill_name))} · ${escapeHtml(dLabel)}</option>`;
         }).join('')}
       </select>
@@ -6419,6 +6971,444 @@ function renderGearPanel() {
   }
 }
 
+function renderCompanionsPanel() {
+  const secEl = document.getElementById('sec-companions');
+  const navBtn = document.getElementById('nav-btn-companions');
+  const paneNavEl = document.getElementById('pane-nav');
+  const host = document.getElementById('wb-companions');
+  if (!secEl || !host) return;
+
+  const hasCompanions = overviewCompanions.length > 0;
+  secEl.hidden = !hasCompanions;
+  if (navBtn) navBtn.hidden = !hasCompanions;
+  if (paneNavEl) paneNavEl.classList.toggle('has-companions', hasCompanions);
+  if (!hasCompanions) {
+    host.innerHTML = '';
+    if (activeLeftTab === 'sec-companions') setActiveLeftTab('sec-stats');
+    return;
+  }
+
+  const countTagEl = document.getElementById('companions-count-tag');
+  if (countTagEl) countTagEl.textContent = tr('compCountTag', { n: overviewCompanions.length });
+
+  const comp = overviewCompanions.find((c) => c.id === activeCompanionId) ?? overviewCompanions[0];
+  activeCompanionId = comp.id;
+
+  const kindLabel = comp.kind === 'squire'
+    ? tr('compKindSquire')
+    : comp.kind === 'companion'
+      ? tr('compKindCompanion')
+      : tr('compKindMinion');
+  const statusLabel = comp.engine_status === 'pob2_calculated'
+    ? tr('compStatusEngine')
+    : comp.kind === 'squire'
+      ? tr('compStatusDerived')
+      : tr('compStatusPartial');
+  const statusCls = comp.engine_status === 'pob2_calculated' ? 'engine' : 'derived';
+
+  const switcherHtml = overviewCompanions.length > 1
+    ? `<div class="comp-switcher">${overviewCompanions.map((c) => `
+        <button type="button" class="comp-switch-btn" data-comp-id="${escapeHtml(c.id)}" aria-pressed="${c.id === comp.id ? 'true' : 'false'}">
+          <span>${escapeHtml(locGameEntity(c.name))}</span>
+        </button>
+      `).join('')}</div>`
+    : '';
+
+  const headerHtml = `
+    <div class="comp-header-bar">
+      <div class="comp-head-left">
+        <span class="comp-kind-pill${comp.kind === 'squire' ? '' : ' minion'}">${escapeHtml(kindLabel)}</span>
+        <span class="comp-head-title" title="${escapeHtml(comp.name)}">${escapeHtml(locGameEntity(comp.name))}</span>
+      </div>
+      <div class="comp-head-meta">
+        ${comp.level != null ? `<span class="comp-meta-chip">${escapeHtml(tr('compLevelShort', { n: comp.level }))}</span>` : ''}
+        ${comp.limit != null ? `<span class="comp-meta-chip">${escapeHtml(tr('compLimitShort', { n: comp.limit }))}</span>` : ''}
+        <span class="comp-meta-chip ${statusCls}">${escapeHtml(statusLabel)}</span>
+      </div>
+    </div>
+  `;
+
+  let bodyStatsHtml = '';
+  if (comp.kind === 'squire') {
+    const attr = comp.attributes ?? {};
+    const reqs = attr.requirements ?? {};
+    const br = attr.breakdown ?? {};
+    const gemB = br.gem_bonus ?? { str: 0, dex: 0, int: 0 };
+    const inhB = br.inherited ?? { str: 0, dex: 0, int: 0 };
+    const gearB = br.gear ?? { str: 0, dex: 0, int: 0 };
+
+    const attrCards = [
+      { key: 'str', label: tr('statStr'), icon: 'str', val: attr.strength ?? 0, req: reqs.str, g: gemB.str ?? 0, inh: inhB.str ?? 0, gear: gearB.str ?? 0 },
+      { key: 'dex', label: tr('statDex'), icon: 'dex', val: attr.dexterity ?? 0, req: reqs.dex, g: gemB.dex ?? 0, inh: inhB.dex ?? 0, gear: gearB.dex ?? 0 },
+      { key: 'int', label: tr('statInt'), icon: 'int', val: attr.intelligence ?? 0, req: reqs.int, g: gemB.int ?? 0, inh: inhB.int ?? 0, gear: gearB.int ?? 0 },
+    ].map((a) => {
+      const hasReq = a.req != null && a.req > 0;
+      const deficit = hasReq && a.val < a.req;
+      const reqText = !hasReq
+        ? '—'
+        : deficit
+          ? tr('compReqShortfall', { n: a.req, gap: a.req - a.val })
+          : tr('compReqMet', { n: a.req });
+      const tip = tr('compAttrBreakdown', { base: br.base_all ?? 0, gem: a.g, inh: a.inh, gear: a.gear });
+      return `
+        <div class="comp-attr-box ${a.key}${deficit ? ' deficit' : ''}" title="${escapeHtml(tip)}">
+          <div class="comp-attr-top">
+            <span class="comp-attr-label">${statIconHtml(a.icon, 13)}${escapeHtml(a.label)}</span>
+          </div>
+          <div class="comp-attr-val">${escapeHtml(String(a.val))}</div>
+          <div class="comp-attr-req${hasReq ? (deficit ? ' deficit' : ' ok') : ''}">${escapeHtml(reqText)}</div>
+        </div>
+      `;
+    }).join('');
+
+    const wpn = comp.offence?.weapon ?? null;
+    const def = comp.defences ?? {};
+    const weaponDpsText = wpn?.total_weapon_dps != null ? `${fmtNum(wpn.total_weapon_dps)} DPS` : tr('compNoWeapon');
+    const weaponSubText = wpn?.total_weapon_dps != null
+      ? tr('compWeaponBreakdown', {
+          phys: fmtNum(wpn.phys_dps ?? 0),
+          ele: fmtNum((wpn.ele_dps ?? 0) + (wpn.chaos_dps ?? 0)),
+          aps: wpn.aps != null ? Number(wpn.aps).toFixed(2) : '—',
+          crit: wpn.crit_chance != null ? Number(wpn.crit_chance).toFixed(1) : '—',
+        })
+      : null;
+
+    const breakdownHint = tr('compAttrBreakdown', {
+      base: br.base_all ?? 0,
+      gem: `${gemB.str ?? 0}/${gemB.dex ?? 0}/${gemB.int ?? 0}`,
+      inh: `${inhB.str ?? 0}/${inhB.dex ?? 0}/${inhB.int ?? 0}`,
+      gear: `${gearB.str ?? 0}/${gearB.dex ?? 0}/${gearB.int ?? 0}`,
+    });
+
+    bodyStatsHtml = `
+      <div class="comp-block">
+        <div class="comp-block-head">
+          <span class="comp-block-title">${escapeHtml(tr('compAttrTitle'))}</span>
+          ${reqs.level != null ? `<span class="comp-block-note">${escapeHtml(tr('reqShort', { n: `Lv.${reqs.level}` }))}</span>` : ''}
+        </div>
+        <div class="comp-attr-grid">${attrCards}</div>
+        <div class="comp-breakdown-line">${escapeHtml(breakdownHint)}</div>
+      </div>
+
+      <div class="comp-block">
+        <div class="comp-block-head">
+          <span class="comp-block-title">${escapeHtml(tr('compOffenceTitle'))}</span>
+          ${weaponSubText ? `<span class="comp-block-note">${escapeHtml(weaponSubText)}</span>` : ''}
+        </div>
+        <div class="comp-stat-grid">
+          <div class="comp-stat-cell wide">
+            <span>${statIconHtml('phys', 13)}${escapeHtml(tr('compWeaponDps'))}</span>
+            <strong>${escapeHtml(weaponDpsText)}</strong>
+          </div>
+          <div class="comp-stat-cell wide review">
+            <span>${escapeHtml(tr('compEngineDpsLabel'))}</span>
+            <strong>${escapeHtml(tr('compNeedsReviewEngine'))}</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="comp-block">
+        <div class="comp-block-head">
+          <span class="comp-block-title">${escapeHtml(tr('compDefenceTitle'))}</span>
+          <span class="comp-block-note">${escapeHtml(tr('compGearDefNote'))}</span>
+        </div>
+        <div class="comp-stat-grid">
+          <div class="comp-stat-cell"><span>${statIconHtml('armour', 13)}${escapeHtml(tr('statArmour'))}</span><strong>${escapeHtml(fmtNum(def.armour_gear ?? 0))}</strong></div>
+          <div class="comp-stat-cell"><span>${statIconHtml('evasion', 13)}${escapeHtml(tr('statEvasion'))}</span><strong>${escapeHtml(fmtNum(def.evasion_gear ?? 0))}</strong></div>
+          <div class="comp-stat-cell"><span>${statIconHtml('es', 13)}${escapeHtml(tr('statEs'))}</span><strong>${escapeHtml(fmtNum(def.energy_shield_gear ?? 0))}</strong></div>
+          <div class="comp-stat-cell"><span>${statIconHtml('life', 13)}${escapeHtml(tr('compMinionLife'))}</span><strong>+${escapeHtml(fmtNum(def.flat_life_gear ?? 0))}</strong></div>
+        </div>
+        <div class="comp-res-row">
+          <div class="comp-res-chip fire">${statIconHtml('fire', 12)}<strong>${escapeHtml(String(def.fire_resistance ?? 30))}%</strong></div>
+          <div class="comp-res-chip cold">${statIconHtml('cold', 12)}<strong>${escapeHtml(String(def.cold_resistance ?? 30))}%</strong></div>
+          <div class="comp-res-chip light">${statIconHtml('light', 12)}<strong>${escapeHtml(String(def.lightning_resistance ?? 30))}%</strong></div>
+          <div class="comp-res-chip chaos">${statIconHtml('chaos', 12)}<strong>${escapeHtml(String(def.chaos_resistance ?? 0))}%</strong></div>
+        </div>
+        <div class="comp-rules-row">
+          <span class="comp-rule-pill">${escapeHtml(tr('compRuleLessTaken'))}</span>
+          <span class="comp-rule-pill">${escapeHtml(tr('compRuleMoreSkill'))}</span>
+          <span class="comp-rule-pill">${escapeHtml(tr('compRuleNoItemSkill'))}</span>
+          <span class="comp-rule-pill">${escapeHtml(tr('compRuleLevelMinus1'))}</span>
+        </div>
+      </div>
+    `;
+  } else {
+    const scKey = activeScenario === 'pinnacle' ? 'pinnacle' : 'mapping';
+    const mm = comp.metrics_by_scenario?.[scKey] ?? comp.metrics ?? null;
+    bodyStatsHtml = `
+      <div class="comp-block">
+        <div class="comp-block-head">
+          <span class="comp-block-title">${escapeHtml(tr('compDefenceTitle'))}</span>
+        </div>
+        <div class="comp-stat-grid">
+          <div class="comp-stat-cell"><span>${statIconHtml('phys', 13)}${escapeHtml(tr('compEngineDpsLabel'))}</span><strong>${mm?.damage != null ? escapeHtml(fmtNum(mm.damage)) : '—'}</strong></div>
+          <div class="comp-stat-cell"><span>${statIconHtml('life', 13)}${escapeHtml(tr('compMinionLife'))}</span><strong>${mm?.life != null ? escapeHtml(fmtNum(mm.life)) : '—'}</strong></div>
+          <div class="comp-stat-cell"><span>${statIconHtml('armour', 13)}${escapeHtml(tr('statArmour'))}</span><strong>${mm?.armour != null ? escapeHtml(fmtNum(mm.armour)) : '—'}</strong></div>
+          <div class="comp-stat-cell"><span>${statIconHtml('es', 13)}${escapeHtml(tr('statEs'))}</span><strong>${mm?.energy_shield != null ? escapeHtml(fmtNum(mm.energy_shield)) : '—'}</strong></div>
+          <div class="comp-stat-cell"><span>${escapeHtml(tr('compMinionSpeed'))}</span><strong>${mm?.speed != null ? escapeHtml(`${Number(mm.speed).toFixed(2)}/s`) : '—'}</strong></div>
+          <div class="comp-stat-cell"><span>${escapeHtml(tr('compMinionCrit'))}</span><strong>${mm?.crit_chance != null ? escapeHtml(`${Number(mm.crit_chance).toFixed(1)}%`) : '—'}</strong></div>
+        </div>
+        ${mm ? `
+          <div class="comp-res-row">
+            <div class="comp-res-chip fire">${statIconHtml('fire', 12)}<strong>${mm.fire_resistance != null ? `${Math.round(mm.fire_resistance)}%` : '—'}</strong></div>
+            <div class="comp-res-chip cold">${statIconHtml('cold', 12)}<strong>${mm.cold_resistance != null ? `${Math.round(mm.cold_resistance)}%` : '—'}</strong></div>
+            <div class="comp-res-chip light">${statIconHtml('light', 12)}<strong>${mm.lightning_resistance != null ? `${Math.round(mm.lightning_resistance)}%` : '—'}</strong></div>
+            <div class="comp-res-chip chaos">${statIconHtml('chaos', 12)}<strong>${mm.chaos_resistance != null ? `${Math.round(mm.chaos_resistance)}%` : '—'}</strong></div>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+
+  let paperdollBlockHtml = '';
+  if (comp.can_equip) {
+    const slotMap = comp.slots ?? {};
+    const maxSlots = (comp.allowed_slots ?? []).length || 6;
+    const equippedCount = Object.keys(slotMap).length;
+    const sourceText = comp.equipment_source === 'supplement'
+      ? tr('compSourceSupplement')
+      : comp.equipment_source === 'pob2_item_set'
+        ? tr('compSourcePobItemSet')
+        : comp.equipment_source === 'player_weapon_1'
+          ? tr('compSourcePlayerWeapon')
+          : tr('compSourceMissing');
+
+    const isSingle = maxSlots === 1;
+    const layoutSlots = isSingle
+      ? [{ key: 'Weapon 1', tag: locSlotName('Weapon 1'), area: '1 / 3 / 5 / 5', cls: 'tall' }]
+      : [
+          { key: 'Weapon 1', tag: locSlotName('Weapon 1'), area: '1 / 1 / 5 / 3', cls: 'tall' },
+          { key: 'Helmet', tag: locSlotName('Helmet'), area: '1 / 3 / 3 / 5', cls: '' },
+          { key: 'Weapon 2', tag: locSlotName('Weapon 2'), area: '1 / 5 / 5 / 7', cls: 'tall' },
+          { key: 'Body Armour', tag: locSlotName('Body Armour'), area: '3 / 3 / 6 / 5', cls: 'tall' },
+          { key: 'Gloves', tag: locSlotName('Gloves'), area: '5 / 1 / 7 / 3', cls: '' },
+          { key: 'Boots', tag: locSlotName('Boots'), area: '5 / 5 / 7 / 7', cls: '' },
+        ];
+
+    const renderCompSlotBtn = ({ key, tag, area, cls = '' }) => {
+      const item = slotMap[key] ?? null;
+      const pinKey = `comp:${comp.id}:${key}`;
+      const pressed = Boolean(item && pinnedState?.kind === 'item' && pinnedState.key === pinKey);
+      const disabled2h = !item && key === 'Weapon 2' && comp.offhand_disabled_by_2h === true;
+      const socketEntries = Array.isArray(item?.socket_entries) ? item.socket_entries : [];
+      const socketsHtml = socketEntries.length
+        ? `<span class="slot-sockets">${socketEntries.map((s) => {
+            const rUrl = s.icon_key ? runeIconsMap[s.icon_key]?.data_url : null;
+            const filled = Boolean(s.rune_name);
+            return `<span class="poe-socket${filled ? ' filled' : ''}" title="${escapeHtml(s.rune_name || tr('emptySocketShort'))}">${rUrl ? `<img src="${rUrl}" alt="">` : ''}</span>`;
+          }).join('')}</span>`
+        : '';
+      const iconData = item?.icon_key ? itemIconsMap[item.icon_key]?.data_url : null;
+      const art = disabled2h
+        ? `<span class="slot-2h-note">${escapeHtml(tr('compOffhand2hDisabled'))}</span>`
+        : iconData
+          ? `<img class="slot-art" src="${iconData}" alt="${escapeHtml(item.name)}">`
+          : slotSvgIcon(key);
+      return `
+        <button type="button" class="slot-btn ${cls}${iconData ? ' has-art' : ''} ${item ? rarityClass(item.rarity) : 'empty'}${disabled2h ? ' is-2h-disabled' : ''}"
+          data-comp-slot="${escapeHtml(key)}" aria-pressed="${pressed ? 'true' : 'false'}" title="${escapeHtml(item ? item.name : tag)}" style="grid-area:${area}">
+          <span class="slot-tag">${escapeHtml(tag)}</span>
+          ${art}
+          ${socketsHtml}
+          ${item?.corrupted ? `<i class="corrupt-dot" title="${escapeHtml(tr('corruptedLabel'))}"></i>` : ''}
+        </button>
+      `;
+    };
+
+    paperdollBlockHtml = `
+      <div class="comp-block">
+        <div class="comp-block-head">
+          <span class="comp-block-title">${escapeHtml(tr('compGearTitle', { n: equippedCount, max: maxSlots }))}</span>
+          <span class="comp-block-note">${escapeHtml(sourceText)}</span>
+        </div>
+        <div class="paperdoll-altar comp-paperdoll-altar">
+          <div class="comp-paperdoll${isSingle ? ' is-single' : ''}">
+            ${layoutSlots.map(renderCompSlotBtn).join('')}
+          </div>
+        </div>
+        ${equippedCount === 0 && comp.kind === 'squire' ? `<div class="comp-missing-hint">${escapeHtml(tr('compGearMissingHint'))}</div>` : ''}
+      </div>
+    `;
+  }
+
+  const compGemLookup = new Map();
+  const linkedGroup = overviewSkills.find(
+    (g) => (comp.skill_group_index != null && Number(g.index) === Number(comp.skill_group_index))
+      || (comp.skill_group_id && g.id === comp.skill_group_id)
+  ) ?? null;
+
+  const activeSkills = comp.skills?.active_skills ?? [];
+  const supports = comp.skills?.supports ?? [];
+  let linkedSkillsHtml = '';
+  if (linkedGroup) {
+    linkedSkillsHtml = `
+      <div class="comp-block">
+        <div class="comp-block-head">
+          <span class="comp-block-title">${escapeHtml(tr('compLinkedSkillsTitle'))}</span>
+          <button type="button" class="comp-jump-btn" data-comp-jump-skills="1">${escapeHtml(tr('compJumpSkills'))}</button>
+        </div>
+        ${renderSkillGroupCardHtml(linkedGroup, linkedGroup.index ?? 0, compGemLookup)}
+      </div>
+    `;
+  } else if (activeSkills.length || supports.length) {
+    linkedSkillsHtml = `
+      <div class="comp-block">
+        <div class="comp-block-head">
+          <span class="comp-block-title">${escapeHtml(tr('compLinkedSkillsTitle'))}</span>
+          <button type="button" class="comp-jump-btn" data-comp-jump-skills="1">${escapeHtml(tr('compJumpSkills'))}</button>
+        </div>
+        <div class="comp-skills-row">
+          <div class="comp-skills-gems">
+            ${activeSkills.map((s) => `<span class="comp-gem-pill">${escapeHtml(locGameEntity(s))}</span>`).join('')}
+            ${supports.map((s) => `<span class="comp-gem-pill support">${escapeHtml(locGameEntity(s))}</span>`).join('')}
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  host.innerHTML = `
+    <div class="comp-wrap">
+      ${switcherHtml}
+      ${headerHtml}
+      ${bodyStatsHtml}
+      ${paperdollBlockHtml}
+      ${linkedSkillsHtml}
+    </div>
+  `;
+
+  if (compGemLookup.size > 0) {
+    wireGemCardInteractions(host, compGemLookup);
+  }
+
+  for (const btn of host.querySelectorAll('[data-comp-id]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      activeCompanionId = btn.dataset.compId;
+      renderCompanionsPanel();
+    };
+  }
+
+  const slotMap = comp.slots ?? {};
+  for (const btn of host.querySelectorAll('[data-comp-slot]')) {
+    const slotKey = btn.dataset.compSlot;
+    const item = slotMap[slotKey] ?? null;
+    if (!item) continue;
+    const pinKey = `comp:${comp.id}:${slotKey}`;
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      if (pinnedState?.kind === 'item' && pinnedState.key === pinKey) {
+        closePinnedCard();
+      } else {
+        pinItemCard(item, pinKey);
+      }
+    };
+    btn.onpointerenter = (e) => {
+      if (pinnedState?.kind === 'item' && pinnedState.key === pinKey) return;
+      itemTooltipEl.innerHTML = renderItemCardHtml(item, { interactive: false });
+      itemTooltipEl.classList.add('show');
+      positionItemTooltip(e.clientX, e.clientY);
+    };
+    btn.onpointermove = (e) => {
+      if (itemTooltipEl.classList.contains('show')) positionItemTooltip(e.clientX, e.clientY);
+    };
+    btn.onpointerleave = () => itemTooltipEl.classList.remove('show');
+  }
+
+  const jumpBtn = host.querySelector('[data-comp-jump-skills]');
+  if (jumpBtn) {
+    jumpBtn.onclick = () => setActiveLeftTab('sec-skills');
+  }
+}
+
+function renderSkillGroupCardHtml(g, gIdx, gemLookup) {
+  const actives = (g.active_skills?.length ? g.active_skills : (g.active_skill ? [g.active_skill] : []));
+  const supports = g.supports ?? [];
+  const isCompactSingle = supports.length === 0 && actives.length <= 1;
+
+  const badges = [];
+  if (g.is_main) badges.push(`<span class="mini-tag main">${escapeHtml(tr('mainBadge'))}</span>`);
+  if (g.slot) badges.push(`<span class="mini-tag slot">${escapeHtml(locSlotName(g.slot))}</span>`);
+  const sets = Array.isArray(g.weapon_sets) && g.weapon_sets.length ? g.weapon_sets : (g.weapon_set ? [g.weapon_set] : []);
+  if (sets.includes(1) && !sets.includes(2)) badges.push(`<span class="mini-tag ws1">${escapeHtml(tr('wsShort1'))}</span>`);
+  if (sets.includes(2) && !sets.includes(1)) badges.push(`<span class="mini-tag ws2">${escapeHtml(tr('wsShort2'))}</span>`);
+  const badgeHtml = badges.length ? `<div class="skill-badges">${badges.join('')}</div>` : '';
+
+  const activeRowsHtml = actives.length ? actives.map((a, idx) => {
+    const iconUrl = a.icon_key ? gemIconsMap[a.icon_key]?.data_url : null;
+    const lvLabel = a.quality ? `${a.level ?? '?'}/${a.quality}%` : `Lv.${a.level ?? '?'}`;
+    const gKey = `act:${g.id || gIdx}:${idx}:${a.name}`;
+    gemLookup.set(gKey, { gem: a, group: g });
+    const pinnedCls = pinnedState?.kind === 'gem' && pinnedState.key === gKey ? ' is-pinned' : '';
+    const sc = getSkillCalcForGem(g, a);
+    const pm = formatPrimarySkillMetric(sc);
+    const squireRef = findSquireForGroup(g, a);
+    const speedSub = sc?.speed > 0 ? `<span class="skill-dps-speed">${Number(sc.speed).toFixed(1)}/s</span>` : '';
+    const dpsPillHtml = pm
+      ? `<span class="skill-dps-pill${pm.mode === 'avg' ? ' is-avg' : ''}" title="${escapeHtml(tr('skillOffenceTitle', { scenario: locScenario(sc.scenario || activeScenario) }))}"><small>${escapeHtml(pm.label)}</small><strong>${escapeHtml(fmtNum(pm.value))}</strong></span>${speedSub}`
+      : (squireRef ? `<span class="skill-dps-pill is-squire-review" title="${escapeHtml(tr('squireSkillUnmodeledBadge'))}">${escapeHtml(tr('squireSkillBadge'))}</span>` : '');
+    return `
+      <div class="skill-active-row">
+        <div class="skill-active-main${pinnedCls}" data-gem-key="${escapeHtml(gKey)}" title="${escapeHtml(a.name)}">
+          ${iconUrl ? `<span class="skill-icon-wrap"><img class="skill-icon" src="${iconUrl}" alt="${escapeHtml(a.name)}"></span>` : ''}
+          <span class="skill-active-name">${escapeHtml(locGameEntity(a.name))}</span>
+          <span class="skill-lv">${escapeHtml(lvLabel)}</span>
+        </div>
+        <div class="skill-row-right">
+          ${dpsPillHtml}
+          ${idx === 0 ? badgeHtml : ''}
+        </div>
+      </div>
+    `;
+  }).join('') : `<div class="skill-active-row"><span class="muted">—</span>${badgeHtml}</div>`;
+
+  const supportsHtml = supports.length
+    ? `<div class="support-grid">${supports.map((s, sIdx) => {
+        const sIcon = s.icon_key ? gemIconsMap[s.icon_key]?.data_url : null;
+        const extra = (Number(s.level) > 1 || Number(s.quality) > 0)
+          ? `<small>${Number(s.level) > 1 ? `L${escapeHtml(s.level)}` : ''}${Number(s.quality) > 0 ? `/${escapeHtml(s.quality)}%` : ''}</small>`
+          : '';
+        const gKey = `sup:${g.id || gIdx}:${sIdx}:${s.name}`;
+        gemLookup.set(gKey, { gem: s, group: g });
+        const pinnedCls = pinnedState?.kind === 'gem' && pinnedState.key === gKey ? ' is-pinned' : '';
+        return `<div class="support-chip${pinnedCls}" data-gem-key="${escapeHtml(gKey)}" title="${escapeHtml(s.name)}">${sIcon ? `<img class="support-icon" src="${sIcon}" alt="">` : ''}<span>${escapeHtml(locGameEntity(s.name))}</span>${extra}</div>`;
+      }).join('')}</div>`
+    : '';
+
+  return `
+    <div class="skill-group${g.is_main ? ' is-main' : ''}${g.enabled === false ? ' disabled' : ''}${isCompactSingle ? ' compact-row' : ''}">
+      <div class="skill-actives-col">${activeRowsHtml}</div>
+      ${supportsHtml}
+    </div>
+  `;
+}
+
+function wireGemCardInteractions(container, gemLookup) {
+  for (const el of container.querySelectorAll('[data-gem-key]')) {
+    const key = el.dataset.gemKey;
+    const rec = gemLookup.get(key);
+    if (!rec) continue;
+    el.onpointerenter = (e) => {
+      if (pinnedState?.kind === 'gem' && pinnedState.key === key) return;
+      itemTooltipEl.innerHTML = renderGemCardHtml(rec.gem, rec.group, { pinned: false });
+      itemTooltipEl.classList.add('show');
+      positionItemTooltip(e.clientX, e.clientY);
+    };
+    el.onpointermove = (e) => {
+      if (itemTooltipEl.classList.contains('show')) positionItemTooltip(e.clientX, e.clientY);
+    };
+    el.onpointerleave = () => itemTooltipEl.classList.remove('show');
+    el.onclick = (e) => {
+      e.stopPropagation();
+      if (pinnedState?.kind === 'gem' && pinnedState.key === key) {
+        closePinnedCard();
+      } else {
+        pinGemCard(key, rec.gem, rec.group);
+      }
+    };
+  }
+}
+
 function renderSkillsPanel() {
   const host = document.getElementById('wb-skills');
   const matchesWs = (g) => {
@@ -6443,83 +7433,12 @@ function renderSkillsPanel() {
   `;
 
   const gemLookup = new Map();
-  const listHtml = filtered.length ? filtered.map((g, gIdx) => {
-    const actives = (g.active_skills?.length ? g.active_skills : (g.active_skill ? [g.active_skill] : []));
-    const supports = g.supports ?? [];
-    const isCompactSingle = supports.length === 0 && actives.length <= 1;
-
-    const badges = [];
-    if (g.is_main) badges.push(`<span class="mini-tag main">${escapeHtml(tr('mainBadge'))}</span>`);
-    if (g.slot) badges.push(`<span class="mini-tag slot">${escapeHtml(locSlotName(g.slot))}</span>`);
-    const sets = Array.isArray(g.weapon_sets) && g.weapon_sets.length ? g.weapon_sets : (g.weapon_set ? [g.weapon_set] : []);
-    if (sets.includes(1) && !sets.includes(2)) badges.push(`<span class="mini-tag ws1">${escapeHtml(tr('wsShort1'))}</span>`);
-    if (sets.includes(2) && !sets.includes(1)) badges.push(`<span class="mini-tag ws2">${escapeHtml(tr('wsShort2'))}</span>`);
-    const badgeHtml = badges.length ? `<div class="skill-badges">${badges.join('')}</div>` : '';
-
-    const activeRowsHtml = actives.length ? actives.map((a, idx) => {
-      const iconUrl = a.icon_key ? gemIconsMap[a.icon_key]?.data_url : null;
-      const lvLabel = a.quality ? `${a.level ?? '?'}/${a.quality}%` : `Lv.${a.level ?? '?'}`;
-      const gKey = `act:${g.id || gIdx}:${idx}:${a.name}`;
-      gemLookup.set(gKey, { gem: a, group: g });
-      const pinnedCls = pinnedState?.kind === 'gem' && pinnedState.key === gKey ? ' is-pinned' : '';
-      return `
-        <div class="skill-active-row">
-          <div class="skill-active-main${pinnedCls}" data-gem-key="${escapeHtml(gKey)}" title="${escapeHtml(a.name)}">
-            ${iconUrl ? `<span class="skill-icon-wrap"><img class="skill-icon" src="${iconUrl}" alt="${escapeHtml(a.name)}"></span>` : ''}
-            <span class="skill-active-name">${escapeHtml(locGameEntity(a.name))}</span>
-            <span class="skill-lv">${escapeHtml(lvLabel)}</span>
-          </div>
-          ${idx === 0 ? badgeHtml : ''}
-        </div>
-      `;
-    }).join('') : `<div class="skill-active-row"><span class="muted">—</span>${badgeHtml}</div>`;
-
-    const supportsHtml = supports.length
-      ? `<div class="support-grid">${supports.map((s, sIdx) => {
-          const sIcon = s.icon_key ? gemIconsMap[s.icon_key]?.data_url : null;
-          const extra = (Number(s.level) > 1 || Number(s.quality) > 0)
-            ? `<small>${Number(s.level) > 1 ? `L${escapeHtml(s.level)}` : ''}${Number(s.quality) > 0 ? `/${escapeHtml(s.quality)}%` : ''}</small>`
-            : '';
-          const gKey = `sup:${g.id || gIdx}:${sIdx}:${s.name}`;
-          gemLookup.set(gKey, { gem: s, group: g });
-          const pinnedCls = pinnedState?.kind === 'gem' && pinnedState.key === gKey ? ' is-pinned' : '';
-          return `<div class="support-chip${pinnedCls}" data-gem-key="${escapeHtml(gKey)}" title="${escapeHtml(s.name)}">${sIcon ? `<img class="support-icon" src="${sIcon}" alt="">` : ''}<span>${escapeHtml(locGameEntity(s.name))}</span>${extra}</div>`;
-        }).join('')}</div>`
-      : '';
-
-    return `
-      <div class="skill-group${g.is_main ? ' is-main' : ''}${g.enabled === false ? ' disabled' : ''}${isCompactSingle ? ' compact-row' : ''}">
-        <div class="skill-actives-col">${activeRowsHtml}</div>
-        ${supportsHtml}
-      </div>
-    `;
-  }).join('') : `<div class="muted" style="padding:8px 2px">${escapeHtml(tr('noSkills'))}</div>`;
+  const listHtml = filtered.length
+    ? filtered.map((g, gIdx) => renderSkillGroupCardHtml(g, gIdx, gemLookup)).join('')
+    : `<div class="muted" style="padding:8px 2px">${escapeHtml(tr('noSkills'))}</div>`;
 
   host.innerHTML = `${filterBar}<div class="skill-list">${listHtml}</div>`;
-
-  for (const el of host.querySelectorAll('[data-gem-key]')) {
-    const key = el.dataset.gemKey;
-    const rec = gemLookup.get(key);
-    if (!rec) continue;
-    el.onpointerenter = (e) => {
-      if (pinnedState?.kind === 'gem' && pinnedState.key === key) return;
-      itemTooltipEl.innerHTML = renderGemCardHtml(rec.gem, rec.group, { pinned: false });
-      itemTooltipEl.classList.add('show');
-      positionItemTooltip(e.clientX, e.clientY);
-    };
-    el.onpointermove = (e) => {
-      if (itemTooltipEl.classList.contains('show')) positionItemTooltip(e.clientX, e.clientY);
-    };
-    el.onpointerleave = () => itemTooltipEl.classList.remove('show');
-    el.onclick = (e) => {
-      e.stopPropagation();
-      if (pinnedState?.kind === 'gem' && pinnedState.key === key) {
-        closePinnedCard();
-      } else {
-        pinGemCard(key, rec.gem, rec.group);
-      }
-    };
-  }
+  wireGemCardInteractions(host, gemLookup);
 
   for (const btn of host.querySelectorAll('[data-skill-filter]')) {
     btn.onclick = () => {
@@ -7209,8 +8128,7 @@ function renderDiagPanel() {
       } else if (src.source_type === 'passive' && src.source_id) {
         jumpToTreeNode(src.source_id, 3000);
       } else if (src.source_type === 'skill') {
-        const target = document.getElementById('sec-skills');
-        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        setActiveLeftTab('sec-skills');
       }
     };
   }
@@ -7274,6 +8192,7 @@ function renderDiagPanel() {
 function renderWorkbench() {
   renderStatsPanel();
   renderGearPanel();
+  renderCompanionsPanel();
   renderSkillsPanel();
   renderEvidencePanel();
   renderDiagPanel();
@@ -7286,6 +8205,7 @@ function renderWorkbench() {
 
 // --- Initialize Scene, Language & Starting Camera ---
 setLayoutMode(activeLayout);
+setActiveLeftTab(activeLeftTab);
 setDiagOpen(diagOpen);
 buildBackdrop();
 initConnectors();

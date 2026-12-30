@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { mergeAllocations } from "../passive-tree/tree-normalizer.mjs";
 import { analyzeBuild } from "./analyze-build.mjs";
+import { buildCompanionsModel } from "./companion-model.mjs";
 
 const sha256 = (value) =>
   "sha256:" + createHash("sha256").update(value, "utf8").digest("hex");
@@ -104,6 +105,14 @@ function normalizeSkillGroups(snapshot = {}, metrics = {}) {
         quality: numOrNull(gem.quality),
         enabled: gem.enabled !== false,
         is_support: gem.is_support === true,
+        is_minion: gem.is_minion === true,
+        is_companion: gem.is_companion === true,
+        tag_string: gem.tag_string ?? null,
+        req_str_weight: numOrNull(gem.req_str_weight),
+        req_dex_weight: numOrNull(gem.req_dex_weight),
+        req_int_weight: numOrNull(gem.req_int_weight),
+        skill_minion: gem.skill_minion ?? null,
+        skill_minion_item_set: gem.skill_minion_item_set ?? null,
         spirit_reservation: numOrNull(gem.spirit_reservation),
       };
     });
@@ -182,6 +191,7 @@ export function buildModelFromPob2Load({
   extraCalculations = [],
   skillCalculations = [],
   officialTree = null,
+  companionItems = null,
   importedAt = new Date().toISOString(),
 }) {
   if (typeof buildXml !== "string" || !buildXml.includes("<PathOfBuilding2")) {
@@ -306,6 +316,24 @@ export function buildModelFromPob2Load({
     });
   }
 
+  const equipmentSets = Array.isArray(snapshot.item_sets) && snapshot.item_sets.length
+    ? snapshot.item_sets.map((set) => ({
+        id: `equipment-set:${set.id}`,
+        title: set.title ?? "Default",
+        active: set.active === true,
+        weapon_set: set.weapon_set ?? primaryWs,
+        slots: normalizeItems(set.items, set.item_details),
+      }))
+    : [{
+        id: `equipment-set:${snapshot.active_item_set?.id ?? 1}`,
+        title: snapshot.active_item_set?.title ?? "Default",
+        active: true,
+        weapon_set: primaryWs,
+        slots: normalizeItems(snapshot.items, snapshot.item_details),
+      }];
+  // Keep active equipment set at index 0 for backward compatibility.
+  equipmentSets.sort((a, b) => Number(b.active) - Number(a.active));
+
   const model = {
     schema_version: "0.1",
     identity: {
@@ -315,17 +343,12 @@ export function buildModelFromPob2Load({
       imported_at: importedAt,
     },
     character,
-    equipment_sets: [{
-      id: `equipment-set:${snapshot.active_item_set?.id ?? 1}`,
-      title: snapshot.active_item_set?.title ?? "Default",
-      active: true,
-      weapon_set: primaryWs,
-      slots: normalizeItems(snapshot.items, snapshot.item_details),
-    }],
+    equipment_sets: equipmentSets,
     skill_sets: normalizeSkillGroups(snapshot, metrics),
     passive_tree: passiveTree,
     calculations,
     skill_calculations: Array.isArray(skillCalculations) ? skillCalculations : [],
+    companions: [],
     dependencies: [],
     issues: diagnostics,
     recommendations: [],
@@ -347,9 +370,16 @@ export function buildModelFromPob2Load({
     },
   };
 
+  const companionResult = buildCompanionsModel({
+    buildModel: model,
+    snapshot,
+    companionItems,
+  });
+  model.companions = companionResult.companions;
+
   const analysis = analyzeBuild(model);
   model.dependencies = analysis.dependencies;
-  model.issues = [...model.issues, ...analysis.diagnostics];
+  model.issues = [...model.issues, ...companionResult.diagnostics, ...analysis.diagnostics];
   return model;
 }
 

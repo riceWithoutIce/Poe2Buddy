@@ -59,16 +59,28 @@ function parseSkillFile(luaText, byEffectId, bySkillName) {
     const castTime = body.match(/\bcastTime\s*=\s*([\d.]+)/)?.[1];
     const isSupport = /\bsupport\s*=\s*true\b/.test(body.slice(0, 600));
 
-    // Read level-1 or base stats from `levels = { ... }` block
+    // Read level stats from `levels = { ... }` block (covers levels 1..40)
     const levelsIdx = body.indexOf("\tlevels = {");
-    const levelsSlice = levelsIdx >= 0 ? body.slice(levelsIdx, levelsIdx + 1200) : "";
+    const levelsEnd = levelsIdx >= 0 ? body.indexOf("\n\t},", levelsIdx) : -1;
+    const levelsSlice = levelsIdx >= 0
+      ? body.slice(levelsIdx, levelsEnd > levelsIdx ? levelsEnd + 4 : levelsIdx + 4800)
+      : "";
     const manaMultMatch = levelsSlice.match(/\bmanaMultiplier\s*=\s*(-?\d+)/);
     const spiritFlatMatch = levelsSlice.match(/\bspiritReservationFlat\s*=\s*(\d+)/);
     const cooldownMatch = levelsSlice.match(/\bcooldown\s*=\s*([\d.]+)/);
     const critMatch = levelsSlice.match(/\bcritChance\s*=\s*([\d.]+)/);
     const levelCosts = {};
-    for (const cm of levelsSlice.matchAll(/\[(\d+)\]\s*=\s*\{[^\n]*?cost\s*=\s*\{\s*Mana\s*=\s*(\d+)/g)) {
-      levelCosts[Number(cm[1])] = Number(cm[2]);
+    const levelMultipliers = {};
+    const levelAddAttackTimes = {};
+    for (const row of levelsSlice.matchAll(/\[(\d+)\]\s*=\s*\{([^\n]*)\}/g)) {
+      const lv = Number(row[1]);
+      const line = row[2];
+      const cm = line.match(/cost\s*=\s*\{\s*Mana\s*=\s*(\d+)/);
+      if (cm) levelCosts[lv] = Number(cm[1]);
+      const bm = line.match(/\bbaseMultiplier\s*=\s*([\d.]+)/);
+      if (bm) levelMultipliers[lv] = Number(bm[1]);
+      const at = line.match(/\badditionalAttackTime\s*=\s*([\d.]+)/);
+      if (at) levelAddAttackTimes[lv] = Number(at[1]);
     }
 
     const record = {
@@ -83,6 +95,8 @@ function parseSkillFile(luaText, byEffectId, bySkillName) {
       cooldown: cooldownMatch ? Number(cooldownMatch[1]) : null,
       crit_chance: critMatch ? Number(critMatch[1]) : null,
       level_costs: levelCosts,
+      level_multipliers: levelMultipliers,
+      level_add_attack_times: levelAddAttackTimes,
     };
 
     byEffectId.set(effectId, record);
@@ -139,6 +153,12 @@ export async function loadPob2GemCatalog(pob2Dir) {
       const manaCost = level != null
         ? (skill?.level_costs?.[Number(level)] ?? altSkill?.level_costs?.[Number(level)] ?? null)
         : null;
+      const baseMult = level != null
+        ? (skill?.level_multipliers?.[Number(level)] ?? altSkill?.level_multipliers?.[Number(level)] ?? null)
+        : null;
+      const addAttackTime = level != null
+        ? (skill?.level_add_attack_times?.[Number(level)] ?? altSkill?.level_add_attack_times?.[Number(level)] ?? null)
+        : null;
 
       const colorNum = skill?.color ?? altSkill?.color ?? null;
       const attrColor = colorNum === 1 ? "str" : colorNum === 2 ? "dex" : colorNum === 3 ? "int" : "meta";
@@ -158,6 +178,8 @@ export async function loadPob2GemCatalog(pob2Dir) {
         cost_multiplier: costMultiplier,
         spirit_reservation: spiritReservation,
         mana_cost: manaCost,
+        base_multiplier_pct: baseMult != null ? Math.round(baseMult * 100) : null,
+        additional_attack_time: addAttackTime,
         description,
       };
     },

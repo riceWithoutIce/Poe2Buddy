@@ -54,9 +54,9 @@
       "zh-TW": "角色"
     },
     "navGear": {
-      "en": "Inventory",
-      "zh-CN": "背包",
-      "zh-TW": "背包"
+      "en": "Gear",
+      "zh-CN": "装备",
+      "zh-TW": "裝備"
     },
     "navSkills": {
       "en": "Skills",
@@ -74,9 +74,9 @@
       "zh-TW": "角色"
     },
     "secGearTitle": {
-      "en": "Inventory",
-      "zh-CN": "背包",
-      "zh-TW": "背包"
+      "en": "Equipment",
+      "zh-CN": "装备",
+      "zh-TW": "裝備"
     },
     "secSkillsTitle": {
       "en": "Skills",
@@ -2024,6 +2024,436 @@
       "en": "Catalyst Quality",
       "zh-CN": "催化品质",
       "zh-TW": "催化品質"
+    },
+    "propFireDamage": {
+      "en": "Fire Damage",
+      "zh-CN": "火焰伤害",
+      "zh-TW": "火焰傷害"
+    },
+    "propColdDamage": {
+      "en": "Cold Damage",
+      "zh-CN": "冰霜伤害",
+      "zh-TW": "冰霜傷害"
+    },
+    "propLightningDamage": {
+      "en": "Lightning Damage",
+      "zh-CN": "闪电伤害",
+      "zh-TW": "閃電傷害"
+    },
+    "propChaosDamage": {
+      "en": "Chaos Damage",
+      "zh-CN": "混沌伤害",
+      "zh-TW": "混沌傷害"
+    },
+    "navCompanions": {
+      "en": "Allies",
+      "zh-CN": "侍从召唤",
+      "zh-TW": "侍從召喚"
+    },
+    "secCompanionsTitle": {
+      "en": "Companions & Minions",
+      "zh-CN": "侍从与召唤物",
+      "zh-TW": "侍從與召喚物"
+    },
+    "compCountTag": {
+      "en": "{n} active",
+      "zh-CN": "{n} 个实体",
+      "zh-TW": "{n} 個實體"
+    },
+    "compKindSquire": {
+      "en": "Squire",
+      "zh-CN": "侍从",
+      "zh-TW": "侍從"
+    },
+    "compKindMinion": {
+      "en": "Minion",
+      "zh-CN": "召唤物",
+      "zh-TW": "召喚物"
+    },
+    "compKindCompanion": {
+      "en": "Companion",
+      "zh-CN": "伙伴",
+      "zh-TW": "夥伴"
+    },
+    "compStatusEngine": {
+      "en": "PoB2 Engine",
+      "zh-CN": "PoB2 引擎",
+      "zh-TW": "PoB2 引擎"
+    },
+    "compStatusDerived": {
+      "en": "Rules + Gear",
+      "zh-CN": "规则 + 装备",
+      "zh-TW": "規則 + 裝備"
+    },
+    "compStatusPartial": {
+      "en": "Partial",
+      "zh-CN": "部分数据",
+      "zh-TW": "部分資料"
+    },
+    "compLevelShort": {
+      "en": "Lv.{n}",
+      "zh-CN": "Lv.{n}",
+      "zh-TW": "Lv.{n}"
+    },
+    "compLimitShort": {
+      "en": "Limit {n}",
+      "zh-CN": "上限 {n}",
+      "zh-TW": "上限 {n}"
+    },
+    "compAttrTitle": {
+      "en": "Attributes & Requirements",
+      "zh-CN": "属性与穿戴门槛",
+      "zh-TW": "屬性與穿戴門檻"
+    },
+    "compAttrBreakdown": {
+      "en": "Base {base} · Gems +{gem} · Inherit +{inh} · Gear +{gear}",
+      "zh-CN": "基础 {base} · 宝石 +{gem} · 传承 +{inh} · 装备 +{gear}",
+      "zh-TW": "基礎 {base} · 寶石 +{gem} · 傳承 +{inh} · 裝備 +{gear}"
+    },
+    "compReqMet": {
+      "en": "Req {n} OK",
+      "zh-CN": "需求 {n} 满足",
+      "zh-TW": "需求 {n} 滿足"
+    },
+    "compReqShortfall": {
+      "en": "Req {n} (-{gap})",
+      "zh-CN": "需求 {n} (差 {gap})",
+      "zh-TW": "需求 {n} (差 {gap})"
+    },
+    "compOffenceTitle": {
+      "en": "Weapon & Offence",
+      "zh-CN": "武器与输出",
+      "zh-TW": "武器與輸出"
+    },
+    "compWeaponDps": {
+      "en": "Weapon DPS",
+      "zh-CN": "武器 DPS",
+      "zh-TW": "武器 DPS"
+    },
+    "compWeaponBreakdown": {
+      "en": "{phys}p / {ele}e · {aps}/s · {crit}%",
+      "zh-CN": "{phys}物 / {ele}元 · {aps}/s · {crit}%",
+      "zh-TW": "{phys}物 / {ele}元 · {aps}/s · {crit}%"
+    },
+    "compNoWeapon": {
+      "en": "No weapon equipped",
+      "zh-CN": "未提供武器",
+      "zh-TW": "未提供武器"
+    },
+    "compEngineDpsLabel": {
+      "en": "Skill DPS (PoB2)",
+      "zh-CN": "技能 DPS (PoB2)",
+      "zh-TW": "技能 DPS (PoB2)"
+    },
+    "compNeedsReviewEngine": {
+      "en": "NEEDS_REVIEW (Unmodeled in PoB2 v0.26.0)",
+      "zh-CN": "待验证（PoB2 v0.26.0 尚未建模）",
+      "zh-TW": "待驗證（PoB2 v0.26.0 尚未建模）"
+    },
+    "compDefenceTitle": {
+      "en": "Defences & Resistances",
+      "zh-CN": "防御与抗性",
+      "zh-TW": "防禦與抗性"
+    },
+    "compGearDefNote": {
+      "en": "Gear totals + innate 30% ele res",
+      "zh-CN": "装备合计 + 内置 30% 元素抗",
+      "zh-TW": "裝備合計 + 內建 30% 元素抗"
+    },
+    "compRuleLessTaken": {
+      "en": "-80% Dmg Taken",
+      "zh-CN": "承伤 -80%",
+      "zh-TW": "承傷 -80%"
+    },
+    "compRuleMoreSkill": {
+      "en": "+20% More / Skill (8s)",
+      "zh-CN": "8秒不同技能 +20% 更多",
+      "zh-TW": "8秒不同技能 +20% 更多"
+    },
+    "compRuleNoItemSkill": {
+      "en": "No Item-Granted Skills",
+      "zh-CN": "禁用装备自带技能",
+      "zh-TW": "禁用裝備自帶技能"
+    },
+    "compRuleLevelMinus1": {
+      "en": "Level = Player - 1",
+      "zh-CN": "等级 = 主角 - 1",
+      "zh-TW": "等級 = 主角 - 1"
+    },
+    "compGearTitle": {
+      "en": "Equipped Gear ({n}/{max})",
+      "zh-CN": "穿戴装备 ({n}/{max})",
+      "zh-TW": "穿戴裝備 ({n}/{max})"
+    },
+    "compSourceSupplement": {
+      "en": "Imported Gear",
+      "zh-CN": "已导入装备",
+      "zh-TW": "已匯入裝備"
+    },
+    "compSourcePobItemSet": {
+      "en": "PoB2 ItemSet",
+      "zh-CN": "PoB2 装备组",
+      "zh-TW": "PoB2 裝備組"
+    },
+    "compSourcePlayerWeapon": {
+      "en": "Player Weapon 1",
+      "zh-CN": "共享主角主手",
+      "zh-TW": "共享主角主手"
+    },
+    "compSourceMissing": {
+      "en": "Gear Not Provided",
+      "zh-CN": "未提供装备",
+      "zh-TW": "未提供裝備"
+    },
+    "compGearMissingHint": {
+      "en": "PoB2 v0.26.0 XML does not export Squire items. Provide a named \"Squire\" ItemSet or companion item text to populate all 6 slots.",
+      "zh-CN": "PoB2 v0.26.0 导出不含侍从装备；可在 PoB2 中新增命名含 Squire/侍从 的 ItemSet 或传入侍从装备文本补齐 6 栏。",
+      "zh-TW": "PoB2 v0.26.0 匯出不含侍從裝備；可在 PoB2 中新增命名含 Squire/侍從 的 ItemSet 或傳入侍從裝備文字補齊 6 欄。"
+    },
+    "compOffhand2hDisabled": {
+      "en": "2H Occupied",
+      "zh-CN": "双手占用",
+      "zh-TW": "雙手占用"
+    },
+    "compLinkedSkillsTitle": {
+      "en": "Linked Skills",
+      "zh-CN": "绑定技能组",
+      "zh-TW": "綁定技能組"
+    },
+    "compJumpSkills": {
+      "en": "Skills ↗",
+      "zh-CN": "定位技能 ↗",
+      "zh-TW": "定位技能 ↗"
+    },
+    "compMinionSpeed": {
+      "en": "Speed",
+      "zh-CN": "攻/施速",
+      "zh-TW": "攻/施速"
+    },
+    "compMinionCrit": {
+      "en": "Crit",
+      "zh-CN": "暴击率",
+      "zh-TW": "暴擊率"
+    },
+    "compMinionHit": {
+      "en": "Hit Chance",
+      "zh-CN": "命中率",
+      "zh-TW": "命中率"
+    },
+    "compMinionLife": {
+      "en": "Life",
+      "zh-CN": "生命",
+      "zh-TW": "生命"
+    },
+    "issueSquireGearMissing": {
+      "en": "Squire equipment missing (PoB2 v0.26.0 XML omits Squire slots; provide companion items for full check)",
+      "zh-CN": "未提供侍从装备（PoB2 v0.26.0 导出不含侍从栏位，补充装备后可完整校验门槛）",
+      "zh-TW": "未提供侍從裝備（PoB2 v0.26.0 匯出不含侍從欄位，補充裝備後可完整校驗門檻）"
+    },
+    "issueSquireUnmodeled": {
+      "en": "Summon Squire actual DPS/EHP is unmodeled in PoB2 v0.26.0 (NEEDS_REVIEW)",
+      "zh-CN": "Summon Squire 实际 DPS/EHP 在 PoB2 v0.26.0 尚未建模（待验证）",
+      "zh-TW": "Summon Squire 實際 DPS/EHP 在 PoB2 v0.26.0 尚未建模（待驗證）"
+    },
+    "issueSquireAttrDeficit": {
+      "en": "Squire {attr} {cur} < Req {req} (short {gap})",
+      "zh-CN": "侍从 {attr} {cur} 低于装备需求 {req}（差 {gap}）",
+      "zh-TW": "侍從 {attr} {cur} 低於裝備需求 {req}（差 {gap}）"
+    },
+    "issueSquireLevelDeficit": {
+      "en": "Squire Level {cur} < Item Req {req}",
+      "zh-CN": "侍从等级 {cur} 低于装备需求 {req}",
+      "zh-TW": "侍從等級 {cur} 低於裝備需求 {req}"
+    },
+    "issueSquireShieldRisk": {
+      "en": "Squire off-hand shield ({item}) may cause AI to pause attacks to block",
+      "zh-CN": "侍从副手盾牌（{item}）可能导致 AI 频繁格挡停手",
+      "zh-TW": "侍從副手盾牌（{item}）可能導致 AI 頻繁格擋停手"
+    },
+    "issueSquireItemSkillIgnored": {
+      "en": "Squire ignores item-granted skill {skill} on {item} ({slot})",
+      "zh-CN": "侍从无法使用 {item}（{slot}）附带技能 {skill}",
+      "zh-TW": "侍從無法使用 {item}（{slot}）附帶技能 {skill}"
+    },
+    "issueCompanionSlotDisallowed": {
+      "en": "Slot {slot} is not equippable on {companion}",
+      "zh-CN": "{companion} 无法装备栏位 {slot}",
+      "zh-TW": "{companion} 無法裝備欄位 {slot}"
+    },
+    "skillOffenceTitle": {
+      "en": "Damage & Cast Breakdown ({scenario})",
+      "zh-CN": "伤害与施放拆解（{scenario}）",
+      "zh-TW": "傷害與施放拆解（{scenario}）"
+    },
+    "skillMetricDps": {
+      "en": "DPS",
+      "zh-CN": "DPS",
+      "zh-TW": "DPS"
+    },
+    "skillMetricCombinedDps": {
+      "en": "Combined DPS",
+      "zh-CN": "综合 DPS",
+      "zh-TW": "綜合 DPS"
+    },
+    "skillMetricAvg": {
+      "en": "AVG",
+      "zh-CN": "均伤",
+      "zh-TW": "均傷"
+    },
+    "skillAvgDamageLabel": {
+      "en": "Avg Damage",
+      "zh-CN": "单次均伤",
+      "zh-TW": "單次均傷"
+    },
+    "skillTotalDpsLabel": {
+      "en": "Hit DPS",
+      "zh-CN": "直击 DPS",
+      "zh-TW": "直擊 DPS"
+    },
+    "skillPreMitRefLabel": {
+      "en": "0% Res Ref",
+      "zh-CN": "0抗面板参考",
+      "zh-TW": "0抗面板參考"
+    },
+    "skillSpeedLabel": {
+      "en": "Speed / Time",
+      "zh-CN": "攻速 / 耗时",
+      "zh-TW": "攻速 / 耗時"
+    },
+    "skillHitChanceLabel": {
+      "en": "Hit Chance",
+      "zh-CN": "命中率",
+      "zh-TW": "命中率"
+    },
+    "skillCritLabel": {
+      "en": "Crit / Bonus",
+      "zh-CN": "暴击 / 暴伤加成",
+      "zh-TW": "暴擊 / 暴傷加成"
+    },
+    "skillDotDpsLabel": {
+      "en": "DoT DPS",
+      "zh-CN": "持续伤害 DPS",
+      "zh-TW": "持續傷害 DPS"
+    },
+    "skillCooldownLabel": {
+      "en": "Cooldown",
+      "zh-CN": "冷却时间",
+      "zh-TW": "冷卻時間"
+    },
+    "skillDamageTypesLabel": {
+      "en": "Hit Damage Breakdown",
+      "zh-CN": "单次命中伤害构成",
+      "zh-TW": "單次命中傷害構成"
+    },
+    "skillCalcScopeNote": {
+      "en": "PoB2 {scenario} combat model (includes target res/armour & config). In-game G tooltip assumes 0% res target.",
+      "zh-CN": "口径：PoB2 {scenario} 实战模型（含目标抗性/护甲与配置）；游戏内 G 面板默认按 0 抗白板计算。",
+      "zh-TW": "口徑：PoB2 {scenario} 實戰模型（含目標抗性/護甲與設定）；遊戲內 G 面板預設按 0 抗白板計算。"
+    },
+    "dmgTypePhysical": {
+      "en": "Phys",
+      "zh-CN": "物理",
+      "zh-TW": "物理"
+    },
+    "dmgTypeFire": {
+      "en": "Fire",
+      "zh-CN": "火焰",
+      "zh-TW": "火焰"
+    },
+    "dmgTypeCold": {
+      "en": "Cold",
+      "zh-CN": "冰霜",
+      "zh-TW": "冰霜"
+    },
+    "dmgTypeLightning": {
+      "en": "Light",
+      "zh-CN": "闪电",
+      "zh-TW": "閃電"
+    },
+    "dmgTypeChaos": {
+      "en": "Chaos",
+      "zh-CN": "混沌",
+      "zh-TW": "混沌"
+    },
+    "dotBleed": {
+      "en": "Bleed",
+      "zh-CN": "流血",
+      "zh-TW": "流血"
+    },
+    "dotIgnite": {
+      "en": "Ignite",
+      "zh-CN": "点燃",
+      "zh-TW": "點燃"
+    },
+    "dotPoison": {
+      "en": "Poison",
+      "zh-CN": "中毒",
+      "zh-TW": "中毒"
+    },
+    "squireSkillBadge": {
+      "en": "Squire · Review",
+      "zh-CN": "侍从 · 待验证",
+      "zh-TW": "侍從 · 待驗證"
+    },
+    "squireSkillOffenceTitle": {
+      "en": "Squire Skill Inputs (Summon Squire)",
+      "zh-CN": "侍从技能输入基础（Summon Squire）",
+      "zh-TW": "侍從技能輸入基礎（Summon Squire）"
+    },
+    "squireSkillUnmodeledBadge": {
+      "en": "Unmodeled in PoB2 v0.26.0",
+      "zh-CN": "PoB2 v0.26.0 未建模",
+      "zh-TW": "PoB2 v0.26.0 未建模"
+    },
+    "squireEffectiveLevel": {
+      "en": "Effective Lv",
+      "zh-CN": "有效技能等级",
+      "zh-TW": "有效技能等級"
+    },
+    "squireBaseMult": {
+      "en": "Skill Damage Mult",
+      "zh-CN": "官方技能倍率",
+      "zh-TW": "官方技能倍率"
+    },
+    "squireAddAttackTime": {
+      "en": "Extra Attack Time",
+      "zh-CN": "附加攻击时间",
+      "zh-TW": "附加攻擊時間"
+    },
+    "squireWeaponDpsShort": {
+      "en": "Squire Weapon",
+      "zh-CN": "侍从武器面板",
+      "zh-TW": "侍從武器面板"
+    },
+    "squireAttrsShort": {
+      "en": "Squire Attributes",
+      "zh-CN": "侍从三围",
+      "zh-TW": "侍從三圍"
+    },
+    "squirePlayerPoolBonus": {
+      "en": "Player Minion Inc",
+      "zh-CN": "主角召唤/伙伴增伤",
+      "zh-TW": "主角召喚/夥伴增傷"
+    },
+    "squireSynIronWillCrown": {
+      "en": "Iron Will + Crown of Eyes (+{pct}% Atk)",
+      "zh-CN": "Iron Will + Crown of Eyes (+{pct}% 攻击增伤)",
+      "zh-TW": "Iron Will + Crown of Eyes (+{pct}% 攻擊增傷)"
+    },
+    "squireSynRage": {
+      "en": "Rage +{hit}/Hit · Max +{max}",
+      "zh-CN": "近战命中 +{hit} 怒火 · 上限 +{max}",
+      "zh-TW": "近戰命中 +{hit} 怒火 · 上限 +{max}"
+    },
+    "squireSynGearAspd": {
+      "en": "Gear Atk Speed +{pct}%",
+      "zh-CN": "侍从防具攻速 +{pct}%",
+      "zh-TW": "侍從防具攻速 +{pct}%"
+    },
+    "squireSkillScopeNote": {
+      "en": "Executed by Summon Squire (used_by_squire). PoB2 v0.26.0 does not yet model Squire combat DPS; verified inputs are listed above without inventing DPS.",
+      "zh-CN": "由 Summon Squire 施放（used_by_squire）。PoB2 v0.26.0 尚未建模侍从完整伤害计算，以上仅列出可追溯输入基础，不编造 DPS。",
+      "zh-TW": "由 Summon Squire 施放（used_by_squire）。PoB2 v0.26.0 尚未建模侍從完整傷害計算，以上僅列出可追溯輸入基礎，不編造 DPS。"
     }
   }
 }

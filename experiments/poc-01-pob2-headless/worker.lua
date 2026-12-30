@@ -61,6 +61,126 @@ local function metric(output, name)
     return nil
 end
 
+local function extractSkillOffence(output)
+    if not output then return nil end
+    local mainSkill = build.calcsTab and build.calcsTab.mainEnv and build.calcsTab.mainEnv.player
+        and build.calcsTab.mainEnv.player.mainSkill
+    local skillFlags = mainSkill and mainSkill.skillFlags or {}
+    local skillData = mainSkill and mainSkill.skillData or {}
+    local showAverage = (skillFlags.showAverage == true) or (skillData.showAverage == true)
+
+    local totalDps = metric(output, "TotalDPS")
+    local combinedDps = metric(output, "CombinedDPS")
+    local dotDps = metric(output, "TotalDotDPS")
+    local avgDmg = metric(output, "AverageDamage")
+    local avgHit = metric(output, "AverageHit")
+    local speed = metric(output, "Speed")
+    local timeSec = metric(output, "Time")
+    local cooldown = metric(output, "Cooldown")
+    local hitChance = metric(output, "HitChance")
+    local critChance = metric(output, "CritChance")
+    local critMult = metric(output, "CritMultiplier")
+    local critBonusPct = (critMult and critMult > 0) and ((critMult - 1) * 100) or nil
+
+    local dmgTypes = {}
+    local preMitHit = 0
+    local hasPreMit = false
+    local dmgSrc = output
+    if not (metric(output, "PhysicalMax") or metric(output, "FireMax") or metric(output, "ColdMax")
+        or metric(output, "LightningMax") or metric(output, "ChaosMax")) then
+        if type(output.MainHand) == "table" and (metric(output.MainHand, "TotalMax") or metric(output.MainHand, "PhysicalMax")
+            or metric(output.MainHand, "FireMax") or metric(output.MainHand, "ColdMax")
+            or metric(output.MainHand, "LightningMax") or metric(output.MainHand, "ChaosMax")) then
+            dmgSrc = output.MainHand
+        elseif type(output.OffHand) == "table" and (metric(output.OffHand, "TotalMax") or metric(output.OffHand, "PhysicalMax")) then
+            dmgSrc = output.OffHand
+        end
+    end
+    for _, dt in ipairs({ "Physical", "Fire", "Cold", "Lightning", "Chaos" }) do
+        local lo = metric(dmgSrc, dt .. "Min")
+        local hi = metric(dmgSrc, dt .. "Max")
+        if (lo and lo > 0) or (hi and hi > 0) then
+            dmgTypes[string.lower(dt)] = { lo or 0, hi or 0 }
+        end
+        local stored = metric(output, dt .. "StoredCombinedAvg") or metric(dmgSrc, dt .. "StoredCombinedAvg")
+        if stored and stored > 0 then
+            preMitHit = preMitHit + stored
+            hasPreMit = true
+        end
+    end
+
+    local dotBreakdown = {}
+    local bleed = metric(output, "TotalBleedDPS") or metric(output, "BleedDPS")
+    local ignite = metric(output, "TotalIgniteDPS") or metric(output, "IgniteDPS")
+    local poison = metric(output, "TotalPoisonDPS") or metric(output, "PoisonDPS")
+    local baseDot = metric(output, "TotalDot")
+    if bleed and bleed > 0 then dotBreakdown.bleed = bleed end
+    if ignite and ignite > 0 then dotBreakdown.ignite = ignite end
+    if poison and poison > 0 then dotBreakdown.poison = poison end
+    if baseDot and baseDot > 0 then dotBreakdown.dot = baseDot end
+
+    local preMitAvg = hasPreMit and (preMitHit * ((hitChance or 100) / 100)) or nil
+    local dpsMult = metric(output, "DpsMultiplier") or 1
+    local preMitDps = (preMitAvg and speed and speed > 0) and (preMitAvg * speed * dpsMult) or nil
+
+    return {
+        total_dps = totalDps,
+        combined_dps = combinedDps,
+        dot_dps = dotDps,
+        average_damage = avgDmg,
+        average_hit = avgHit,
+        speed = speed,
+        time = timeSec,
+        cooldown = cooldown,
+        hit_chance = hitChance,
+        crit_chance = critChance,
+        crit_multiplier = critMult,
+        crit_bonus_pct = critBonusPct,
+        mana_cost = metric(output, "ManaCost"),
+        life_cost = metric(output, "LifeCost"),
+        show_average = showAverage,
+        damage_types = dmgTypes,
+        dot_breakdown = dotBreakdown,
+        pre_mitigation_avg_hit = preMitAvg,
+        pre_mitigation_dps = preMitDps,
+    }
+end
+
+local function extractMinionMetrics(output)
+    local env = build.calcsTab and build.calcsTab.mainEnv
+    local minion = env and env.minion
+    local minionOut = (minion and minion.output) or (output and output.Minion)
+    if not minion and not minionOut then return nil end
+    local limit = nil
+    if minion and minion.minionData and minion.minionData.limit then
+        limit = metric(output, minion.minionData.limit)
+    end
+    if not limit then
+        limit = metric(output, "ActiveMinionLimit")
+    end
+    return {
+        type = minion and minion.type or nil,
+        name = minion and minion.minionData and minion.minionData.name or nil,
+        level = minion and minion.level or nil,
+        life = metric(minionOut, "Life"),
+        energy_shield = metric(minionOut, "EnergyShield"),
+        armour = metric(minionOut, "Armour"),
+        evasion = metric(minionOut, "Evasion"),
+        block = metric(minionOut, "BlockChance"),
+        fire_resistance = metric(minionOut, "FireResist"),
+        cold_resistance = metric(minionOut, "ColdResist"),
+        lightning_resistance = metric(minionOut, "LightningResist"),
+        chaos_resistance = metric(minionOut, "ChaosResist"),
+        damage = metric(minionOut, "TotalDPS") or metric(minionOut, "CombinedDPS") or metric(minionOut, "AverageDamage"),
+        average_damage = metric(minionOut, "AverageDamage"),
+        speed = metric(minionOut, "Speed"),
+        crit_chance = metric(minionOut, "CritChance"),
+        hit_chance = metric(minionOut, "HitChance"),
+        movement_speed = metric(minionOut, "EffectiveMovementSpeedMod"),
+        limit = limit
+    }
+end
+
 local function metrics()
     local output = build.calcsTab.mainOutput or {}
     local activeEffect = build.calcsTab.mainEnv and build.calcsTab.mainEnv.player
@@ -123,15 +243,16 @@ local function metrics()
         cold_max_hit = metric(output, "ColdMaximumHitTaken"),
         lightning_max_hit = metric(output, "LightningMaximumHitTaken"),
         chaos_max_hit = metric(output, "ChaosMaximumHitTaken"),
-        allocated_passive_count = allocCount
+        allocated_passive_count = allocCount,
+        skill_offence = extractSkillOffence(output),
+        minion_metrics = extractMinionMetrics(output)
     }
 end
 
-local function extractItems()
+local function extractItemsFromSet(set)
     local items, details = {}, {}
     local itemsTab = build.itemsTab
-    local set = itemsTab and itemsTab.activeItemSet
-    if not set then return items, details end
+    if not itemsTab or not set then return items, details end
 
     local function capture(slotName)
         local slotState = set[slotName]
@@ -164,6 +285,38 @@ local function extractItems()
         end
     end
     return items, details
+end
+
+local function extractItems()
+    local itemsTab = build.itemsTab
+    return extractItemsFromSet(itemsTab and itemsTab.activeItemSet or nil)
+end
+
+local function extractAllItemSets()
+    local sets = {}
+    local itemsTab = build.itemsTab
+    if not itemsTab or not itemsTab.itemSets then return sets end
+    local seen = {}
+    local function pushSet(id)
+        if not id or seen[id] then return end
+        local set = itemsTab.itemSets[id]
+        if not set then return end
+        seen[id] = true
+        local items, details = extractItemsFromSet(set)
+        table.insert(sets, {
+            id = id,
+            title = set.title or ("Item Set " .. tostring(id)),
+            weapon_set = set.weaponSet or 1,
+            active = id == itemsTab.activeItemSetId,
+            items = items,
+            item_details = details
+        })
+    end
+    if itemsTab.itemSetOrderList then
+        for _, id in ipairs(itemsTab.itemSetOrderList) do pushSet(id) end
+    end
+    for id in pairs(itemsTab.itemSets) do pushSet(id) end
+    return sets
 end
 
 local function extractJewels()
@@ -206,6 +359,15 @@ local function extractSkillGroups()
             elseif ge and type(ge.spiritReservationFlat) == "number" then
                 spiritRes = ge.spiritReservationFlat
             end
+            local gd = gem.gemData
+            local tags = gd and gd.tags or nil
+            local skillTypes = ge and ge.skillTypes or nil
+            local isMinion = (tags and tags.minion == true)
+                or (skillTypes and SkillType and (skillTypes[SkillType.Minion] == true or skillTypes[SkillType.CreatesMinion] == true))
+                or false
+            local isCompanion = (tags and tags.companion == true)
+                or (skillTypes and SkillType and (skillTypes[SkillType.Companion] == true or skillTypes[SkillType.CreatesCompanion] == true))
+                or false
             table.insert(gems, {
                 name = (ge and ge.name) or gem.nameSpec or nil,
                 name_spec = gem.nameSpec or nil,
@@ -215,6 +377,14 @@ local function extractSkillGroups()
                 quality = gem.quality,
                 enabled = gem.enabled ~= false,
                 is_support = isSupport,
+                is_minion = isMinion,
+                is_companion = isCompanion,
+                tag_string = gd and gd.tagString or nil,
+                req_str_weight = gd and type(gd.reqStr) == "number" and gd.reqStr or nil,
+                req_dex_weight = gd and type(gd.reqDex) == "number" and gd.reqDex or nil,
+                req_int_weight = gd and type(gd.reqInt) == "number" and gd.reqInt or nil,
+                skill_minion = gem.skillMinion or nil,
+                skill_minion_item_set = gem.skillMinionItemSet or nil,
                 spirit_reservation = spiritRes
             })
         end
@@ -279,6 +449,7 @@ local function snapshot()
         ascendancy_allocated_count = ascAllocatedCount,
         items = items,
         item_details = itemDetails,
+        item_sets = extractAllItemSets(),
         jewels = extractJewels(),
         skill_groups = extractSkillGroups(),
         config = {
@@ -531,13 +702,33 @@ local function handle(request)
                                 return metrics()
                             end)
                             if okCalc and m then
+                                local off = m.skill_offence or {}
                                 table.insert(results, {
                                     group_index = idx,
                                     skill_name = m.main_skill or activeName,
                                     scenario = sc,
                                     weapon_set = m.weapon_set or ws,
                                     damage = m.damage,
+                                    combined_dps = off.combined_dps,
+                                    dot_dps = off.dot_dps,
+                                    average_damage = off.average_damage,
+                                    average_hit = off.average_hit,
+                                    speed = off.speed,
+                                    time = off.time,
+                                    cooldown = off.cooldown,
+                                    hit_chance = off.hit_chance,
+                                    crit_chance = off.crit_chance,
+                                    crit_multiplier = off.crit_multiplier,
+                                    crit_bonus_pct = off.crit_bonus_pct,
+                                    mana_cost = off.mana_cost,
+                                    life_cost = off.life_cost,
+                                    show_average = off.show_average,
+                                    damage_types = off.damage_types,
+                                    dot_breakdown = off.dot_breakdown,
+                                    pre_mitigation_avg_hit = off.pre_mitigation_avg_hit,
+                                    pre_mitigation_dps = off.pre_mitigation_dps,
                                     total_ehp = m.total_ehp,
+                                    minion_metrics = m.minion_metrics,
                                 })
                             end
                         end

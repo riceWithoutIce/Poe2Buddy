@@ -126,6 +126,8 @@ test("end-to-end share-code import through PoB2 headless", { skip: !existsSync(r
     engineRoot,
     scenario: "mapping",
     preserveConfig: false,
+    evaluateSkills: true,
+    scenarios: ["mapping"],
   });
   assert.equal(decoded.input_format, "pob2_share_code");
   assert.deepEqual(diagnostics, []);
@@ -134,4 +136,11 @@ test("end-to-end share-code import through PoB2 headless", { skip: !existsSync(r
   assert.equal(buildModel.character.level, 70);
   assert.ok(buildModel.skill_sets.length >= 1);
   assert.ok(Object.keys(buildModel.equipment_sets[0].slots).includes("Amulet"));
+  const calc = buildModel.skill_calculations.find((s) => s.scenario === "mapping" && Number(s.damage) > 0);
+  assert.ok(calc, "Expected evaluated skill with positive DPS");
+  assert.ok(Number(calc.average_damage) > 0, "Expected average_damage in skill calculation");
+  assert.ok(Number(calc.speed) > 0, "Expected speed in skill calculation");
+  assert.ok(Number(calc.hit_chance) > 0, "Expected hit_chance in skill calculation");
+  assert.ok(Number(calc.pre_mitigation_dps) > 0, "Expected pre_mitigation_dps reference");
+  assert.ok(calc.damage_types && Object.keys(calc.damage_types).length > 0, "Expected damage_types breakdown");
 });

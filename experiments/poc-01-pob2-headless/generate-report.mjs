@@ -52,6 +52,8 @@ function sameBase(actual, base) {
   for (const [key, value] of Object.entries(base)) {
     if (typeof value === "number") {
       assert.ok(Math.abs(actual[key] - value) <= 1e-6, "base drift: " + key);
+    } else if (value && typeof value === "object") {
+      assert.deepEqual(actual[key], value);
     } else assert.equal(actual[key], value);
   }
 }

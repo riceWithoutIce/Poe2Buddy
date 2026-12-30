@@ -6,6 +6,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { normalizeOfficialTree, mergeAllocations } from "../../src/passive-tree/tree-normalizer.mjs";
 import { parsePobItem } from "../../src/build-model/parse-item.mjs";
+import { buildCompanionsModel } from "../../src/build-model/companion-model.mjs";
 import { loadPob2GemCatalog } from "../../src/pob2/gem-catalog.mjs";
 import { loadMessageTable } from "../../src/i18n/i18n.mjs";
 import { MOD_TRANSLATION_RULES, GEM_TAG_TRANSLATIONS } from "../../src/i18n/game-i18n.mjs";
@@ -33,6 +34,9 @@ const explicitComparisons = process.env.POE2_COMPARISONS_PATH
 const explicitScaling = process.env.POE2_SCALING_PATH
   ? resolve(root, process.env.POE2_SCALING_PATH)
   : reportSnapshot.replace(/-snapshot\.json$/i, "-scaling.json");
+const explicitCompanionItems = process.env.POE2_COMPANION_ITEMS_PATH
+  ? resolve(root, process.env.POE2_COMPANION_ITEMS_PATH)
+  : reportSnapshot.replace(/-snapshot\.json$/i, "-squire-items.json");
 const output = process.env.POE2_TREE_REPORT_DIR ?? resolve(root, ".local/poc-01/tree-viewer");
 
 const hashBytes = (buf) => `sha256:${createHash("sha256").update(buf).digest("hex")}`;
@@ -927,6 +931,100 @@ const scalingData = existsSync(explicitScaling)
   ? JSON.parse(await readFile(explicitScaling, "utf8"))
   : null;
 
+const companionItemsSupplement = existsSync(explicitCompanionItems)
+  ? JSON.parse(await readFile(explicitCompanionItems, "utf8"))
+  : null;
+
+let rawCompanions = Array.isArray(buildModel?.companions) ? buildModel.companions : [];
+let extraCompanionIssues = [];
+if (companionItemsSupplement || !rawCompanions.length) {
+  const synthModel = buildModel ?? {
+    character: {
+      class_name: className,
+      ascendancy: activeAscendancy?.name ?? ascendancyName,
+      level: base.character?.level ?? null,
+      attributes: base.character?.attributes ?? {},
+    },
+    equipment_sets: [{ active: true, slots: {} }],
+    skill_sets: rawSkillGroups,
+    passive_tree: { nodes: merged.nodes },
+    calculations: [],
+    skill_calculations: [],
+  };
+  const compRes = buildCompanionsModel({
+    buildModel: synthModel,
+    snapshot: base,
+    companionItems: companionItemsSupplement,
+  });
+  rawCompanions = compRes.companions;
+  extraCompanionIssues = compRes.diagnostics;
+}
+
+const enrichedCompanions = [];
+for (const comp of rawCompanions) {
+  const enrichedSlots = {};
+  for (const [slot, item] of Object.entries(comp.slots ?? {})) {
+    const rawText = String(item?.raw_text ?? item?.raw ?? "");
+    if (!rawText) continue;
+    const parsed = parsePobItem(rawText, {
+      slot,
+      rarity: item.rarity,
+      display_name: item.display_name ?? item.name,
+      base_type: item.base_type,
+    });
+    parsed.anoint_links = parsed.anoint_notables
+      .map((name) => ({ name, pob_id: notableIdByLowerName.get(name.toLowerCase()) ?? null }));
+    parsed.icon_key = await resolveItemIconKey(parsed);
+    parsed.raw_text = rawText;
+    const socketCount = parsed.sockets ? parsed.sockets.split(/\s+/).filter(Boolean).length : 0;
+    const totalSockets = Math.max(socketCount, (parsed.runes ?? []).length);
+    const socketEntries = [];
+    for (let i = 0; i < totalSockets; i += 1) {
+      const runeName = parsed.runes?.[i] ?? null;
+      socketEntries.push({
+        index: i,
+        rune_name: runeName,
+        icon_key: runeName ? await resolveRuneIconKey(runeName) : null,
+      });
+    }
+    parsed.socket_entries = socketEntries;
+    enrichedSlots[slot] = parsed;
+  }
+  enrichedCompanions.push({
+    ...comp,
+    slots: enrichedSlots,
+  });
+}
+
+// Attach effective post-gear skill level & official PoB2 multiplier to Squire's socketed attack skills
+const squireComp = enrichedCompanions.find((c) => c.kind === "squire") ?? null;
+const squireAtkLvBonus = Number(squireComp?.offence?.synergies?.attack_skill_level_bonus ?? 0);
+if (squireComp && squireAtkLvBonus > 0) {
+  for (const g of skillGroups) {
+    const isSquireGrp = (squireComp.skill_group_index != null && Number(g.index) === Number(squireComp.skill_group_index))
+      || (g.active_skills ?? []).some((a) => /^Summon Squire$/i.test(String(a.name ?? "")));
+    if (!isSquireGrp) continue;
+    for (const a of g.active_skills ?? []) {
+      if (/^Summon Squire$/i.test(String(a.name ?? ""))) continue;
+      const isAtk = a.detail?.gem_type === "Attack"
+        || (a.detail?.tags ?? []).some((t) => /attack|melee|strike|slam/i.test(t));
+      if (!isAtk || !Number.isFinite(Number(a.level))) continue;
+      const effLv = Number(a.level) + squireAtkLvBonus;
+      a.effective_level = effLv;
+      a.effective_detail = gemCatalog.lookup(a.name, effLv);
+    }
+  }
+}
+
+const baseIssues = Array.isArray(buildModel?.issues) ? buildModel.issues : [];
+const mergedIssues = [...baseIssues];
+for (const iss of extraCompanionIssues) {
+  const dup = mergedIssues.some(
+    (e) => e.code === iss.code && e.path === iss.path && e.message === iss.message
+  );
+  if (!dup) mergedIssues.push(iss);
+}
+
 const buildOverview = {
   character: buildModel?.character ?? {
     class_name: className,
@@ -940,6 +1038,7 @@ const buildOverview = {
   calculations: buildModel?.calculations ?? [],
   skill_calculations: buildModel?.skill_calculations ?? [],
   equipment: parsedEquipment,
+  companions: enrichedCompanions,
   item_icons: itemIcons,
   gem_icons: gemIcons,
   rune_icons: runeIcons,
@@ -947,7 +1046,7 @@ const buildOverview = {
   jewels: parsedJewels,
   skills: skillGroups,
   dependencies: buildModel?.dependencies ?? [],
-  issues: buildModel?.issues ?? [],
+  issues: mergedIssues,
   comparisons: comparisonsData,
   scaling: scalingData,
   evidence: buildModel?.evidence?.[0] ?? null,
