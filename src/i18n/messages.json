@@ -2454,6 +2454,151 @@
       "en": "Executed by Summon Squire (used_by_squire). PoB2 v0.26.0 does not yet model Squire combat DPS; verified inputs are listed above without inventing DPS.",
       "zh-CN": "由 Summon Squire 施放（used_by_squire）。PoB2 v0.26.0 尚未建模侍从完整伤害计算，以上仅列出可追溯输入基础，不编造 DPS。",
       "zh-TW": "由 Summon Squire 施放（used_by_squire）。PoB2 v0.26.0 尚未建模侍從完整傷害計算，以上僅列出可追溯輸入基礎，不編造 DPS。"
+    },
+    "tradeListingBadge": {
+      "en": "Listing",
+      "zh-CN": "挂牌价",
+      "zh-TW": "掛牌價"
+    },
+    "tradePriceUnknown": {
+      "en": "Price unknown",
+      "zh-CN": "价格未知",
+      "zh-TW": "價格未知"
+    },
+    "tradeGoldFee": {
+      "en": "Fee {n}g",
+      "zh-CN": "金币税 {n}",
+      "zh-TW": "金幣稅 {n}"
+    },
+    "tradeWithinBudget": {
+      "en": "In Budget",
+      "zh-CN": "预算内",
+      "zh-TW": "預算內"
+    },
+    "tradeOverBudget": {
+      "en": "Over Budget",
+      "zh-CN": "超预算",
+      "zh-TW": "超預算"
+    },
+    "tradeCostEffEhp": {
+      "en": "{n} EHP/div",
+      "zh-CN": "{n} EHP/神圣",
+      "zh-TW": "{n} EHP/神聖"
+    },
+    "tradeCostEffDps": {
+      "en": "{n} DPS/div",
+      "zh-CN": "{n} DPS/神圣",
+      "zh-TW": "{n} DPS/神聖"
+    },
+    "tradeOpenMarket": {
+      "en": "Trade2 ↗",
+      "zh-CN": "市集直达 ↗",
+      "zh-TW": "市集直達 ↗"
+    },
+    "tradeListingCaveat": {
+      "en": "Market prices are Trade2 listings (not completed sales) sampled in {league} at {time}.",
+      "zh-CN": "以下价格为 {league} 赛季于 {time} 采样的官方市集挂牌价（非历史成交价）。",
+      "zh-TW": "以下價格為 {league} 賽季於 {time} 取樣的官方市集掛牌價（非歷史成交價）。"
+    },
+    "evMarketSource": {
+      "en": "Market Snapshot",
+      "zh-CN": "市集快照",
+      "zh-TW": "市集快照"
+    },
+    "evMarketValue": {
+      "en": "{league} · {n} listings · {time}",
+      "zh-CN": "{league} · {n} 条挂牌 · {time}",
+      "zh-TW": "{league} · {n} 筆掛牌 · {time}"
+    },
+    "evMarketRates": {
+      "en": "Exchange Rate",
+      "zh-CN": "通货汇率",
+      "zh-TW": "通貨匯率"
+    },
+    "pcBtn": {
+      "en": "Price Check",
+      "zh-CN": "实时查价",
+      "zh-TW": "即時查價"
+    },
+    "pcRefreshBtn": {
+      "en": "Recheck",
+      "zh-CN": "刷新查价",
+      "zh-TW": "重新查價"
+    },
+    "pcLoading": {
+      "en": "Querying official PoE2 Trade2...",
+      "zh-CN": "正在查询官方 PoE2 市集...",
+      "zh-TW": "正在查詢官方 PoE2 市集..."
+    },
+    "pcTitle": {
+      "en": "Live Trade2 Price",
+      "zh-CN": "市集实时查价",
+      "zh-TW": "市集即時查價"
+    },
+    "pcModeUnique": {
+      "en": "Unique",
+      "zh-CN": "暗金同款",
+      "zh-TW": "傳奇同款"
+    },
+    "pcModeRare": {
+      "en": "Similar Mods",
+      "zh-CN": "稀有同类",
+      "zh-TW": "稀有同類"
+    },
+    "pcModeRelaxed": {
+      "en": "Relaxed Match",
+      "zh-CN": "放宽筛选",
+      "zh-TW": "放寬篩選"
+    },
+    "pcStatsLine": {
+      "en": "Median {med} · {total} listings ({league})",
+      "zh-CN": "中位 {med} · 共 {total} 条挂牌（{league}）",
+      "zh-TW": "中位 {med} · 共 {total} 筆掛牌（{league}）"
+    },
+    "pcNoMatches": {
+      "en": "No direct comparable listings found (high-spec custom item; not guessing price).",
+      "zh-CN": "暂无直接同类挂牌（高定制装备，不强行估价）。",
+      "zh-TW": "暫無直接同類掛牌（高客製裝備，不強行估價）。"
+    },
+    "pcFiltersUsed": {
+      "en": "Matched filters: {list}",
+      "zh-CN": "已用筛选：{list}",
+      "zh-TW": "已用篩選：{list}"
+    },
+    "pcPremiumNote": {
+      "en": "Note: {flags} may command a premium over base listings.",
+      "zh-CN": "提示：含 {flags}，实际价值可能高于基础挂牌参考。",
+      "zh-TW": "提示：含 {flags}，實際價值可能高於基礎掛牌參考。"
+    },
+    "pcFlagTwiceCorrupted": {
+      "en": "Twice Corrupted",
+      "zh-CN": "双腐化",
+      "zh-TW": "雙腐化"
+    },
+    "pcFlagCorrupted": {
+      "en": "Corrupted",
+      "zh-CN": "已腐化",
+      "zh-TW": "已腐化"
+    },
+    "pcFlagAnointed": {
+      "en": "Anoint",
+      "zh-CN": "涂油",
+      "zh-TW": "塗油"
+    },
+    "pcFlagMirrored": {
+      "en": "Mirrored",
+      "zh-CN": "已复制",
+      "zh-TW": "已複製"
+    },
+    "pcOpenSimilar": {
+      "en": "Trade2 ↗",
+      "zh-CN": "市集查同类 ↗",
+      "zh-TW": "市集查同類 ↗"
+    },
+    "pcError": {
+      "en": "Price check failed: {msg}",
+      "zh-CN": "查价失败：{msg}",
+      "zh-TW": "查價失敗：{msg}"
     }
   }
 }

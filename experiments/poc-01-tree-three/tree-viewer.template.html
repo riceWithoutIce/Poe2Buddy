@@ -308,6 +308,67 @@ h1{
   border-color:#26424a;border-left-color:#56a3b5;
   background:rgba(13,24,28,.78);color:#b7dbe4;
 }
+.cmp-market-bar{
+  display:flex;flex-wrap:wrap;align-items:center;gap:4px;
+  padding:4px 6px;background:#0c0b09;border:1px solid #2b2419;border-radius:1px;
+  font-size:10px;font-variant-numeric:tabular-nums;
+}
+.cmp-price-pill{
+  font-weight:700;padding:1px 6px;border-radius:1px;
+  background:#221a0d;border:1px solid #6e552a;color:#f3d896;white-space:nowrap;
+}
+.cmp-market-tag{
+  padding:1px 5px;border-radius:1px;
+  background:#151412;border:1px solid #383229;color:#a89f8f;white-space:nowrap;
+}
+.cmp-market-tag.ok{border-color:#2a5c44;background:#0e2017;color:#7de3b5}
+.cmp-market-tag.warn{border-color:#783430;background:#261211;color:#f29892}
+.cmp-market-tag.eff{border-color:#2b4b5c;background:#0f1d24;color:#8fd3ee}
+.cmp-link-btn{
+  text-decoration:none;display:inline-flex;align-items:center;justify-content:center;
+  border-color:#69522a !important;color:#f0d494 !important;
+}
+.cmp-link-btn:hover{background:#292012 !important;color:#fff !important}
+
+/* On-Demand Live Trade2 Price Check inside PoeCard */
+.copy-btn.pc-btn{
+  border-color:#6e552a;color:#f3d896;background:linear-gradient(180deg,#241c0f,#120e08);
+}
+.copy-btn.pc-btn:hover{border-color:#b89452;color:#fff;background:#2f2412}
+.pc-result-box{
+  display:grid;gap:5px;margin:6px 0 2px;padding:7px 8px;
+  background:linear-gradient(180deg,#14110c,#0b0907);
+  border:1px solid #4d3d23;border-radius:1px;
+  font-variant-numeric:tabular-nums;
+}
+.pc-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+}
+.pc-title{
+  font-family:var(--font-display);font-size:10.5px;letter-spacing:.04em;color:#d9bf86;
+}
+.pc-badges{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.pc-badge{
+  font-size:9.5px;padding:1px 5px;border-radius:1px;
+  border:1px solid #3c3428;background:#161411;color:#b8ae9c;white-space:nowrap;
+}
+.pc-badge.mode{border-color:#5e4924;background:#21190c;color:#ebd08f}
+.pc-main-row{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+.pc-price-val{
+  font-family:var(--font-display);font-size:15px;font-weight:700;color:#f7e2aa;
+}
+.pc-sub-line{font-size:10px;color:#9f9583;line-height:1.35}
+.pc-filters-line{font-size:9.5px;color:#8e9fa8;line-height:1.35}
+.pc-premium-line{font-size:9.5px;color:#e3ba70;line-height:1.35}
+.pc-loading{font-size:10.5px;color:#c9b896;padding:2px 0}
+.pc-err{font-size:10px;color:#f08c84;line-height:1.35}
+.pc-open-link{
+  font-size:10px;padding:2px 7px;border-radius:1px;text-decoration:none;
+  border:1px solid #6e552a;background:#221a0d;color:#f2d896;white-space:nowrap;
+}
+.pc-open-link:hover{background:#312512;color:#fff}
 .cmp-caveat.error{
   border-color:#692424;border-left-color:#e04f4f;
   background:rgba(42,14,14,.85);color:#f5b4b4;
@@ -5538,9 +5599,13 @@ function renderJewelCardHtml(jewel, { pinned = false } = {}) {
   if (jewel.corrupted) {
     sections.push(`<div class="item-flags"><span class="item-flag-corrupt">${poeSymHtml('sym_vaal')}${escapeHtml(tr('corruptedLabel'))}</span></div>`);
   }
+  const jewelPcHtml = renderPriceCheckBlockHtml(jewel);
+  const jewelPcBtnHtml = LIVE_PRICE_CHECK_ENABLED
+    ? `<button type="button" class="copy-btn pc-btn" data-price-check="jewel">${escapeHtml(priceCheckCache.has(priceCheckKeyFor(jewel)) ? tr('pcRefreshBtn') : tr('pcBtn'))}</button>`
+    : '';
   const footer = renderCardFooterHtml({
     interactive: pinned,
-    actionsHtml: `<button type="button" class="copy-btn" data-copy-action="jewel-name">${escapeHtml(tr('copyName'))}</button><button type="button" class="copy-btn" data-copy-action="jewel-full">${escapeHtml(tr('copyFull'))}</button>${jewel.node_id ? `<button type="button" class="copy-btn" data-jump-node="${escapeHtml(jewel.node_id)}">${escapeHtml(tr('jumpJewel'))}</button>` : ''}`,
+    actionsHtml: `<button type="button" class="copy-btn" data-copy-action="jewel-name">${escapeHtml(tr('copyName'))}</button><button type="button" class="copy-btn" data-copy-action="jewel-full">${escapeHtml(tr('copyFull'))}</button>${jewelPcBtnHtml}${jewel.node_id ? `<button type="button" class="copy-btn" data-jump-node="${escapeHtml(jewel.node_id)}">${escapeHtml(tr('jumpJewel'))}</button>` : ''}`,
   });
 
   const dispTitle = String(jewel.rarity).toUpperCase() === 'UNIQUE' ? locGameEntity(jewel.title || jewel.base_name) : (jewel.title || locGameEntity(jewel.base_name));
@@ -5556,7 +5621,7 @@ function renderJewelCardHtml(jewel, { pinned = false } = {}) {
         </div>
         <span class="hd-r"></span>
       </div>
-      <div class="item-body">${sections.join(poeSepHtml(raritySepKind(jewel.rarity)))}${footer}</div>
+      <div class="item-body">${sections.join(poeSepHtml(raritySepKind(jewel.rarity)))}${jewelPcHtml}${footer}</div>
     </div>
   `;
 }
@@ -5617,7 +5682,160 @@ function renderStatCardHtml(stat, { pinned = false } = {}) {
   `;
 }
 
+const LIVE_PRICE_CHECK_ENABLED =
+  location.protocol === 'http:' && (location.hostname === '127.0.0.1' || location.hostname === 'localhost');
+const priceCheckCache = new Map();
+
+function priceCheckKeyFor(obj) {
+  if (!obj) return '';
+  return `${obj.slot || (obj.node_id ? `jewel:${obj.node_id}` : '')}|${obj.name || obj.title || ''}|${(obj.raw_text || obj.raw || '').length}`;
+}
+
+function renderPriceCheckBlockHtml(obj) {
+  const key = priceCheckKeyFor(obj);
+  const entry = priceCheckCache.get(key);
+  if (!entry) return '';
+  if (entry.status === 'loading') {
+    return `<div class="pc-result-box"><div class="pc-loading">${escapeHtml(tr('pcLoading'))}</div></div>`;
+  }
+  if (entry.status === 'error') {
+    return `<div class="pc-result-box"><div class="pc-err">${escapeHtml(tr('pcError', { msg: entry.message || 'Unknown error' }))}</div></div>`;
+  }
+  const d = entry.data ?? {};
+  const modeLabel = d.mode === 'unique_exact'
+    ? tr('pcModeUnique')
+    : d.mode === 'rare_relaxed'
+      ? tr('pcModeRelaxed')
+      : tr('pcModeRare');
+  const linkHtml = d.trade_url
+    ? `<a class="pc-open-link" href="${escapeHtml(d.trade_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(tr('pcOpenSimilar'))}</a>`
+    : '';
+
+  const flagMap = {
+    twice_corrupted: tr('pcFlagTwiceCorrupted'),
+    corrupted: tr('pcFlagCorrupted'),
+    anointed: tr('pcFlagAnointed'),
+    mirrored: tr('pcFlagMirrored'),
+  };
+  const premiumList = (d.premium_notes ?? []).map((k) => flagMap[k]).filter(Boolean);
+  const premiumHtml = premiumList.length
+    ? `<div class="pc-premium-line">${escapeHtml(tr('pcPremiumNote', { flags: premiumList.join(' / ') }))}</div>`
+    : '';
+
+  const filterTexts = d.mode !== 'unique_exact'
+    ? (d.filters_used ?? []).map((f) => {
+        const clean = locGameMod(String(f.text ?? ''));
+        return f.min != null ? `${clean} ≥${f.min}` : clean;
+      })
+    : [];
+  const filtersHtml = filterTexts.length
+    ? `<div class="pc-filters-line">${escapeHtml(tr('pcFiltersUsed', { list: filterTexts.join(' · ') }))}</div>`
+    : '';
+
+  if (!d.price_summary) {
+    return `
+      <div class="pc-result-box">
+        <div class="pc-head">
+          <span class="pc-title">${escapeHtml(tr('pcTitle'))}</span>
+          <div class="pc-badges">
+            <span class="pc-badge mode">${escapeHtml(modeLabel)}</span>
+            ${linkHtml}
+          </div>
+        </div>
+        <div class="pc-sub-line">${escapeHtml(tr('pcNoMatches'))}</div>
+        ${filtersHtml}
+        ${premiumHtml}
+      </div>
+    `;
+  }
+
+  const ps = d.price_summary;
+  const medStr = ps.median ? `${ps.median.amount} ${ps.median.currency}` : '—';
+  return `
+    <div class="pc-result-box">
+      <div class="pc-head">
+        <span class="pc-title">${escapeHtml(tr('pcTitle'))}</span>
+        <div class="pc-badges">
+          <span class="pc-badge mode">${escapeHtml(modeLabel)}</span>
+          <span class="pc-badge">${escapeHtml(tr('tradeListingBadge'))}</span>
+        </div>
+      </div>
+      <div class="pc-main-row">
+        <span class="pc-price-val">${escapeHtml(ps.display_range || medStr)}</span>
+        ${linkHtml}
+      </div>
+      <div class="pc-sub-line">${escapeHtml(tr('pcStatsLine', { med: medStr, total: fmtNum(d.total_listings ?? ps.sample_count), league: d.league || '?' }))}</div>
+      ${filtersHtml}
+      ${premiumHtml}
+    </div>
+  `;
+}
+
+async function triggerLivePriceCheck(obj, { isJewel = false } = {}) {
+  if (!LIVE_PRICE_CHECK_ENABLED || !obj) return;
+  const key = priceCheckKeyFor(obj);
+  priceCheckCache.set(key, { status: 'loading' });
+  renderActivePinnedCard();
+  if (typeof positionPinnedCard === 'function') positionPinnedCard();
+
+  try {
+    const payload = isJewel
+      ? {
+          slot: 'Jewel',
+          raw_text: obj.raw_text || obj.raw || '',
+          item: {
+            rarity: obj.rarity,
+            name: obj.title || obj.base_name,
+            base_type: obj.base_name,
+            explicits: obj.mods ?? [],
+            implicits: [],
+            corrupted: Boolean(obj.corrupted),
+          },
+        }
+      : {
+          slot: obj.slot ?? null,
+          raw_text: obj.raw_text ?? null,
+          item: {
+            slot: obj.slot ?? null,
+            rarity: obj.rarity,
+            name: obj.name,
+            base_type: obj.base_type,
+            explicits: obj.explicits ?? [],
+            implicits: obj.implicits ?? [],
+            anoint_notables: obj.anoint_notables ?? [],
+            corrupted: Boolean(obj.corrupted),
+            corrupted_label: obj.corrupted_label ?? null,
+            mirrored: Boolean(obj.mirrored),
+          },
+        };
+
+    const res = await fetch('/api/trade/price-check', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    const json = await res.json();
+    if (!res.ok || json.status === 'error') {
+      priceCheckCache.set(key, { status: 'error', message: json.message || `HTTP ${res.status}` });
+    } else {
+      priceCheckCache.set(key, { status: 'ok', data: json });
+    }
+  } catch (err) {
+    priceCheckCache.set(key, { status: 'error', message: err?.message || String(err) });
+  }
+  renderActivePinnedCard();
+  if (typeof positionPinnedCard === 'function') positionPinnedCard();
+}
+
 function wireCopyActions(container, { gem, group, item, jewel, stat } = {}) {
+  for (const btn of container.querySelectorAll('[data-price-check]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const kind = btn.dataset.priceCheck;
+      if (kind === 'item' && item) triggerLivePriceCheck(item, { isJewel: false });
+      else if (kind === 'jewel' && jewel) triggerLivePriceCheck(jewel, { isJewel: true });
+    };
+  }
   for (const btn of container.querySelectorAll('[data-copy-action]')) {
     btn.onclick = (e) => {
       e.stopPropagation();
@@ -6251,10 +6469,14 @@ function renderItemCardHtml(item, { interactive = true, inPinned = false, highli
     sections.push(`<div class="item-flags">${flags.join('')}</div>`);
   }
 
+  const itemPcHtml = renderPriceCheckBlockHtml(item);
+  const itemPcBtnHtml = LIVE_PRICE_CHECK_ENABLED
+    ? `<button type="button" class="copy-btn pc-btn" data-price-check="item">${escapeHtml(priceCheckCache.has(priceCheckKeyFor(item)) ? tr('pcRefreshBtn') : tr('pcBtn'))}</button>`
+    : '';
   const footer = renderCardFooterHtml({
     interactive,
     hideLangToggle,
-    actionsHtml: `<button type="button" class="copy-btn" data-copy-action="item-name">${escapeHtml(tr('copyName'))}</button><button type="button" class="copy-btn" data-copy-action="item-pob">${escapeHtml(tr('copyPob'))}</button>${!inPinned ? `<button type="button" class="copy-btn" data-copy-action="pin-item">📌 ${escapeHtml(tr('pinCard'))}</button>` : ''}`,
+    actionsHtml: `<button type="button" class="copy-btn" data-copy-action="item-name">${escapeHtml(tr('copyName'))}</button><button type="button" class="copy-btn" data-copy-action="item-pob">${escapeHtml(tr('copyPob'))}</button>${itemPcBtnHtml}${!inPinned ? `<button type="button" class="copy-btn" data-copy-action="pin-item">📌 ${escapeHtml(tr('pinCard'))}</button>` : ''}`,
   });
 
   const dispName = String(item.rarity).toUpperCase() === 'UNIQUE' ? locGameEntity(item.name) : item.name;
@@ -6270,7 +6492,7 @@ function renderItemCardHtml(item, { interactive = true, inPinned = false, highli
         </div>
         <span class="hd-r"></span>
       </div>
-      <div class="item-body">${sections.join(poeSepHtml(sepKind))}${footer}</div>
+      <div class="item-body">${sections.join(poeSepHtml(sepKind))}${itemPcHtml}${footer}</div>
     </div>
   `;
 }
@@ -7457,6 +7679,10 @@ function renderEvidencePanel() {
   const engineStr = eng.name ? `${eng.name} ${eng.version ?? ''}`.trim() : 'PathOfBuilding-PoE2 v0.26.0';
   document.getElementById('evidence-engine-tag').textContent = eng.version || 'v0.26.0';
 
+  const mSnap = overviewComparisons?.market_snapshot ?? null;
+  const mTime = mSnap?.sampled_at ? String(mSnap.sampled_at).replace('T', ' ').slice(0, 16) + 'Z' : '';
+  const exPerDiv = mSnap?.currency_rates?.rates_to_exalted?.divine ?? null;
+
   host.innerHTML = `
     <div class="ev-grid">
       <div class="ev-kv">
@@ -7464,6 +7690,8 @@ function renderEvidencePanel() {
         <span>${escapeHtml(tr('evTree'))}</span><strong>${escapeHtml(data.tree_version || tr('unknown'))}</strong>
         <span>${escapeHtml(tr('evScenario'))}</span><strong>${escapeHtml(calc ? tr('scenarioTag', { scenario: locScenario(calc.scenario), ws: calc.weapon_set ?? 1 }) : tr('unknown'))}</strong>
         ${ctxCount > 1 ? `<span>${escapeHtml(tr('evContextsCount'))}</span><strong>${escapeHtml(tr('evContextsValue', { n: ctxCount }))}</strong>` : ''}
+        ${mSnap ? `<span>${escapeHtml(tr('evMarketSource'))}</span><strong>${escapeHtml(tr('evMarketValue', { league: mSnap.league || '?', n: mSnap.total_listings ?? mSnap.fetched_count ?? 0, time: mTime }))}</strong>` : ''}
+        ${exPerDiv ? `<span>${escapeHtml(tr('evMarketRates'))}</span><strong>1 divine ≈ ${escapeHtml(fmtNum(exPerDiv))} exalted (GGG CX)</strong>` : ''}
         <span>${escapeHtml(tr('evHash'))}</span><strong>${escapeHtml(overview.source?.input_hash || tr('unknown'))}</strong>
       </div>
       <div>${escapeHtml(tr('evNote'))}</div>
@@ -7664,6 +7892,42 @@ function renderCompareTabHtml() {
     ? `<div class="cmp-caveat">${escapeHtml(localizeCaveat(globalDefCav))}</div>`
     : '';
 
+  const mSnap = overviewComparisons?.market_snapshot ?? null;
+  const marketBanner = mSnap
+    ? `<div class="cmp-caveat info">${escapeHtml(tr('tradeListingCaveat', { league: mSnap.league || '?', time: String(mSnap.sampled_at || '').replace('T', ' ').slice(0, 16) + 'Z' }))}</div>`
+    : '';
+
+  const renderMarketBarHtml = (m) => {
+    if (!m) return '';
+    const hasPrice = m.price_amount != null && m.price_currency;
+    const priceLabel = hasPrice ? `${m.price_amount} ${m.price_currency}` : tr('tradePriceUnknown');
+    const eqStr = hasPrice && m.price_currency !== 'divine' && m.divine_equivalent != null
+      ? ` (≈ ${m.divine_equivalent} div)`
+      : '';
+    const tags = [
+      `<span class="cmp-price-pill">${escapeHtml(priceLabel + eqStr)}</span>`,
+      `<span class="cmp-market-tag">${escapeHtml(tr('tradeListingBadge'))}</span>`,
+    ];
+    if (m.gold_fee != null && m.gold_fee > 0) {
+      tags.push(`<span class="cmp-market-tag">${escapeHtml(tr('tradeGoldFee', { n: fmtNum(m.gold_fee) }))}</span>`);
+    }
+    if (m.within_budget === true) {
+      tags.push(`<span class="cmp-market-tag ok">${escapeHtml(tr('tradeWithinBudget'))}</span>`);
+    } else if (m.within_budget === false) {
+      tags.push(`<span class="cmp-market-tag warn">${escapeHtml(tr('tradeOverBudget'))}</span>`);
+    }
+    const effEhp = m.cost_efficiency?.ehp_per_divine;
+    const effDps = m.cost_efficiency?.dps_per_divine;
+    if (effEhp != null && Math.abs(effEhp) >= 1) {
+      const sign = effEhp > 0 ? '+' : '';
+      tags.push(`<span class="cmp-market-tag eff">${escapeHtml(tr('tradeCostEffEhp', { n: `${sign}${fmtNum(effEhp)}` }))}</span>`);
+    } else if (effDps != null && Math.abs(effDps) >= 1) {
+      const sign = effDps > 0 ? '+' : '';
+      tags.push(`<span class="cmp-market-tag eff">${escapeHtml(tr('tradeCostEffDps', { n: `${sign}${fmtNum(effDps)}` }))}</span>`);
+    }
+    return `<div class="cmp-market-bar">${tags.join('')}</div>`;
+  };
+
   const itemsHtml = items.length ? `
     <div class="ledger-group">
       <div class="ledger-heading">${escapeHtml(tr('cmpItemsTitle'))}</div>
@@ -7683,6 +7947,9 @@ function renderCompareTabHtml() {
           const baseDispName = String(cand.base_item?.rarity).toUpperCase() === 'UNIQUE'
             ? locGameEntity(cand.base_item?.name)
             : cand.base_item?.name;
+          const tradeLinkHtml = cand.market?.trade_url
+            ? `<a class="cmp-btn cmp-link-btn" href="${escapeHtml(cand.market.trade_url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(tr('tradeOpenMarket'))}</a>`
+            : '';
           return `
             <div class="cmp-card">
               <div class="cmp-head">
@@ -7692,6 +7959,7 @@ function renderCompareTabHtml() {
                 </div>
                 <span class="cmp-verdict ${escapeHtml(v)}">${escapeHtml(verdictLabel(v))}</span>
               </div>
+              ${renderMarketBarHtml(cand.market)}
               ${baseDispName ? `<div class="cmp-vs-line">${escapeHtml(tr('cmpVsEquipped', { name: baseDispName }))}</div>` : ''}
               ${renderBeforeAfterHtml(sc)}
               ${renderModDiffPreviewHtml(cand.mod_diff)}
@@ -7700,6 +7968,7 @@ function renderCompareTabHtml() {
               <div class="cmp-actions">
                 <button type="button" class="cmp-btn" data-cmp-compare-item="${idx}">${escapeHtml(tr('cmpCompareSideBySide'))}</button>
                 <button type="button" class="cmp-btn" data-cmp-inspect-item="${idx}">${escapeHtml(tr('cmpViewItem'))}</button>
+                ${tradeLinkHtml}
               </div>
             </div>
           `;
@@ -7744,7 +8013,7 @@ function renderCompareTabHtml() {
     ? `<div class="cmp-verified-note">✓ ${escapeHtml(tr('cmpRestoredOk'))}</div>`
     : '';
 
-  return `${globalBanner}${itemsHtml}${treesHtml}${verifiedNote}`;
+  return `${globalBanner}${marketBanner}${itemsHtml}${treesHtml}${verifiedNote}`;
 }
 
 function localizeProbeName(key, hasIr) {

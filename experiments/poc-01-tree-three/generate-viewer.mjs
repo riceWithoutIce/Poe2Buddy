@@ -922,6 +922,7 @@ if (existsSync(explicitComparisons)) {
     weapon_set: rawCmp.weapon_set ?? 1,
     scenarios: rawCmp.scenarios ?? ["mapping", "pinnacle"],
     restored_verified: rawCmp.restored_verified === true,
+    market_snapshot: rawCmp.market_snapshot ?? null,
     items,
     trees: Array.isArray(rawCmp.trees) ? rawCmp.trees : [],
   };

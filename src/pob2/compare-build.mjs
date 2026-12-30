@@ -204,6 +204,7 @@ export function compareBuildCandidates({
       slot: cand.slot ?? null,
       rationale: cand.rationale ?? null,
       budget: cand.budget ?? null,
+      market: cand.market ?? null,
       base_item: null,
       item: parsed,
       mod_diff: null,
