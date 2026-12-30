@@ -1930,6 +1930,21 @@
       "zh-CN": "切换游戏装备/技能/词缀显示：中文译文 / 国际服英文原文",
       "zh-TW": "切換遊戲裝備/技能/詞綴顯示：中文譯文 / 國際服英文原文"
     },
+    "nodeCardTopbar": {
+      "en": "Node Details · Select & Copy",
+      "zh-CN": "节点详情 · 选中复制",
+      "zh-TW": "節點詳情 · 選取複製"
+    },
+    "cardLangToggleTitle": {
+      "en": "Quick switch this card between translated & original English",
+      "zh-CN": "快捷切换当前卡片的译文 / 国际服原文",
+      "zh-TW": "快捷切換目前卡片的譯文 / 國際服原文"
+    },
+    "nodeHoverHint": {
+      "en": "Click node to inspect, copy & toggle original text",
+      "zh-CN": "点击查看详情 · 可复制与快捷切换原/译文",
+      "zh-TW": "點擊查看詳情 · 可複製與快捷切換原/譯文"
+    },
     "propArmour": {
       "en": "Armour",
       "zh-CN": "护甲",

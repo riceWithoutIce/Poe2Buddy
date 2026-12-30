@@ -1195,10 +1195,46 @@ h1{
   padding-top:7px;border-top:1px solid #261f16;
   user-select:none;
 }
+/* Unified PoeCard Topbar & Footer (shared by Node Inspector, Item, Jewel, Gem & Stat Cards) */
+.poe-card-topbar{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:5px 9px;
+  background:linear-gradient(180deg,#1d1710,#110d09);
+  border-bottom:1px solid #4d3e28;
+  user-select:none;font-family:var(--font-display);font-size:11.5px;color:var(--gold);letter-spacing:.03em;
+}
+.poe-card-footer{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding-top:8px;margin-top:2px;border-top:1px solid #292117;
+  user-select:none;
+}
+.poe-card-actions{
+  display:flex;flex-wrap:wrap;align-items:center;gap:5px;min-width:0;
+}
+.poe-card-lang{
+  display:inline-flex;align-items:stretch;flex-shrink:0;margin-left:auto;
+  border:1px solid #57452b;border-radius:1px;overflow:hidden;
+  background:#0d0b08;
+}
+.poe-card-lang button{
+  background:transparent;color:#9d9280;border:0;
+  border-right:1px solid #2c2419;
+  min-width:34px;height:22px;padding:0 6px;
+  font-size:10.5px;font-weight:600;line-height:22px;text-align:center;
+  cursor:pointer;white-space:nowrap;
+  transition:background .12s,color .12s;
+}
+.poe-card-lang button:last-child{border-right:0}
+.poe-card-lang button:hover{background:#211a10;color:#efe5d0}
+.poe-card-lang button[aria-pressed="true"]{
+  background:linear-gradient(180deg,#2c2214,#1a140c);
+  color:var(--gold-bright);
+  box-shadow:inset 0 -2px 0 var(--line-gold);
+}
 .copy-btn{
   background:linear-gradient(180deg,#1d1710,#100d09);
   color:#d9ceb8;border:1px solid #443828;border-radius:1px;
-  padding:3px 9px;font-size:11px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
+  height:24px;padding:0 9px;font-size:11px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;
   transition:border-color .15s,color .15s,background .15s;
 }
 .copy-btn:hover{border-color:var(--line-gold);color:var(--gold-bright);background:#292014}
@@ -1269,18 +1305,30 @@ h1{
 }
 .gem-links-box strong{color:#e6d9be;font-weight:600}
 
-/* PoE2 Stat Detail Card */
+/* PoE2 Stat Detail Card — Unified 3-Slice Stone Header */
 .stat-card{border-radius:1px;background:#070605;border:1px solid #6b5635;overflow:hidden;user-select:text}
 .stat-card-head{
-  padding:9px 11px;
-  background:linear-gradient(180deg,#21190f,#100d09);
+  position:relative;height:52px;
+  display:flex;align-items:stretch;
+  background-color:#15110d;
   border-bottom:1px solid #4a3b24;
-  display:flex;align-items:center;justify-content:space-between;gap:10px;
 }
-.stat-card-left{display:flex;align-items:center;gap:9px;min-width:0}
-.stat-card-title{font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--gold-bright);line-height:1.2;letter-spacing:.03em}
-.stat-card-sub{font-size:11px;color:#b0a48f;margin-top:1px}
-.stat-card-val{font-family:var(--font-display);font-size:16.5px;font-weight:700;font-variant-numeric:tabular-nums;color:#f3ebd9;flex-shrink:0}
+.stat-card-head .hd-l,.stat-card-head .hd-r{
+  flex:0 0 42px;height:52px;pointer-events:none;
+  background-repeat:no-repeat;background-size:42px 52px;
+}
+.stat-card-head .hd-l{background-image:var(--poe-item-normal-l)}
+.stat-card-head .hd-r{background-image:var(--poe-item-normal-r)}
+.stat-card-head .hd-m{
+  flex:1;min-width:0;height:52px;padding:0 4px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  background-image:var(--poe-item-normal-m);
+  background-repeat:repeat-x;background-position:center;background-size:auto 52px;
+}
+.stat-card-left{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.stat-card-title{font-family:var(--font-display);font-size:14px;font-weight:700;color:var(--gold-bright);line-height:1.2;letter-spacing:.03em;text-shadow:0 1px 4px #000}
+.stat-card-sub{font-size:10.5px;color:#b8ad99;margin-top:1px;text-shadow:0 1px 2px #000}
+.stat-card-val{font-family:var(--font-display);font-size:16px;font-weight:700;font-variant-numeric:tabular-nums;color:#f3ebd9;flex-shrink:0;text-shadow:0 1px 4px #000}
 .stat-card-body{padding:8px 11px;display:grid;gap:7px;font-size:12px}
 .stat-card-kv{display:grid;gap:3px}
 .stat-card-kv-row{display:flex;justify-content:space-between;gap:10px;font-size:11.5px}
@@ -1586,22 +1634,19 @@ h1{
 
 /* Right Adaptive PoE2 Passive Node Inspector with 0%-Stretch Official 3-Slice Header */
 .inspector-head{
-  position:relative;height:60px;
+  position:relative;height:60px;overflow:hidden;
   display:flex;align-items:stretch;
   background-color:#15110d;
   border-bottom:1px solid #59462b;
 }
 .inspector-head .hd-l,.inspector-head .hd-r{
-  flex:0 0 48px;height:60px;pointer-events:none;
-  background-repeat:no-repeat;background-size:48px 60px;
+  flex:0 0 42px;height:60px;pointer-events:none;
+  background-repeat:no-repeat;background-size:42px 60px;
 }
 .inspector-head .hd-m{
   flex:1;min-width:0;height:60px;padding:0 4px;
   display:flex;align-items:center;gap:8px;
   background-repeat:repeat-x;background-position:center;background-size:auto 60px;
-}
-.inspector-head .drawer-close{
-  position:absolute;top:6px;right:6px;z-index:3;
 }
 .drawer-right.node-kind-normal .inspector-head .hd-l{background-image:var(--poe-node-normal-l)}
 .drawer-right.node-kind-normal .inspector-head .hd-m{background-image:var(--poe-node-normal-m)}
@@ -1630,9 +1675,12 @@ h1{
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   text-shadow:0 1px 4px #000;
 }
-.inspector-sub{margin-top:2px;font-size:10.5px;color:#c7bba5;display:flex;flex-wrap:nowrap;align-items:center;gap:5px;text-transform:capitalize;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inspector-sub{margin-top:3px;font-size:10.5px;color:#c7bba5;display:flex;flex-wrap:nowrap;align-items:center;gap:5px;line-height:1.2;min-width:0}
+.inspector-sub > span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.inspector-en-sub{color:#9f9584;font-family:var(--font-display);font-size:10px;letter-spacing:.02em}
 .status-pill{
-  display:inline-block;padding:1px 6px;border-radius:1px;font-size:10.5px;font-weight:600;
+  display:inline-flex;align-items:center;flex-shrink:0;
+  height:16px;padding:0 5px;border-radius:1px;font-size:10px;font-weight:600;line-height:1;
   text-transform:none;
 }
 .status-pill.alloc{border:1px solid var(--line-gold);color:var(--gold-bright);background:#281e10}
@@ -1856,6 +1904,10 @@ h1{
   </aside>
 
   <aside id="drawer-right" class="drawer drawer-right details collapsed">
+    <div class="poe-card-topbar">
+      <span class="pinned-bar-left"><span data-i18n="nodeCardTopbar">Node Details · Select &amp; Copy</span></span>
+      <button id="btn-close-details" class="pinned-close" data-i18n-title="closeTitle" aria-label="Close details">×</button>
+    </div>
     <div class="inspector-head">
       <span class="hd-l"></span>
       <div class="hd-m">
@@ -1868,7 +1920,6 @@ h1{
         </div>
       </div>
       <span class="hd-r"></span>
-      <button id="btn-close-details" class="drawer-close" data-i18n-title="closeTitle" aria-label="Close details">×</button>
     </div>
     <div id="body" class="muted" data-i18n="inspectorEmpty">Click any node to inspect stats, anoint recipe, and connected neighbors.</div>
   </aside>
@@ -1927,7 +1978,8 @@ function formatRecipe(code) {
     return String(code ?? '').replace(/([a-z])([A-Z])/g, '$1 $2');
   }
   const key = `recipe${String(code ?? '').trim()}`;
-  if (i18nMessages[key]) return tr(key);
+  const row = i18nMessages[key];
+  if (row) return row[effectiveGameLang()] || tr(key);
   return String(code ?? '').replace(/([a-z])([A-Z])/g, '$1 $2');
 }
 
@@ -1959,8 +2011,67 @@ try {
   if (savedGText === 'translated' || savedGText === 'original') gameTextMode = savedGText;
 } catch {}
 
+let cardGameTextOverride = null;
+let inspectorCardLangOverride = null;
+let pinnedCardLangOverride = null;
+
+function effectiveGameTextMode() {
+  if (cardGameTextOverride === 'translated' || cardGameTextOverride === 'original') {
+    return cardGameTextOverride;
+  }
+  return currentLang === 'en' ? 'original' : gameTextMode;
+}
+
 function isGameTextLocalized() {
-  return currentLang !== 'en' && gameTextMode === 'translated';
+  return effectiveGameTextMode() === 'translated';
+}
+
+function effectiveGameLang() {
+  if (!isGameTextLocalized()) return 'en';
+  return currentLang === 'zh-TW' ? 'zh-TW' : 'zh-CN';
+}
+
+function withCardGameTextMode(override, fn) {
+  const prev = cardGameTextOverride;
+  cardGameTextOverride = override ?? null;
+  try {
+    return fn();
+  } finally {
+    cardGameTextOverride = prev;
+  }
+}
+
+function renderCardLangSwitchHtml() {
+  const curMode = effectiveGameTextMode();
+  return `
+    <div class="poe-card-lang" role="group" title="${escapeHtml(tr('cardLangToggleTitle'))}">
+      <button type="button" data-card-lang="translated" aria-pressed="${curMode === 'translated'}">${escapeHtml(tr('gameTextTranslated'))}</button>
+      <button type="button" data-card-lang="original" aria-pressed="${curMode === 'original'}">${escapeHtml(tr('gameTextOriginal'))}</button>
+    </div>
+  `;
+}
+
+function renderCardFooterHtml({ actionsHtml = '', interactive = true, hideLangToggle = false } = {}) {
+  if (!interactive) {
+    return `<div class="hover-pin-hint">${escapeHtml(tr('hoverPinHint'))}</div>`;
+  }
+  return `
+    <div class="poe-card-footer">
+      <div class="poe-card-actions">${actionsHtml}</div>
+      ${hideLangToggle ? '' : renderCardLangSwitchHtml()}
+    </div>
+  `;
+}
+
+function wireCardLangToggle(container, onChange) {
+  if (!container || typeof onChange !== 'function') return;
+  for (const btn of container.querySelectorAll('[data-card-lang]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const next = btn.dataset.cardLang === 'original' ? 'original' : 'translated';
+      onChange(next);
+    };
+  }
 }
 
 const compiledModRules = (Array.isArray(data.mod_rules) ? data.mod_rules : []).map((r) => ({
@@ -2012,7 +2123,7 @@ function locPropLabel(label) {
 function locGameEntity(name) {
   const clean = String(name ?? '').trim();
   if (!clean || !isGameTextLocalized()) return clean;
-  const order = currentLang === 'zh-TW' ? ['zh-TW', 'zh-CN'] : ['zh-CN'];
+  const order = effectiveGameLang() === 'zh-TW' ? ['zh-TW', 'zh-CN'] : ['zh-CN'];
   for (const code of order) {
     const hit = data.game_locale_packs?.[code]?.entities?.[clean];
     if (hit) return hit;
@@ -2026,7 +2137,7 @@ function locGameTag(tag) {
   const clean = String(tag ?? '').trim();
   if (!clean || !isGameTextLocalized()) return clean;
   const tbl = data.gem_tags_i18n ?? {};
-  const isTw = currentLang === 'zh-TW';
+  const isTw = effectiveGameLang() === 'zh-TW';
   if (tbl[clean]) return isTw ? tbl[clean].t : tbl[clean].c;
   if (/[,/]/.test(clean)) {
     return clean
@@ -2045,7 +2156,7 @@ function locGameDesc(gemName, fallbackDesc) {
   const fallback = String(fallbackDesc ?? '').trim();
   if (!isGameTextLocalized()) return fallback;
   const clean = String(gemName ?? '').trim();
-  const order = currentLang === 'zh-TW' ? ['zh-TW', 'zh-CN'] : ['zh-CN'];
+  const order = effectiveGameLang() === 'zh-TW' ? ['zh-TW', 'zh-CN'] : ['zh-CN'];
   for (const code of order) {
     const hit = data.game_locale_packs?.[code]?.descriptions?.[clean];
     if (hit) return hit;
@@ -2059,7 +2170,7 @@ function locTreeVariantLabel(label) {
   const m = raw.match(/^(.+?)\s*\(([+-]?\d+)\s*pts?\)$/i);
   if (m) {
     const nameLoc = locGameEntity(m[1].trim());
-    return `${nameLoc} (${m[2]} ${currentLang === 'zh-TW' ? '點' : '点'})`;
+    return `${nameLoc} (${m[2]} ${effectiveGameLang() === 'zh-TW' ? '點' : '点'})`;
   }
   return locGameEntity(raw);
 }
@@ -2067,7 +2178,7 @@ function locTreeVariantLabel(label) {
 function locGameMod(line) {
   const raw = cleanMarkup(line);
   if (!raw || !isGameTextLocalized()) return raw;
-  const isTw = currentLang === 'zh-TW';
+  const isTw = effectiveGameLang() === 'zh-TW';
 
   const bondedMatch = raw.match(/^Bonded:\s*(.+)$/i);
   if (bondedMatch) return `${isTw ? '羈絆：' : '羁绊：'}${locGameMod(bondedMatch[1])}`;
@@ -2207,10 +2318,11 @@ if (langSwitchEl) {
 // Optional localized game-data lookup (falls back cleanly to official international English).
 function activeLocalePack() {
   if (!isGameTextLocalized()) return null;
-  if (currentLang === 'zh-TW') {
+  const gLang = effectiveGameLang();
+  if (gLang === 'zh-TW') {
     return data.locale_packs?.['zh-TW'] ?? data.locale_packs?.['zh-CN'] ?? null;
   }
-  return data.locale_packs?.[currentLang] ?? null;
+  return data.locale_packs?.[gLang] ?? null;
 }
 function locNodeName(node) {
   const pack = activeLocalePack();
@@ -2224,7 +2336,7 @@ function locNodeName(node) {
 function locNodeStats(node) {
   const pack = activeLocalePack();
   const entry = pack?.nodes?.[String(node.pob_id)] ?? (node.official_id ? pack?.nodes?.[node.official_id] : null);
-  const fallbackCn = (isGameTextLocalized() && currentLang === 'zh-TW')
+  const fallbackCn = (isGameTextLocalized() && effectiveGameLang() === 'zh-TW')
     ? (data.locale_packs?.['zh-CN']?.nodes?.[String(node.pob_id)] ?? null)
     : null;
   if (node.variant_effect_id) {
@@ -2259,12 +2371,12 @@ function locNodeFlavour(node) {
 }
 function locAscName(ascId, fallback) {
   const pack = activeLocalePack();
-  const fallbackCn = (isGameTextLocalized() && currentLang === 'zh-TW') ? data.locale_packs?.['zh-CN'] : null;
+  const fallbackCn = (isGameTextLocalized() && effectiveGameLang() === 'zh-TW') ? data.locale_packs?.['zh-CN'] : null;
   return pack?.ascendancies?.[ascId] || fallbackCn?.ascendancies?.[ascId] || fallback || ascId;
 }
 function locClassName(name) {
   const pack = activeLocalePack();
-  const fallbackCn = (isGameTextLocalized() && currentLang === 'zh-TW') ? data.locale_packs?.['zh-CN'] : null;
+  const fallbackCn = (isGameTextLocalized() && effectiveGameLang() === 'zh-TW') ? data.locale_packs?.['zh-CN'] : null;
   return pack?.classes?.[name] || fallbackCn?.classes?.[name] || name;
 }
 function locMode(mode) {
@@ -4108,11 +4220,12 @@ function updateTooltip(node, _localX, _localY, rectW, rectH) {
   const emptyNote = node.type === 'jewel_socket' && !node.jewel ? tr('emptySocket') : tr('noStatLines');
   const relHtml = typeof renderNodeRelevanceHtml === 'function' ? renderNodeRelevanceHtml(node) : '';
   tooltipEl.innerHTML =
-    `<div class="tt-name">${escapeHtml(title)}${showEngSub ? ` <small style="font-weight:400;color:#9b9180;font-size:11px">(${escapeHtml(engName)})</small>` : ''}</div>` +
-    `<div class="tt-sub">${escapeHtml(typeLabel)} · ${escapeHtml(statusLabel)}</div>` +
+    `<div class="tt-name">${escapeHtml(title)}</div>` +
+    `<div class="tt-sub">${showEngSub ? `<span class="inspector-en-sub">${escapeHtml(engName)}</span> · ` : ''}${escapeHtml(typeLabel)} · ${escapeHtml(statusLabel)}</div>` +
     relHtml +
     (jewelHtml || statsHtml || `<span class="muted">${escapeHtml(emptyNote)}</span>`) +
-    skillHtml + recipeHtml + flavourHtml;
+    skillHtml + recipeHtml + flavourHtml +
+    `<div class="hover-pin-hint" style="margin-top:6px">${escapeHtml(tr('nodeHoverHint'))}</div>`;
   tooltipEl.classList.add('show');
 
   // Anchor cleanly outside the hovered node's visual radius + 18px clearance
@@ -4213,7 +4326,11 @@ function drawNodeThumbnail(node) {
 }
 
 function selectNode(node, openDrawer = true) {
+  const prevSelectedId = selected?.pob_id ?? null;
   selected = node;
+  if ((node?.pob_id ?? null) !== prevSelectedId) {
+    inspectorCardLangOverride = null;
+  }
   if (node?.ascendancy_id && node.ascendancy_id !== viewedAscId) {
     setViewedAscendancy(node.ascendancy_id, { focusCenter: false });
   }
@@ -4237,109 +4354,110 @@ function selectNode(node, openDrawer = true) {
   if (openDrawer) setDetailsOpen(true);
 
   drawNodeThumbnail(node);
-  const locTitle = locNodeName(node);
-  const engTitle = node.name ? cleanMarkup(node.name) : '';
-  nameEl.textContent = (isGameTextLocalized() && engTitle && engTitle.toLowerCase() !== locTitle.toLowerCase())
-    ? `${locTitle} (${engTitle})`
-    : locTitle;
+  withCardGameTextMode(inspectorCardLangOverride, () => {
+    const locTitle = locNodeName(node);
+    const engTitle = node.name ? cleanMarkup(node.name) : '';
+    nameEl.textContent = locTitle;
+    nameEl.title = engTitle || locTitle;
 
-  const typeLabel = nodeTypeLabel(node);
-  const subParts = [typeLabel];
-  if (node.allocated) subParts.push(locMode(node.allocation_mode));
-  else if (!node.can_allocate) subParts.push(tr('statusUnallocated'));
-  if (node.ascendancy_id) {
-    const asc = ascendancyById.get(node.ascendancy_id);
-    if (asc?.name) subParts.push(locAscName(asc.id, asc.name));
-  }
-
-  let statusPill = '';
-  if (node.allocated) statusPill = `<span class="status-pill alloc">${escapeHtml(tr('statusAllocated'))}</span>`;
-  else if (node.can_allocate) statusPill = `<span class="status-pill avail">${escapeHtml(tr('statusCanAllocate'))}</span>`;
-  else if (node.is_blighted) statusPill = `<span class="status-pill blighted">${escapeHtml(tr('statusAnointOnly'))}</span>`;
-
-  subEl.innerHTML = `<span>${escapeHtml(subParts.join(' · '))}</span>${statusPill}`;
-
-  const jewelBlock = node.jewel ? renderJewelHtml(node, false) : '';
-  const stats = locNodeStats(node).map((s) => `<span class="stat">${escapeHtml(s)}</span>`).join('');
-  const skillBlock = node.granted_skill?.name
-    ? `<div class="skill-box"><div class="skill-title">${escapeHtml(tr('grantsSkill'))} · ${escapeHtml(cleanMarkup(node.granted_skill.name))}</div>${node.granted_skill.description ? `<div class="skill-desc">${escapeHtml(cleanMarkup(node.granted_skill.description))}</div>` : ''}</div>`
-    : '';
-  const recipeBlock = node.recipe?.length
-    ? `<div><div class="section-title">${escapeHtml(tr('anointTitle'))}</div><div class="recipe-list">${node.recipe.map((r) => `<span class="recipe-pill">${escapeHtml(formatRecipe(r))}</span>`).join('')}</div></div>`
-    : '';
-  const flavourLines = locNodeFlavour(node);
-  const flavourBlock = flavourLines.length
-    ? `<div class="flavour-box">${flavourLines.map((line) => `<div>${escapeHtml(line)}</div>`).join('')}</div>`
-    : '';
-  const neighbors = (node.links ?? [])
-    .map((id) => byId.get(String(id)))
-    .filter(Boolean);
-
-  const emptyNote = node.type === 'jewel_socket' ? tr('emptySocket') : tr('noStats');
-  const relBlock = typeof renderNodeRelevanceHtml === 'function' ? renderNodeRelevanceHtml(node) : '';
-  bodyEl.innerHTML = `
-    ${relBlock}
-    ${jewelBlock}
-    ${stats ? `<div class="stat-list">${stats}</div>` : (jewelBlock ? '' : `<div class="muted">${escapeHtml(emptyNote)}</div>`)}
-    ${skillBlock}
-    ${recipeBlock}
-    ${flavourBlock}
-    <div>
-      <div class="section-title">${escapeHtml(tr('connectedNodes', { n: neighbors.length }))}</div>
-      <div class="neighbors" id="neighbor-links"></div>
-    </div>
-    <details class="tech-details">
-      <summary>${escapeHtml(tr('techDetails'))}</summary>
-      <div class="kv">
-        <span>${escapeHtml(tr('pobId'))}</span><strong>${escapeHtml(node.pob_id)}</strong>
-        <span>${escapeHtml(tr('officialId'))}</span><strong>${escapeHtml(node.official_id || tr('unknown'))}</strong>
-        <span>${escapeHtml(tr('position'))}</span><strong>${Math.round(node.x)}, ${Math.round(node.y)}</strong>
-        <span>${escapeHtml(tr('icon'))}</span><strong>${escapeHtml(node.icon || tr('none'))}</strong>
-      </div>
-    </details>
-  `;
-
-  const neighborBox = document.getElementById('neighbor-links');
-  for (const nb of neighbors) {
-    const btn = document.createElement('button');
-    const dotCls = nb.allocated ? 'nb-dot alloc'
-      : (nb.type === 'notable' || nb.type === 'keystone' || nb.is_notable) ? 'nb-dot major' : 'nb-dot';
-    btn.innerHTML = `<span class="${dotCls}"></span><span>${escapeHtml(locNodeName(nb))}</span>`;
-    btn.onclick = () => focusNode(nb, Math.min(viewH, 4200));
-    neighborBox.append(btn);
-  }
-  const jumpCenterBtn = document.getElementById('btn-jump-jewel-center');
-  if (jumpCenterBtn && node.jewel?.radius_center) {
-    jumpCenterBtn.onclick = () => {
-      const target = byId.get(String(node.jewel.radius_center.node_id));
-      if (target) animateCameraTo(target.x, -target.y, 4000);
-    };
-  }
-  const nodeCopyBar = document.createElement('div');
-  nodeCopyBar.className = 'copy-bar';
-  nodeCopyBar.style.marginTop = '8px';
-  const copyNodeNameBtn = document.createElement('button');
-  copyNodeNameBtn.type = 'button';
-  copyNodeNameBtn.className = 'copy-btn';
-  copyNodeNameBtn.textContent = tr('copyName');
-  copyNodeNameBtn.onclick = () => copyTextToClipboard(node.jewel?.title || locNodeName(node), copyNodeNameBtn);
-  const copyNodeFullBtn = document.createElement('button');
-  copyNodeFullBtn.type = 'button';
-  copyNodeFullBtn.className = 'copy-btn';
-  copyNodeFullBtn.textContent = tr('copyFull');
-  copyNodeFullBtn.onclick = () => {
-    const lines = [node.jewel?.title || locNodeName(node)];
-    if (node.jewel?.base_name) lines.push(node.jewel.base_name);
-    if (node.jewel?.mods?.length) {
-      for (const m of node.jewel.mods) lines.push(cleanMarkup(m.text));
-    } else {
-      for (const s of locNodeStats(node)) lines.push(s);
+    const typeLabel = nodeTypeLabel(node);
+    const subParts = [typeLabel];
+    if (node.allocated) subParts.push(locMode(node.allocation_mode));
+    else if (!node.can_allocate) subParts.push(tr('statusUnallocated'));
+    if (node.ascendancy_id) {
+      const asc = ascendancyById.get(node.ascendancy_id);
+      if (asc?.name) subParts.push(locAscName(asc.id, asc.name));
     }
-    if (node.recipe?.length) lines.push(`Anoint: ${node.recipe.map(formatRecipe).join(' + ')}`);
-    copyTextToClipboard(lines.join('\n'), copyNodeFullBtn);
-  };
-  nodeCopyBar.append(copyNodeNameBtn, copyNodeFullBtn);
-  bodyEl.append(nodeCopyBar);
+
+    let statusPill = '';
+    if (node.allocated) statusPill = `<span class="status-pill alloc">${escapeHtml(tr('statusAllocated'))}</span>`;
+    else if (node.can_allocate) statusPill = `<span class="status-pill avail">${escapeHtml(tr('statusCanAllocate'))}</span>`;
+    else if (node.is_blighted) statusPill = `<span class="status-pill blighted">${escapeHtml(tr('statusAnointOnly'))}</span>`;
+
+    subEl.innerHTML = `<span title="${escapeHtml(subParts.join(' · '))}">${escapeHtml(subParts.join(' · '))}</span>${statusPill}`;
+
+    const jewelBlock = node.jewel ? renderJewelHtml(node, false) : '';
+    const stats = locNodeStats(node).map((s) => `<span class="stat">${escapeHtml(s)}</span>`).join('');
+    const skillBlock = node.granted_skill?.name
+      ? `<div class="skill-box"><div class="skill-title">${escapeHtml(tr('grantsSkill'))} · ${escapeHtml(locGameEntity(cleanMarkup(node.granted_skill.name)))}</div>${node.granted_skill.description ? `<div class="skill-desc">${escapeHtml(cleanMarkup(node.granted_skill.description))}</div>` : ''}</div>`
+      : '';
+    const recipeBlock = node.recipe?.length
+      ? `<div><div class="section-title">${escapeHtml(tr('anointTitle'))}</div><div class="recipe-list">${node.recipe.map((r) => `<span class="recipe-pill">${escapeHtml(formatRecipe(r))}</span>`).join('')}</div></div>`
+      : '';
+    const flavourLines = locNodeFlavour(node);
+    const flavourBlock = flavourLines.length
+      ? `<div class="flavour-box">${flavourLines.map((line) => `<div>${escapeHtml(line)}</div>`).join('')}</div>`
+      : '';
+    const neighbors = (node.links ?? [])
+      .map((id) => byId.get(String(id)))
+      .filter(Boolean);
+
+    const emptyNote = node.type === 'jewel_socket' ? tr('emptySocket') : tr('noStats');
+    const relBlock = typeof renderNodeRelevanceHtml === 'function' ? renderNodeRelevanceHtml(node) : '';
+    const actionsHtml = `
+      <button type="button" class="copy-btn" data-node-copy="name">${escapeHtml(tr('copyName'))}</button>
+      <button type="button" class="copy-btn" data-node-copy="full">${escapeHtml(tr('copyFull'))}</button>
+    `;
+    const footerHtml = renderCardFooterHtml({ actionsHtml, interactive: true });
+
+    bodyEl.innerHTML = `
+      ${relBlock}
+      ${jewelBlock}
+      ${stats ? `<div class="stat-list">${stats}</div>` : (jewelBlock ? '' : `<div class="muted">${escapeHtml(emptyNote)}</div>`)}
+      ${skillBlock}
+      ${recipeBlock}
+      ${flavourBlock}
+      <div>
+        <div class="section-title">${escapeHtml(tr('connectedNodes', { n: neighbors.length }))}</div>
+        <div class="neighbors" id="neighbor-links"></div>
+      </div>
+      <details class="tech-details">
+        <summary>${escapeHtml(tr('techDetails'))}</summary>
+        <div class="kv">
+          <span>${escapeHtml(tr('pobId'))}</span><strong>${escapeHtml(node.pob_id)}</strong>
+          <span>${escapeHtml(tr('officialId'))}</span><strong>${escapeHtml(node.official_id || tr('unknown'))}</strong>
+          <span>${escapeHtml(tr('position'))}</span><strong>${Math.round(node.x)}, ${Math.round(node.y)}</strong>
+          <span>${escapeHtml(tr('icon'))}</span><strong>${escapeHtml(node.icon || tr('none'))}</strong>
+        </div>
+      </details>
+      ${footerHtml}
+    `;
+
+    const neighborBox = document.getElementById('neighbor-links');
+    for (const nb of neighbors) {
+      const btn = document.createElement('button');
+      const dotCls = nb.allocated ? 'nb-dot alloc'
+        : (nb.type === 'notable' || nb.type === 'keystone' || nb.is_notable) ? 'nb-dot major' : 'nb-dot';
+      btn.innerHTML = `<span class="${dotCls}"></span><span>${escapeHtml(locNodeName(nb))}</span>`;
+      btn.onclick = () => focusNode(nb, Math.min(viewH, 4200));
+      neighborBox.append(btn);
+    }
+    const jumpCenterBtn = document.getElementById('btn-jump-jewel-center');
+    if (jumpCenterBtn && node.jewel?.radius_center) {
+      jumpCenterBtn.onclick = () => {
+        const target = byId.get(String(node.jewel.radius_center.node_id));
+        if (target) animateCameraTo(target.x, -target.y, 4000);
+      };
+    }
+
+    const copyNameVal = node.jewel?.title || locTitle;
+    const copyFullLines = [copyNameVal];
+    if (node.jewel?.base_name) copyFullLines.push(locGameEntity(node.jewel.base_name));
+    if (node.jewel?.mods?.length) {
+      for (const m of node.jewel.mods) copyFullLines.push(locGameMod(m.text));
+    } else {
+      for (const s of locNodeStats(node)) copyFullLines.push(s);
+    }
+    if (node.recipe?.length) copyFullLines.push(`Anoint: ${node.recipe.map(formatRecipe).join(' + ')}`);
+    const copyNameBtn = bodyEl.querySelector('[data-node-copy="name"]');
+    const copyFullBtn = bodyEl.querySelector('[data-node-copy="full"]');
+    if (copyNameBtn) copyNameBtn.onclick = () => copyTextToClipboard(copyNameVal, copyNameBtn);
+    if (copyFullBtn) copyFullBtn.onclick = () => copyTextToClipboard(copyFullLines.join('\n'), copyFullBtn);
+    wireCardLangToggle(bodyEl, (nextMode) => {
+      inspectorCardLangOverride = nextMode;
+      selectNode(node, false);
+    });
+  });
 }
 
 function focusNode(node, targetViewH = 4000) {
@@ -4530,6 +4648,8 @@ function stepAscendancy(delta) {
 function applyLanguage(lang) {
   if (!i18nLocaleSet.has(lang)) return;
   currentLang = lang;
+  inspectorCardLangOverride = null;
+  pinnedCardLangOverride = null;
   try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch {}
   document.documentElement.lang = lang;
   document.title = tr('pageTitle');
@@ -4851,15 +4971,14 @@ function renderGemCardHtml(gem, group, { pinned = false } = {}) {
     }
   }
 
-  const footer = pinned
-    ? `
-      <div class="copy-bar">
-        <button type="button" class="copy-btn" data-copy-action="gem-name">${escapeHtml(tr('copyName'))}</button>
-        <button type="button" class="copy-btn" data-copy-action="gem-group">${escapeHtml(tr('copyGroup'))}</button>
-        <button type="button" class="copy-btn" data-copy-action="gem-full">${escapeHtml(tr('copyFull'))}</button>
-      </div>
-    `
-    : `<div class="hover-pin-hint">${escapeHtml(tr('hoverPinHint'))}</div>`;
+  const footer = renderCardFooterHtml({
+    interactive: pinned,
+    actionsHtml: `
+      <button type="button" class="copy-btn" data-copy-action="gem-name">${escapeHtml(tr('copyName'))}</button>
+      <button type="button" class="copy-btn" data-copy-action="gem-group">${escapeHtml(tr('copyGroup'))}</button>
+      <button type="button" class="copy-btn" data-copy-action="gem-full">${escapeHtml(tr('copyFull'))}</button>
+    `,
+  });
 
   return `
     <div class="gem-card ${attrCls}">
@@ -4916,9 +5035,10 @@ function renderJewelCardHtml(jewel, { pinned = false } = {}) {
   if (jewel.corrupted) {
     sections.push(`<div class="item-flags"><span class="item-flag-corrupt">${poeSymHtml('sym_vaal')}${escapeHtml(tr('corruptedLabel'))}</span></div>`);
   }
-  const footer = pinned
-    ? `<div class="copy-bar"><button type="button" class="copy-btn" data-copy-action="jewel-name">${escapeHtml(tr('copyName'))}</button><button type="button" class="copy-btn" data-copy-action="jewel-full">${escapeHtml(tr('copyFull'))}</button>${jewel.node_id ? `<button type="button" class="copy-btn" data-jump-node="${escapeHtml(jewel.node_id)}">${escapeHtml(tr('jumpJewel'))}</button>` : ''}</div>`
-    : `<div class="hover-pin-hint">${escapeHtml(tr('hoverPinHint'))}</div>`;
+  const footer = renderCardFooterHtml({
+    interactive: pinned,
+    actionsHtml: `<button type="button" class="copy-btn" data-copy-action="jewel-name">${escapeHtml(tr('copyName'))}</button><button type="button" class="copy-btn" data-copy-action="jewel-full">${escapeHtml(tr('copyFull'))}</button>${jewel.node_id ? `<button type="button" class="copy-btn" data-jump-node="${escapeHtml(jewel.node_id)}">${escapeHtml(tr('jumpJewel'))}</button>` : ''}`,
+  });
 
   const dispTitle = String(jewel.rarity).toUpperCase() === 'UNIQUE' ? locGameEntity(jewel.title || jewel.base_name) : (jewel.title || locGameEntity(jewel.base_name));
   const dispBase = locGameEntity(jewel.base_name);
@@ -4954,23 +5074,34 @@ function renderStatCardHtml(stat, { pinned = false } = {}) {
     ? `<div class="stat-card-kv">${stat.kv.map((r) => `<div class="stat-card-kv-row"><span>${escapeHtml(r.k)}</span><strong>${escapeHtml(r.v)}</strong></div>`).join('')}</div>`
     : '';
   const srcHtml = (stat.sources ?? []).length
-    ? `<div class="stat-card-sources"><div class="sc-src-title">${escapeHtml(tr('statCardSources'))}</div>${stat.sources.map((s) => `<div class="sc-src-row"><span>${escapeHtml(s.label)}</span><strong>${escapeHtml(s.val)}</strong></div>`).join('')}</div>`
+    ? `<div class="stat-card-sources"><div class="sc-src-title">${escapeHtml(tr('statCardSources'))}</div>${stat.sources.map((s) => {
+        const lbl = s.slot && s.item
+          ? `${locSlotName(s.slot)} · ${String(s.item.rarity).toUpperCase() === 'UNIQUE' ? locGameEntity(s.item.name) : s.item.name}`
+          : s.label;
+        const val = s.rawModText ? locGameMod(s.rawModText) : s.val;
+        return `<div class="sc-src-row"><span>${escapeHtml(lbl)}</span><strong>${escapeHtml(val)}</strong></div>`;
+      }).join('')}</div>`
     : '';
-  const footer = pinned
-    ? `<div class="copy-bar"><button type="button" class="copy-btn" data-copy-action="stat-name">${escapeHtml(tr('copyName'))}</button><button type="button" class="copy-btn" data-copy-action="stat-full">${escapeHtml(tr('copyFull'))}</button></div>`
-    : `<div class="hover-pin-hint">${escapeHtml(tr('hoverPinHint'))}</div>`;
+  const footer = renderCardFooterHtml({
+    interactive: pinned,
+    actionsHtml: `<button type="button" class="copy-btn" data-copy-action="stat-name">${escapeHtml(tr('copyName'))}</button><button type="button" class="copy-btn" data-copy-action="stat-full">${escapeHtml(tr('copyFull'))}</button>`,
+  });
 
   return `
     <div class="stat-card">
       <div class="stat-card-head">
-        <div class="stat-card-left">
-          ${stat.icon ? statIconHtml(stat.icon, 26) : ''}
-          <div>
-            <div class="stat-card-title">${escapeHtml(stat.title)}</div>
-            ${stat.subtitle ? `<div class="stat-card-sub">${escapeHtml(stat.subtitle)}</div>` : ''}
+        <span class="hd-l"></span>
+        <div class="hd-m">
+          <div class="stat-card-left">
+            ${stat.icon ? statIconHtml(stat.icon, 26) : ''}
+            <div style="min-width:0">
+              <div class="stat-card-title">${escapeHtml(stat.title)}</div>
+              ${stat.subtitle ? `<div class="stat-card-sub">${escapeHtml(stat.subtitle)}</div>` : ''}
+            </div>
           </div>
+          <div class="stat-card-val">${escapeHtml(stat.value)}</div>
         </div>
-        <div class="stat-card-val">${escapeHtml(stat.value)}</div>
+        <span class="hd-r"></span>
       </div>
       <div class="stat-card-body">
         ${kvHtml}
@@ -5005,14 +5136,46 @@ function wireCopyActions(container, { gem, group, item, jewel, stat } = {}) {
   }
 }
 
+function renderActivePinnedCard() {
+  if (!pinnedState) return;
+  withCardGameTextMode(pinnedCardLangOverride, () => {
+    if (pinnedState.kind === 'gem') {
+      pinnedBodyEl.innerHTML = renderGemCardHtml(pinnedState.gem, pinnedState.group, { pinned: true });
+      wireCopyActions(pinnedBodyEl, { gem: pinnedState.gem, group: pinnedState.group });
+    } else if (pinnedState.kind === 'item') {
+      pinnedBodyEl.innerHTML = renderItemCardHtml(pinnedState.item, { interactive: true, inPinned: true });
+      wireCopyActions(pinnedBodyEl, { item: pinnedState.item });
+    } else if (pinnedState.kind === 'jewel') {
+      pinnedBodyEl.innerHTML = renderJewelCardHtml(pinnedState.jewel, { pinned: true });
+      wireCopyActions(pinnedBodyEl, { jewel: pinnedState.jewel });
+    } else if (pinnedState.kind === 'compare') {
+      const titleSpan = pinnedBarEl.querySelector('[data-i18n]');
+      if (titleSpan) titleSpan.textContent = tr('pinnedCompareTitle');
+      pinnedBodyEl.innerHTML = renderSideBySideCompareHtml(pinnedState.cand);
+      const cols = pinnedBodyEl.querySelectorAll('.compare-modal-grid > div');
+      if (cols[0] && pinnedState.cand.base_item) wireCopyActions(cols[0], { item: pinnedState.cand.base_item });
+      if (cols[1] && pinnedState.cand.item) wireCopyActions(cols[1], { item: pinnedState.cand.item });
+    } else if (pinnedState.kind === 'stat') {
+      const fresh = currentStatDetailMap.get(pinnedState.key) ?? pinnedState.stat;
+      pinnedState.stat = fresh;
+      pinnedBodyEl.innerHTML = renderStatCardHtml(fresh, { pinned: true });
+      wireCopyActions(pinnedBodyEl, { stat: fresh });
+    }
+    wireCardLangToggle(pinnedBodyEl, (nextMode) => {
+      pinnedCardLangOverride = nextMode;
+      renderActivePinnedCard();
+    });
+  });
+}
+
 function pinGemCard(key, gem, group) {
   pinnedState = { kind: 'gem', key, gem, group };
+  pinnedCardLangOverride = null;
   pinnedCardEl.classList.remove('is-compare');
   const titleSpan = pinnedBarEl.querySelector('[data-i18n]');
   if (titleSpan) titleSpan.textContent = tr('pinnedTitle');
   itemTooltipEl.classList.remove('show');
-  pinnedBodyEl.innerHTML = renderGemCardHtml(gem, group, { pinned: true });
-  wireCopyActions(pinnedBodyEl, { gem, group });
+  renderActivePinnedCard();
   pinnedCardEl.classList.add('show');
   positionPinnedCard();
   renderStatsPanel();
@@ -5024,12 +5187,12 @@ function pinItemCard(item) {
   if (!item) return;
   const key = item.slot || item.name;
   pinnedState = { kind: 'item', key, item };
+  pinnedCardLangOverride = null;
   pinnedCardEl.classList.remove('is-compare');
   const titleSpan = pinnedBarEl.querySelector('[data-i18n]');
   if (titleSpan) titleSpan.textContent = tr('pinnedTitle');
   itemTooltipEl.classList.remove('show');
-  pinnedBodyEl.innerHTML = renderItemCardHtml(item, { interactive: true, inPinned: true });
-  wireCopyActions(pinnedBodyEl, { item });
+  renderActivePinnedCard();
   pinnedCardEl.classList.add('show');
   positionPinnedCard();
   renderStatsPanel();
@@ -5041,12 +5204,12 @@ function pinJewelCard(jewel) {
   if (!jewel) return;
   const key = String(jewel.node_id);
   pinnedState = { kind: 'jewel', key, jewel };
+  pinnedCardLangOverride = null;
   pinnedCardEl.classList.remove('is-compare');
   const titleSpan = pinnedBarEl.querySelector('[data-i18n]');
   if (titleSpan) titleSpan.textContent = tr('pinnedTitle');
   itemTooltipEl.classList.remove('show');
-  pinnedBodyEl.innerHTML = renderJewelCardHtml(jewel, { pinned: true });
-  wireCopyActions(pinnedBodyEl, { jewel });
+  renderActivePinnedCard();
   pinnedCardEl.classList.add('show');
   positionPinnedCard();
   renderStatsPanel();
@@ -5057,12 +5220,12 @@ function pinJewelCard(jewel) {
 function pinStatCard(key, stat) {
   if (!stat) return;
   pinnedState = { kind: 'stat', key, stat };
+  pinnedCardLangOverride = null;
   pinnedCardEl.classList.remove('is-compare');
   const titleSpan = pinnedBarEl.querySelector('[data-i18n]');
   if (titleSpan) titleSpan.textContent = tr('pinnedTitle');
   itemTooltipEl.classList.remove('show');
-  pinnedBodyEl.innerHTML = renderStatCardHtml(stat, { pinned: true });
-  wireCopyActions(pinnedBodyEl, { stat });
+  renderActivePinnedCard();
   pinnedCardEl.classList.add('show');
   positionPinnedCard();
   renderStatsPanel();
@@ -5076,9 +5239,9 @@ function renderSideBySideCompareHtml(cand) {
   const lostSet = new Set((cand.mod_diff?.lost ?? []).map((m) => String(m.text).toLowerCase()));
   const gainSet = new Set((cand.mod_diff?.gained ?? []).map((m) => String(m.text).toLowerCase()));
   const baseCard = cand.base_item
-    ? renderItemCardHtml(cand.base_item, { interactive: true, inPinned: true, highlightMods: { set: lostSet, cls: 'diff-loss' } })
+    ? renderItemCardHtml(cand.base_item, { interactive: true, inPinned: true, hideLangToggle: true, highlightMods: { set: lostSet, cls: 'diff-loss' } })
     : `<div class="muted" style="text-align:center;padding:12px">—</div>`;
-  const candCard = renderItemCardHtml(cand.item, { interactive: true, inPinned: true, highlightMods: { set: gainSet, cls: 'diff-gain' } });
+  const candCard = renderItemCardHtml(cand.item, { interactive: true, inPinned: true, hideLangToggle: true, highlightMods: { set: gainSet, cls: 'diff-gain' } });
   const baHtml = sc ? renderBeforeAfterHtml(sc) : '';
   const cavHtml = renderCaveatsHtml(cand.caveats ?? []);
   return `
@@ -5095,6 +5258,7 @@ function renderSideBySideCompareHtml(cand) {
           ${candCard}
         </div>
       </div>
+      ${renderCardFooterHtml({ actionsHtml: '', interactive: true })}
     </div>
   `;
 }
@@ -5102,14 +5266,12 @@ function renderSideBySideCompareHtml(cand) {
 function pinCompareCard(cand) {
   if (!cand?.item) return;
   pinnedState = { kind: 'compare', key: cand.id, cand };
+  pinnedCardLangOverride = null;
   pinnedCardEl.classList.add('is-compare');
   const titleSpan = pinnedBarEl.querySelector('[data-i18n]');
   if (titleSpan) titleSpan.textContent = tr('pinnedCompareTitle');
   itemTooltipEl.classList.remove('show');
-  pinnedBodyEl.innerHTML = renderSideBySideCompareHtml(cand);
-  const cols = pinnedBodyEl.querySelectorAll('.compare-modal-grid > div');
-  if (cols[0] && cand.base_item) wireCopyActions(cols[0], { item: cand.base_item });
-  if (cols[1] && cand.item) wireCopyActions(cols[1], { item: cand.item });
+  renderActivePinnedCard();
   pinnedCardEl.classList.add('show');
   positionPinnedCard();
 }
@@ -5460,7 +5622,7 @@ function raritySepKind(rarity) {
   return 'normal';
 }
 
-function renderItemCardHtml(item, { interactive = true, inPinned = false, highlightMods = null } = {}) {
+function renderItemCardHtml(item, { interactive = true, inPinned = false, highlightMods = null, hideLangToggle = false } = {}) {
   if (!item) {
     return `<div class="muted" style="text-align:center;padding:8px">${escapeHtml(tr('selectItemHint'))}</div>`;
   }
@@ -5544,9 +5706,11 @@ function renderItemCardHtml(item, { interactive = true, inPinned = false, highli
     sections.push(`<div class="item-flags">${flags.join('')}</div>`);
   }
 
-  const footer = interactive
-    ? `<div class="copy-bar"><button type="button" class="copy-btn" data-copy-action="item-name">${escapeHtml(tr('copyName'))}</button><button type="button" class="copy-btn" data-copy-action="item-pob">${escapeHtml(tr('copyPob'))}</button>${!inPinned ? `<button type="button" class="copy-btn" data-copy-action="pin-item">📌 ${escapeHtml(tr('pinCard'))}</button>` : ''}</div>`
-    : `<div class="hover-pin-hint">${escapeHtml(tr('hoverPinHint'))}</div>`;
+  const footer = renderCardFooterHtml({
+    interactive,
+    hideLangToggle,
+    actionsHtml: `<button type="button" class="copy-btn" data-copy-action="item-name">${escapeHtml(tr('copyName'))}</button><button type="button" class="copy-btn" data-copy-action="item-pob">${escapeHtml(tr('copyPob'))}</button>${!inPinned ? `<button type="button" class="copy-btn" data-copy-action="pin-item">📌 ${escapeHtml(tr('pinCard'))}</button>` : ''}`,
+  });
 
   const dispName = String(item.rarity).toUpperCase() === 'UNIQUE' ? locGameEntity(item.name) : item.name;
   const dispBase = locGameEntity(item.base_type);
@@ -5593,7 +5757,7 @@ function collectGearPropSources(propName) {
     const itemDisp = String(item.rarity).toUpperCase() === 'UNIQUE' ? locGameEntity(item.name) : item.name;
     for (const p of item.properties ?? []) {
       if (p.label.toLowerCase() === propName.toLowerCase()) {
-        list.push({ label: `${locSlotName(slot)} · ${itemDisp}`, val: p.value });
+        list.push({ slot, item, label: `${locSlotName(slot)} · ${itemDisp}`, val: p.value });
       }
     }
   }
@@ -5613,7 +5777,7 @@ function collectGearModSources(regex) {
     ];
     for (const mod of allMods) {
       if (regex.test(mod.text)) {
-        list.push({ label: `${locSlotName(slot)} · ${itemDisp}`, val: locGameMod(mod.text) });
+        list.push({ slot, item, rawModText: mod.text, label: `${locSlotName(slot)} · ${itemDisp}`, val: locGameMod(mod.text) });
         break;
       }
     }
@@ -7114,31 +7278,8 @@ function renderWorkbench() {
   renderEvidencePanel();
   renderDiagPanel();
   if (activeTreeDiffId) rebuildTreeDiff();
-  if (pinnedState?.kind === 'gem') {
-    pinnedBodyEl.innerHTML = renderGemCardHtml(pinnedState.gem, pinnedState.group, { pinned: true });
-    wireCopyActions(pinnedBodyEl, { gem: pinnedState.gem, group: pinnedState.group });
-    positionPinnedCard();
-  } else if (pinnedState?.kind === 'item') {
-    pinnedBodyEl.innerHTML = renderItemCardHtml(pinnedState.item, { interactive: true, inPinned: true });
-    wireCopyActions(pinnedBodyEl, { item: pinnedState.item });
-    positionPinnedCard();
-  } else if (pinnedState?.kind === 'jewel') {
-    pinnedBodyEl.innerHTML = renderJewelCardHtml(pinnedState.jewel, { pinned: true });
-    wireCopyActions(pinnedBodyEl, { jewel: pinnedState.jewel });
-    positionPinnedCard();
-  } else if (pinnedState?.kind === 'compare') {
-    const titleSpan = pinnedBarEl.querySelector('[data-i18n]');
-    if (titleSpan) titleSpan.textContent = tr('pinnedCompareTitle');
-    pinnedBodyEl.innerHTML = renderSideBySideCompareHtml(pinnedState.cand);
-    const cols = pinnedBodyEl.querySelectorAll('.compare-modal-grid > div');
-    if (cols[0] && pinnedState.cand.base_item) wireCopyActions(cols[0], { item: pinnedState.cand.base_item });
-    if (cols[1] && pinnedState.cand.item) wireCopyActions(cols[1], { item: pinnedState.cand.item });
-    positionPinnedCard();
-  } else if (pinnedState?.kind === 'stat') {
-    const fresh = currentStatDetailMap.get(pinnedState.key) ?? pinnedState.stat;
-    pinnedState.stat = fresh;
-    pinnedBodyEl.innerHTML = renderStatCardHtml(fresh, { pinned: true });
-    wireCopyActions(pinnedBodyEl, { stat: fresh });
+  if (pinnedState) {
+    renderActivePinnedCard();
     positionPinnedCard();
   }
 }

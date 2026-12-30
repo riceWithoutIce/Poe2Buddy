@@ -1,6 +1,6 @@
 # v0.1 首版范围与验收
 
-开发分支为 `dev_0`。详细开发范围和版本合同见 [v0.1 开发合同](../../AIWork/Decisions/0002-v0.1-development-contract.md)。[POC-01](../../experiments/poc-01-pob2-headless/README.md) 已验证合成样例换装、还原和离线 HTML 交互。真实导出、引擎独立对照与完整验收仍待完成。
+开发分支为 `dev_0`。详细开发范围和版本合同见 [v0.1 开发合同](../../AIWork/Decisions/0002-v0.1-development-contract.md)，实时任务状态与阶段进度见 [v0.1 开发进度与任务状态](../../AIWork/Plans/v0.1-progress.md)。[POC-01](../../experiments/poc-01-pob2-headless/README.md) 与 Three.js 工作台已完成合成样例及本地实测角色的导入、多场景计算、换装/改点对比、收益权重审计、三层多语言与统一卡片组件验证（单元测试 `37/37` 通过）；跨流派脱敏夹具、单文件空目录断网验收与 PoB2 桌面端逐项数值对照完成后进入 `v0.1.0` 发布。
 
 ## 首个用户流程
 
