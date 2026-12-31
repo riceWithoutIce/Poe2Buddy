@@ -42,8 +42,8 @@ test("fetchPoeNinjaEconomy fetches official Exchange API, computes exalted value
       ok: true,
       status: 200,
       json: async () => ({
-        items: [{ id: "medveds-cleave", name: "Medved's Cleave" }],
-        lines: [{ id: "medveds-cleave", primaryValue: 2.5, volumePrimaryValue: 420, sparkline: { totalChange: 12.4 } }],
+        items: [{ id: "medveds-felling", name: "Medved's Felling" }],
+        lines: [{ id: "medveds-felling", primaryValue: 2.5, volumePrimaryValue: 420, sparkline: { totalChange: 12.4 } }],
       }),
     };
   };
@@ -57,7 +57,7 @@ test("fetchPoeNinjaEconomy fetches official Exchange API, computes exalted value
     });
     assert.equal(first.from_cache, false);
     assert.equal(calls, 2);
-    const medved = lookupNinjaPrice(first, "Medved's Cleave");
+    const medved = lookupNinjaPrice(first, "Medved's Felling");
     assert.equal(medved.divine_value, 2.5);
     assert.equal(medved.exalted_value, 750);
     const fmt = formatEconomyPrice(medved);
@@ -122,7 +122,7 @@ test("generateBuildRecommendations computes passive BFS distances, respects lock
     item_count: 2,
     rates: { divine: 1, exalted: 320, chaos: 15 },
     items: {
-      "medved's cleave": { name: "Medved's Cleave", divine_value: 3.2, exalted_value: 1024, change_7d_pct: 4.5 },
+      "medved's felling": { name: "Medved's Felling", divine_value: 3.2, exalted_value: 1024, change_7d_pct: 4.5 },
       "perfect robust rune": { name: "Perfect Robust Rune", divine_value: 0.25, exalted_value: 80, change_7d_pct: -2.1 },
     },
   };
@@ -173,7 +173,7 @@ test("generateBuildRecommendations computes passive BFS distances, respects lock
   assert.equal(robust.price_label, "80 ex");
 
   assert.equal(recs.skill.spirit_actions.length, 1);
-  const medved = recs.skill.supports.find((s) => s.name === "Medved's Cleave");
+  const medved = recs.skill.supports.find((s) => s.name === "Medved's Felling");
   assert.equal(medved.installed, false);
   assert.equal(medved.price_label, "3.2 div");
   const ff = recs.skill.supports.find((s) => s.name === "Feeding Frenzy II");
@@ -188,4 +188,104 @@ test("generateBuildRecommendations computes passive BFS distances, respects lock
   for (const a of recs.gear.augments) assert.ok(msgs[a.reason_key], `Missing i18n key: ${a.reason_key}`);
   for (const s of recs.skill.supports) assert.ok(msgs[s.reason_key], `Missing i18n key: ${s.reason_key}`);
   for (const sa of recs.skill.spirit_actions) assert.ok(msgs[sa.code], `Missing i18n key: ${sa.code}`);
+});
+
+test("generateWeaponBlueprints audits Squire/Player weapons, flags dead mods, and builds PoE2 rare crafting guides with valid i18n keys", async () => {
+  const { generateWeaponBlueprints } = await import("../src/recommendations/weapon-advisor.mjs");
+  const economy = {
+    items: {
+      "essence of battle": { name: "Essence of Battle", divine_value: 0.05, exalted_value: 16 },
+      "exalted orb": { name: "Exalted Orb", divine_value: 0.003, exalted_value: 1 },
+      "saqawal's rune of the sky": { name: "Saqawal's Rune of the Sky", divine_value: 0.06, exalted_value: 19 },
+    },
+  };
+  const buildOverview = {
+    equipment: {
+      "Weapon 1": {
+        name: "Storm Weaver",
+        base_type: "Chronal Sceptre",
+        rarity: "RARE",
+        rune_mods: [{ text: "Allies in your Presence have 10% increased Attack Speed" }],
+        explicits: [
+          { text: "Allies in your Presence deal 20 to 34 added Attack Fire Damage" },
+          { text: "Allies in your Presence have 14% increased Attack Speed" },
+          { text: "Minions have 39% increased maximum Life" },
+          { text: "70% increased Presence Area of Effect" },
+        ],
+      },
+      "Weapon 2": {
+        name: "Bramble Sanctuary",
+        base_type: "Tawhoan Tower Shield",
+        rarity: "RARE",
+        explicits: [
+          { text: "+198 to maximum Life" },
+          { text: "106% increased Armour" },
+          { text: "+33 to Strength" },
+          { text: "+35% to Fire Resistance" },
+        ],
+      },
+    },
+    companions: [
+      {
+        id: "companion:squire",
+        kind: "squire",
+        offence: { weapon: { total_weapon_dps: 533.8, aps: 1.65 } },
+        slots: {
+          "Weapon 1": {
+            name: "Sol Goad",
+            base_type: "Bolting Quarterstaff",
+            rarity: "RARE",
+            explicits: [
+              { text: "Adds 39 to 84 Physical Damage" },
+              { text: "Adds 106 to 154 Cold Damage" },
+              { text: "Hits with this Weapon Penetrate 21% Cold Resistance" },
+              { text: "Gain 45 Mana per enemy killed" },
+              { text: "22% increased Attack Speed" },
+              { text: "+4 to Level of all Melee Skills" },
+            ],
+          },
+        },
+      },
+    ],
+  };
+
+  const blueprints = generateWeaponBlueprints({ buildOverview, economy, league: "Conquerors of Wraeclast", lang: "cn" });
+  assert.equal(blueprints.length, 3);
+
+  const sqWep = blueprints.find((b) => b.id === "wep:squire:weapon1");
+  assert.ok(sqWep);
+  assert.equal(sqWep.prefixes.find((p) => p.label_key === "wepAffLocalPhysPct").status, "missing");
+  assert.equal(sqWep.prefixes.find((p) => p.label_key === "wepAffFlatPhysOrEle").status, "hit");
+  assert.equal(sqWep.suffixes.find((s) => s.label_key === "wepAffMeleeLevels").status, "hit");
+  assert.equal(sqWep.dead_mods.length, 1);
+  assert.match(sqWep.dead_mods[0].line, /Gain 45 Mana/i);
+  assert.ok(sqWep.crafting && sqWep.crafting.steps.length === 5);
+  const essenceMat = sqWep.crafting.steps[1].materials.find((m) => m.name === "Essence of Battle");
+  assert.equal(essenceMat.price_label, "16 ex");
+
+  const sceptre = blueprints.find((b) => b.id === "wep:player:weapon1");
+  assert.equal(sceptre.prefixes.find((p) => p.label_key === "wepAffSpiritPct").status, "missing");
+  assert.equal(sceptre.suffixes.find((s) => s.label_key === "wepAffStrength").status, "missing");
+  assert.ok(sceptre.crafting && sceptre.crafting.steps.length === 5);
+
+  const msgs = loadMessageTable().messages;
+  const check = (k) => assert.ok(msgs[k], `Missing weapon/craft i18n key: ${k}`);
+  for (const bp of blueprints) {
+    check(bp.title_key);
+    check(bp.subtitle_key);
+    if (bp.avoid_key) check(bp.avoid_key);
+    for (const b of bp.recommended_bases) check(b.note_key);
+    for (const p of bp.prefixes) check(p.label_key);
+    for (const s of bp.suffixes) check(s.label_key);
+    for (const d of bp.dead_mods) check(d.note_key);
+    for (const a of bp.augments) check(a.note_key);
+    if (bp.crafting) {
+      check(bp.crafting.title_key);
+      check(bp.crafting.stop_rule_key);
+      for (const st of bp.crafting.steps) {
+        check(st.title_key);
+        check(st.detail_key);
+      }
+    }
+  }
 });

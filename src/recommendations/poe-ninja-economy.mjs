@@ -11,6 +11,7 @@ const USER_AGENT = "Poe2Buddy/0.1 (local interactive build advisor)";
 
 export const POE2_NINJA_EXCHANGE_TYPES = [
   "Currency",
+  "Essences",
   "LineageSupportGems",
   "Runes",
   "Idols",
@@ -166,6 +167,7 @@ export function formatEconomyPrice(entry) {
   let label;
   if (div >= 1) label = `${Math.round(div * 10) / 10} div`;
   else if (ex != null && ex >= 1) label = `${Math.round(ex)} ex`;
+  else if (ex != null && ex > 0) label = `<1 ex`;
   else label = `${Math.round(div * 100) / 100} div`;
 
   const tier = div < 1.5 ? "budget" : (div < 12 ? "mid" : "endgame");

@@ -1,5 +1,6 @@
 import { buildPoe2dbUrl, buildPoeNinjaLadderUrl, buildTrade2ItemSearchUrl } from "./poe2db-links.mjs";
 import { formatEconomyPrice, lookupNinjaPrice } from "./poe-ninja-economy.mjs";
+import { generateWeaponBlueprints } from "./weapon-advisor.mjs";
 
 function cleanStat(raw) {
   return String(raw ?? "")
@@ -179,7 +180,7 @@ const ARCHETYPE_GEAR_CATALOG = {
 
 const ARCHETYPE_SUPPORT_CANDIDATES = {
   mechArchStrStackSquire: [
-    { name: "Medved's Cleave", target: "Summon Squire", kind: "lineage", reason_key: "advSupMedvedReason" },
+    { name: "Medved's Felling", target: "Summon Squire", kind: "lineage", reason_key: "advSupMedvedReason" },
     { name: "Vorana's Siege", target: "Summon Squire", kind: "lineage", reason_key: "advSupVoranaReason" },
     { name: "Brutus' Brain", target: "Summon Squire", kind: "lineage", reason_key: "advSupBrutusReason" },
     { name: "Close Combat II", target: "Summon Squire", kind: "support", reason_key: "advSupCloseCombatReason" },
@@ -357,7 +358,15 @@ export function generateBuildRecommendations({
       trade_url: buildTrade2ItemSearchUrl(league),
     }));
 
+  const weaponBlueprints = generateWeaponBlueprints({
+    buildOverview,
+    economy,
+    league,
+    lang,
+  });
+
   const gearRecs = {
+    weapons: weaponBlueprints,
     uniques: gearUniqueRecs,
     augments: runeRecs,
     rare_slots: rareSlotRecs,

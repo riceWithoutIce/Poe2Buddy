@@ -3470,6 +3470,446 @@
       "zh-CN": "召唤侍从核心攻速与更多伤害辅助宝石。",
       "zh-TW": "召喚侍從核心攻速與更多傷害輔助寶石。"
     },
+    "advGearSubWeapons": {
+      "en": "Weapons & Craft",
+      "zh-CN": "武器与做装",
+      "zh-TW": "武器與做裝"
+    },
+    "advGearSubUniques": {
+      "en": "Uniques & Slots",
+      "zh-CN": "暗金与防具",
+      "zh-TW": "暗金與防具"
+    },
+    "advGearSubAugments": {
+      "en": "Runes & Idols",
+      "zh-CN": "符文与神像",
+      "zh-TW": "符文與神像"
+    },
+    "wepAuditHitRatio": {
+      "en": "Core Affixes {hit}/{total}",
+      "zh-CN": "核心词缀 {hit}/{total}",
+      "zh-TW": "核心詞綴 {hit}/{total}"
+    },
+    "wepCompareCurrentBtn": {
+      "en": "Inspect Current",
+      "zh-CN": "对照当前装备",
+      "zh-TW": "對照目前裝備"
+    },
+    "wepBasesHeading": {
+      "en": "Recommended Base Types (poe2db)",
+      "zh-CN": "推荐底材（点击查编年史）",
+      "zh-TW": "推薦底材（點擊查編年史）"
+    },
+    "wepPrefixHeading": {
+      "en": "Prefix Priority (Audit vs Current)",
+      "zh-CN": "前缀优先级（对照当前武器）",
+      "zh-TW": "前綴優先級（對照目前武器）"
+    },
+    "wepSuffixHeading": {
+      "en": "Suffix Priority (Audit vs Current)",
+      "zh-CN": "后缀优先级（对照当前武器）",
+      "zh-TW": "後綴優先級（對照目前武器）"
+    },
+    "wepDeadModsHeading": {
+      "en": "Low-Value / Wasted Mod Detected",
+      "zh-CN": "检测到低效 / 占位词缀",
+      "zh-TW": "偵測到低效 / 佔位詞綴"
+    },
+    "wepAugmentsHeading": {
+      "en": "Recommended Sockets / Runes",
+      "zh-CN": "推荐插槽符文 / 神像",
+      "zh-TW": "推薦插槽符文 / 神像"
+    },
+    "wepCraftToggleBtn": {
+      "en": "Rare Crafting Guide (iLvl {ilvl}+)",
+      "zh-CN": "黄装做装参考（PoE2 通货流程 · 物等 {ilvl}+）",
+      "zh-TW": "黃裝做裝參考（PoE2 通貨流程 · 物等 {ilvl}+）"
+    },
+    "wepCraftStopLabel": {
+      "en": "Stop / Pivot Rule",
+      "zh-CN": "停手 / 止损线",
+      "zh-TW": "停手 / 止損線"
+    },
+    "wepRoleSquireMeleeTitle": {
+      "en": "Squire Primary Weapon (Output Core)",
+      "zh-CN": "侍从主手武器（整套输出发动机）",
+      "zh-TW": "侍從主手武器（整套輸出發動機）"
+    },
+    "wepRoleSquireMeleeSub": {
+      "en": "Every 1 base weapon DPS is multiplied by Squire's +653% Iron Will/Crown of Eyes pool.",
+      "zh-CN": "侍从千力法转攻会把每 1 点武器基伤成倍放大，优先高局部 DPS + 近战等级 + 攻速。",
+      "zh-TW": "侍從千力法轉攻會把每 1 點武器基傷成倍放大，優先高局部 DPS + 近戰等級 + 攻速。"
+    },
+    "wepRolePresenceSceptreTitle": {
+      "en": "Player Main-Hand Sceptre (Spirit & Presence Aura)",
+      "zh-CN": "主角主手权杖（精魂与存在光环杖）",
+      "zh-TW": "主角主手權杖（精魂與存在光環杖）"
+    },
+    "wepRolePresenceSceptreSub": {
+      "en": "Supplies Spirit headroom, ally flat attack damage, ally Attack Speed, and Presence AoE.",
+      "zh-CN": "核心职责：拉高精魂上限、为侍从提供高额点伤/攻速光环，并补充主角力量。",
+      "zh-TW": "核心職責：拉高精魂上限、為侍從提供高額點傷/攻速光環，並補充主角力量。"
+    },
+    "wepRoleTankShieldTitle": {
+      "en": "Player Off-Hand Shield (Block & Armour Core)",
+      "zh-CN": "主角副手塔盾（格挡与承伤核心）",
+      "zh-TW": "主角副手塔盾（格擋與承傷核心）"
+    },
+    "wepRoleTankShieldSub": {
+      "en": "Anchors WS I Block, Armour (shared via Fallen Formation), Life, Strength, and Resistances.",
+      "zh-CN": "支撑武器组 I 格挡、高护甲（还能通过胸甲共享给侍从）、高生命与力量抗性。",
+      "zh-TW": "支撐武器組 I 格擋、高護甲（還能透過胸甲共享給侍從）、高生命與力量抗性。"
+    },
+    "wepRolePlayerMeleeTitle": {
+      "en": "Player Primary Melee Weapon",
+      "zh-CN": "主角主力近战武器",
+      "zh-TW": "主角主力近戰武器"
+    },
+    "wepRolePlayerMeleeSub": {
+      "en": "Prioritize high local weapon DPS, +Melee Skill Levels, Attack Speed, and Crit.",
+      "zh-CN": "优先堆高局部武器 DPS、+近战技能等级、攻速与局部暴击。",
+      "zh-TW": "優先堆高局部武器 DPS、+近戰技能等級、攻速與局部暴擊。"
+    },
+    "wepRoleUtilitySwapTitle": {
+      "en": "Weapon Set II Swap (Utility / Debuff)",
+      "zh-CN": "武器组 II 副手切换（功能辅助）",
+      "zh-TW": "武器組 II 副手切換（功能輔助）"
+    },
+    "wepRoleUtilitySwapSub": {
+      "en": "Secondary utility weapon for Armor Break / Shock / Intimidate — swap back to WS I promptly.",
+      "zh-CN": "用于破甲/感电/威吓等辅助功能，不必投入过高造价，切完及时回持盾组。",
+      "zh-TW": "用於破甲/感電/威嚇等輔助功能，不必投入過高造價，切完及時回持盾組。"
+    },
+    "wepAvoidSquireIncDmg": {
+      "en": "Dilution trap: Iron Will + Crown of Eyes already grants massive inc%; avoid overpaying for generic \"% increased Elemental Damage with Attacks\" or Mana-on-Kill suffixes.",
+      "zh-CN": "避坑提示：千力法转攻已自带巨量 inc%，别高价买普通「攻击元素伤 %」或回蓝/吸蓝后缀，优先把预算砸在局部 DPS、+近战等级、攻速与暴击。",
+      "zh-TW": "避坑提示：千力法轉攻已自帶巨量 inc%，別高價買普通「攻擊元素傷 %」或回藍/吸藍後綴，優先把預算砸在局部 DPS、+近戰等級、攻速與暴擊。"
+    },
+    "wepAvoidPlayerSelfDmg": {
+      "en": "Avoid trap: Spell Damage or player-only weapon mods do almost nothing for Squire — focus strictly on Spirit%, Ally Flat/AS, Strength, and Presence AoE.",
+      "zh-CN": "避坑提示：主角自身法伤/单人攻击词缀对千力侍从几乎零收益，只盯精魂 %、存在友军点伤/攻速、力量与存在范围。",
+      "zh-TW": "避坑提示：主角自身法傷/單人攻擊詞綴對千力侍從幾乎零收益，只盯精魂 %、存在友軍點傷/攻速、力量與存在範圍。"
+    },
+    "wepAvoidShieldLowBase": {
+      "en": "Avoid low-base shields: Iron Reflexes + Fallen Formation scale directly off high local Armour.",
+      "zh-CN": "避坑提示：胸甲按主角装备总护甲共享给侍从，别选低护甲底材，优先高护甲塔盾或终局换 Svalinn。",
+      "zh-TW": "避坑提示：胸甲按主角裝備總護甲共享給侍從，別選低護甲底材，優先高護甲塔盾或終局換 Svalinn。"
+    },
+    "wepAvoidGenericLowDps": {
+      "en": "Avoid low base DPS weapons even if suffixes look good; local damage prefixes drive the base pool.",
+      "zh-CN": "避坑提示：局部物理/元素基伤前缀是乘法基数，切忌为了单条后缀牺牲武器总 DPS。",
+      "zh-TW": "避坑提示：局部物理/元素基傷前綴是乘法基數，切忌為了單條後綴犧牲武器總 DPS。"
+    },
+    "wepAvoidSwapSpirit": {
+      "en": "Keep WS II skills light so swapping never drops WS I Spirit below zero.",
+      "zh-CN": "避坑提示：确保武器组 II 不会把常驻战旗/光环精魂顶成负数。",
+      "zh-TW": "避坑提示：確保武器組 II 不會把常駐戰旗/光環精魂頂成負數。"
+    },
+    "wepBaseBoltingQs": {
+      "en": "Balanced high APS + Lightning base (ideal for Whirling Assault + Tempest Bell)",
+      "zh-CN": "高攻速 + 闪电混伤均衡底材（旋风击 + 风暴之钟主流）",
+      "zh-TW": "高攻速 + 閃電混傷均衡底材（旋風擊 + 風暴之鐘主流）"
+    },
+    "wepBaseSlicingQs": {
+      "en": "High physical base & crit ceiling for Iron Rune scaling",
+      "zh-CN": "高物理基伤与暴击上限（适合大物理 + 铁符文放大）",
+      "zh-TW": "高物理基傷與暴擊上限（適合大物理 + 鐵符文放大）"
+    },
+    "wepBaseCracklingQs": {
+      "en": "Pure Lightning base synergizing with Shock & Tempest Bell",
+      "zh-CN": "纯电底材，天然契合感电与风暴之钟穿透体系",
+      "zh-TW": "純電底材，天然契合感電與風暴之鐘穿透體系"
+    },
+    "wepBaseOmenSceptre": {
+      "en": "Grants Malice aura (Critical Weakness stacks — huge Squire crit boost)",
+      "zh-CN": "自带 Malice 恶意光环（叠暴击弱点，大幅抬升侍从暴击率）",
+      "zh-TW": "自帶 Malice 惡意光環（疊暴擊弱點，大幅抬升侍從暴擊率）"
+    },
+    "wepBaseShrineSceptre": {
+      "en": "Grants Purity aura on Sceptre (can free up Belt slot for Ingenuity/Mageblood)",
+      "zh-CN": "自带元素纯洁光环（可解放腰带位进阶 Ingenuity / Mageblood）",
+      "zh-TW": "自帶元素純潔光環（可解放腰帶位進階 Ingenuity / Mageblood）"
+    },
+    "wepBaseChronalSceptre": {
+      "en": "Current base — grants Transience utility skill + 100 base Spirit",
+      "zh-CN": "当前底材，自带 Transience 刹那技能与 100 基础精魂",
+      "zh-TW": "目前底材，自帶 Transience 剎那技能與 100 基礎精魂"
+    },
+    "wepBaseTawhoanShield": {
+      "en": "Top-tier high-Armour Tower Shield base for Iron Reflexes & Fallen Formation",
+      "zh-CN": "顶阶高护甲塔盾底材，完美契合铁影转甲与胸甲护甲共享",
+      "zh-TW": "頂階高護甲塔盾底材，完美契合鐵影轉甲與胸甲護甲共享"
+    },
+    "wepBaseDreadLongsword": {
+      "en": "Implicit Intimidate on Kill in Presence",
+      "zh-CN": "基底自带击杀威吓存在范围内敌人",
+      "zh-TW": "基底自帶擊殺威嚇存在範圍內敵人"
+    },
+    "wepAffLocalPhysPct": {
+      "en": "Local % increased Physical Damage (T1–T2)",
+      "zh-CN": "局部高阶 % 物理伤害提高（T1–T2）",
+      "zh-TW": "局部高階 % 物理傷害提高（T1–T2）"
+    },
+    "wepAffFlatPhysOrEle": {
+      "en": "High Flat Physical or Elemental Damage",
+      "zh-CN": "高阶固定物理或元素点伤（双高 T1 点伤）",
+      "zh-TW": "高階固定物理或元素點傷（雙高 T1 點傷）"
+    },
+    "wepAffElemPenOrExtra": {
+      "en": "Elemental Penetration (Desecrated) / Gain % Extra Damage",
+      "zh-CN": "元素抗性穿透（亵渎词缀）/ 额外元素伤害",
+      "zh-TW": "元素抗性穿透（褻瀆詞綴）/ 額外元素傷害"
+    },
+    "wepAffMeleeLevels": {
+      "en": "+(4–7) to Level of all Melee Skills",
+      "zh-CN": "+(4–7) 所有近战技能等级（核心乘区）",
+      "zh-TW": "+(4–7) 所有近戰技能等級（核心乘區）"
+    },
+    "wepAffLocalAttackSpeed": {
+      "en": "Local (20–27)% increased Attack Speed",
+      "zh-CN": "局部 (20–27)% 攻击速度提高",
+      "zh-TW": "局部 (20–27)% 攻擊速度提高"
+    },
+    "wepAffLocalCritOrBonus": {
+      "en": "Local +Critical Hit Chance or +Critical Damage Bonus",
+      "zh-CN": "局部 +暴击率 或 +暴击伤害加成",
+      "zh-TW": "局部 +暴擊率 或 +暴擊傷害加成"
+    },
+    "wepAffSpiritPct": {
+      "en": "(40–60)% increased Spirit (pushes Sceptre to 150–180+ Spirit)",
+      "zh-CN": "(40–60)% 精魂提高（把权杖精魂拉到 150–180+）",
+      "zh-TW": "(40–60)% 精魂提高（把權杖精魂拉到 150–180+）"
+    },
+    "wepAffAllyFlatDmg": {
+      "en": "Allies in Presence deal high Added Attack Damage (Fire/Light/Phys)",
+      "zh-CN": "存在范围内友军附加高额攻击点伤（火/电/物）",
+      "zh-TW": "存在範圍內友軍附加高額攻擊點傷（火/電/物）"
+    },
+    "wepAffAllyIncDmg": {
+      "en": "Allies in Presence deal % increased Damage",
+      "zh-CN": "存在范围内友军伤害提高 %",
+      "zh-TW": "存在範圍內友軍傷害提高 %"
+    },
+    "wepAffAllyAttackSpeed": {
+      "en": "Allies in Presence have (16–25)% increased Attack Speed",
+      "zh-CN": "存在范围内友军攻击速度提高 (16–25)%",
+      "zh-TW": "存在範圍內友軍攻擊速度提高 (16–25)%"
+    },
+    "wepAffStrength": {
+      "en": "+(28–35) to Strength (feeds Sturdy Ally directly)",
+      "zh-CN": "+(28–35) 力量（直接放大侍从千力继承）",
+      "zh-TW": "+(28–35) 力量（直接放大侍從千力繼承）"
+    },
+    "wepAffPresenceOrAllyCrit": {
+      "en": "% Presence Area of Effect / Allies Critical Hit Chance",
+      "zh-CN": "存在范围扩大 % / 存在范围内友军暴击率",
+      "zh-TW": "存在範圍擴大 % / 存在範圍內友軍暴擊率"
+    },
+    "wepAffMaxLife": {
+      "en": "+(160–200) to maximum Life",
+      "zh-CN": "+(160–200) 最大生命",
+      "zh-TW": "+(160–200) 最大生命"
+    },
+    "wepAffLocalArmour": {
+      "en": "High Local Armour (% + Flat, 900–1200+ total)",
+      "zh-CN": "高阶局部护甲（% + 固定，总护甲 900–1200+）",
+      "zh-TW": "高階局部護甲（% + 固定，總護甲 900–1200+）"
+    },
+    "wepAffBlockChance": {
+      "en": "% increased Block chance",
+      "zh-CN": "格挡几率提高 %",
+      "zh-TW": "格擋機率提高 %"
+    },
+    "wepAffMaxOrEleRes": {
+      "en": "+Maximum Resistance or High Single/All Elemental Resistance",
+      "zh-CN": "+最大抗性 或 高额元素抗性",
+      "zh-TW": "+最大抗性 或 高額元素抗性"
+    },
+    "wepAffChaosRes": {
+      "en": "+Chaos Resistance",
+      "zh-CN": "+混沌抗性",
+      "zh-TW": "+混沌抗性"
+    },
+    "wepAffElemDmgAtk": {
+      "en": "% increased Elemental Damage with Attacks",
+      "zh-CN": "攻击元素伤害提高 %",
+      "zh-TW": "攻擊元素傷害提高 %"
+    },
+    "wepAffUtilityDebuff": {
+      "en": "Armour Break / Shock Magnitude / Exposure / Intimidate",
+      "zh-CN": "破甲效果 / 感电幅度 / 暴露 / 威吓辅助词缀",
+      "zh-TW": "破甲效果 / 感電幅度 / 暴露 / 威嚇輔助詞綴"
+    },
+    "wepDeadSquireMana": {
+      "en": "Wasted suffix on Squire — replace with Local Crit Chance or Crit Damage Bonus.",
+      "zh-CN": "侍从几乎用不上回蓝/吸蓝后缀，属于明显可提上限的占位废词缀（优先换暴击率/暴伤）。",
+      "zh-TW": "侍從幾乎用不上回藍/吸藍後綴，屬於明顯可提上限的佔位廢詞綴（優先換暴擊率/暴傷）。"
+    },
+    "wepDeadSquireDilutedInc": {
+      "en": "Heavily diluted by +653% Iron Will + Crown of Eyes.",
+      "zh-CN": "被千力法转攻严重稀释，收益远低于局部基伤与 +近战等级。",
+      "zh-TW": "被千力法轉攻嚴重稀釋，收益遠低於局部基傷與 +近戰等級。"
+    },
+    "wepDeadSceptreMinionLife": {
+      "en": "Defensive placeholder — if Squire never dies, swap this suffix for +Strength or Allies Crit.",
+      "zh-CN": "防御向占位后缀：若侍从实战无生存压力，后期可换成 +力量 或 友军暴击 拔高上限。",
+      "zh-TW": "防禦向佔位後綴：若侍從實戰無生存壓力，後期可換成 +力量 或 友軍暴擊 拔高上限。"
+    },
+    "wepDeadGenericMana": {
+      "en": "Low-value placeholder mod.",
+      "zh-CN": "低收益占位词缀，做装或换装时优先替换。",
+      "zh-TW": "低收益佔位詞綴，做裝或換裝時優先替換。"
+    },
+    "wepDeadThorns": {
+      "en": "Thorns mod is low value here — prefer Strength / Block / Chaos Res.",
+      "zh-CN": "荆棘词缀收益较低，优先换力量/格挡/混沌抗。",
+      "zh-TW": "荊棘詞綴收益較低，優先換力量/格擋/混沌抗。"
+    },
+    "wepAugSycophantNote": {
+      "en": "+20% random Extra Element at -20% all Ele Res (safe when covered by Unspoken Bond + Banners).",
+      "zh-CN": "提供 20% 随机元素额外伤，代价 -20% 全抗（有伙伴天赋与战旗兜底时收益极高）。",
+      "zh-TW": "提供 20% 隨機元素額外傷，代價 -20% 全抗（有夥伴天賦與戰旗兜底時收益極高）。"
+    },
+    "wepAugStormNote": {
+      "en": "Adds Lightning damage + Shock magnitude on swap weapon.",
+      "zh-CN": "副手补闪电点伤与感电幅度。",
+      "zh-TW": "副手補閃電點傷與感電幅度。"
+    },
+    "craftSquireQsTitle": {
+      "en": "PoE2 Crafting Path: High-DPS +Melee Quarterstaff",
+      "zh-CN": "PoE2 黄装制作路线：高 DPS + 近战等级长杖",
+      "zh-TW": "PoE2 黃裝製作路線：高 DPS + 近戰等級長杖"
+    },
+    "craftSquireQsStop": {
+      "en": "Stop rule: If 2 prefixes hit T1–T2 damage + (+4~+6) Melee + >20% AS, keep & sell/use — avoid burning expensive Omens on low-iLvl bases.",
+      "zh-CN": "停手线：若已凑出 2 条高阶伤害前缀 + (+4~+6) 近战等级 + 20%+ 攻速即可先用或挂市集回血；切忌在低物等底材上硬砸昂贵预兆。",
+      "zh-TW": "停手線：若已湊出 2 條高階傷害前綴 + (+4~+6) 近戰等級 + 20%+ 攻速即可先用或掛市集回血；切忌在低物等底材上硬砸昂貴預兆。"
+    },
+    "craftSceptreTitle": {
+      "en": "PoE2 Crafting Path: High-Spirit Presence Sceptre",
+      "zh-CN": "PoE2 黄装制作路线：高精魂存在光环权杖",
+      "zh-TW": "PoE2 黃裝製作路線：高精魂存在光環權杖"
+    },
+    "craftSceptreStop": {
+      "en": "Stop rule: Keep any Sceptre with >140 Spirit + Ally Attack Speed + 1–2 high Ally Flat prefixes; lock T1 Spirit% before heavy Exalting.",
+      "zh-CN": "停手线：出到 140+ 精魂 + 友军攻速 + 1~2 条友军高点伤即可上岗；高成本崇高精修前务必先分裂锁住 T1 精魂% 或 T1 友军攻速。",
+      "zh-TW": "停手線：出到 140+ 精魂 + 友軍攻速 + 1~2 條友軍高點傷即可上崗；高成本崇高精修前務必先分裂鎖住 T1 精魂% 或 T1 友軍攻速。"
+    },
+    "craftShieldTitle": {
+      "en": "PoE2 Crafting Path: High-Armour +Life +Strength Tower Shield",
+      "zh-CN": "PoE2 黄装制作路线：高护甲高生命力量塔盾",
+      "zh-TW": "PoE2 黃裝製作路線：高護甲高生命力量塔盾"
+    },
+    "craftShieldStop": {
+      "en": "Stop rule: Your current Bramble Sanctuary (1011 Armour, +198 Life, +33 Str, +35% Fire, +2% Max Light) is already near-bis for rare shields; only recraft if chasing >1200 Armour + Block%.",
+      "zh-CN": "停手线：若已达 1000+ 护甲 + 180+ 生命 + 30+ 力量 + 高抗性即接近稀有塔盾毕业，不必盲目重做，除非追求 1200+ 护甲或直接转终局 Svalinn。",
+      "zh-TW": "停手線：若已達 1000+ 護甲 + 180+ 生命 + 30+ 力量 + 高抗性即接近稀有塔盾畢業，不必盲目重做，除非追求 1200+ 護甲或直接轉終局 Svalinn。"
+    },
+    "craftMeleeWepTitle": {
+      "en": "PoE2 Crafting Path: High-DPS Rare Melee Weapon",
+      "zh-CN": "PoE2 黄装制作路线：高 DPS 稀有近战武器",
+      "zh-TW": "PoE2 黃裝製作路線：高 DPS 稀有近戰武器"
+    },
+    "craftStepBaseQualTitle": {
+      "en": "Base Selection & Quality",
+      "zh-CN": "选底材与白装提品质",
+      "zh-TW": "選底材與白裝提品質"
+    },
+    "craftStepMagicStartTitle": {
+      "en": "Magic Base / Essence Target Start",
+      "zh-CN": "蓝装起手 / 精华定向出词",
+      "zh-TW": "藍裝起手 / 精華定向出詞"
+    },
+    "craftStepRegalFractureTitle": {
+      "en": "Regal Upgrade & Fracture Core T1",
+      "zh-CN": "富豪升金与分裂锁核心 T1",
+      "zh-TW": "富豪升金與分裂鎖核心 T1"
+    },
+    "craftStepExaltOmenTitle": {
+      "en": "Exalt Fill & Omen/Chaos Surgical Fix",
+      "zh-CN": "崇高补词缀 + 预兆/混沌去废词",
+      "zh-TW": "崇高補詞綴 + 預兆/混沌去廢詞"
+    },
+    "craftStepDesecrateSocketTitle": {
+      "en": "Desecration / Sockets & Final Vaal",
+      "zh-CN": "亵渎词缀 / 打满双孔与符文收尾",
+      "zh-TW": "褻瀆詞綴 / 打滿雙孔與符文收尾"
+    },
+    "craftStepSocketFinishTitle": {
+      "en": "Socket & Augment Finish",
+      "zh-CN": "打孔镶嵌神像收尾",
+      "zh-TW": "打孔鑲嵌神像收尾"
+    },
+    "craftSquireQsStep1": {
+      "en": "Pick iLvl 81+ white/magic Bolting or Crackling Quarterstaff; apply Blacksmith's Whetstones to 20% Quality first (multiplicative local Phys in PoE2) and Artificer's Orbs for 2 sockets.",
+      "zh-CN": "准备物等 81+ 的 Bolting / Crackling Quarterstaff 底材（解锁顶阶伤害与 +5/+6 近战等级），先用磨刀石打满 20% 品质并用工匠石开满 2 孔。",
+      "zh-TW": "準備物等 81+ 的 Bolting / Crackling Quarterstaff 底材（解鎖頂階傷害與 +5/+6 近戰等級），先用磨刀石打滿 20% 品質並用工匠石開滿 2 孔。"
+    },
+    "craftSquireQsStep2": {
+      "en": "On white bases use Transmutation + Augmentation (or Essence of Battle / Electricity) to hunt a T1–T2 local % Phys / Flat Damage prefix or +Melee Levels suffix.",
+      "zh-CN": "白底用蜕变+增幅反复筛，或直接拍战斗精华 / 闪电精华定向出高阶物理/元素伤害或近战核心词缀（PoE2 无重铸石，出废蓝底直接换下一根底材）。",
+      "zh-TW": "白底用蛻變+增幅反覆篩，或直接拍戰鬥精華 / 閃電精華定向出高階物理/元素傷害或近戰核心詞綴（PoE2 無重鑄石，出廢藍底直接換下一根底材）。"
+    },
+    "craftSquireQsStep3": {
+      "en": "Regal (or Greater Essence) into Rare. If you hit T1 % Phys or +5/+6 Melee Skills on a 4-mod rare, consider Fracturing Orb to lock the anchor mod permanently.",
+      "zh-CN": "蓝底出 2 条好词后拍富豪石（或高阶精华）升金；若 4 词中出现 T1 局部 % 物理或 +5/+6 近战等级，中高预算可用分裂石尝试永久锁死核心词缀。",
+      "zh-TW": "藍底出 2 條好詞後拍富豪石（或高階精華）升金；若 4 詞中出現 T1 局部 % 物理或 +5/+6 近戰等級，中高預算可用分裂石嘗試永久鎖死核心詞綴。"
+    },
+    "craftSquireQsStep4": {
+      "en": "Fill open affixes with Exalted Orbs (pair with Sinistral/Dextral Exaltation Omens to target prefix vs suffix). Use Omen of Whittling + Chaos Orb to surgically reroll low-iLvl dead mods like Mana-on-Kill.",
+      "zh-CN": "用崇高石补齐空词缀（高预算可配合左/右手崇高预兆定向补前缀或后缀）；若歪出击杀回蓝等低物等废词，用削切预兆（Omen of Whittling）+ 混沌石精准换掉最低物等词缀。",
+      "zh-TW": "用崇高石補齊空詞綴（高預算可配合左/右手崇高預兆定向補前綴或後綴）；若歪出擊殺回藍等低物等廢詞，用削切預兆（Omen of Whittling）+ 混沌石精準換掉最低物等詞綴。"
+    },
+    "craftSquireQsStep5": {
+      "en": "Add Desecrated penetration prefix if open, socket Saqawal's Rune of the Sky + Idol of the Sycophant (or dual Iron Runes for pure Phys). Only Vaal Orb for a 3rd socket if you accept brick risk.",
+      "zh-CN": "有空位可走深渊亵渎补元素穿透前缀，最后镶嵌 Saqawal's Rune of the Sky + Idol of the Sycophant（纯物理流可插双铁符文）。Vaal 赌 3 孔有毁装风险，非终局慎点。",
+      "zh-TW": "有空位可走深淵褻瀆補元素穿透前綴，最後鑲嵌 Saqawal's Rune of the Sky + Idol of the Sycophant（純物理流可插雙鐵符文）。Vaal 賭 3 孔有毀裝風險，非終局慎點。"
+    },
+    "craftSceptreStep1": {
+      "en": "Start with iLvl 80+ Omen Sceptre (Malice crit aura) or Shrine Sceptre (Purity aura) and max out 20% Quality + Socket.",
+      "zh-CN": "挑选物等 80+ 的 Omen Sceptre（恶意暴击光环）或 Shrine Sceptre（纯洁抗性光环），提满 20% 品质并开好符文孔。",
+      "zh-TW": "挑選物等 80+ 的 Omen Sceptre（惡意暴擊光環）或 Shrine Sceptre（純潔抗性光環），提滿 20% 品質並開好符文孔。"
+    },
+    "craftSceptreStep2": {
+      "en": "Roll magic bases with Transmutation + Augmentation or Essence of Command until you hit high % increased Spirit or T1 Ally Added Attack Damage.",
+      "zh-CN": "白底用蜕变+增幅或统御精华（Essence of Command）起手，优先筛出高阶 % 精魂提高 或 顶阶存在友军攻击点伤。",
+      "zh-TW": "白底用蛻變+增幅或統御精華（Essence of Command）起手，優先篩出高階 % 精魂提高 或 頂階存在友軍攻擊點傷。"
+    },
+    "craftSceptreStep3": {
+      "en": "Regal into Rare looking for Allies Attack Speed / +Strength / Presence AoE. Fracture T1 Spirit% or T1 Allies Attack Speed before heavy investment.",
+      "zh-CN": "富豪升金瞄准友军攻速、+力量或存在范围；若已出顶阶 % 精魂或友军攻速，可先用分裂石锁词再做精修。",
+      "zh-TW": "富豪升金瞄準友軍攻速、+力量或存在範圍；若已出頂階 % 精魂或友軍攻速，可先用分裂石鎖詞再做精修。"
+    },
+    "craftSceptreStep4": {
+      "en": "Use Exalted Orbs for open prefix/suffix slots and Omen of Whittling + Chaos Orb to remove low-tier caster/mana mods.",
+      "zh-CN": "崇高石补满剩余前后缀，配合削切预兆 + 混沌石洗掉低阶回蓝/法伤等无效占位词缀。",
+      "zh-TW": "崇高石補滿剩餘前後綴，配合削切預兆 + 混沌石洗掉低階回藍/法傷等無效佔位詞綴。"
+    },
+    "craftSceptreStep5": {
+      "en": "Socket Snake Idol (+10% Ally Attack Speed in Presence) for maximum Squire DPS.",
+      "zh-CN": "最后镶嵌 Snake Idol（存在范围内友军 +10% 攻速），立刻放大侍从攻速。",
+      "zh-TW": "最後鑲嵌 Snake Idol（存在範圍內友軍 +10% 攻速），立刻放大侍從攻速。"
+    },
+    "craftShieldStep1": {
+      "en": "Pick iLvl 81+ Tawhoan Tower Shield, apply Armourer's Scraps to 20% Quality and Artificer's Orb to socket.",
+      "zh-CN": "选物等 81+ Tawhoan Tower Shield 底材，先用护甲片打满 20% 品质并开孔。",
+      "zh-TW": "選物等 81+ Tawhoan Tower Shield 底材，先用護甲片打滿 20% 品質並開孔。"
+    },
+    "craftShieldStep2": {
+      "en": "Use Transmutation + Augmentation or Essence of the Body to land high maximum Life + local % Armour.",
+      "zh-CN": "蓝底起手或拍生命精华（Essence of the Body），优先锁定高最大生命 + 高局部 % 护甲前缀。",
+      "zh-TW": "藍底起手或拍生命精華（Essence of the Body），優先鎖定高最大生命 + 高局部 % 護甲前綴。"
+    },
+    "craftShieldStep3": {
+      "en": "Regal into Rare; lock T1 Life or T1 % Armour with Fracturing Orb if aiming for 1100+ Armour endgame shield.",
+      "zh-CN": "富豪升金；若追求 1100+ 护甲毕业盾，可先分裂锁住 T1 生命或 T1 局部护甲。",
+      "zh-TW": "富豪升金；若追求 1100+ 護甲畢業盾，可先分裂鎖住 T1 生命或 T1 局部護甲。"
+    },
+    "craftShieldStep4": {
+      "en": "Exalt suffixes for +Strength, % Block, +Max Resistance or Chaos Resistance, then socket Ox Idol.",
+      "zh-CN": "崇高补后缀追求 +力量、格挡%、+最大抗或混沌抗，最后镶嵌公牛雕像（Ox Idol）。",
+      "zh-TW": "崇高補後綴追求 +力量、格擋%、+最大抗或混沌抗，最後鑲嵌公牛雕像（Ox Idol）。"
+    },
     "mechBpIronWillNoCoeTitle": {
       "en": "Iron Will Equipped Without Spell-to-Attack Conversion",
       "zh-CN": "已穿戴 Iron Will 但缺少法伤转攻击闭环",

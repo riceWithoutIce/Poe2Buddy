@@ -310,6 +310,77 @@ h1{
   height:22px;padding:0 7px;font-size:10px;background:#10201d;border:1px solid #3a6b62;color:#9ee3d4;cursor:pointer;
 }
 .adv-locate-btn:hover{border-color:#6ed0bc;color:#dcfff7;background:#18332e}
+.adv-subcats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:-2px}
+.adv-subcats button{
+  height:22px;font-size:10px;background:#0d0c0a;border:1px solid #2c261c;color:#968d7d;cursor:pointer;
+}
+.adv-subcats button[aria-pressed="true"]{
+  color:#f0dca9;border-color:#786036;background:#211a0f;
+}
+.wep-card{
+  background:rgba(13,12,10,.94);border:1px solid #473a26;padding:8px 9px;display:grid;gap:7px;
+}
+.wep-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.wep-title{font-size:12px;font-weight:700;color:#f3e2bc;line-height:1.3}
+.wep-cur-line{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:4px 7px;background:#090807;border:1px solid #2e271d;font-size:10.5px;color:#dfd4be;
+}
+.wep-block{display:grid;gap:4px}
+.wep-block-label{font-size:10px;font-weight:700;color:#b9a57c;letter-spacing:.02em}
+.wep-bases{display:grid;gap:3px}
+.wep-base-row{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:3px 6px;background:rgba(20,18,14,.85);border:1px solid #2c261d;font-size:10px;
+}
+.wep-base-name{color:#ebd9ac;font-weight:600;white-space:nowrap}
+.wep-base-note{color:#a89f8d;font-size:9.5px;flex:1;min-width:0}
+.wep-affix-list{display:grid;gap:3px}
+.wep-affix-row{
+  display:grid;grid-template-columns:14px 24px minmax(0,1fr);gap:5px;align-items:start;
+  padding:3px 5px;background:rgba(18,17,15,.82);border:1px solid #26221b;font-size:10px;line-height:1.35;
+}
+.wep-affix-row.hit{border-color:#2c5244;background:rgba(15,32,26,.62)}
+.wep-affix-row.miss{border-color:#4d3228;background:rgba(32,18,14,.55)}
+.wep-tier{
+  font-size:9px;font-weight:700;text-align:center;padding:0 3px;border:1px solid #59472a;
+  color:#f0d28b;background:#1c160d;
+}
+.wep-affix-hit-text{display:block;font-size:9.5px;color:#8edbc2;margin-top:1px}
+.wep-dead-box{
+  padding:5px 7px;border:1px solid #754c24;background:rgba(44,29,12,.7);display:grid;gap:2px;font-size:10px;color:#f3cf88;
+}
+.wep-avoid-box{
+  padding:5px 7px;border:1px solid #59332b;background:rgba(36,16,14,.62);font-size:10px;color:#e8b4a8;line-height:1.38;
+}
+.craft-details{border:1px solid #4c3d26;background:rgba(16,14,10,.92)}
+.craft-summary{
+  list-style:none;cursor:pointer;padding:6px 8px;font-size:11px;font-weight:700;color:var(--gold-bright);
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  background:linear-gradient(180deg,#251d11,#16110a);
+}
+.craft-summary::-webkit-details-marker{display:none}
+.craft-body{padding:7px 8px;display:grid;gap:6px;border-top:1px solid #352c1e}
+.craft-step{
+  display:grid;grid-template-columns:18px minmax(0,1fr);gap:6px;align-items:start;
+  padding:5px 6px;background:rgba(10,10,9,.86);border:1px solid #2b251c;
+}
+.craft-num{
+  width:18px;height:18px;line-height:16px;text-align:center;border-radius:50%;
+  border:1px solid #8a6d3b;background:#1d160d;color:#f3dea0;font-size:9.5px;font-weight:700;
+}
+.craft-step-title{font-size:10.5px;font-weight:700;color:#eee1c6;margin-bottom:2px}
+.craft-step-desc{font-size:10px;color:#b8ae9c;line-height:1.4}
+.craft-mats{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.craft-mat{
+  display:inline-flex;align-items:center;gap:3px;font-size:9.5px;padding:1px 5px;
+  background:#15120d;border:1px solid #4a3d27;color:#e7d3a0;text-decoration:none;
+}
+.craft-mat:hover{border-color:var(--gold);color:#fff2cc;background:#261e12}
+.craft-mat small{color:#8ce0c5;font-weight:700}
+.craft-stop{
+  padding:5px 7px;background:rgba(24,42,36,.58);border:1px solid #316152;font-size:10px;color:#b2e8d7;line-height:1.4;
+}
 .diag-subtabs button:last-child{border-right:0}
 .diag-subtabs button:hover{color:#e6d9be;background:rgba(173,146,90,.08)}
 .diag-subtabs button[aria-pressed="true"]{
@@ -6383,6 +6454,7 @@ let mechOpen = true;
 let diagOpen = window.innerWidth >= 1520;
 let activeDiagTab = overview.recommendations ? 'advice' : 'overview'; // 'advice' | 'overview' | 'compare' | 'scaling'
 let activeAdvCat = 'passive'; // 'passive' | 'gear' | 'skill'
+let activeAdvGearSub = 'weapons'; // 'weapons' | 'uniques' | 'augments'
 let liveRecommendations = overview.recommendations ?? null;
 let advisorFetchState = { loading: false, error: null };
 let activeCoreProfileId = overviewScaling?.default_profile_id ?? overviewScaling?.profiles?.[0]?.id ?? null;
@@ -8580,34 +8652,132 @@ function renderAdviceTabHtml() {
       ` : ''}
     `;
   } else if (activeAdvCat === 'gear') {
+    const weapons = rec.gear?.weapons ?? [];
     const uniques = rec.gear?.uniques ?? [];
     const augments = rec.gear?.augments ?? [];
     const rares = rec.gear?.rare_slots ?? [];
-    listHtml = `
-      ${uniques.length ? `
-        <div class="ledger-group">
-          <div class="ledger-heading">${escapeHtml(tr('advGearUniquesTitle'))}</div>
-          ${uniques.map((u) => `
-            <div class="adv-card">
-              <div class="adv-card-top">
-                <span class="adv-card-title" title="${escapeHtml(u.name)}">${escapeHtml(locGameEntity(u.name))}</span>
-                <span class="adv-pills">
-                  ${u.price_label ? `<span class="adv-pill price">${escapeHtml(u.price_label)}</span>` : ''}
-                  <span class="adv-pill ${escapeHtml(u.tier || 'mid')}">${escapeHtml(tierLabel(u.tier))}</span>
-                </span>
+
+    const renderWeaponBlueprintHtml = (w) => {
+      const ownerTag = w.owner === 'companion' ? tr('mechOwnerCompanion') : tr('mechOwnerPlayer');
+      const curName = w.current_item ? `${locGameEntity(w.current_item.name)}${w.current_item.base_type ? ` (${locGameEntity(w.current_item.base_type)})` : ''}` : '—';
+      const renderAffixList = (list) => (list ?? []).map((a) => `
+        <div class="wep-affix-row ${a.status === 'hit' ? 'hit' : 'miss'}">
+          <span>${a.status === 'hit' ? '✅' : '❌'}</span>
+          <span class="wep-tier">${escapeHtml(a.tier)}</span>
+          <div>
+            <div>${escapeHtml(tr(a.label_key))}</div>
+            ${a.matched_line ? `<span class="wep-affix-hit-text">${escapeHtml(locGameMod(a.matched_line))}</span>` : ''}
+          </div>
+        </div>
+      `).join('');
+
+      const craftHtml = w.crafting ? `
+        <details class="craft-details">
+          <summary class="craft-summary">
+            <span>🛠️ ${escapeHtml(tr('wepCraftToggleBtn', { ilvl: w.crafting.ilvl_req }))}</span>
+            <span>▾</span>
+          </summary>
+          <div class="craft-body">
+            <div class="adv-card-title">${escapeHtml(tr(w.crafting.title_key))}</div>
+            ${(w.crafting.steps ?? []).map((st) => `
+              <div class="craft-step">
+                <span class="craft-num">${st.step}</span>
+                <div>
+                  <div class="craft-step-title">${escapeHtml(tr(st.title_key))}</div>
+                  <div class="craft-step-desc">${escapeHtml(tr(st.detail_key))}</div>
+                  ${(st.materials ?? []).length ? `
+                    <div class="craft-mats">
+                      ${st.materials.map((mat) => `
+                        <a class="craft-mat" href="${escapeHtml(mat.poe2db_url)}" target="_blank" rel="noopener">
+                          <span>${escapeHtml(locGameEntity(mat.name))}</span>
+                          ${mat.price_label ? `<small>${escapeHtml(mat.price_label)}</small>` : ''}
+                        </a>
+                      `).join('')}
+                    </div>
+                  ` : ''}
+                </div>
               </div>
-              <div class="adv-card-sub">${escapeHtml(u.owner === 'companion' ? tr('mechOwnerCompanion') : tr('mechOwnerPlayer'))} · ${escapeHtml(locSlotName(u.slot))}</div>
-              <div class="adv-card-desc">${escapeHtml(tr(u.reason_key))}</div>
-              <div class="adv-card-sub">${escapeHtml(tr(u.tradeoff_key))}</div>
-              <div class="adv-card-foot">
-                <a class="adv-ext-link" href="${escapeHtml(u.poe2db_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advPoe2dbBtn'))}</a>
-                <a class="adv-ext-link trade" href="${escapeHtml(u.trade_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advTradeBtn'))}</a>
+            `).join('')}
+            <div class="craft-stop"><strong>${escapeHtml(tr('wepCraftStopLabel'))}：</strong>${escapeHtml(tr(w.crafting.stop_rule_key))}</div>
+          </div>
+        </details>
+      ` : '';
+
+      return `
+        <div class="wep-card">
+          <div class="wep-head">
+            <div>
+              <div class="wep-title">${escapeHtml(tr(w.title_key))}</div>
+              <div class="adv-card-sub">${escapeHtml(ownerTag)} · ${escapeHtml(locSlotName(w.slot))}${w.current_item?.dps_summary ? ` · ${escapeHtml(w.current_item.dps_summary)}` : ''}</div>
+            </div>
+            <span class="adv-pill ${w.audit_score.hit >= w.audit_score.total - 1 ? 'budget' : 'mid'}">${escapeHtml(tr('wepAuditHitRatio', w.audit_score))}</span>
+          </div>
+          <div class="adv-card-desc">${escapeHtml(tr(w.subtitle_key))}</div>
+          <div class="wep-cur-line">
+            <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escapeHtml(curName)}</span>
+            <button type="button" class="adv-locate-btn" data-adv-wep-owner="${escapeHtml(w.owner)}" data-adv-wep-slot="${escapeHtml(w.slot)}" data-adv-wep-comp="${escapeHtml(w.companion_id || '')}">${escapeHtml(tr('wepCompareCurrentBtn'))}</button>
+          </div>
+          <div class="wep-block">
+            <div class="wep-block-label">${escapeHtml(tr('wepBasesHeading'))}</div>
+            <div class="wep-bases">
+              ${(w.recommended_bases ?? []).map((b) => `
+                <div class="wep-base-row">
+                  <span class="wep-base-name">${escapeHtml(locGameEntity(b.name))}</span>
+                  <span class="wep-base-note">${escapeHtml(tr(b.note_key))}</span>
+                  <a class="adv-ext-link" href="${escapeHtml(b.poe2db_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advPoe2dbBtn'))}</a>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div class="wep-block">
+            <div class="wep-block-label">${escapeHtml(tr('wepPrefixHeading'))}</div>
+            <div class="wep-affix-list">${renderAffixList(w.prefixes)}</div>
+          </div>
+          <div class="wep-block">
+            <div class="wep-block-label">${escapeHtml(tr('wepSuffixHeading'))}</div>
+            <div class="wep-affix-list">${renderAffixList(w.suffixes)}</div>
+          </div>
+          ${(w.dead_mods ?? []).length ? `
+            <div class="wep-dead-box">
+              <strong>⚠️ ${escapeHtml(tr('wepDeadModsHeading'))}</strong>
+              ${w.dead_mods.map((dm) => `<div>• ${escapeHtml(locGameMod(dm.line))} — ${escapeHtml(tr(dm.note_key))}</div>`).join('')}
+            </div>
+          ` : ''}
+          ${w.avoid_key ? `<div class="wep-avoid-box">🚫 ${escapeHtml(tr(w.avoid_key))}</div>` : ''}
+          ${(w.augments ?? []).length ? `
+            <div class="wep-block">
+              <div class="wep-block-label">${escapeHtml(tr('wepAugmentsHeading'))}</div>
+              <div class="craft-mats">
+                ${w.augments.map((aug) => `
+                  <a class="craft-mat" href="${escapeHtml(aug.poe2db_url)}" target="_blank" rel="noopener" title="${escapeHtml(tr(aug.note_key))}">
+                    <span>${escapeHtml(locGameEntity(aug.name))}</span>
+                    ${aug.price_label ? `<small>${escapeHtml(aug.price_label)}</small>` : ''}
+                  </a>
+                `).join('')}
               </div>
             </div>
-          `).join('')}
+          ` : ''}
+          ${craftHtml}
+          <div class="adv-card-foot">
+            <a class="adv-ext-link trade" href="${escapeHtml(w.trade_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advTradeBtn'))}</a>
+          </div>
         </div>
-      ` : ''}
-      ${augments.length ? `
+      `;
+    };
+
+    const subTabsHtml = `
+      <div class="adv-subcats" role="tablist">
+        <button type="button" data-adv-gear-sub="weapons" aria-pressed="${activeAdvGearSub === 'weapons'}">${escapeHtml(tr('advGearSubWeapons'))}</button>
+        <button type="button" data-adv-gear-sub="uniques" aria-pressed="${activeAdvGearSub === 'uniques'}">${escapeHtml(tr('advGearSubUniques'))}</button>
+        <button type="button" data-adv-gear-sub="augments" aria-pressed="${activeAdvGearSub === 'augments'}">${escapeHtml(tr('advGearSubAugments'))}</button>
+      </div>
+    `;
+
+    let gearInner = '';
+    if (activeAdvGearSub === 'weapons') {
+      gearInner = weapons.map(renderWeaponBlueprintHtml).join('');
+    } else if (activeAdvGearSub === 'augments') {
+      gearInner = augments.length ? `
         <div class="ledger-group">
           <div class="ledger-heading">${escapeHtml(tr('advGearAugmentsTitle'))}</div>
           ${augments.map((a) => `
@@ -8626,26 +8796,53 @@ function renderAdviceTabHtml() {
             </div>
           `).join('')}
         </div>
-      ` : ''}
-      ${rares.length ? `
-        <div class="ledger-group">
-          <div class="ledger-heading">${escapeHtml(tr('advGearRareTitle'))}</div>
-          ${rares.map((r) => `
-            <div class="adv-card">
-              <div class="adv-card-top">
-                <span class="adv-card-title">${escapeHtml(locSlotName(r.slot))} · ${escapeHtml(r.current_item)}</span>
-                <span class="adv-pills"><span class="adv-pill budget">${escapeHtml(tr('mechTierFlexible'))}</span></span>
+      ` : '';
+    } else {
+      gearInner = `
+        ${uniques.length ? `
+          <div class="ledger-group">
+            <div class="ledger-heading">${escapeHtml(tr('advGearUniquesTitle'))}</div>
+            ${uniques.map((u) => `
+              <div class="adv-card">
+                <div class="adv-card-top">
+                  <span class="adv-card-title" title="${escapeHtml(u.name)}">${escapeHtml(locGameEntity(u.name))}</span>
+                  <span class="adv-pills">
+                    ${u.price_label ? `<span class="adv-pill price">${escapeHtml(u.price_label)}</span>` : ''}
+                    <span class="adv-pill ${escapeHtml(u.tier || 'mid')}">${escapeHtml(tierLabel(u.tier))}</span>
+                  </span>
+                </div>
+                <div class="adv-card-sub">${escapeHtml(u.owner === 'companion' ? tr('mechOwnerCompanion') : tr('mechOwnerPlayer'))} · ${escapeHtml(locSlotName(u.slot))}</div>
+                <div class="adv-card-desc">${escapeHtml(tr(u.reason_key))}</div>
+                <div class="adv-card-sub">${escapeHtml(tr(u.tradeoff_key))}</div>
+                <div class="adv-card-foot">
+                  <a class="adv-ext-link" href="${escapeHtml(u.poe2db_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advPoe2dbBtn'))}</a>
+                  <a class="adv-ext-link trade" href="${escapeHtml(u.trade_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advTradeBtn'))}</a>
+                </div>
               </div>
-              <div class="adv-card-desc">${escapeHtml(tr(r.reason_key, r.reason_params || {}))}</div>
-              <div class="adv-card-foot">
-                <button type="button" class="adv-locate-btn" data-adv-slot="${escapeHtml(r.slot)}">${escapeHtml(tr('depActionGear'))}</button>
-                <a class="adv-ext-link trade" href="${escapeHtml(r.trade_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advTradeBtn'))}</a>
+            `).join('')}
+          </div>
+        ` : ''}
+        ${rares.length ? `
+          <div class="ledger-group">
+            <div class="ledger-heading">${escapeHtml(tr('advGearRareTitle'))}</div>
+            ${rares.map((r) => `
+              <div class="adv-card">
+                <div class="adv-card-top">
+                  <span class="adv-card-title">${escapeHtml(locSlotName(r.slot))} · ${escapeHtml(r.current_item)}</span>
+                  <span class="adv-pills"><span class="adv-pill budget">${escapeHtml(tr('mechTierFlexible'))}</span></span>
+                </div>
+                <div class="adv-card-desc">${escapeHtml(tr(r.reason_key, r.reason_params || {}))}</div>
+                <div class="adv-card-foot">
+                  <button type="button" class="adv-locate-btn" data-adv-slot="${escapeHtml(r.slot)}">${escapeHtml(tr('depActionGear'))}</button>
+                  <a class="adv-ext-link trade" href="${escapeHtml(r.trade_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advTradeBtn'))}</a>
+                </div>
               </div>
-            </div>
-          `).join('')}
-        </div>
-      ` : ''}
-    `;
+            `).join('')}
+          </div>
+        ` : ''}
+      `;
+    }
+    listHtml = `${subTabsHtml}${gearInner}`;
   } else {
     const spiritActions = rec.skill?.spirit_actions ?? [];
     const supports = rec.skill?.supports ?? [];
@@ -8949,6 +9146,29 @@ function renderDiagPanel() {
       e.stopPropagation();
       activeAdvCat = btn.dataset.advCat;
       renderDiagPanel();
+    };
+  }
+  for (const btn of host.querySelectorAll('[data-adv-gear-sub]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      activeAdvGearSub = btn.dataset.advGearSub;
+      renderDiagPanel();
+    };
+  }
+  for (const btn of host.querySelectorAll('[data-adv-wep-slot]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const owner = btn.dataset.advWepOwner;
+      const slot = btn.dataset.advWepSlot;
+      if (owner === 'companion') {
+        const comps = overview.companions ?? [];
+        const comp = comps.find((c) => c.id === btn.dataset.advWepComp) ?? comps[0];
+        const item = comp?.slots?.[slot];
+        if (item) pinItemCard(item, `comp:${comp.id}:${slot}`);
+      } else {
+        const item = equipmentMap[slot];
+        if (item) pinItemCard(item);
+      }
     };
   }
   for (const btn of host.querySelectorAll('[data-adv-node]')) {
