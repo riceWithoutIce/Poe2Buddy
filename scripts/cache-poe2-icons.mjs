@@ -102,30 +102,37 @@ const bm = JSON.parse(await readFile(buildModelPath, "utf8"));
 const tasks = [];
 const seen = new Set();
 
-// 1) Equipment slots
-const slots = bm.equipment_sets?.[0]?.slots ?? {};
-for (const [slot, rawItem] of Object.entries(slots)) {
-  const parsed = parsePobItem(rawItem.raw_text ?? "", {
-    slot,
-    rarity: rawItem.rarity,
-    display_name: rawItem.display_name,
-    base_type: rawItem.base_type,
-  });
-  const isUnique = parsed.rarity === "UNIQUE";
-  const primaryName = isUnique ? parsed.name : (parsed.base_type || parsed.name);
-  const key = slugify(primaryName);
-  if (!key || seen.has(`item:${key}`)) continue;
-  seen.add(`item:${key}`);
-  const lookups = isUnique ? [parsed.name, parsed.base_type] : [parsed.base_type, parsed.name];
-  tasks.push(() => ensureCached(itemsDir, key, lookups, "item"));
+// 1) Equipment slots (player + companions)
+const queueEquipmentSlots = (slotsObj) => {
+  for (const [slot, rawItem] of Object.entries(slotsObj ?? {})) {
+    const parsed = parsePobItem(rawItem.raw_text ?? "", {
+      slot,
+      rarity: rawItem.rarity,
+      display_name: rawItem.display_name,
+      base_type: rawItem.base_type,
+    });
+    const isUnique = parsed.rarity === "UNIQUE";
+    const primaryName = isUnique ? parsed.name : (parsed.base_type || parsed.name);
+    const key = slugify(primaryName);
+    if (key && !seen.has(`item:${key}`)) {
+      seen.add(`item:${key}`);
+      const lookups = isUnique ? [parsed.name, parsed.base_type] : [parsed.base_type, parsed.name];
+      tasks.push(() => ensureCached(itemsDir, key, lookups, "item"));
+    }
 
-  // 1.5) Socketed runes / soul cores / idols / augments
-  for (const runeName of parsed.runes ?? []) {
-    const rKey = slugify(runeName);
-    if (!rKey || seen.has(`rune:${rKey}`)) continue;
-    seen.add(`rune:${rKey}`);
-    tasks.push(() => ensureCached(runesDir, rKey, [runeName], "rune"));
+    // Socketed runes / soul cores / idols / augments
+    for (const runeName of parsed.runes ?? []) {
+      const rKey = slugify(runeName);
+      if (!rKey || seen.has(`rune:${rKey}`)) continue;
+      seen.add(`rune:${rKey}`);
+      tasks.push(() => ensureCached(runesDir, rKey, [runeName], "rune"));
+    }
   }
+};
+
+queueEquipmentSlots(bm.equipment_sets?.[0]?.slots ?? {});
+for (const comp of bm.companions ?? []) {
+  queueEquipmentSlots(comp.slots ?? {});
 }
 
 // 2) Skill groups (active skills + support gems)

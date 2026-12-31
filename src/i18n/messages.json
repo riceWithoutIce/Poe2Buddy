@@ -48,8 +48,13 @@
       "zh-CN": "角色宽屏",
       "zh-TW": "角色寬屏"
     },
+    "navMechanics": {
+      "en": "Engine",
+      "zh-CN": "核心机制",
+      "zh-TW": "核心機制"
+    },
     "navStats": {
-      "en": "Character",
+      "en": "Stats",
       "zh-CN": "角色",
       "zh-TW": "角色"
     },
@@ -64,9 +69,9 @@
       "zh-TW": "技能"
     },
     "navEvidence": {
-      "en": "Evidence",
-      "zh-CN": "数据与证据",
-      "zh-TW": "數據與證據"
+      "en": "Data",
+      "zh-CN": "证据",
+      "zh-TW": "證據"
     },
     "secStatsTitle": {
       "en": "Character",
@@ -1300,6 +1305,16 @@
       "zh-CN": "BD 诊断",
       "zh-TW": "BD 診斷"
     },
+    "toggleMech": {
+      "en": "Engine",
+      "zh-CN": "核心机制",
+      "zh-TW": "核心機制"
+    },
+    "toggleMechTitle": {
+      "en": "Toggle independent Build Engine & Mechanics pane",
+      "zh-CN": "展开或收起独立的 BD 核心机制面板",
+      "zh-TW": "展開或收起獨立的 BD 核心機制面板"
+    },
     "toggleDiag": {
       "en": "Diagnosis",
       "zh-CN": "BD 诊断",
@@ -1320,8 +1335,13 @@
       "zh-CN": "当前对照场景",
       "zh-TW": "目前對照場景"
     },
+    "diagTabAdvice": {
+      "en": "Advice",
+      "zh-CN": "升级建议",
+      "zh-TW": "升級建議"
+    },
     "diagTabOverview": {
-      "en": "Diagnosis",
+      "en": "Issues",
       "zh-CN": "诊断与联动",
       "zh-TW": "診斷與聯動"
     },
@@ -2599,6 +2619,1066 @@
       "en": "Price check failed: {msg}",
       "zh-CN": "查价失败：{msg}",
       "zh-TW": "查價失敗：{msg}"
+    },
+    "secMechanicsTitle": {
+      "en": "Build Engine",
+      "zh-CN": "BD 核心运转",
+      "zh-TW": "BD 核心運轉"
+    },
+    "mechSourceRuleEngine": {
+      "en": "Evidence Engine",
+      "zh-CN": "机制实证提取",
+      "zh-TW": "機制實證提取"
+    },
+    "mechCarrierLabel": {
+      "en": "Primary Output",
+      "zh-CN": "主力输出载体",
+      "zh-TW": "主力輸出載體"
+    },
+    "mechWs1Label": {
+      "en": "WS I",
+      "zh-CN": "武器组 I",
+      "zh-TW": "武器組 I"
+    },
+    "mechWs2Label": {
+      "en": "WS II",
+      "zh-CN": "武器组 II",
+      "zh-TW": "武器組 II"
+    },
+    "mechSecOffense": {
+      "en": "Offense & Scaling Chains",
+      "zh-CN": "核心伤害运转链路",
+      "zh-TW": "核心傷害運轉鏈路"
+    },
+    "mechSecDefence": {
+      "en": "Defence & Survival Loops",
+      "zh-CN": "核心防御与生存闭环",
+      "zh-TW": "核心防禦與生存閉環"
+    },
+    "mechSecBreakpoints": {
+      "en": "Engine Breakpoints & Risks",
+      "zh-CN": "机制断点与风险预警",
+      "zh-TW": "機制斷點與風險預警"
+    },
+    "mechSecSlotRoles": {
+      "en": "Gear Locking & Upgrade Roles",
+      "zh-CN": "装备锁死分级 · 换装铁律",
+      "zh-TW": "裝備鎖死分級 · 換裝鐵律"
+    },
+    "mechSecRotation": {
+      "en": "Combat Loop & Operation",
+      "zh-CN": "实战运转与操作循环",
+      "zh-TW": "實戰運轉與操作循環"
+    },
+    "mechSecNarratives": {
+      "en": "Advisor Notes",
+      "zh-CN": "顾问深度解读",
+      "zh-TW": "顧問深度解讀"
+    },
+    "mechStatusActive": {
+      "en": "Active Loop",
+      "zh-CN": "已闭环",
+      "zh-TW": "已閉環"
+    },
+    "mechStatusPartial": {
+      "en": "Partial Loop",
+      "zh-CN": "半闭环",
+      "zh-TW": "半閉環"
+    },
+    "mechStatusBroken": {
+      "en": "Broken",
+      "zh-CN": "已断链",
+      "zh-TW": "已斷鏈"
+    },
+    "mechTierLocked": {
+      "en": "Locked Core",
+      "zh-CN": "机制锁死件",
+      "zh-TW": "機制鎖死件"
+    },
+    "mechTierSemi": {
+      "en": "Key Affix Piece",
+      "zh-CN": "核心词缀件",
+      "zh-TW": "核心詞綴件"
+    },
+    "mechTierFlexible": {
+      "en": "Flexible Upgrade",
+      "zh-CN": "自由优化槽",
+      "zh-TW": "自由優化槽"
+    },
+    "mechOwnerPlayer": {
+      "en": "Player",
+      "zh-CN": "主角",
+      "zh-TW": "主角"
+    },
+    "mechOwnerCompanion": {
+      "en": "Squire",
+      "zh-CN": "侍从",
+      "zh-TW": "侍從"
+    },
+    "mechSubjPlayer": {
+      "en": "Player",
+      "zh-CN": "主角防御",
+      "zh-TW": "主角防禦"
+    },
+    "mechSubjCompanion": {
+      "en": "Companion",
+      "zh-CN": "侍从生存",
+      "zh-TW": "侍從生存"
+    },
+    "mechSubjBoth": {
+      "en": "Shared Aura",
+      "zh-CN": "主角/友军共享",
+      "zh-TW": "主角/友軍共享"
+    },
+    "mechEmpty": {
+      "en": "No mechanics chains detected yet for this build snapshot.",
+      "zh-CN": "当前构建快照暂未检测到可拆解的核心机制链路。",
+      "zh-TW": "目前構建快照暫未偵測到可拆解的核心機制鏈路。"
+    },
+    "mechClickInspectHint": {
+      "en": "Click any item, passive, or skill chip to inspect its card or jump directly.",
+      "zh-CN": "点击任意装备、天赋或技能标签，可直接右侧对照卡片或定位天赋树。",
+      "zh-TW": "點擊任意裝備、天賦或技能標籤，可直接右側對照卡片或定位天賦樹。"
+    },
+    "mechArchStrStackSquire": {
+      "en": "Strength-Stacking Squire · Spell-to-Attack Engine",
+      "zh-CN": "千力侍从 · 属性传承 + 法转攻增伤",
+      "zh-TW": "千力侍從 · 屬性傳承 + 法轉攻增傷"
+    },
+    "mechArchSquire": {
+      "en": "Summon Squire · Companion Weapon Engine",
+      "zh-CN": "召唤侍从 · 伙伴装备驱动",
+      "zh-TW": "召喚侍從 · 夥伴裝備驅動"
+    },
+    "mechArchMinion": {
+      "en": "Minion / Presence Aura Engine",
+      "zh-CN": "召唤物 · 光环协同驱动",
+      "zh-TW": "召喚物 · 光環協同驅動"
+    },
+    "mechArchSpell": {
+      "en": "Spell Direct / Elemental Engine",
+      "zh-CN": "法术直伤 / 元素缩放流派",
+      "zh-TW": "法術直傷 / 元素縮放流派"
+    },
+    "mechArchAttack": {
+      "en": "Direct Attack / Weapon Scaling Engine",
+      "zh-CN": "攻击武器直伤流派",
+      "zh-TW": "攻擊武器直傷流派"
+    },
+    "mechArchGeneral": {
+      "en": "General PoE2 Build",
+      "zh-CN": "通用 PoE2 构筑",
+      "zh-TW": "通用 PoE2 構築"
+    },
+    "ws_role_sceptre_shield": {
+      "en": "Sceptre + Shield (Aura & Tank)",
+      "zh-CN": "权杖 + 盾牌（光环主力/承伤）",
+      "zh-TW": "權杖 + 盾牌（光環主力/承傷）"
+    },
+    "ws_role_sceptre": {
+      "en": "Sceptre (Aura / Spirit)",
+      "zh-CN": "权杖（精魂光环）",
+      "zh-TW": "權杖（精魂光環）"
+    },
+    "ws_role_caster_focus": {
+      "en": "Caster + Focus",
+      "zh-CN": "法系主手 + 法器",
+      "zh-TW": "法系主手 + 法器"
+    },
+    "ws_role_melee_shield": {
+      "en": "Melee + Shield",
+      "zh-CN": "单手近战 + 盾牌",
+      "zh-TW": "單手近戰 + 盾牌"
+    },
+    "ws_role_twohand": {
+      "en": "Two-Handed Swap",
+      "zh-CN": "双手武器（副手切换）",
+      "zh-TW": "雙手武器（副手切換）"
+    },
+    "ws_role_dual_wield": {
+      "en": "Dual Wield",
+      "zh-CN": "双持武器",
+      "zh-TW": "雙持武器"
+    },
+    "ws_role_single": {
+      "en": "Main-Hand Only",
+      "zh-CN": "单手主武器",
+      "zh-TW": "單手主武器"
+    },
+    "ws_role_empty": {
+      "en": "Unarmed / Empty",
+      "zh-CN": "空手 / 未装备",
+      "zh-TW": "空手 / 未裝備"
+    },
+    "pillarStrStack": {
+      "en": "{str} Squire Str",
+      "zh-CN": "侍从 {str} 力量",
+      "zh-TW": "侍從 {str} 力量"
+    },
+    "pillarSpellToAtk": {
+      "en": "+{pct}% Spell→Atk",
+      "zh-CN": "+{pct}% 法转攻",
+      "zh-TW": "+{pct}% 法轉攻"
+    },
+    "pillarPresenceAura": {
+      "en": "Presence +{as}% AS",
+      "zh-CN": "存在光环 +{as}% 攻速",
+      "zh-TW": "存在光環 +{as}% 攻速"
+    },
+    "pillarIronReflexes": {
+      "en": "Iron Reflexes {armour}",
+      "zh-CN": "铁影转甲 {armour}",
+      "zh-TW": "鐵影轉甲 {armour}"
+    },
+    "pillarBlock": {
+      "en": "{block}% Block",
+      "zh-CN": "{block}% 格挡",
+      "zh-TW": "{block}% 格擋"
+    },
+    "pillarDualSkillSquire": {
+      "en": "{count}-Skill +20% More",
+      "zh-CN": "{count}技交替 +20% 更多",
+      "zh-TW": "{count}技交替 +20% 更多"
+    },
+    "mechChainSquireStrTitle": {
+      "en": "Strength-Stacking → Spell-to-Attack Core Engine",
+      "zh-CN": "千力传承 → 法伤转攻击 核心输出引擎",
+      "zh-TW": "千力傳承 → 法傷轉攻擊 核心輸出引擎"
+    },
+    "mechChainSquireStrSummary": {
+      "en": "Stacks {str} Squire Strength into +{pct}% Attack Damage via Iron Will + Crown of Eyes, then amplifies with +{lvBonus} Melee levels & {dps} weapon DPS.",
+      "zh-CN": "将侍从 {str} 点力量经由 Iron Will + Crown of Eyes 转化为 +{pct}% 攻击增伤，再由 +{lvBonus} 近战等级与 {dps} 武器 DPS 放大。",
+      "zh-TW": "將侍從 {str} 點力量經由 Iron Will + Crown of Eyes 轉化為 +{pct}% 攻擊增傷，再由 +{lvBonus} 近戰等級與 {dps} 武器 DPS 放大。"
+    },
+    "mechChainSquireCoreTitle": {
+      "en": "Summon Squire Weapon & Skill Engine",
+      "zh-CN": "召唤侍从武器与技能输出链",
+      "zh-TW": "召喚侍從武器與技能輸出鏈"
+    },
+    "mechChainSquireCoreSummary": {
+      "en": "Squire carries {str} Strength, {dps} weapon DPS, and +{lvBonus} Attack skill level scaling.",
+      "zh-CN": "侍从当前具备 {str} 力量、{dps} 武器 DPS 与 +{lvBonus} 攻击技能等级放大。",
+      "zh-TW": "侍從目前具備 {str} 力量、{dps} 武器 DPS 與 +{lvBonus} 攻擊技能等級放大。"
+    },
+    "mechChainPresenceTitle": {
+      "en": "Player Presence, Aura & Ally Multipliers",
+      "zh-CN": "主角存在光环与友军协同乘区",
+      "zh-TW": "主角存在光環與友軍協同乘區"
+    },
+    "mechChainPresenceSummary": {
+      "en": "{count} active ally-empowerment layers amplifying companion/minion damage while staying in Presence.",
+      "zh-CN": "保持存在范围覆盖即可同时生效的 {count} 层友军协同增伤机制。",
+      "zh-TW": "保持存在範圍覆蓋即可同時生效的 {count} 層友軍協同增傷機制。"
+    },
+    "mechChainPlayerSecondaryTitle": {
+      "en": "Secondary Player Attack Reference (WS {ws})",
+      "zh-CN": "主角副手技能参考（武器组 {ws}）",
+      "zh-TW": "主角副手技能參考（武器組 {ws}）"
+    },
+    "mechChainPlayerSecondarySummary": {
+      "en": "PoB2-modeled player skill {skill} on Weapon Set {ws} (utility / supplemental output).",
+      "zh-CN": "武器组 {ws} 上由 PoB2 实算的主角技能 {skill}（辅助/补充输出参考）。",
+      "zh-TW": "武器組 {ws} 上由 PoB2 實算的主角技能 {skill}（輔助/補充輸出參考）。"
+    },
+    "mechChainPlayerOffenseTitle": {
+      "en": "Primary Player Skill Scaling Engine",
+      "zh-CN": "主角主攻技能缩放链路",
+      "zh-TW": "主角主攻技能縮放鏈路"
+    },
+    "mechChainPlayerOffenseSummary": {
+      "en": "Primary PoB2-modeled skill {skill} on Weapon Set {ws}.",
+      "zh-CN": "武器组 {ws} 上由 PoB2 建模的主力技能 {skill}。",
+      "zh-TW": "武器組 {ws} 上由 PoB2 建模的主力技能 {skill}。"
+    },
+    "mechStepPlayerStrTitle": {
+      "en": "1. Player Stacks Strength",
+      "zh-CN": "1. 主角堆叠高额力量",
+      "zh-TW": "1. 主角堆疊高額力量"
+    },
+    "mechStepPlayerStrDesc": {
+      "en": "Player reaches {str} Strength across gear, runes, and passive tree — serving as the fuel reservoir for companion scaling.",
+      "zh-CN": "主角通过装备、符文与天赋树堆出 {str} 点力量，作为整套千力体系的源头燃料。",
+      "zh-TW": "主角透過裝備、符文與天賦樹堆出 {str} 點力量，作為整套千力體系的源頭燃料。"
+    },
+    "mechStepInheritStrTitle": {
+      "en": "2. Sturdy Ally Strength Inheritance",
+      "zh-CN": "2. Sturdy Ally 力量传承",
+      "zh-TW": "2. Sturdy Ally 力量傳承"
+    },
+    "mechStepInheritStrDesc": {
+      "en": "Squire reaches {total} Strength = Base {base} + Gems {gem} + Inherited {inherited} + Squire Gear {gear}.",
+      "zh-CN": "侍从总力量达 {total} = 基础 {base} + 技能石 {gem} + 主角传承 {inherited} + 侍从装备 {gear}。",
+      "zh-TW": "侍從總力量達 {total} = 基礎 {base} + 技能石 {gem} + 主角傳承 {inherited} + 侍從裝備 {gear}。"
+    },
+    "mechStepIronWillTitle": {
+      "en": "3. Iron Will (Strength → Spell Damage)",
+      "zh-CN": "3. Iron Will（力量转法术伤害）",
+      "zh-TW": "3. Iron Will（力量轉法術傷害）"
+    },
+    "mechStepIronWillDesc": {
+      "en": "{item} grants Iron Will: every 2 Strength gives +1% Spell Damage, turning {str} Str into +{pct}% increased Spell Damage.",
+      "zh-CN": "{item} 提供 Iron Will：每 2 点力量转化为 +1% 法术伤害，{str} 力量直接提供 +{pct}% 法伤。",
+      "zh-TW": "{item} 提供 Iron Will：每 2 點力量轉化為 +1% 法術傷害，{str} 力量直接提供 +{pct}% 法傷。"
+    },
+    "mechStepCrownEyesTitle": {
+      "en": "4. Crown of Eyes (Spell → Attack Damage)",
+      "zh-CN": "4. Crown of Eyes（法伤转攻击伤害）",
+      "zh-TW": "4. Crown of Eyes（法傷轉攻擊傷害）"
+    },
+    "mechStepCrownEyesDesc": {
+      "en": "{item} makes Increases/Reductions to Spell Damage apply to Attacks — converting the entire +{pct}% Iron Will pool into Squire Attack Damage.",
+      "zh-CN": "{item} 使法术伤害增减同样作用于攻击，将 Iron Will 的 +{pct}% 法伤完整转化为侍从近战攻击增伤。",
+      "zh-TW": "{item} 使法術傷害增減同樣作用於攻擊，將 Iron Will 的 +{pct}% 法傷完整轉化為侍從近戰攻擊增傷。"
+    },
+    "mechStepCrownEyesStandaloneDesc": {
+      "en": "{item} converts Spell Damage modifiers to Attacks (pair with Iron Will / Irongrasp to unlock massive Strength scaling).",
+      "zh-CN": "{item} 将法术伤害增减作用于攻击（搭配 Irongrasp 的 Iron Will 即可解锁千力巨额增伤）。",
+      "zh-TW": "{item} 將法術傷害增減作用於攻擊（搭配 Irongrasp 的 Iron Will 即可解鎖千力巨額增傷）。"
+    },
+    "mechStepSquireGearAmpTitle": {
+      "en": "5. Weapon Base DPS, +Skill Levels & Rage",
+      "zh-CN": "5. 侍从武器基伤、+技能等级与怒火放大",
+      "zh-TW": "5. 侍從武器基傷、+技能等級與怒火放大"
+    },
+    "mechStepSquireGearAmpDesc": {
+      "en": "{weapon} supplies {dps} weapon DPS ({aps}/s) and gear adds +{lvBonus} to Attack/Melee skill levels.",
+      "zh-CN": "{weapon} 提供 {dps} 武器面板 DPS（{aps}/s），侍从装备合计提供 +{lvBonus} 近战/攻击技能等级。",
+      "zh-TW": "{weapon} 提供 {dps} 武器面板 DPS（{aps}/s），侍從裝備合計提供 +{lvBonus} 近戰/攻擊技能等級。"
+    },
+    "mechStepSquireGearAmpRageDesc": {
+      "en": "{weapon} supplies {dps} DPS ({aps}/s), gear adds +{lvBonus} Melee levels, and socketed jewel grants +{rage} Rage per Melee Hit.",
+      "zh-CN": "{weapon} 提供 {dps} 武器 DPS（{aps}/s），装备合计 +{lvBonus} 近战技能等级，并附带近战命中 +{rage} 怒火持续拉高乘区。",
+      "zh-TW": "{weapon} 提供 {dps} 武器 DPS（{aps}/s），裝備合計 +{lvBonus} 近戰技能等級，並附帶近戰命中 +{rage} 怒火持續拉高乘區。"
+    },
+    "mechStepSquireDeliveryTitle": {
+      "en": "6. Squire Skill Delivery & Multi-Skill Bonus",
+      "zh-CN": "6. 侍从技能输出终端与交替乘区",
+      "zh-TW": "6. 侍從技能輸出終端與交替乘區"
+    },
+    "mechStepSquireDeliveryDualDesc": {
+      "en": "Executes {skills}. Rotating {count} distinct skills within 8s activates Squire's innate +20% More Damage multiplier.",
+      "zh-CN": "终端执行技能：{skills}。8 秒内交替施放 {count} 个不同技能可触发侍从内置 +20% 更多伤害。",
+      "zh-TW": "終端執行技能：{skills}。8 秒內交替施放 {count} 個不同技能可觸發侍從內建 +20% 更多傷害。"
+    },
+    "mechStepSquireDeliverySingleDesc": {
+      "en": "Executes {skills}. Consider socketing a 2nd melee skill to unlock Squire's innate +20% More Damage on alternating skills.",
+      "zh-CN": "当前仅挂载 {skills}。可考虑多带第 2 个近战技能以吃满侍从「8 秒交替不同技能 +20% 更多伤害」。",
+      "zh-TW": "目前僅掛載 {skills}。可考慮多帶第 2 個近戰技能以吃滿侍從「8 秒交替不同技能 +20% 更多傷害」。"
+    },
+    "mechStepPresenceWeaponTitle": {
+      "en": "Presence Sceptre Flat & Attack Speed Aura",
+      "zh-CN": "存在权杖友军点伤与攻速光环",
+      "zh-TW": "存在權杖友軍點傷與攻速光環"
+    },
+    "mechStepPresenceWeaponDesc": {
+      "en": "{item} grants nearby allies flat attack damage ({flat}), +{as}% Attack Speed, and +{aoe}% Presence AoE.",
+      "zh-CN": "{item} 为存在范围内友军提供攻击点伤（{flat}）、+{as}% 攻击速度与 +{aoe}% 存在范围。",
+      "zh-TW": "{item} 為存在範圍內友軍提供攻擊點傷（{flat}）、+{as}% 攻擊速度與 +{aoe}% 存在範圍。"
+    },
+    "mechStepRareStealTitle": {
+      "en": "Rare Monster Modifier Stealing (Link)",
+      "zh-CN": "击杀稀有怪为链接召唤物偷取词缀",
+      "zh-TW": "擊殺稀有怪為連結召喚物偷取詞綴"
+    },
+    "mechStepRareStealDesc": {
+      "en": "{item} transfers slain Rare Monster modifiers to a Linked Minion for {secs}s — huge mapping snowball.",
+      "zh-CN": "{item} 在击杀稀有怪后令链接召唤物获得其词缀持续 {secs} 秒，是刷图滚雪球核心爆发源。",
+      "zh-TW": "{item} 在擊殺稀有怪後令連結召喚物獲得其詞綴持續 {secs} 秒，是刷圖滾雪球核心爆發源。"
+    },
+    "mechStepBannerTitle": {
+      "en": "Ascendancy Banner Buff",
+      "zh-CN": "骑士战旗光环爆发",
+      "zh-TW": "騎士戰旗光環爆發"
+    },
+    "mechStepBannerDesc": {
+      "en": "{skill} amplifies nearby allies during map clears and boss windows.",
+      "zh-CN": "{skill} 在清图与攻坚窗口内强化范围内友军攻防表现。",
+      "zh-TW": "{skill} 在清圖與攻堅視窗內強化範圍內友軍攻防表現。"
+    },
+    "mechStepPlayerAllyPoolTitle": {
+      "en": "Player Minion / Companion Damage Pool",
+      "zh-CN": "主角召唤/伙伴总增伤池",
+      "zh-TW": "主角召喚/夥伴總增傷池"
+    },
+    "mechStepPlayerAllyPoolDesc": {
+      "en": "Tree, jewels, and gear contribute +{pct}% increased Minion/Companion Damage that stacks directly onto Squire attacks.",
+      "zh-CN": "天赋、珠宝与装备累计提供 +{pct}% 召唤/伙伴增伤，与侍从自身千力增伤共同放大最终伤害。",
+      "zh-TW": "天賦、珠寶與裝備累計提供 +{pct}% 召喚/夥伴增傷，與侍從自身千力增傷共同放大最終傷害。"
+    },
+    "mechStepPlayerSkillTitle": {
+      "en": "PoB2 Modeled Skill Output",
+      "zh-CN": "PoB2 建模技能输出实算",
+      "zh-TW": "PoB2 建模技能輸出實算"
+    },
+    "mechStepPlayerSkillDesc": {
+      "en": "{skill} (WS {ws}): Mapping {mapDps} DPS · Pinnacle {pinDps} DPS · 0-Res Reference {zeroResDps} DPS.",
+      "zh-CN": "{skill}（武器组 {ws}）：刷图 {mapDps} DPS · 攻坚 {pinDps} DPS · 0抗面板参考 {zeroResDps} DPS。",
+      "zh-TW": "{skill}（武器組 {ws}）：刷圖 {mapDps} DPS · 攻堅 {pinDps} DPS · 0抗面板參考 {zeroResDps} DPS。"
+    },
+    "mechStepKeystoneTitle": {
+      "en": "Offensive Keystone Modifier",
+      "zh-CN": "核心进攻基石天赋",
+      "zh-TW": "核心進攻基石天賦"
+    },
+    "mechStepGiantsBloodDesc": {
+      "en": "{node} enables wielding Two-Handed weapons in one hand at triple attribute requirements.",
+      "zh-CN": "{node} 允许单手持握双手武器（属性需求翻三倍），兼顾双手高基伤与盾牌防御。",
+      "zh-TW": "{node} 允許單手持握雙手武器（屬性需求翻三倍），兼顧雙手高基傷與盾牌防禦。"
+    },
+    "mechStepResoluteTechDesc": {
+      "en": "{node} guarantees 100% hit chance at the cost of never dealing Critical Hits.",
+      "zh-CN": "{node} 保证攻击必中（100% 命中），但放弃暴击乘区。",
+      "zh-TW": "{node} 保證攻擊必中（100% 命中），但放棄暴擊乘區。"
+    },
+    "mechStepTopOffWeightTitle": {
+      "en": "Highest Marginal Offense Stat (PoB2 Probe)",
+      "zh-CN": "边际输出收益最高词缀（PoB2 探测）",
+      "zh-TW": "邊際輸出收益最高詞綴（PoB2 探測）"
+    },
+    "mechStepTopOffWeightDesc": {
+      "en": "Empirical PoB2 probe shows \"{mod}\" delivers +{pct}% DPS gain.",
+      "zh-CN": "PoB2 实测单条「{mod}」可带来 +{pct}% 伤害提升。",
+      "zh-TW": "PoB2 實測單條「{mod}」可帶來 +{pct}% 傷害提升。"
+    },
+    "mechDefIronReflexesTitle": {
+      "en": "Iron Reflexes Armour Conversion",
+      "zh-CN": "Iron Reflexes 闪避全转护甲",
+      "zh-TW": "Iron Reflexes 閃避全轉護甲"
+    },
+    "mechDefIronReflexesDesc": {
+      "en": "Converts all Evasion Rating into Armour, consolidating physical mitigation at {armour} Armour (Evasion becomes 0).",
+      "zh-CN": "将全部闪避值转为护甲（闪避归 0），当前堆叠至 {armour} 护甲作为物理承伤基石。",
+      "zh-TW": "將全部閃避值轉為護甲（閃避歸 0），目前堆疊至 {armour} 護甲作為物理承傷基石。"
+    },
+    "mechDefBlockTitle": {
+      "en": "Shield Block Mitigation",
+      "zh-CN": "塔盾格挡减伤核心",
+      "zh-TW": "塔盾格擋減傷核心"
+    },
+    "mechDefBlockUnluckyDesc": {
+      "en": "{item} provides {block}% Block Chance plus {unlucky}% chance for Enemy Hit Damage to be Unlucky.",
+      "zh-CN": "{item} 提供 {block}% 最终格挡率，并附带敌方击中伤害 {unlucky}% 概率厄运判定（大幅压低猝死上限）。",
+      "zh-TW": "{item} 提供 {block}% 最終格擋率，並附帶敵方擊中傷害 {unlucky}% 機率厄運判定（大幅壓低猝死上限）。"
+    },
+    "mechDefBlockLuckyDesc": {
+      "en": "{item} provides {block}% Block Chance with Lucky block rolls.",
+      "zh-CN": "{item} 提供 {block}% 格挡率并附带幸运格挡判定。",
+      "zh-TW": "{item} 提供 {block}% 格擋率並附帶幸運格擋判定。"
+    },
+    "mechDefBlockDesc": {
+      "en": "{item} provides {block}% active Block Chance on Weapon Set I.",
+      "zh-CN": "{item} 在武器组 I 提供 {block}% 主动格挡减伤。",
+      "zh-TW": "{item} 在武器組 I 提供 {block}% 主動格擋減傷。"
+    },
+    "mechDefPresenceShareTitle": {
+      "en": "Presence Armour / Evasion Sharing",
+      "zh-CN": "存在范围护甲/闪避共享",
+      "zh-TW": "存在範圍護甲/閃避共享"
+    },
+    "mechDefPresenceShareDesc": {
+      "en": "{item} shares {armourPct}% of equipped Armour and {evaPct}% of Evasion to allies in your Presence.",
+      "zh-CN": "{item} 将主角装备总护甲的 {armourPct}% 与总闪避的 {evaPct}% 共享给存在范围内的友军与侍从。",
+      "zh-TW": "{item} 將主角裝備總護甲的 {armourPct}% 與總閃避的 {evaPct}% 共享給存在範圍內的友軍與侍從。"
+    },
+    "mechDefEmergencyAidTitle": {
+      "en": "Emergency Aid",
+      "zh-CN": "Emergency Aid 急救基石",
+      "zh-TW": "Emergency Aid 急救基石"
+    },
+    "mechDefEmergencyAidDesc": {
+      "en": "{node} is allocated on the passive tree as an emergency recovery layer.",
+      "zh-CN": "天赋已点出 {node}，作为高压战局中的应急生存与回复保障。",
+      "zh-TW": "天賦已點出 {node}，作為高壓戰局中的應急生存與回復保障。"
+    },
+    "mechDefCITitle": {
+      "en": "Chaos Inoculation",
+      "zh-CN": "Chaos Inoculation（1血免混）",
+      "zh-TW": "Chaos Inoculation（1血免混）"
+    },
+    "mechDefCIDesc": {
+      "en": "{node} grants Chaos & Bleed immunity; all EHP scales strictly through Energy Shield.",
+      "zh-CN": "{node} 免疫混沌与流血，全身有效生命完全由能量护盾承载。",
+      "zh-TW": "{node} 免疫混沌與流血，全身有效生命完全由能量護盾承載。"
+    },
+    "mechDefMoMTitle": {
+      "en": "Mind over Matter",
+      "zh-CN": "Mind over Matter（魔力承伤）",
+      "zh-TW": "Mind over Matter（魔力承傷）"
+    },
+    "mechDefMoMDesc": {
+      "en": "{node} routes incoming damage to Mana before Life.",
+      "zh-CN": "{node} 将承伤优先由魔力池吸收，魔力上限与回魔直接决定硬度。",
+      "zh-TW": "{node} 將承傷優先由魔力池吸收，魔力上限與回魔直接決定硬度。"
+    },
+    "mechDefEBTitle": {
+      "en": "Eldritch Battery",
+      "zh-CN": "Eldritch Battery（护盾转魔）",
+      "zh-TW": "Eldritch Battery（護盾轉魔）"
+    },
+    "mechDefEBDesc": {
+      "en": "{node} converts all Energy Shield into Mana.",
+      "zh-CN": "{node} 将全部能量护盾转化为魔力上限。",
+      "zh-TW": "{node} 將全部能量護盾轉化為魔力上限。"
+    },
+    "mechDefAcrobaticsTitle": {
+      "en": "Acrobatics",
+      "zh-CN": "Acrobatics（全闪避）",
+      "zh-TW": "Acrobatics（全閃避）"
+    },
+    "mechDefAcrobaticsDesc": {
+      "en": "{node} allows evading all hits at reduced Evasion Rating.",
+      "zh-CN": "{node} 允许闪避所有击中类型（代价是降低闪避基数）。",
+      "zh-TW": "{node} 允許閃避所有擊中類型（代價是降低閃避基數）。"
+    },
+    "mechDefSquireSurvivalTitle": {
+      "en": "Squire Innate Mitigation & Immunities",
+      "zh-CN": "侍从内置减伤与免控机制",
+      "zh-TW": "侍從內建減傷與免控機制"
+    },
+    "mechDefSquireSurvivalBootsDesc": {
+      "en": "Squire takes {lessPct}% less damage natively; {boots} adds +{lifeGear} Life and immunity to {immunities} so DPS never stalls.",
+      "zh-CN": "侍从天生承受伤害 -{lessPct}%；{boots} 补充 +{lifeGear} 生命并免疫 {immunities}，防止输出动作被打断。",
+      "zh-TW": "侍從天生承受傷害 -{lessPct}%；{boots} 補充 +{lifeGear} 生命並免疫 {immunities}，防止輸出動作被打斷。"
+    },
+    "mechDefSquireSurvivalDesc": {
+      "en": "Squire takes {lessPct}% less damage natively with +{lifeGear} flat Life from equipped gear.",
+      "zh-CN": "侍从天生承受伤害 -{lessPct}%，当前装备提供 +{lifeGear} 固定生命。",
+      "zh-TW": "侍從天生承受傷害 -{lessPct}%，目前裝備提供 +{lifeGear} 固定生命。"
+    },
+    "mechDefTopWeightTitle": {
+      "en": "Highest Marginal Defence Stat (PoB2 Probe)",
+      "zh-CN": "边际生存收益最高词缀（PoB2 探测）",
+      "zh-TW": "邊際生存收益最高詞綴（PoB2 探測）"
+    },
+    "mechDefTopWeightDesc": {
+      "en": "Empirical probe: \"{mod}\" yields +{deltaEhp} EHP (+{pct}%) in Mapping WS I.",
+      "zh-CN": "PoB2 实测在刷图武器组 I 下，单条「{mod}」可提升 +{deltaEhp} EHP（+{pct}%）。",
+      "zh-TW": "PoB2 實測在刷圖武器組 I 下，單條「{mod}」可提升 +{deltaEhp} EHP（+{pct}%）。"
+    },
+    "mechDefAuraBannerResTitle": {
+      "en": "Persistent Aura & Banner Resistance Layer",
+      "zh-CN": "常驻光环、战旗与天赋抗性体系",
+      "zh-TW": "常駐光環、戰旗與天賦抗性體系"
+    },
+    "mechDefAuraBannerResBothDesc": {
+      "en": "Active layers ({sources}) lift effective resistances to Player {pFire}%/{pCold}%/{pLight}% and Squire {sFire}%/{sCold}%/{sLight}% (Chaos {sChaos}%).",
+      "zh-CN": "由 {sources} 共同兜底：主角有效元素抗可达 {pFire}% / {pCold}% / {pLight}%，侍从有效抗性可达 火 {sFire}% / 冰 {sCold}% / 电 {sLight}% / 混 {sChaos}%（PoB2 v0.26.0 静态面板未完全自动激活）。",
+      "zh-TW": "由 {sources} 共同兜底：主角有效元素抗可達 {pFire}% / {pCold}% / {pLight}%，侍從有效抗性可達 火 {sFire}% / 冰 {sCold}% / 電 {sLight}% / 混 {sChaos}%（PoB2 v0.26.0 靜態面板未完全自動啟用）。"
+    },
+    "mechDefAuraBannerResPlayerDesc": {
+      "en": "Active persistent aura/banner layers ({sources}) lift effective player resistances to {pFire}% / {pCold}% / {pLight}%.",
+      "zh-CN": "常驻光环/战旗（{sources}）将主角有效元素抗性补齐至 {pFire}% / {pCold}% / {pLight}%。",
+      "zh-TW": "常駐光環/戰旗（{sources}）將主角有效元素抗性補齊至 {pFire}% / {pCold}% / {pLight}%。"
+    },
+    "mechBpAuraResRelianceTitle": {
+      "en": "Resistances Capped via Persistent Auras/Banners (PoB2 Static Panel Omission)",
+      "zh-CN": "抗性依赖常驻光环/战旗满抗（PoB2 静态面板存在漏算）",
+      "zh-TW": "抗性依賴常駐光環/戰旗滿抗（PoB2 靜態面板存在漏算）"
+    },
+    "mechBpAuraResRelianceDesc": {
+      "en": "PoB2 static WS I reads {rawFire}%/{rawCold}%/{rawLight}%, omitting {sources}. Effective combat resistances reach {effFire}%/{effCold}%/{effLight}% — do not drop Spirit or lose aura uptime.",
+      "zh-CN": "PoB2 静态武器组 I 仅显示 {rawFire}% / {rawCold}% / {rawLight}%，未计入 {sources}。计入后实战可达 {effFire}% / {effCold}% / {effLight}%，但切武器或断精魂时抗性会瞬间回落。",
+      "zh-TW": "PoB2 靜態武器組 I 僅顯示 {rawFire}% / {rawCold}% / {rawLight}%，未計入 {sources}。計入後實戰可達 {effFire}% / {effCold}% / {effLight}%，但切武器或斷精魂時抗性會瞬間回落。"
+    },
+    "issueResAuraCapped": {
+      "en": "Resistances reach 75% via persistent Auras/Banners ({sources}); PoB2 static panel reads {rawFire}%/{rawCold}%/{rawLight}%.",
+      "zh-CN": "元素抗性由常驻光环/战旗（{sources}）兜底满抗；PoB2 静态面板仅显示 {rawFire}% / {rawCold}% / {rawLight}%。",
+      "zh-TW": "元素抗性由常駐光環/戰旗（{sources}）兜底滿抗；PoB2 靜態面板僅顯示 {rawFire}% / {rawCold}% / {rawLight}%。"
+    },
+    "advRefreshBtn": {
+      "en": "Fetch Live Data",
+      "zh-CN": "实时拉取行情与建议",
+      "zh-TW": "即時拉取行情與建議"
+    },
+    "advRefreshing": {
+      "en": "Fetching...",
+      "zh-CN": "拉取中...",
+      "zh-TW": "拉取中..."
+    },
+    "advNinjaLadderBtn": {
+      "en": "poe.ninja Ladder ↗",
+      "zh-CN": "poe.ninja 同流派天梯 ↗",
+      "zh-TW": "poe.ninja 同流派天梯 ↗"
+    },
+    "advPoe2dbBtn": {
+      "en": "poe2db ↗",
+      "zh-CN": "编年史 ↗",
+      "zh-TW": "編年史 ↗"
+    },
+    "advTradeBtn": {
+      "en": "Trade2 ↗",
+      "zh-CN": "市集 ↗",
+      "zh-TW": "市集 ↗"
+    },
+    "advOfflineStatus": {
+      "en": "Offline baseline (PoB2 + official tree). Click button to fetch poe.ninja Economy & Trade2 quotes on demand.",
+      "zh-CN": "当前为离线骨架（本地 PoB2 + 官方天赋树）；点击按钮可按需实时拉取 poe.ninja 行情、编年史与 Trade2 报价。",
+      "zh-TW": "目前為離線骨架（本地 PoB2 + 官方天賦樹）；點擊按鈕可按需即時拉取 poe.ninja 行情、編年史與 Trade2 報價。"
+    },
+    "advLiveStatus": {
+      "en": "Live: poe.ninja ({count} items, 1 div = {ex} ex) + poe2db + Trade2 · {cached}",
+      "zh-CN": "已接入线上：poe.ninja（{count} 项行情，1神圣={ex}崇高）+ 编年史 + Trade2 · {cached}",
+      "zh-TW": "已接入線上：poe.ninja（{count} 項行情，1神聖={ex}崇高）+ 編年史 + Trade2 · {cached}"
+    },
+    "advCacheHit": {
+      "en": "Local 6h cache",
+      "zh-CN": "6h 本地缓存",
+      "zh-TW": "6h 本地快取"
+    },
+    "advLiveFresh": {
+      "en": "Freshly sampled",
+      "zh-CN": "刚刚采样",
+      "zh-TW": "剛剛採樣"
+    },
+    "advError": {
+      "en": "Live refresh failed: {msg}",
+      "zh-CN": "线上拉取失败：{msg}",
+      "zh-TW": "線上拉取失敗：{msg}"
+    },
+    "advCatPassive": {
+      "en": "Passive Tree",
+      "zh-CN": "天赋树",
+      "zh-TW": "天賦樹"
+    },
+    "advCatGear": {
+      "en": "Gear & Runes",
+      "zh-CN": "装备与符文",
+      "zh-TW": "裝備與符文"
+    },
+    "advCatSkill": {
+      "en": "Skills & Spirit",
+      "zh-CN": "技能与精魂",
+      "zh-TW": "技能與精魂"
+    },
+    "advPassiveNearbyTitle": {
+      "en": "High-Value Nearby Notables (1–5 pts)",
+      "zh-CN": "近距高性价比大点（1–5 步可达）",
+      "zh-TW": "近距高性價比大點（1–5 步可達）"
+    },
+    "advPassiveAnointTitle": {
+      "en": "Top Distant Anoint Candidates (Save 7+ pts)",
+      "zh-CN": "高价值远距涂油候选（省 7+ 天赋点）",
+      "zh-TW": "高價值遠距塗油候選（省 7+ 天賦點）"
+    },
+    "advPassiveHops": {
+      "en": "{n} pts away",
+      "zh-CN": "距当前路径 {n} 点",
+      "zh-TW": "距目前路徑 {n} 點"
+    },
+    "advPassiveSaveHops": {
+      "en": "Saves {n} pts",
+      "zh-CN": "省 {n} 点过路",
+      "zh-TW": "省 {n} 點過路"
+    },
+    "advPassiveLocate": {
+      "en": "Locate ↗",
+      "zh-CN": "定位天赋树 ↗",
+      "zh-TW": "定位天賦樹 ↗"
+    },
+    "advGearUniquesTitle": {
+      "en": "Unique & Jewel Progression (Respects Locked Slots)",
+      "zh-CN": "暗金与珠宝进阶路线（避开机制锁死件）",
+      "zh-TW": "暗金與珠寶進階路線（避開機制鎖死件）"
+    },
+    "advGearAugmentsTitle": {
+      "en": "Core Runes & Idols (poe.ninja Live)",
+      "zh-CN": "核心符文与神像（poe.ninja 实时行情）",
+      "zh-TW": "核心符文與神像（poe.ninja 即時行情）"
+    },
+    "advGearRareTitle": {
+      "en": "Flexible Rare Slot Blueprints",
+      "zh-CN": "自由稀有槽位优化处方",
+      "zh-TW": "自由稀有槽位優化處方"
+    },
+    "advTierBudget": {
+      "en": "Budget",
+      "zh-CN": "低成本",
+      "zh-TW": "低成本"
+    },
+    "advTierMid": {
+      "en": "Mid-Tier",
+      "zh-CN": "中期进阶",
+      "zh-TW": "中期進階"
+    },
+    "advTierEndgame": {
+      "en": "Endgame",
+      "zh-CN": "终局毕业",
+      "zh-TW": "終局畢業"
+    },
+    "advSkillSpiritTitle": {
+      "en": "Spirit & Weapon-Set Protection",
+      "zh-CN": "精魂与防断光环优化",
+      "zh-TW": "精魂與防斷光環優化"
+    },
+    "advSkillSupportsTitle": {
+      "en": "Core Support & Lineage Gem Options",
+      "zh-CN": "核心血脉与辅助宝石备选",
+      "zh-TW": "核心血脈與輔助寶石備選"
+    },
+    "advSkillLevelsTitle": {
+      "en": "Gem Level Upgrade Queue",
+      "zh-CN": "待升满级核心技能",
+      "zh-TW": "待升滿級核心技能"
+    },
+    "advInstalledBadge": {
+      "en": "Equipped",
+      "zh-CN": "已装配",
+      "zh-TW": "已裝配"
+    },
+    "advCandidateBadge": {
+      "en": "Candidate",
+      "zh-CN": "推荐备选",
+      "zh-TW": "推薦備選"
+    },
+    "advSkillWs2SpiritFix": {
+      "en": "Weapon Set II Spirit is over-reserved ({deficit}). Uncheck WS II on persistent buffs ({skills}) in the skill panel so swapping weapons never shuts down Enduring Legacy / Purity.",
+      "zh-CN": "武器组 II 精魂超限（{deficit}）。建议在游戏技能面板取消部分常驻技能（{skills}）的武器组 II 勾选，避免切武器时把 Enduring Legacy 战旗与光环一起顶掉。",
+      "zh-TW": "武器組 II 精魂超限（{deficit}）。建議在遊戲技能面板取消部分常駐技能（{skills}）的武器組 II 勾選，避免切武器時把 Enduring Legacy 戰旗與光環一起頂掉。"
+    },
+    "advGearAstramentisReason": {
+      "en": "Massive all-Attributes boost (+85–116) feeds Sturdy Ally → Squire Iron Will + Crown of Eyes directly while solving Dex/Int gear requirements.",
+      "zh-CN": "巨额全属性（+85~116）经 Sturdy Ally 直接放大侍从千力法转攻增伤，同时轻松解掉全套敏捷/智慧穿戴门槛。",
+      "zh-TW": "巨額全屬性（+85~116）經 Sturdy Ally 直接放大侍從千力法轉攻增傷，同時輕鬆解掉全套敏捷/智慧穿戴門檻。"
+    },
+    "advGearAstramentisTradeoff": {
+      "en": "Tradeoff: loses rare amulet Life / Spirit / Resistances and requires re-anointing.",
+      "zh-CN": "取舍：会损失稀有项链的生命/精魂/抗性，且需重新涂油。",
+      "zh-TW": "取捨：會損失稀有項鍊的生命/精魂/抗性，且需重新塗油。"
+    },
+    "advGearSvalinnReason": {
+      "en": "Lucky Block dramatically multiplies effective hit avoidance in dense mapping & Pinnacle bursts.",
+      "zh-CN": "幸运格挡机制大幅抬升刷图与高压攻坚的实际格挡减伤上限。",
+      "zh-TW": "幸運格擋機制大幅抬升刷圖與高壓攻堅的實際格擋減傷上限。"
+    },
+    "advGearSvalinnTradeoff": {
+      "en": "Tradeoff: loses rare tower shield +190 Life, Armour, and +35% Fire Resistance.",
+      "zh-CN": "取舍：会损失当前塔盾的 +190 生命、高护甲与 +35% 火焰抗性，需用其他部位补足。",
+      "zh-TW": "取捨：會損失目前塔盾的 +190 生命、高護甲與 +35% 火焰抗性，需用其他部位補足。"
+    },
+    "advGearKalandraReason": {
+      "en": "Mirrors your strongest rare ring — doubling high Strength + Life + Resistance / Minion mods.",
+      "zh-CN": "完整镜像另一侧顶级稀有戒指，将高力量 + 生命 + 抗性/召唤词缀收益直接翻倍。",
+      "zh-TW": "完整鏡像另一側頂級稀有戒指，將高力量 + 生命 + 抗性/召喚詞綴收益直接翻倍。"
+    },
+    "advGearKalandraTradeoff": {
+      "en": "Tradeoff: only shines once your other ring is already high-tier.",
+      "zh-CN": "取舍：前提是另一侧戒指本身已具备极品词缀。",
+      "zh-TW": "取捨：前提是另一側戒指本身已具備極品詞綴。"
+    },
+    "advGearFromNothingReason": {
+      "en": "Unlocks remote notable clusters around a target Keystone without spending travel points.",
+      "zh-CN": "无须过路点即可直接点取目标基石周围的核心大点，大幅节省天赋点投入千力/光环。",
+      "zh-TW": "無須過路點即可直接點取目標基石周圍的核心大點，大幅節省天賦點投入千力/光環。"
+    },
+    "advGearFromNothingTradeoff": {
+      "en": "Tradeoff: price varies heavily depending on which Keystone roll is chosen.",
+      "zh-CN": "取舍：价格高度取决于具体基石词缀，需对照天赋树选最省点的基石。",
+      "zh-TW": "取捨：價格高度取決於具體基石詞綴，需對照天賦樹選最省點的基石。"
+    },
+    "advGearIngenuityReason": {
+      "en": "Amplifies both equipped Rings substantially — strong multiplier for Strength + Res rings.",
+      "zh-CN": "大幅放大双戒指词缀效果，适合双极品力量/抗性戒指成型后的中后期提升。",
+      "zh-TW": "大幅放大雙戒指詞綴效果，適合雙極品力量/抗性戒指成型後的中後期提升。"
+    },
+    "advGearIngenuityTradeoff": {
+      "en": "Tradeoff: replacing Grim Shackle loses Level 18 Purity of Lightning (+46% Lightning Res for you & Squire).",
+      "zh-CN": "取舍：替换当前 Grim Shackle 会失去 18 级 Purity of Lightning（主角与侍从各少 46% 电抗），需先从戒指补满电抗。",
+      "zh-TW": "取捨：替換目前 Grim Shackle 會失去 18 級 Purity of Lightning（主角與侍從各少 46% 電抗），需先從戒指補滿電抗。"
+    },
+    "advGearIrongraspReason": {
+      "en": "Grants Iron Will to Squire, turning Strength directly into huge Spell Damage.",
+      "zh-CN": "赋予侍从 Iron Will，将高额力量直接转化为巨量法术伤害。",
+      "zh-TW": "賦予侍從 Iron Will，將高額力量直接轉化為巨量法術傷害。"
+    },
+    "advGearIrongraspTradeoff": {
+      "en": "Must be paired with Crown of Eyes so Spell Damage applies to Attacks.",
+      "zh-CN": "必须搭配 Crown of Eyes 才能把法伤转为攻击增伤。",
+      "zh-TW": "必須搭配 Crown of Eyes 才能把法傷轉為攻擊增傷。"
+    },
+    "advGearCrownEyesReason": {
+      "en": "Converts Iron Will Spell Damage into Squire Attack Damage.",
+      "zh-CN": "将 Iron Will 法伤转化为侍从近战攻击增伤的核心拼图。",
+      "zh-TW": "將 Iron Will 法傷轉化為侍從近戰攻擊增傷的核心拼圖。"
+    },
+    "advGearCrownEyesTradeoff": {
+      "en": "Applies -10% Fire Resistance to Squire (easily covered by tree/banners).",
+      "zh-CN": "附带 -10% 火抗惩罚（可用天赋与战旗轻松兜底）。",
+      "zh-TW": "附帶 -10% 火抗懲罰（可用天賦與戰旗輕鬆兜底）。"
+    },
+    "advGearFallenFormReason": {
+      "en": "Grants Enduring Legacy (permanent Banner auras without planting) + shares Armour/Evasion to Squire.",
+      "zh-CN": "赋予 Enduring Legacy（战旗无需插旗常驻生效）并共享护甲/闪避给侍从。",
+      "zh-TW": "賦予 Enduring Legacy（戰旗無需插旗常駐生效）並共享護甲/閃避給侍從。"
+    },
+    "advGearFallenFormTradeoff": {
+      "en": "No elemental resistances on chest itself; relies on Inspiring Leader + banners.",
+      "zh-CN": "胸甲本身无抗性，依赖战旗与 Inspiring Leader 天赋补抗。",
+      "zh-TW": "胸甲本身無抗性，依賴戰旗與 Inspiring Leader 天賦補抗。"
+    },
+    "advRuneRobustReason": {
+      "en": "Direct flat Strength upgrade for both player and Squire (+15 Str per Perfect rune vs +12 Greater).",
+      "zh-CN": "主角与侍从通用的千力符文升级（完美健壮符文单颗 +15 力量，高于高级 +12）。",
+      "zh-TW": "主角與侍從通用的千力符文升級（完美健壯符文單顆 +15 力量，高於高級 +12）。"
+    },
+    "advRuneSkyReason": {
+      "en": "Adds 5% Extra Damage of all Elements on Squire weapon with zero resistance downside.",
+      "zh-CN": "无负抗代价提供全元素 5% 额外伤害，适合侍从长杖追求稳定输出。",
+      "zh-TW": "無負抗代價提供全元素 5% 額外傷害，適合侍從長杖追求穩定輸出。"
+    },
+    "advRuneSnakeIdolReason": {
+      "en": "Grants +10% Attack Speed to allies in Presence on Sceptre — direct Squire DPS multiplier.",
+      "zh-CN": "权杖镶嵌给存在范围内友军 +10% 攻速，直接放大侍从输出频率。",
+      "zh-TW": "權杖鑲嵌給存在範圍內友軍 +10% 攻速，直接放大侍從輸出頻率。"
+    },
+    "advRuneOxIdolReason": {
+      "en": "Shield augment granting +15% Block chance & 15% Unlucky enemy hit damage.",
+      "zh-CN": "盾牌神像同时给 15% 格挡提升与敌方击中伤害 15% 厄运判定，硬度性价比极高。",
+      "zh-TW": "盾牌神像同時給 15% 格擋提升與敵方擊中傷害 15% 厄運判定，硬度性價比極高。"
+    },
+    "advRuneIronReason": {
+      "en": "Increases local weapon Physical Damage.",
+      "zh-CN": "直接提升武器基础物理伤害。",
+      "zh-TW": "直接提升武器基礎物理傷害。"
+    },
+    "advSupMedvedReason": {
+      "en": "Lineage melee support amplifying Squire strike/cleave burst in mapping & bossing.",
+      "zh-CN": "高人气近战血脉辅助，显著增强侍从近战挥砍与爆发。",
+      "zh-TW": "高人氣近戰血脈輔助，顯著增強侍從近戰揮砍與爆發。"
+    },
+    "advSupVoranaReason": {
+      "en": "Lineage AoE support scaling Squire Whirling Assault & Tempest Bell coverage and damage.",
+      "zh-CN": "范围血脉辅助，放大侍从旋风击与风暴之钟的范围与压制力。",
+      "zh-TW": "範圍血脈輔助，放大侍從旋風擊與風暴之鐘的範圍與壓制力。"
+    },
+    "advSupBrutusReason": {
+      "en": "Lineage Minion support option — evaluate against damage supports if testing Squire durability.",
+      "zh-CN": "召唤系血脉辅助备选，偏向功能/生存取向，按攻坚需求权衡替换。",
+      "zh-TW": "召喚系血脈輔助備選，偏向功能/生存取向，按攻堅需求權衡替換。"
+    },
+    "advSupCloseCombatReason": {
+      "en": "Strong close-range More Melee Damage multiplier for Squire's Whirling Assault.",
+      "zh-CN": "贴身更多近战伤害乘区，非常适合贴脸转圈的侍从旋风击。",
+      "zh-TW": "貼身更多近戰傷害乘區，非常適合貼臉轉圈的侍從旋風擊。"
+    },
+    "advSupAncestralCallReason": {
+      "en": "Adds extra strike targets for smoother clear speed on Squire melee attacks.",
+      "zh-CN": "额外打击目标，显著提升侍从清图覆盖与打击频率。",
+      "zh-TW": "額外打擊目標，顯著提升侍從清圖覆蓋與打擊頻率。"
+    },
+    "advSupFeedingFrenzyReason": {
+      "en": "Core Minion More Damage & Speed support for Summon Squire.",
+      "zh-CN": "召唤侍从核心攻速与更多伤害辅助宝石。",
+      "zh-TW": "召喚侍從核心攻速與更多傷害輔助寶石。"
+    },
+    "mechBpIronWillNoCoeTitle": {
+      "en": "Iron Will Equipped Without Spell-to-Attack Conversion",
+      "zh-CN": "已穿戴 Iron Will 但缺少法伤转攻击闭环",
+      "zh-TW": "已穿戴 Iron Will 但缺少法傷轉攻擊閉環"
+    },
+    "mechBpIronWillNoCoeDesc": {
+      "en": "{item} generates +{pct}% Spell Damage, but without Crown of Eyes this bonus does not apply to Squire melee attacks.",
+      "zh-CN": "{item} 产生了 +{pct}% 法术伤害，但缺少 Crown of Eyes 时无法作用于侍从近战攻击。",
+      "zh-TW": "{item} 產生了 +{pct}% 法術傷害，但缺少 Crown of Eyes 時無法作用於侍從近戰攻擊。"
+    },
+    "mechBpSquireLowResTitle": {
+      "en": "Squire Elemental Resistances Critically Low",
+      "zh-CN": "侍从元素抗性严重偏低（暴毙隐患）",
+      "zh-TW": "侍從元素抗性嚴重偏低（暴斃隱患）"
+    },
+    "mechBpSquireLowResPenDesc": {
+      "en": "Squire sits at {fire}% Fire / {cold}% Cold / {light}% Lightning due to {sources} offsetting the innate 30% base resistance.",
+      "zh-CN": "侍从当前抗性仅 火 {fire}% / 冰 {cold}% / 电 {light}%，主因是 {sources} 抵消了内置 30% 基础元素抗性。",
+      "zh-TW": "侍從目前抗性僅 火 {fire}% / 冰 {cold}% / 電 {light}%，主因是 {sources} 抵消了內建 30% 基礎元素抗性。"
+    },
+    "mechBpSquireLowResDesc": {
+      "en": "Squire elemental resistances are currently {fire}% Fire / {cold}% Cold / {light}% Lightning.",
+      "zh-CN": "侍从当前元素抗性为 火 {fire}% / 冰 {cold}% / 电 {light}%，高压元素环境需留意生存。",
+      "zh-TW": "侍從目前元素抗性為 火 {fire}% / 冰 {cold}% / 電 {light}%，高壓元素環境需留意生存。"
+    },
+    "mechBpSquireIgnoredSkillTitle": {
+      "en": "Companion Ignores Item-Granted Skill",
+      "zh-CN": "侍从无法触发装备附带技能",
+      "zh-TW": "侍從無法觸發裝備附帶技能"
+    },
+    "mechBpSquireIgnoredSkillDesc": {
+      "en": "{item} grants \"{skill}\", which Summon Squire natively ignores (keep the item only for its stats/immunities).",
+      "zh-CN": "{item} 附带的「{skill}」受侍从规则限制不会生效（仅保留其属性与免控价值）。",
+      "zh-TW": "{item} 附帶的「{skill}」受侍從規則限制不會生效（僅保留其屬性與免控價值）。"
+    },
+    "mechBpSquireSingleSkillTitle": {
+      "en": "Only 1 Attack Skill Socketed on Squire",
+      "zh-CN": "侍从仅装配 1 个攻击技能（未吃满交替乘区）",
+      "zh-TW": "侍從僅裝配 1 個攻擊技能（未吃滿交替乘區）"
+    },
+    "mechBpSquireSingleSkillDesc": {
+      "en": "Only {skill} is active; socketing a 2nd distinct Melee skill unlocks Squire's +20% More Damage bonus.",
+      "zh-CN": "当前仅带 {skill}；若再补第 2 个近战技能，即可稳定触发侍从「8 秒交替不同技能 +20% 更多伤害」。",
+      "zh-TW": "目前僅帶 {skill}；若再補第 2 個近戰技能，即可穩定觸發侍從「8 秒交替不同技能 +20% 更多傷害」。"
+    },
+    "mechBpPlayerResGapTitle": {
+      "en": "Player Resistances Uncapped ({worstName} {worstVal}%)",
+      "zh-CN": "主角元素抗性未满（最紧缺 {worstName} {worstVal}%）",
+      "zh-TW": "主角元素抗性未滿（最緊缺 {worstName} {worstVal}%）"
+    },
+    "mechBpPlayerResGapDesc": {
+      "en": "WS I resistances sit at Fire {fire}% / Cold {cold}% / Lightning {light}% — {worstName} is short by {worstGap}% below the 75% cap.",
+      "zh-CN": "武器组 I 抗性为 火 {fire}% / 冰 {cold}% / 电 {light}%，其中 {worstName} 距 75% 满抗还差 {worstGap}%。",
+      "zh-TW": "武器組 I 抗性為 火 {fire}% / 冰 {cold}% / 電 {light}%，其中 {worstName} 距 75% 滿抗還差 {worstGap}%。"
+    },
+    "mechBpWs2CliffTitle": {
+      "en": "Weapon Set II Swap Cliff",
+      "zh-CN": "切换武器组 II 防御断崖与精魂预警",
+      "zh-TW": "切換武器組 II 防禦斷崖與精魂預警"
+    },
+    "mechBpWs2CliffSpiritDesc": {
+      "en": "Swapping to WS II drops EHP by {dropPct}% ({ehp1} → {ehp2}), Block {blk1}% → {blk2}%, Fire Res -{fireDrop}%, and over-reserves Spirit ({spirit2}).",
+      "zh-CN": "切至武器组 II 时 EHP 骤降 {dropPct}%（{ehp1} → {ehp2}），格挡 {blk1}% → {blk2}%，火抗降 {fireDrop}%，且精魂超限（{spirit2}）。",
+      "zh-TW": "切至武器組 II 時 EHP 驟降 {dropPct}%（{ehp1} → {ehp2}），格擋 {blk1}% → {blk2}%，火抗降 {fireDrop}%，且精魂超限（{spirit2}）。"
+    },
+    "mechBpWs2CliffDesc": {
+      "en": "Swapping to WS II drops EHP by {dropPct}% ({ehp1} → {ehp2}), Block {blk1}% → {blk2}%, and Fire Res -{fireDrop}%.",
+      "zh-CN": "切至武器组 II 时 EHP 下降 {dropPct}%（{ehp1} → {ehp2}），格挡 {blk1}% → {blk2}%，火抗下降 {fireDrop}%。",
+      "zh-TW": "切至武器組 II 時 EHP 下降 {dropPct}%（{ehp1} → {ehp2}），格擋 {blk1}% → {blk2}%，火抗下降 {fireDrop}%。"
+    },
+    "mechLockIronWill": {
+      "en": "Removing breaks Iron Will (-{pct}% Spell→Attack damage).",
+      "zh-CN": "拆掉即失去 Iron Will，侍从直接损失 +{pct}% 攻击增伤。",
+      "zh-TW": "拆掉即失去 Iron Will，侍從直接損失 +{pct}% 攻擊增傷。"
+    },
+    "mechLockCrownOfEyes": {
+      "en": "Removing breaks Spell→Attack conversion (-{pct}% damage).",
+      "zh-CN": "拆掉即失去法伤转攻击，千力 Iron Will 增伤（+{pct}%）全部失效。",
+      "zh-TW": "拆掉即失去法傷轉攻擊，千力 Iron Will 增傷（+{pct}%）全部失效。"
+    },
+    "mechLockRareStealHelm": {
+      "en": "Core link helmet: steals slain Rare Monster mods for {secs}s.",
+      "zh-CN": "链接核心头盔：击杀稀有怪给召唤物偷词缀 {secs} 秒，刷图上限核心。",
+      "zh-TW": "連結核心頭盔：擊殺稀有怪給召喚物偷詞綴 {secs} 秒，刷圖上限核心。"
+    },
+    "mechLockPresenceBody": {
+      "en": "Core aura chest: shares {pct}% equipped Armour/Evasion + Spirit.",
+      "zh-CN": "存在核心胸甲：共享 {pct}% 护甲/闪避给友军并提供高额精魂。",
+      "zh-TW": "存在核心胸甲：共享 {pct}% 護甲/閃避給友軍並提供高額精魂。"
+    },
+    "mechLockKalandra": {
+      "en": "Mirrors opposite ring — changing either ring doubles impact.",
+      "zh-CN": "镜像复制另一侧戒指，调整任意戒指都会产生双倍联动影响。",
+      "zh-TW": "鏡像複製另一側戒指，調整任意戒指都會產生雙倍聯動影響。"
+    },
+    "mechLockCoreUnique": {
+      "en": "Build-defining unique ({item}); re-evaluate whole tree before replacing.",
+      "zh-CN": "构筑核心暗金（{item}），替换前需整套重新评估天赋与阈值。",
+      "zh-TW": "構築核心暗金（{item}），替換前需整套重新評估天賦與閾值。"
+    },
+    "mechSemiSquireLvGear": {
+      "en": "Upgradeable rare, but MUST preserve +{lv} Melee/Attack skill levels (current weapon {dps} DPS).",
+      "zh-CN": "可提上限，但替换必须保留 +{lv} 近战/攻击技能等级（当前武器 {dps} DPS）。",
+      "zh-TW": "可提上限，但替換必須保留 +{lv} 近戰/攻擊技能等級（目前武器 {dps} DPS）。"
+    },
+    "mechSemiSquireWeapon": {
+      "en": "Squire primary weapon ({dps} DPS) — directly scales every attack multiplier.",
+      "zh-CN": "侍从主力武器（{dps} DPS），直接决定全部技能的基础伤害基数。",
+      "zh-TW": "侍從主力武器（{dps} DPS），直接決定全部技能的基礎傷害基數。"
+    },
+    "mechSemiSquireImmunity": {
+      "en": "Provides knockback / light-stun / slow immunities + flat Life for Squire uptime.",
+      "zh-CN": "提供免击退/免轻晕/免减速与高生命，保障侍从实战不卡手。",
+      "zh-TW": "提供免擊退/免輕暈/免減速與高生命，保障侍從實戰不卡手。"
+    },
+    "mechSemiPresenceSceptre": {
+      "en": "Must preserve Spirit + Presence ally flat damage & +{as}% Attack Speed.",
+      "zh-CN": "换装必须保留精魂 + 存在范围友军点伤与 +{as}% 攻速词缀。",
+      "zh-TW": "換裝必須保留精魂 + 存在範圍友軍點傷與 +{as}% 攻速詞綴。"
+    },
+    "mechSemiTankShield": {
+      "en": "Core defensive offhand ({block}% Block + Life/Resistances).",
+      "zh-CN": "主力承伤盾牌（支撑 {block}% 格挡与大量生命/抗性），换装需保住格挡与火抗。",
+      "zh-TW": "主力承傷盾牌（支撐 {block}% 格擋與大量生命/抗性），換裝需保住格擋與火抗。"
+    },
+    "mechFlexCompanion": {
+      "en": "Flexible companion slot — prioritize Strength, resistances, or flat attack damage.",
+      "zh-CN": "侍从自由补强槽位，优先补力量、元素抗性或攻击点伤。",
+      "zh-TW": "侍從自由補強槽位，優先補力量、元素抗性或攻擊點傷。"
+    },
+    "mechFlexWeaponSwap": {
+      "en": "Secondary weapon swap slot — safe to experiment without affecting WS I tankiness.",
+      "zh-CN": "武器组 II 副手功能槽，可按需调整且不影响武器组 I 主力承伤。",
+      "zh-TW": "武器組 II 副手功能槽，可按需調整且不影響武器組 I 主力承傷。"
+    },
+    "mechFlexPlayerResStr": {
+      "en": "Safe upgrade slot — prioritize capping {worstRes} Resistance + Strength + maximum Life.",
+      "zh-CN": "安全优化槽位：优先补齐 {worstRes} 抗性缺口，同时兼顾力量与最大生命。",
+      "zh-TW": "安全優化槽位：優先補齊 {worstRes} 抗性缺口，同時兼顧力量與最大生命。"
+    },
+    "mechFlexPlayerRes": {
+      "en": "Safe upgrade slot — prioritize capping {worstRes} Resistance + Life / Armour.",
+      "zh-CN": "安全优化槽位：优先补齐 {worstRes} 抗性缺口，兼顾生命与护甲。",
+      "zh-TW": "安全優化槽位：優先補齊 {worstRes} 抗性缺口，兼顧生命與護甲。"
+    },
+    "mechFlexPlayerStat": {
+      "en": "Safe upgrade slot — optimize Life, Armour/ES, attributes, or damage affixes.",
+      "zh-CN": "安全优化槽位：按收益权重继续堆高生命、防御、属性或输出词缀。",
+      "zh-TW": "安全優化槽位：按收益權重繼續堆高生命、防禦、屬性或輸出詞綴。"
+    },
+    "mechRotSetupTitle": {
+      "en": "Pre-Combat & Persistent Upkeep",
+      "zh-CN": "进图常驻与链接维持",
+      "zh-TW": "進圖常駐與連結維持"
+    },
+    "mechRotSetupDesc": {
+      "en": "Keep {skills} active before engaging packs so Link, Aura, and Companion buffs are online.",
+      "zh-CN": "开怪前保持 {skills} 常驻开启，确保侍从、链接偷词缀与诅咒光环全程在线。",
+      "zh-TW": "開怪前保持 {skills} 常駐開啟，確保侍從、連結偷詞綴與詛咒光環全程在線。"
+    },
+    "mechRotPresenceTitle": {
+      "en": "Hold Presence Coverage",
+      "zh-CN": "保持存在范围贴身覆盖",
+      "zh-TW": "保持存在範圍貼身覆蓋"
+    },
+    "mechRotPresenceBannerDesc": {
+      "en": "Stay within Presence of your Squire for +{as}% Attack Speed & {armourPct}% Armour share, dropping {banner} on elites/bosses.",
+      "zh-CN": "贴近侍从保持存在覆盖（吃满 +{as}% 攻速与 {armourPct}% 护甲共享），遇精英/首领插下 {banner}。",
+      "zh-TW": "貼近侍從保持存在覆蓋（吃滿 +{as}% 攻速與 {armourPct}% 護甲共享），遇菁英/首領插下 {banner}。"
+    },
+    "mechRotPresenceDesc": {
+      "en": "Stay within Presence of your Squire so +{as}% Attack Speed and {armourPct}% Armour share stay active.",
+      "zh-CN": "贴近侍从保持存在覆盖，确保 +{as}% 攻速光环与 {armourPct}% 护甲共享全程生效。",
+      "zh-TW": "貼近侍從保持存在覆蓋，確保 +{as}% 攻速光環與 {armourPct}% 護甲共享全程生效。"
+    },
+    "mechRotSquireDualTitle": {
+      "en": "Squire Dual-Skill Rotation & Rage Ramp",
+      "zh-CN": "侍从双技交替爆发与怒火叠层",
+      "zh-TW": "侍從雙技交替爆發與怒火疊層"
+    },
+    "mechRotSquireDualRageDesc": {
+      "en": "Squire alternates {skills} to maintain +20% More Damage (8s window) while ramping +{rage} Rage per melee hit.",
+      "zh-CN": "侍从交替释放 {skills} 触发 8 秒内 +20% 更多伤害，同时依靠近战命中 +{rage} 怒火持续拉满爆发。",
+      "zh-TW": "侍從交替釋放 {skills} 觸發 8 秒內 +20% 更多傷害，同時依靠近戰命中 +{rage} 怒火持續拉滿爆發。"
+    },
+    "mechRotSquireDualDesc": {
+      "en": "Squire alternates {skills} within 8s to maintain the innate +20% More Damage multiplier.",
+      "zh-CN": "侍从在 8 秒内交替释放 {skills}，持续吃满内置 +20% 更多伤害乘区。",
+      "zh-TW": "侍從在 8 秒內交替釋放 {skills}，持續吃滿內建 +20% 更多傷害乘區。"
+    },
+    "mechRotPlayerBurstTitle": {
+      "en": "Primary Damage Window",
+      "zh-CN": "主力技能输出窗口",
+      "zh-TW": "主力技能輸出視窗"
+    },
+    "mechRotPlayerBurstDesc": {
+      "en": "Anchor damage around {skill}, aligning curses, charges, and defensive cooldowns for boss windows.",
+      "zh-CN": "围绕 {skill} 组织爆发循环，在首领窗口对齐诅咒、充能球与防御冷却。",
+      "zh-TW": "圍繞 {skill} 組織爆發循環，在首領視窗對齊詛咒、充能球與防禦冷卻。"
+    },
+    "mechRotWsSwapTitle": {
+      "en": "Return to WS I After Weapon Swap",
+      "zh-CN": "副手切武器后及时切回武器组 I",
+      "zh-TW": "副手切武器後及時切回武器組 I"
+    },
+    "mechRotWsSwapDesc": {
+      "en": "After using {ws2Item} utility skills, immediately swap back to {ws1Item} to restore Block, Fire Resistance, and Spirit headroom.",
+      "zh-CN": "使用 {ws2Item} 补功能技能后请立即切回 {ws1Item}，恢复格挡、火抗与精魂余量以防猝死。",
+      "zh-TW": "使用 {ws2Item} 補功能技能後請立即切回 {ws1Item}，恢復格擋、火抗與精魂餘量以防猝死。"
     }
   }
 }

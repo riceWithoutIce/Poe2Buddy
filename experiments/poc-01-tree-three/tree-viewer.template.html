@@ -99,6 +99,10 @@ h1{
 }
 .diag-toggle-btn.has-error .diag-dot{background:#d44646}
 .diag-toggle-btn.is-ok .diag-dot{background:#5cb096}
+.mech-toggle-btn .mech-dot{
+  width:6px;height:6px;border-radius:50%;background:var(--gold);flex-shrink:0;
+  box-shadow:0 0 6px rgba(222,192,120,.55);
+}
 .lang-switch,.layout-switch,.gtext-switch{
   display:inline-flex;align-items:stretch;height:26px;
   background:#0a0907;border:1px solid var(--line-iron);border-radius:1px;padding:0;gap:0;
@@ -155,7 +159,9 @@ h1{
   min-height:0;
 }
 .workspace[data-layout="tree"] .build-pane{display:none}
+.workspace[data-layout="tree"] .mech-pane{display:none}
 .workspace[data-layout="tree"] .diag-pane{display:none}
+.workspace.mech-closed .mech-pane{display:none}
 .workspace.diag-closed .diag-pane{display:none}
 .workspace[data-layout="build"] .stage{display:none}
 .workspace[data-layout="build"] .build-pane{
@@ -163,9 +169,37 @@ h1{
   width:100%;
   min-width:0;
   max-width:none;
-  border-right:0;
+  border-right:1px solid var(--line-bronze);
   box-shadow:none;
 }
+.workspace[data-layout="build"].mech-closed.diag-closed .build-pane{border-right:0}
+
+/* Independent Build Engine & Core Mechanics Dock — Side-by-Side with Character/Gear/Allies */
+.mech-pane{
+  flex:0 0 416px;
+  width:416px;
+  min-width:416px;
+  max-width:416px;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  background-color:#0c0c0b;
+  background-image:var(--poe-theme-stone-tile);
+  background-size:256px 256px;
+  border-right:1px solid var(--line-bronze);
+  box-shadow:inset -1px 0 0 rgba(222,192,120,.1),4px 0 18px rgba(0,0,0,.65);
+  z-index:21;
+  min-height:0;
+}
+.mech-scroll{
+  flex:1;min-height:0;overflow-y:auto;padding:10px 11px 20px;
+  scrollbar-width:thin;
+  scrollbar-color:#54432a #090806;
+}
+.mech-scroll::-webkit-scrollbar{width:6px;height:6px}
+.mech-scroll::-webkit-scrollbar-track{background:#090806}
+.mech-scroll::-webkit-scrollbar-thumb{background:#473924;border-radius:1px;border:1px solid #17130e}
+.mech-scroll::-webkit-scrollbar-thumb:hover{background:#7d643b}
 
 /* Build Diagnosis & Dependencies Dock — Docked Right Beside Character/Inventory Pane */
 .diag-pane{
@@ -219,12 +253,63 @@ h1{
   background:#0a0907;border-bottom:1px solid #352e23;
 }
 .diag-subtabs.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.diag-subtabs.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
 .diag-subtabs button{
   background:transparent;border:0;border-right:1px solid #241f18;border-radius:0;
-  color:#968c7b;font-size:11px;height:27px;line-height:27px;padding:0 4px;
+  color:#968c7b;font-size:10.5px;height:27px;line-height:27px;padding:0 2px;
   cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
   transition:color .13s,background .13s;
 }
+.adv-bar{
+  display:grid;gap:6px;padding:7px 8px;background:rgba(16,14,10,.9);border:1px solid #493b25;
+}
+.adv-bar-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.adv-refresh-btn{
+  flex:1 1 auto;min-width:120px;height:25px;padding:0 8px;font-size:11px;font-weight:700;
+  background:linear-gradient(180deg,#2c2214,#19130b);border:1px solid #8a6c3b;color:var(--gold-bright);
+  cursor:pointer;transition:background .12s,border-color .12s;
+}
+.adv-refresh-btn:hover:not(:disabled){background:linear-gradient(180deg,#3a2d1a,#221a0f);border-color:var(--gold)}
+.adv-refresh-btn:disabled{opacity:.6;cursor:wait}
+.adv-ext-link{
+  display:inline-flex;align-items:center;gap:3px;height:22px;padding:0 6px;font-size:10px;
+  background:#12110e;border:1px solid #453928;color:#d8c7a3;text-decoration:none;white-space:nowrap;
+}
+.adv-ext-link:hover{border-color:var(--gold);color:#fff2cc;background:#221b11}
+.adv-ext-link.trade{border-color:#356558;color:#9ae2cd;background:#0e1e1a}
+.adv-ext-link.trade:hover{border-color:#5ec7aa;color:#dcfff5;background:#163029}
+.adv-status-line{font-size:10px;color:#9b917f;line-height:1.38}
+.adv-status-line.live{color:#8fd9c4}
+.adv-status-line.err{color:#ff9b9b}
+.adv-cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.adv-cats button{
+  height:25px;font-size:11px;background:#11100d;border:1px solid #352d21;color:#a59c8b;cursor:pointer;
+}
+.adv-cats button[aria-pressed="true"]{
+  color:var(--gold-bright);border-color:var(--line-gold);background:linear-gradient(180deg,#2a2114,#16110a);
+}
+.adv-card{
+  background:rgba(14,13,11,.92);border:1px solid #342c20;padding:7px 8px;display:grid;gap:5px;
+}
+.adv-card.err{border-color:#843333;background:rgba(44,16,16,.78)}
+.adv-card-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.adv-card-title{font-size:11.5px;font-weight:700;color:#efe2c4;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.adv-pills{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.adv-pill{
+  font-size:9.5px;line-height:15px;padding:0 5px;border:1px solid #524228;background:#1a150d;color:#ebd39b;white-space:nowrap;
+}
+.adv-pill.budget{border-color:#2f6353;background:#102620;color:#97e5cc}
+.adv-pill.mid{border-color:#6e5729;background:#261d0d;color:#f3d284}
+.adv-pill.endgame{border-color:#7d3f31;background:#2b1510;color:#f8b19c}
+.adv-pill.price{border-color:#3a6a5d;background:#0f241e;color:#9ef0d8;font-weight:700}
+.adv-pill.installed{border-color:#3a5678;background:#101c2b;color:#a2cbf5}
+.adv-card-desc{font-size:10.5px;color:#bdb3a1;line-height:1.42}
+.adv-card-sub{font-size:10px;color:#948a78;line-height:1.38}
+.adv-card-foot{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;padding-top:2px}
+.adv-locate-btn{
+  height:22px;padding:0 7px;font-size:10px;background:#10201d;border:1px solid #3a6b62;color:#9ee3d4;cursor:pointer;
+}
+.adv-locate-btn:hover{border-color:#6ed0bc;color:#dcfff7;background:#18332e}
 .diag-subtabs button:last-child{border-right:0}
 .diag-subtabs button:hover{color:#e6d9be;background:rgba(173,146,90,.08)}
 .diag-subtabs button[aria-pressed="true"]{
@@ -1015,6 +1100,160 @@ h1{
 .slot-btn.compact img.slot-art{max-width:88%;max-height:88%}
 
 /* ================================================================
+   Build Engine / Core Mechanics Panel (#sec-mechanics)
+   ================================================================ */
+.mech-wrap{display:grid;gap:10px;padding:9px 10px 14px}
+.mech-hero{
+  background:linear-gradient(180deg,rgba(32,26,17,.92),rgba(13,12,10,.96));
+  border:1px solid #6b5634;padding:10px 11px;display:grid;gap:7px;
+  box-shadow:inset 0 1px 0 rgba(243,222,160,.16),0 4px 14px rgba(0,0,0,.6);
+}
+.mech-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.mech-arch-title{
+  font-family:var(--font-display);font-size:13.5px;font-weight:700;color:var(--gold-bright);
+  line-height:1.3;letter-spacing:.02em;
+}
+.mech-source-pill{
+  flex-shrink:0;font-size:9.5px;line-height:16px;height:18px;padding:0 6px;
+  color:#98d9c8;background:rgba(30,72,62,.35);border:1px solid #356c5d;white-space:nowrap;
+}
+.mech-carrier-row{
+  display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:11px;color:#d6ccb8;
+  padding:5px 7px;background:rgba(7,7,6,.68);border:1px solid #342c20;
+}
+.mech-carrier-label{color:#9a8f7c;font-size:10.5px;flex-shrink:0}
+.mech-pillars{display:flex;flex-wrap:wrap;gap:4px}
+.mech-pillar{
+  font-size:10px;line-height:17px;padding:0 6px;border:1px solid #4d3f28;
+  background:rgba(28,22,14,.85);color:#ebd7a6;white-space:nowrap;
+}
+.mech-pillar.teal{border-color:#2f6356;background:rgba(16,42,36,.78);color:#9ce0cd}
+.mech-pillar.blue{border-color:#35567c;background:rgba(16,32,52,.78);color:#a4cef5}
+.mech-ws-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.mech-ws-box{
+  background:rgba(9,9,8,.82);border:1px solid #2e2920;padding:5px 7px;display:grid;gap:2px;min-width:0;
+}
+.mech-ws-head{display:flex;align-items:center;justify-content:space-between;gap:5px;font-size:10px}
+.mech-ws-tag{color:var(--gold);font-weight:700;white-space:nowrap;flex-shrink:0}
+.mech-ws-role{color:#a89f8e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.mech-ws-items{font-size:10.5px;color:#e4dac6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mech-hint{font-size:10px;color:#8e8575;line-height:1.35}
+
+.mech-sec{display:grid;gap:6px}
+.mech-sec-head{
+  display:flex;align-items:center;justify-content:space-between;gap:6px;
+  padding:4px 0 3px;border-bottom:1px solid #352d21;
+}
+.mech-sec-title{
+  font-family:var(--font-display);font-size:12px;color:#e5d2a4;letter-spacing:.03em;
+}
+.mech-sec-count{font-size:10px;color:#8d8475;font-variant-numeric:tabular-nums}
+
+.mech-chain{
+  background:rgba(12,12,11,.9);border:1px solid #3c3325;padding:8px 9px;display:grid;gap:8px;
+}
+.mech-chain-head{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}
+.mech-chain-title{font-size:12px;font-weight:700;color:#f0e2be;line-height:1.3}
+.mech-status{
+  flex-shrink:0;font-size:9.5px;line-height:16px;padding:0 6px;border:1px solid #386e5d;
+  background:rgba(24,62,50,.45);color:#97e4cc;white-space:nowrap;
+}
+.mech-status.partial{border-color:#7d5e28;background:rgba(68,49,16,.5);color:#f3cf83}
+.mech-status.broken{border-color:#8a3434;background:rgba(70,22,22,.55);color:#ff9c9c}
+.mech-chain-summary{font-size:11px;color:#bfb5a3;line-height:1.45}
+
+.mech-steps{position:relative;display:grid;gap:7px;padding-left:20px}
+.mech-steps::before{
+  content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;
+  background:linear-gradient(180deg,#8c7040,#4a3b23);
+}
+.mech-step{
+  position:relative;background:rgba(18,17,15,.88);border:1px solid #2f291f;
+  padding:6px 8px;display:grid;gap:4px;
+}
+.mech-step-dot{
+  position:absolute;left:-20px;top:7px;width:15px;height:15px;line-height:13px;
+  text-align:center;font-size:9.5px;font-weight:700;font-variant-numeric:tabular-nums;
+  border-radius:50%;background:#1e180f;border:1px solid #a2824b;color:#f3dea0;
+}
+.mech-step-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mech-step-title{font-size:11px;font-weight:700;color:#ebe1cd;line-height:1.3}
+.mech-badge{
+  flex-shrink:0;font-size:10px;font-weight:700;font-variant-numeric:tabular-nums;
+  padding:1px 6px;border:1px solid #59482d;background:#19140c;color:#f3d896;white-space:nowrap;
+}
+.mech-step-desc{font-size:10.5px;color:#b8ae9c;line-height:1.45}
+.mech-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:1px}
+.mech-chip{
+  display:inline-flex;align-items:center;gap:3px;font-size:10px;line-height:16px;
+  padding:1px 6px;background:#15120d;border:1px solid #5a482c;color:#e8d39f;
+  cursor:pointer;transition:background .12s,border-color .12s,color .12s;
+}
+.mech-chip:hover{background:#292013;border-color:var(--gold);color:#fff2cc}
+.mech-chip.passive{border-color:#3b6a64;color:#a0e4d6;background:#0f1c1a}
+.mech-chip.passive:hover{background:#18302c;border-color:#6bc8b6;color:#d6fff6}
+.mech-chip.skill{border-color:#445c85;color:#a8ccf5;background:#101724}
+.mech-chip.skill:hover{background:#1a273d;border-color:#74a8e8;color:#dcecff}
+
+.mech-bp-list,.mech-def-list,.mech-rot-list{display:grid;gap:6px}
+.mech-bp-card{
+  padding:7px 8px;border:1px solid #594321;background:rgba(34,25,12,.72);display:grid;gap:4px;
+}
+.mech-bp-card.error{border-color:#8a3232;background:rgba(46,16,16,.76)}
+.mech-bp-card.info{border-color:#35526e;background:rgba(15,27,40,.72)}
+.mech-bp-title{font-size:11.5px;font-weight:700;color:#f4d48c}
+.mech-bp-card.error .mech-bp-title{color:#ff9d9d}
+.mech-bp-card.info .mech-bp-title{color:#a8d2f8}
+.mech-bp-desc{font-size:10.5px;color:#ccc2b0;line-height:1.42}
+
+.mech-def-card{
+  padding:6px 8px;border:1px solid #2f3b38;background:rgba(13,18,17,.86);display:grid;gap:4px;
+}
+.mech-def-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mech-def-left{display:flex;align-items:center;gap:5px;min-width:0}
+.mech-subj{
+  flex-shrink:0;font-size:9px;line-height:15px;padding:0 5px;border:1px solid #3c5450;
+  color:#98d3c5;background:#10221f;white-space:nowrap;
+}
+.mech-subj.companion{border-color:#69522e;color:#ebd096;background:#22190c}
+.mech-def-title{font-size:11px;font-weight:700;color:#e8dfd0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+.mech-tier-wrap{display:grid;gap:7px}
+.mech-tier{border:1px solid #352d22;background:rgba(11,11,10,.86);padding:7px 8px;display:grid;gap:5px}
+.mech-tier.locked{border-color:#783c2c}
+.mech-tier.semi{border-color:#6e562a}
+.mech-tier.flexible{border-color:#2e5e4e}
+.mech-tier-head{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;font-weight:700}
+.mech-tier.locked .mech-tier-head{color:#f5a58b}
+.mech-tier.semi .mech-tier-head{color:#f0ce84}
+.mech-tier.flexible .mech-tier-head{color:#8ee0be}
+.mech-slot-list{display:grid;gap:4px}
+.mech-slot-row{
+  width:100%;text-align:left;background:rgba(19,18,16,.88);border:1px solid #2b261e;
+  padding:5px 7px;display:grid;gap:2px;cursor:pointer;transition:border-color .12s,background .12s;
+}
+.mech-slot-row:hover{border-color:var(--line-gold);background:#201a11}
+.mech-slot-top{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.mech-slot-name{font-size:11px;font-weight:700;color:#eee2c8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mech-slot-name.rarity-unique{color:#df7d38}
+.mech-slot-name.rarity-rare{color:#f3de7e}
+.mech-slot-meta{font-size:9.5px;color:#9a9180;white-space:nowrap;flex-shrink:0}
+.mech-slot-reason{font-size:10.5px;color:#b8ae9c;line-height:1.38}
+
+.mech-rot-step{
+  display:grid;grid-template-columns:20px minmax(0,1fr);gap:7px;align-items:start;
+  padding:6px 8px;border:1px solid #302a20;background:rgba(14,13,12,.88);
+}
+.mech-rot-num{
+  width:19px;height:19px;line-height:17px;text-align:center;border-radius:50%;
+  border:1px solid #8a6e3c;background:#1d160d;color:#f3dea0;font-size:10px;font-weight:700;
+}
+.mech-rot-step.caution{border-color:#7d422d;background:rgba(36,18,14,.75)}
+.mech-rot-step.caution .mech-rot-num{border-color:#c2583c;color:#ffab94}
+.mech-rot-title{font-size:11px;font-weight:700;color:#ebe1cd;margin-bottom:2px}
+.mech-rot-desc{font-size:10.5px;color:#bbb19f;line-height:1.42}
+
+/* ================================================================
    Dedicated Companions & Minions Panel (#sec-companions)
    ================================================================ */
 #sec-companions[hidden]{display:none}
@@ -1764,6 +2003,7 @@ h1{
   .workspace[data-layout="split"] .build-pane{
     flex:0 0 46vh;min-width:0;max-width:none;width:100%;border-right:0;border-bottom:1px solid var(--line-bronze);
   }
+  .workspace[data-layout="split"] .mech-pane,
   .workspace[data-layout="split"] .diag-pane{
     flex:0 0 34vh;min-width:0;max-width:none;width:100%;border-right:0;border-bottom:1px solid var(--line-bronze);
   }
@@ -2063,6 +2303,7 @@ h1{
       <button type="button" data-layout-btn="tree" data-i18n="layoutTree" aria-pressed="false">Tree Only</button>
       <button type="button" data-layout-btn="build" data-i18n="layoutBuild" aria-pressed="false">Wide View</button>
     </div>
+    <button type="button" id="btn-toggle-mech" class="diag-toggle-btn mech-toggle-btn" aria-pressed="true" data-i18n-title="toggleMechTitle"><span class="mech-dot"></span><span data-i18n="toggleMech">Engine</span></button>
     <button type="button" id="btn-toggle-diag" class="diag-toggle-btn" aria-pressed="true" data-i18n-title="toggleDiagTitle"><span class="diag-dot"></span><span data-i18n="toggleDiag">Diagnosis</span></button>
     <div id="lang-switch" class="lang-switch" role="group" aria-label="Language"></div>
     <div id="game-text-switch" class="gtext-switch" role="group" data-i18n-title="gameTextToggleTitle">
@@ -2077,11 +2318,11 @@ h1{
 <div id="workspace" class="workspace" data-layout="split">
   <aside id="build-pane" class="build-pane">
     <div class="pane-nav" id="pane-nav" role="tablist" aria-label="Build Sections">
-      <button type="button" role="tab" aria-selected="true" data-scroll-sec="sec-stats" data-i18n="navStats" class="active">Stats &amp; Defences</button>
-      <button type="button" role="tab" aria-selected="false" data-scroll-sec="sec-gear" data-i18n="navGear">Equipment &amp; Jewels</button>
+      <button type="button" role="tab" aria-selected="true" data-scroll-sec="sec-stats" data-i18n="navStats" class="active">Stats</button>
+      <button type="button" role="tab" aria-selected="false" data-scroll-sec="sec-gear" data-i18n="navGear">Gear</button>
       <button type="button" role="tab" aria-selected="false" data-scroll-sec="sec-companions" data-i18n="navCompanions" id="nav-btn-companions" hidden>Allies</button>
       <button type="button" role="tab" aria-selected="false" data-scroll-sec="sec-skills" data-i18n="navSkills">Skills</button>
-      <button type="button" role="tab" aria-selected="false" data-scroll-sec="sec-evidence" data-i18n="navEvidence">Evidence</button>
+      <button type="button" role="tab" aria-selected="false" data-scroll-sec="sec-evidence" data-i18n="navEvidence">Data</button>
     </div>
     <div id="pane-scroll" class="pane-scroll">
       <div class="pane-grid">
@@ -2125,6 +2366,19 @@ h1{
           <div id="wb-evidence" class="wb-body"></div>
         </section>
       </div>
+    </div>
+  </aside>
+
+  <aside id="mech-pane" class="mech-pane" aria-label="Build Engine">
+    <div id="mech-scroll" class="mech-scroll">
+      <section id="sec-mechanics" class="wb-card">
+        <div class="wb-head">
+          <button type="button" id="btn-close-mech" class="diag-close-btn" data-i18n-title="hidePanelTitle" aria-label="Hide panel">×</button>
+          <div class="crown-plaque"><h2 data-i18n="secMechanicsTitle">Build Engine</h2></div>
+          <small id="mechanics-source-tag" class="crown-meta"></small>
+        </div>
+        <div id="wb-mechanics" class="wb-body"></div>
+      </section>
     </div>
   </aside>
 
@@ -6039,6 +6293,17 @@ function localizeIssue(iss) {
   const cap = Number(d.target ?? 75);
   const cur = Number(d.current ?? 0);
   const req = Number(d.required ?? 0);
+  if (code === 'resistance_aura_banner_capped') {
+    return {
+      icon: 'fire',
+      text: tr('issueResAuraCapped', {
+        sources: Array.isArray(d.sources) ? d.sources.join(' + ') : 'Auras / Banners',
+        rawFire: d.raw_fire ?? '?',
+        rawCold: d.raw_cold ?? '?',
+        rawLight: d.raw_lightning ?? '?',
+      }),
+    };
+  }
   if (code === 'fire_resistance_uncapped') return { icon: 'fire', text: tr('issueResUncapped', { elem: tr('mhFire'), cur: d.current ?? '?', cap, gap: Math.max(0, cap - cur) }) };
   if (code === 'cold_resistance_uncapped') return { icon: 'cold', text: tr('issueResUncapped', { elem: tr('mhCold'), cur: d.current ?? '?', cap, gap: Math.max(0, cap - cur) }) };
   if (code === 'lightning_resistance_uncapped') return { icon: 'light', text: tr('issueResUncapped', { elem: tr('mhLight'), cur: d.current ?? '?', cap, gap: Math.max(0, cap - cur) }) };
@@ -6108,12 +6373,18 @@ const DEFENSIVE_SKILL_SET = new Set([
 ]);
 
 const LAYOUT_STORAGE_KEY = 'poe2buddy.workbench.layout';
+const MECH_STORAGE_KEY = 'poe2buddy.workbench.mechOpen';
 const DIAG_STORAGE_KEY = 'poe2buddy.workbench.diagOpen';
 const CORE_PROFILE_STORAGE_KEY = 'poe2buddy.workbench.coreProfile';
+const btnToggleMech = document.getElementById('btn-toggle-mech');
 const btnToggleDiag = document.getElementById('btn-toggle-diag');
 let activeLayout = 'split';
-let diagOpen = true;
-let activeDiagTab = 'overview'; // 'overview' | 'compare' | 'scaling'
+let mechOpen = true;
+let diagOpen = window.innerWidth >= 1520;
+let activeDiagTab = overview.recommendations ? 'advice' : 'overview'; // 'advice' | 'overview' | 'compare' | 'scaling'
+let activeAdvCat = 'passive'; // 'passive' | 'gear' | 'skill'
+let liveRecommendations = overview.recommendations ?? null;
+let advisorFetchState = { loading: false, error: null };
 let activeCoreProfileId = overviewScaling?.default_profile_id ?? overviewScaling?.profiles?.[0]?.id ?? null;
 let coreProfileCustomized = false;
 const expandedPoolKeys = new Set(['minion_companion_inc_dmg']);
@@ -6210,9 +6481,35 @@ let selectedSkillGroupIdx = null; // null = follow PoB2 default for active Weapo
 let activeSkillFilter = 'all';
 
 try {
+  const savedMech = localStorage.getItem(MECH_STORAGE_KEY);
+  if (savedMech === 'false') mechOpen = false;
+  else if (savedMech === 'true') mechOpen = true;
   const savedDiag = localStorage.getItem(DIAG_STORAGE_KEY);
   if (savedDiag === 'false') diagOpen = false;
+  else if (savedDiag === 'true') diagOpen = true;
 } catch {}
+
+function setMechOpen(open) {
+  mechOpen = Boolean(open);
+  workspaceEl.classList.toggle('mech-closed', !mechOpen);
+  if (btnToggleMech) btnToggleMech.setAttribute('aria-pressed', String(mechOpen));
+  try { localStorage.setItem(MECH_STORAGE_KEY, String(mechOpen)); } catch {}
+  requestAnimationFrame(() => {
+    resize();
+    if (typeof positionPinnedCard === 'function') positionPinnedCard();
+  });
+}
+
+if (btnToggleMech) btnToggleMech.onclick = () => {
+  if (activeLayout === 'tree') {
+    setLayoutMode('split');
+    setMechOpen(true);
+    return;
+  }
+  setMechOpen(!mechOpen);
+};
+const btnCloseMech = document.getElementById('btn-close-mech');
+if (btnCloseMech) btnCloseMech.onclick = () => setMechOpen(false);
 
 function setDiagOpen(open) {
   diagOpen = Boolean(open);
@@ -8194,6 +8491,233 @@ function renderScalingTabHtml() {
   return `${profileBarHtml}${unmodeledNotice}${defHtml}${offenseHtml}${guideHtml}`;
 }
 
+async function fetchLiveAdvisorRecommendations(forceRefresh = false) {
+  if (advisorFetchState.loading) return;
+  advisorFetchState = { loading: true, error: null };
+  renderDiagPanel();
+  try {
+    const resp = await fetch('/api/advisor/recommendations', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        lang: currentLang === 'en' ? 'en' : 'cn',
+        force_refresh: forceRefresh,
+        include_trade_quotes: true,
+      }),
+    });
+    const payload = await resp.json();
+    if (!resp.ok || payload.status !== 'ok') {
+      throw new Error(payload?.message || `HTTP ${resp.status}`);
+    }
+    liveRecommendations = payload.recommendations;
+    advisorFetchState = { loading: false, error: null };
+  } catch (err) {
+    advisorFetchState = { loading: false, error: err?.message || String(err) };
+  }
+  renderDiagPanel();
+}
+
+function renderAdviceTabHtml() {
+  const rec = liveRecommendations;
+  if (!rec) return `<div class="muted">${escapeHtml(tr('mechEmpty'))}</div>`;
+
+  const eco = rec.sources?.poe_ninja_economy;
+  const ladderUrl = rec.sources?.poe_ninja_ladder_url;
+  const statusCls = advisorFetchState.error ? ' err' : (eco?.available ? ' live' : '');
+  const statusText = advisorFetchState.error
+    ? tr('advError', { msg: advisorFetchState.error })
+    : eco?.available
+      ? tr('advLiveStatus', {
+          count: eco.item_count ?? 0,
+          ex: eco.rates?.exalted ? Math.round(eco.rates.exalted) : '—',
+          cached: eco.from_cache ? tr('advCacheHit') : tr('advLiveFresh'),
+        })
+      : tr('advOfflineStatus');
+
+  const tierLabel = (t) => (t === 'budget' ? tr('advTierBudget') : t === 'mid' ? tr('advTierMid') : tr('advTierEndgame'));
+
+  let listHtml = '';
+  if (activeAdvCat === 'passive') {
+    const nearby = rec.passive?.nearby ?? [];
+    const anoints = rec.passive?.anoints ?? [];
+    listHtml = `
+      ${nearby.length ? `
+        <div class="ledger-group">
+          <div class="ledger-heading">${escapeHtml(tr('advPassiveNearbyTitle'))}</div>
+          ${nearby.map((n) => `
+            <div class="adv-card">
+              <div class="adv-card-top">
+                <span class="adv-card-title" title="${escapeHtml(n.name)}">${escapeHtml(locGameEntity(n.name))}</span>
+                <span class="adv-pills"><span class="adv-pill budget">${escapeHtml(tr('advPassiveHops', { n: n.hops }))}</span></span>
+              </div>
+              <div class="adv-card-desc">${n.stats.map((s) => escapeHtml(locGameMod(s))).join('<br>')}</div>
+              <div class="adv-card-foot">
+                <button type="button" class="adv-locate-btn" data-adv-node="${escapeHtml(n.pob_id)}">${escapeHtml(tr('advPassiveLocate'))}</button>
+                <a class="adv-ext-link" href="${escapeHtml(n.poe2db_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advPoe2dbBtn'))}</a>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+      ${anoints.length ? `
+        <div class="ledger-group">
+          <div class="ledger-heading">${escapeHtml(tr('advPassiveAnointTitle'))}</div>
+          ${anoints.map((n) => `
+            <div class="adv-card">
+              <div class="adv-card-top">
+                <span class="adv-card-title" title="${escapeHtml(n.name)}">${escapeHtml(locGameEntity(n.name))}</span>
+                <span class="adv-pills"><span class="adv-pill mid">${escapeHtml(tr('advPassiveSaveHops', { n: n.hops }))}</span></span>
+              </div>
+              <div class="adv-card-desc">${n.stats.map((s) => escapeHtml(locGameMod(s))).join('<br>')}</div>
+              ${n.recipe ? `<div class="adv-card-sub">${escapeHtml(n.recipe.map((o) => locGameEntity(o)).join(' + '))}</div>` : ''}
+              <div class="adv-card-foot">
+                <button type="button" class="adv-locate-btn" data-adv-node="${escapeHtml(n.pob_id)}">${escapeHtml(tr('advPassiveLocate'))}</button>
+                <a class="adv-ext-link" href="${escapeHtml(n.poe2db_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advPoe2dbBtn'))}</a>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    `;
+  } else if (activeAdvCat === 'gear') {
+    const uniques = rec.gear?.uniques ?? [];
+    const augments = rec.gear?.augments ?? [];
+    const rares = rec.gear?.rare_slots ?? [];
+    listHtml = `
+      ${uniques.length ? `
+        <div class="ledger-group">
+          <div class="ledger-heading">${escapeHtml(tr('advGearUniquesTitle'))}</div>
+          ${uniques.map((u) => `
+            <div class="adv-card">
+              <div class="adv-card-top">
+                <span class="adv-card-title" title="${escapeHtml(u.name)}">${escapeHtml(locGameEntity(u.name))}</span>
+                <span class="adv-pills">
+                  ${u.price_label ? `<span class="adv-pill price">${escapeHtml(u.price_label)}</span>` : ''}
+                  <span class="adv-pill ${escapeHtml(u.tier || 'mid')}">${escapeHtml(tierLabel(u.tier))}</span>
+                </span>
+              </div>
+              <div class="adv-card-sub">${escapeHtml(u.owner === 'companion' ? tr('mechOwnerCompanion') : tr('mechOwnerPlayer'))} · ${escapeHtml(locSlotName(u.slot))}</div>
+              <div class="adv-card-desc">${escapeHtml(tr(u.reason_key))}</div>
+              <div class="adv-card-sub">${escapeHtml(tr(u.tradeoff_key))}</div>
+              <div class="adv-card-foot">
+                <a class="adv-ext-link" href="${escapeHtml(u.poe2db_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advPoe2dbBtn'))}</a>
+                <a class="adv-ext-link trade" href="${escapeHtml(u.trade_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advTradeBtn'))}</a>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+      ${augments.length ? `
+        <div class="ledger-group">
+          <div class="ledger-heading">${escapeHtml(tr('advGearAugmentsTitle'))}</div>
+          ${augments.map((a) => `
+            <div class="adv-card">
+              <div class="adv-card-top">
+                <span class="adv-card-title" title="${escapeHtml(a.name)}">${escapeHtml(locGameEntity(a.name))}</span>
+                <span class="adv-pills">
+                  ${a.price_label ? `<span class="adv-pill price">${escapeHtml(a.price_label)}${a.change_7d_pct != null ? ` (${a.change_7d_pct > 0 ? '+' : ''}${a.change_7d_pct}%)` : ''}</span>` : ''}
+                </span>
+              </div>
+              <div class="adv-card-desc">${escapeHtml(tr(a.reason_key))}</div>
+              <div class="adv-card-foot">
+                <a class="adv-ext-link" href="${escapeHtml(a.poe2db_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advPoe2dbBtn'))}</a>
+                <a class="adv-ext-link trade" href="${escapeHtml(a.trade_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advTradeBtn'))}</a>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+      ${rares.length ? `
+        <div class="ledger-group">
+          <div class="ledger-heading">${escapeHtml(tr('advGearRareTitle'))}</div>
+          ${rares.map((r) => `
+            <div class="adv-card">
+              <div class="adv-card-top">
+                <span class="adv-card-title">${escapeHtml(locSlotName(r.slot))} · ${escapeHtml(r.current_item)}</span>
+                <span class="adv-pills"><span class="adv-pill budget">${escapeHtml(tr('mechTierFlexible'))}</span></span>
+              </div>
+              <div class="adv-card-desc">${escapeHtml(tr(r.reason_key, r.reason_params || {}))}</div>
+              <div class="adv-card-foot">
+                <button type="button" class="adv-locate-btn" data-adv-slot="${escapeHtml(r.slot)}">${escapeHtml(tr('depActionGear'))}</button>
+                <a class="adv-ext-link trade" href="${escapeHtml(r.trade_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advTradeBtn'))}</a>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    `;
+  } else {
+    const spiritActions = rec.skill?.spirit_actions ?? [];
+    const supports = rec.skill?.supports ?? [];
+    const levels = rec.skill?.level_upgrades ?? [];
+    listHtml = `
+      ${spiritActions.length ? `
+        <div class="ledger-group">
+          <div class="ledger-heading">${escapeHtml(tr('advSkillSpiritTitle'))}</div>
+          ${spiritActions.map((sa) => `
+            <div class="adv-card err">
+              <div class="adv-card-desc">${escapeHtml(tr(sa.code, sa.params || {}))}</div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+      ${supports.length ? `
+        <div class="ledger-group">
+          <div class="ledger-heading">${escapeHtml(tr('advSkillSupportsTitle'))}</div>
+          ${supports.map((s) => `
+            <div class="adv-card">
+              <div class="adv-card-top">
+                <span class="adv-card-title" title="${escapeHtml(s.name)}">${escapeHtml(locGameEntity(s.name))}</span>
+                <span class="adv-pills">
+                  ${s.price_label ? `<span class="adv-pill price">${escapeHtml(s.price_label)}</span>` : ''}
+                  <span class="adv-pill ${s.installed ? 'installed' : 'budget'}">${escapeHtml(s.installed ? tr('advInstalledBadge') : tr('advCandidateBadge'))}</span>
+                </span>
+              </div>
+              <div class="adv-card-desc">${escapeHtml(tr(s.reason_key))}</div>
+              <div class="adv-card-foot">
+                <a class="adv-ext-link" href="${escapeHtml(s.poe2db_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advPoe2dbBtn'))}</a>
+                <a class="adv-ext-link trade" href="${escapeHtml(s.trade_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advTradeBtn'))}</a>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+      ${levels.length ? `
+        <div class="ledger-group">
+          <div class="ledger-heading">${escapeHtml(tr('advSkillLevelsTitle'))}${rec.skill?.uncut20_price ? ` · Lv.20 ${escapeHtml(rec.skill.uncut20_price)}` : ''}</div>
+          ${levels.map((l) => `
+            <div class="adv-card">
+              <div class="adv-card-top">
+                <span class="adv-card-title">${escapeHtml(locGameEntity(l.name))}</span>
+                <span class="adv-pills"><span class="adv-pill budget">Lv.${l.level}${l.quality ? ` / ${l.quality}%` : ''} → Lv.20</span></span>
+              </div>
+              <div class="adv-card-foot">
+                <a class="adv-ext-link" href="${escapeHtml(l.poe2db_url)}" target="_blank" rel="noopener">${escapeHtml(tr('advPoe2dbBtn'))}</a>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    `;
+  }
+
+  return `
+    <div class="adv-bar">
+      <div class="adv-bar-actions">
+        <button type="button" class="adv-refresh-btn" id="btn-adv-refresh" ${advisorFetchState.loading ? 'disabled' : ''}>${escapeHtml(advisorFetchState.loading ? tr('advRefreshing') : tr('advRefreshBtn'))}</button>
+        ${ladderUrl ? `<a class="adv-ext-link" href="${escapeHtml(ladderUrl)}" target="_blank" rel="noopener">${escapeHtml(tr('advNinjaLadderBtn'))}</a>` : ''}
+      </div>
+      <div class="adv-status-line${statusCls}">${escapeHtml(statusText)}</div>
+    </div>
+    <div class="adv-cats" role="tablist">
+      <button type="button" data-adv-cat="passive" aria-pressed="${activeAdvCat === 'passive'}">${escapeHtml(tr('advCatPassive'))}</button>
+      <button type="button" data-adv-cat="gear" aria-pressed="${activeAdvCat === 'gear'}">${escapeHtml(tr('advCatGear'))}</button>
+      <button type="button" data-adv-cat="skill" aria-pressed="${activeAdvCat === 'skill'}">${escapeHtml(tr('advCatSkill'))}</button>
+    </div>
+    ${listHtml}
+  `;
+}
+
 function renderDiagPanel() {
   const host = document.getElementById('wb-diag');
   if (!host) return;
@@ -8292,20 +8816,25 @@ function renderDiagPanel() {
 
   const cmpTotal = (overviewComparisons?.items?.length ?? 0) + (overviewComparisons?.trees?.length ?? 0);
   const hasScaling = Boolean(overviewScaling);
-  const tabCount = 1 + (cmpTotal > 0 ? 1 : 0) + (hasScaling ? 1 : 0);
+  const hasAdvice = Boolean(liveRecommendations);
+  const tabCount = (hasAdvice ? 1 : 0) + 1 + (cmpTotal > 0 ? 1 : 0) + (hasScaling ? 1 : 0);
+  const colsCls = tabCount === 4 ? ' cols-4' : (tabCount === 2 ? ' cols-2' : '');
   const subtabsHtml = tabCount > 1 ? `
-      <div class="diag-subtabs${tabCount === 2 ? ' cols-2' : ''}" role="tablist">
+      <div class="diag-subtabs${colsCls}" role="tablist">
+        ${hasAdvice ? `<button type="button" data-diag-tab="advice" aria-pressed="${activeDiagTab === 'advice'}">${escapeHtml(tr('diagTabAdvice'))}</button>` : ''}
         <button type="button" data-diag-tab="overview" aria-pressed="${activeDiagTab === 'overview'}">${escapeHtml(tr('diagTabOverview'))}</button>
         ${cmpTotal > 0 ? `<button type="button" data-diag-tab="compare" aria-pressed="${activeDiagTab === 'compare'}">${escapeHtml(tr('diagTabCompare', { n: cmpTotal }))}</button>` : ''}
         ${hasScaling ? `<button type="button" data-diag-tab="scaling" aria-pressed="${activeDiagTab === 'scaling'}">${escapeHtml(tr('diagTabScaling'))}</button>` : ''}
       </div>
   ` : '';
 
-  const bodyContent = activeDiagTab === 'scaling' && hasScaling
-    ? renderScalingTabHtml()
-    : activeDiagTab === 'compare' && cmpTotal > 0
-      ? renderCompareTabHtml()
-      : `
+  const bodyContent = activeDiagTab === 'advice' && hasAdvice
+    ? renderAdviceTabHtml()
+    : activeDiagTab === 'scaling' && hasScaling
+      ? renderScalingTabHtml()
+      : activeDiagTab === 'compare' && cmpTotal > 0
+        ? renderCompareTabHtml()
+        : `
       <div class="ledger-group">
         <div class="ledger-heading">${escapeHtml(tr('diagTitle'))}</div>
         <div class="issue-list">${issueHtml}</div>
@@ -8408,6 +8937,37 @@ function renderDiagPanel() {
       renderDiagPanel();
     };
   }
+  const btnAdvRefresh = host.querySelector('#btn-adv-refresh');
+  if (btnAdvRefresh) {
+    btnAdvRefresh.onclick = (e) => {
+      e.stopPropagation();
+      fetchLiveAdvisorRecommendations(true);
+    };
+  }
+  for (const btn of host.querySelectorAll('[data-adv-cat]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      activeAdvCat = btn.dataset.advCat;
+      renderDiagPanel();
+    };
+  }
+  for (const btn of host.querySelectorAll('[data-adv-node]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const node = byId.get(String(btn.dataset.advNode));
+      if (node) {
+        focusNode(node);
+        selectNode(node, true);
+      }
+    };
+  }
+  for (const btn of host.querySelectorAll('[data-adv-slot]')) {
+    btn.onclick = (e) => {
+      e.stopPropagation();
+      const item = equipmentMap[btn.dataset.advSlot];
+      if (item) pinItemCard(item);
+    };
+  }
   for (const btn of host.querySelectorAll('[data-cmp-compare-item]')) {
     btn.onclick = (e) => {
       e.stopPropagation();
@@ -8458,7 +9018,300 @@ function renderDiagPanel() {
   }
 }
 
+function inspectMechanicsEntity(entity) {
+  if (!entity) return;
+  if (entity.kind === 'passive' && entity.node_id) {
+    const node = byId.get(String(entity.node_id));
+    if (node) {
+      focusNode(node);
+      selectNode(node, true);
+    }
+    return;
+  }
+  if (entity.kind === 'item' && entity.slot) {
+    const item = equipmentMap[entity.slot];
+    if (item) pinItemCard(item);
+    return;
+  }
+  if (entity.kind === 'companion_item' && entity.slot) {
+    const comps = overview.companions ?? [];
+    const comp = comps.find((c) => c.id === entity.companion_id) ?? comps[0];
+    const item = comp?.slots?.[entity.slot];
+    if (item) pinItemCard(item, `comp:${comp.id}:${entity.slot}`);
+    return;
+  }
+  if (entity.kind === 'skill') {
+    const groups = overview.skills ?? [];
+    const grp = groups.find((g) => Number(g.index) === Number(entity.group_index))
+      ?? groups.find((g) => (g.active_skills ?? []).some((a) => String(a.name).toLowerCase() === String(entity.name ?? '').toLowerCase()));
+    if (grp) {
+      const actives = grp.active_skills?.length ? grp.active_skills : (grp.active_skill ? [grp.active_skill] : []);
+      const idx = Math.max(0, actives.findIndex((a) => String(a.name).toLowerCase() === String(entity.name ?? '').toLowerCase()));
+      const gem = actives[idx] ?? actives[0];
+      if (gem) {
+        pinGemCard(`act:${grp.id || grp.index}:${idx}:${gem.name}`, gem, grp);
+        return;
+      }
+    }
+    setActiveLeftTab('sec-skills');
+    return;
+  }
+  if (entity.kind === 'tab' && entity.tab) {
+    setActiveLeftTab(entity.tab);
+  }
+}
+
+function renderMechanicsPanel() {
+  const host = document.getElementById('wb-mechanics');
+  const tagEl = document.getElementById('mechanics-source-tag');
+  if (!host) return;
+  const mech = overview.mechanics;
+  if (tagEl) tagEl.textContent = mech ? tr('mechSourceRuleEngine') : '';
+  if (!mech) {
+    host.innerHTML = `<div class="mech-wrap"><div class="muted">${escapeHtml(tr('mechEmpty'))}</div></div>`;
+    return;
+  }
+
+  const entityRegistry = [];
+  const registerEntity = (ent) => {
+    const idx = entityRegistry.length;
+    entityRegistry.push(ent);
+    return idx;
+  };
+  const renderChipsHtml = (entities = []) => {
+    if (!Array.isArray(entities) || !entities.length) return '';
+    return `<div class="mech-chips">${entities.map((ent) => {
+      const idx = registerEntity(ent);
+      const cls = ent.kind === 'passive' ? ' passive' : (ent.kind === 'skill' ? ' skill' : '');
+      const arrow = ent.kind === 'passive' ? ' ↗' : '';
+      return `<button type="button" class="mech-chip${cls}" data-mech-ent="${idx}" title="${escapeHtml(ent.name)}">${escapeHtml(locGameEntity(ent.name))}${arrow}</button>`;
+    }).join('')}</div>`;
+  };
+
+  // 1) Identity Hero
+  const id = mech.identity ?? {};
+  const carrier = id.primary_carrier;
+  let carrierHtml = '';
+  if (carrier?.kind === 'companion') {
+    const skillChips = (carrier.skills ?? []).map((s) => {
+      const idx = registerEntity({ kind: 'skill', group_index: s.group_index, name: s.name });
+      return `<button type="button" class="mech-chip skill" data-mech-ent="${idx}">${escapeHtml(locGameEntity(s.name))} · Lv.${escapeHtml(String(s.effective_level ?? s.level ?? '?'))}</button>`;
+    }).join('');
+    carrierHtml = `
+      <div class="mech-carrier-row">
+        <span class="mech-carrier-label">${escapeHtml(tr('mechCarrierLabel'))}:</span>
+        <strong>${escapeHtml(locGameEntity(carrier.name))}</strong>
+        ${skillChips}
+      </div>
+    `;
+  } else if (carrier?.name) {
+    const idx = registerEntity({ kind: 'skill', group_index: carrier.group_index, name: carrier.name });
+    carrierHtml = `
+      <div class="mech-carrier-row">
+        <span class="mech-carrier-label">${escapeHtml(tr('mechCarrierLabel'))}:</span>
+        <button type="button" class="mech-chip skill" data-mech-ent="${idx}">${escapeHtml(locGameEntity(carrier.name))}${carrier.dps ? ` · ${escapeHtml(fmtNum(carrier.dps))} DPS` : ''}</button>
+      </div>
+    `;
+  }
+
+  const pillarsHtml = (id.core_pillars ?? []).length
+    ? `<div class="mech-pillars">${id.core_pillars.map((p) => `<span class="mech-pillar ${escapeHtml(p.tone || '')}">${escapeHtml(tr(p.code, p.params || {}))}</span>`).join('')}</div>`
+    : '';
+
+  const ws1 = id.weapon_sets?.ws1;
+  const ws2 = id.weapon_sets?.ws2;
+  const renderWsBox = (labelKey, ws) => {
+    if (!ws) return '';
+    const itemsText = [ws.main_hand, ws.off_hand].filter(Boolean).map((n) => locGameEntity(n)).join(' + ') || '—';
+    return `
+      <div class="mech-ws-box">
+        <div class="mech-ws-head">
+          <span class="mech-ws-tag">${escapeHtml(tr(labelKey))}</span>
+          <span class="mech-ws-role" title="${escapeHtml(tr(ws.role_code))}">${escapeHtml(tr(ws.role_code))}</span>
+        </div>
+        <div class="mech-ws-items" title="${escapeHtml(itemsText)}">${escapeHtml(itemsText)}</div>
+      </div>
+    `;
+  };
+  const wsGridHtml = (ws1 || ws2)
+    ? `<div class="mech-ws-grid">${renderWsBox('mechWs1Label', ws1)}${renderWsBox('mechWs2Label', ws2)}</div>`
+    : '';
+
+  const heroHtml = `
+    <div class="mech-hero">
+      <div class="mech-hero-top">
+        <div class="mech-arch-title">${escapeHtml(tr(id.archetype_code || 'mechArchGeneral'))}</div>
+        <span class="mech-source-pill">${escapeHtml(tr('mechSourceRuleEngine'))}</span>
+      </div>
+      ${carrierHtml}
+      ${pillarsHtml}
+      ${wsGridHtml}
+      <div class="mech-hint">${escapeHtml(tr('mechClickInspectHint'))}</div>
+    </div>
+  `;
+
+  // 2) Offense Causal Chains
+  const chains = mech.offense_chains ?? [];
+  const offenseHtml = chains.length ? `
+    <div class="mech-sec">
+      <div class="mech-sec-head">
+        <span class="mech-sec-title">${escapeHtml(tr('mechSecOffense'))}</span>
+        <span class="mech-sec-count">${chains.length}</span>
+      </div>
+      ${chains.map((ch) => {
+        const stKey = ch.status === 'partial' ? 'mechStatusPartial' : (ch.status === 'broken' ? 'mechStatusBroken' : 'mechStatusActive');
+        return `
+          <div class="mech-chain">
+            <div class="mech-chain-head">
+              <span class="mech-chain-title">${escapeHtml(tr(ch.title_key, ch.summary_params || {}))}</span>
+              <span class="mech-status ${escapeHtml(ch.status || 'active')}">${escapeHtml(tr(stKey))}</span>
+            </div>
+            <div class="mech-chain-summary">${escapeHtml(tr(ch.summary_key, ch.summary_params || {}))}</div>
+            <div class="mech-steps">
+              ${(ch.steps ?? []).map((st, sIdx) => `
+                <div class="mech-step">
+                  <span class="mech-step-dot">${sIdx + 1}</span>
+                  <div class="mech-step-top">
+                    <span class="mech-step-title">${escapeHtml(tr(st.title_key, st.detail_params || {}))}</span>
+                    ${st.badge ? `<span class="mech-badge">${escapeHtml(st.badge)}</span>` : ''}
+                  </div>
+                  <div class="mech-step-desc">${escapeHtml(tr(st.detail_key, st.detail_params || {}))}</div>
+                  ${renderChipsHtml(st.entities)}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('')}
+    </div>
+  ` : '';
+
+  // 3) Breakpoints & Engine Risks
+  const bps = mech.breakpoints ?? [];
+  const bpHtml = bps.length ? `
+    <div class="mech-sec">
+      <div class="mech-sec-head">
+        <span class="mech-sec-title">${escapeHtml(tr('mechSecBreakpoints'))}</span>
+        <span class="mech-sec-count">${bps.length}</span>
+      </div>
+      <div class="mech-bp-list">
+        ${bps.map((bp) => `
+          <div class="mech-bp-card ${escapeHtml(bp.severity || 'warning')}">
+            <div class="mech-bp-title">${escapeHtml(tr(bp.title_key, bp.detail_params || {}))}</div>
+            <div class="mech-bp-desc">${escapeHtml(tr(bp.detail_key, bp.detail_params || {}))}</div>
+            ${renderChipsHtml(bp.entities)}
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  // 4) Defence & Survival Loops
+  const defs = mech.defence_loops ?? [];
+  const defHtml = defs.length ? `
+    <div class="mech-sec">
+      <div class="mech-sec-head">
+        <span class="mech-sec-title">${escapeHtml(tr('mechSecDefence'))}</span>
+        <span class="mech-sec-count">${defs.length}</span>
+      </div>
+      <div class="mech-def-list">
+        ${defs.map((df) => {
+          const subjKey = df.subject === 'companion' ? 'mechSubjCompanion' : (df.subject === 'both' ? 'mechSubjBoth' : 'mechSubjPlayer');
+          return `
+            <div class="mech-def-card">
+              <div class="mech-def-top">
+                <div class="mech-def-left">
+                  <span class="mech-subj ${escapeHtml(df.subject || 'player')}">${escapeHtml(tr(subjKey))}</span>
+                  <span class="mech-def-title">${escapeHtml(tr(df.title_key, df.detail_params || {}))}</span>
+                </div>
+                ${df.badge ? `<span class="mech-badge">${escapeHtml(df.badge)}</span>` : ''}
+              </div>
+              <div class="mech-step-desc">${escapeHtml(tr(df.detail_key, df.detail_params || {}))}</div>
+              ${renderChipsHtml(df.entities)}
+            </div>
+          `;
+        }).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  // 5) Gear Locking & Upgrade Roles
+  const sr = mech.slot_roles ?? {};
+  const renderSlotTier = (tierCls, icon, titleKey, list) => {
+    if (!Array.isArray(list) || !list.length) return '';
+    return `
+      <div class="mech-tier ${tierCls}">
+        <div class="mech-tier-head">
+          <span>${icon} ${escapeHtml(tr(titleKey))}</span>
+          <span>${list.length}</span>
+        </div>
+        <div class="mech-slot-list">
+          ${list.map((s) => {
+            const idx = registerEntity(s.entity);
+            const ownerLabel = s.owner === 'companion' ? tr('mechOwnerCompanion') : tr('mechOwnerPlayer');
+            const slotLabel = locSlotName(s.slot);
+            return `
+              <button type="button" class="mech-slot-row" data-mech-ent="${idx}">
+                <div class="mech-slot-top">
+                  <span class="mech-slot-name ${rarityClass(s.rarity)}">${escapeHtml(locGameEntity(s.name))}</span>
+                  <span class="mech-slot-meta">${escapeHtml(ownerLabel)} · ${escapeHtml(slotLabel)}</span>
+                </div>
+                <div class="mech-slot-reason">${escapeHtml(tr(s.reason_key, s.reason_params || {}))}</div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `;
+  };
+  const slotRolesHtml = ((sr.locked?.length || 0) + (sr.semi_locked?.length || 0) + (sr.flexible?.length || 0)) > 0 ? `
+    <div class="mech-sec">
+      <div class="mech-sec-head">
+        <span class="mech-sec-title">${escapeHtml(tr('mechSecSlotRoles'))}</span>
+        <span class="mech-sec-count">${(sr.locked?.length || 0) + (sr.semi_locked?.length || 0) + (sr.flexible?.length || 0)}</span>
+      </div>
+      <div class="mech-tier-wrap">
+        ${renderSlotTier('locked', '🔒', 'mechTierLocked', sr.locked)}
+        ${renderSlotTier('semi', '⚙️', 'mechTierSemi', sr.semi_locked)}
+        ${renderSlotTier('flexible', '🔄', 'mechTierFlexible', sr.flexible)}
+      </div>
+    </div>
+  ` : '';
+
+  // 6) Combat Rotation
+  const rot = mech.playstyle_loop ?? [];
+  const rotHtml = rot.length ? `
+    <div class="mech-sec">
+      <div class="mech-sec-head">
+        <span class="mech-sec-title">${escapeHtml(tr('mechSecRotation'))}</span>
+        <span class="mech-sec-count">${rot.length}</span>
+      </div>
+      <div class="mech-rot-list">
+        ${rot.map((r, i) => `
+          <div class="mech-rot-step ${escapeHtml(r.phase || '')}">
+            <span class="mech-rot-num">${r.step ?? (i + 1)}</span>
+            <div>
+              <div class="mech-rot-title">${escapeHtml(tr(r.title_key, r.detail_params || {}))}</div>
+              <div class="mech-rot-desc">${escapeHtml(tr(r.detail_key, r.detail_params || {}))}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  ` : '';
+
+  host.innerHTML = `<div class="mech-wrap">${heroHtml}${offenseHtml}${bpHtml}${defHtml}${slotRolesHtml}${rotHtml}</div>`;
+
+  for (const btn of host.querySelectorAll('[data-mech-ent]')) {
+    btn.onclick = () => {
+      const ent = entityRegistry[Number(btn.dataset.mechEnt)];
+      inspectMechanicsEntity(ent);
+    };
+  }
+}
+
 function renderWorkbench() {
+  renderMechanicsPanel();
   renderStatsPanel();
   renderGearPanel();
   renderCompanionsPanel();
@@ -8475,6 +9328,7 @@ function renderWorkbench() {
 // --- Initialize Scene, Language & Starting Camera ---
 setLayoutMode(activeLayout);
 setActiveLeftTab(activeLeftTab);
+setMechOpen(mechOpen);
 setDiagOpen(diagOpen);
 buildBackdrop();
 initConnectors();

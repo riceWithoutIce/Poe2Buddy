@@ -199,6 +199,115 @@ function extractSquireGearSynergies(parsedSlots, totalStr) {
   };
 }
 
+function cleanTreeStat(raw) {
+  return String(raw ?? "")
+    .replace(/\[([^|\]]+)\|([^\]]+)\]/g, "$2")
+    .replace(/\[([^\]]+)\]/g, "$1")
+    .trim();
+}
+
+/**
+ * Extracts companion/minion resistances granted by the player's allocated passive tree
+ * plus persistent Presence Auras (Purity of Fire/Ice/Lightning, Enduring Legacy + Inspiring Leader Banners).
+ */
+export function extractCompanionExternalResistances(buildModel, passiveNodes = null) {
+  const nodes = Array.isArray(passiveNodes) && passiveNodes.length
+    ? passiveNodes
+    : (Array.isArray(buildModel?.passive_tree?.nodes) ? buildModel.passive_tree.nodes : []);
+  const tree = { fire: 0, cold: 0, lightning: 0, chaos: 0, sources: [] };
+  let auraMagPct = 0;
+  let bannerEleResBase = 0;
+  let bannerEleResSource = null;
+
+  for (const n of nodes) {
+    if (!n?.allocated) continue;
+    const rawStats = Array.isArray(n.pob_stats) && n.pob_stats.length ? n.pob_stats : (n.stats ?? []);
+    for (const rawStat of rawStats) {
+      const stat = cleanTreeStat(rawStat);
+      let m;
+      if ((m = stat.match(/^(?:Companions|Minions)\s+have\s+\+(\d+)%\s+to all Elemental Resistances$/i))) {
+        const v = Number(m[1]);
+        tree.fire += v;
+        tree.cold += v;
+        tree.lightning += v;
+        tree.sources.push(`${n.name} (+${v}% Ele)`);
+      } else if ((m = stat.match(/^(?:Companions|Minions)\s+have\s+\+(\d+)%\s+to (Fire|Cold|Lightning|Chaos) Resistance$/i))) {
+        const v = Number(m[1]);
+        const el = m[2].toLowerCase();
+        tree[el] += v;
+        tree.sources.push(`${n.name} (+${v}% ${m[2]})`);
+      } else if ((m = stat.match(/^Aura Skills have (\d+)% increased Magnitudes?$/i))) {
+        auraMagPct += Number(m[1]);
+      } else if ((m = stat.match(/^Banners also grant \+(\d+)% to all Elemental Resistances/i))) {
+        bannerEleResBase += Number(m[1]);
+        bannerEleResSource = n.name || "Inspiring Leader";
+      }
+    }
+  }
+
+  // Collect highest explicit item-granted skill levels (e.g. Grim Shackle "Level 18 Purity of Lightning")
+  const itemGrantedLevels = new Map();
+  const playerSlots = buildModel?.equipment_sets?.[0]?.slots ?? {};
+  for (const [slot, rawItem] of Object.entries(playerSlots)) {
+    const parsed = parsePobItem(rawItem?.raw_text ?? "", { slot });
+    for (const gs of parsed.granted_skills ?? []) {
+      const m = String(gs).match(/^Grants Skill:\s*Level\s+(\d+)\s+(.+)$/i);
+      if (!m) continue;
+      const key = m[2].trim().toLowerCase();
+      const lv = Number(m[1]);
+      if (lv > (itemGrantedLevels.get(key) ?? 0)) itemGrantedLevels.set(key, lv);
+    }
+  }
+
+  const aura = { fire: 0, cold: 0, lightning: 0, chaos: 0, sources: [] };
+  const skillSets = Array.isArray(buildModel?.skill_sets) ? buildModel.skill_sets : [];
+  const magMult = 1 + auraMagPct / 100;
+
+  let hasEnduringLegacy = false;
+  let hasBannerInEnduring = false;
+  const purityApplied = new Set();
+
+  for (const g of skillSets) {
+    if (g.enabled === false) continue;
+    const actives = g.active_skills?.length ? g.active_skills : (g.active_skill ? [g.active_skill] : []);
+    const groupHasEnduring = actives.some((a) => /^Enduring Legacy$/i.test(String(a?.name ?? "")));
+    const groupHasBanner = actives.some((a) => /(Defiance|War|Dread) Banner/i.test(String(a?.name ?? "")));
+    if (groupHasEnduring) hasEnduringLegacy = true;
+    if (groupHasEnduring && groupHasBanner) hasBannerInEnduring = true;
+
+    for (const a of actives) {
+      if (a?.enabled === false) continue;
+      const name = String(a?.name ?? "").trim();
+      const pm = name.match(/^Purity of (Fire|Ice|Lightning)$/i);
+      if (pm && !purityApplied.has(name.toLowerCase())) {
+        purityApplied.add(name.toLowerCase());
+        const el = pm[1].toLowerCase() === "ice" ? "cold" : pm[1].toLowerCase();
+        const gemLv = Number(a.level) || 1;
+        const trueLv = Math.max(gemLv, itemGrantedLevels.get(name.toLowerCase()) ?? 0);
+        // Official PoE2 Purity aura base resistance = 21 + level (act_int.lua: Lv.1=22%, Lv.18=39%, Lv.20=41%)
+        const baseVal = 21 + trueLv;
+        const effVal = Math.floor(baseVal * magMult);
+        aura[el] += effVal;
+        aura.sources.push(`${name} Lv.${trueLv} (+${effVal}%)`);
+      }
+    }
+  }
+
+  if (hasEnduringLegacy && hasBannerInEnduring && bannerEleResBase > 0) {
+    const effBannerRes = Math.floor(bannerEleResBase * magMult);
+    aura.fire += effBannerRes;
+    aura.cold += effBannerRes;
+    aura.lightning += effBannerRes;
+    aura.sources.push(`Enduring Legacy + ${bannerEleResSource} (+${effBannerRes}% Ele)`);
+  }
+
+  return {
+    tree,
+    aura,
+    aura_magnitude_pct: auraMagPct,
+  };
+}
+
 function extractGearAttributeAndDefenceContrib(parsedSlots) {
   const gearAttrs = { str: 0, dex: 0, int: 0 };
   const gearReqs = { level: 0, str: 0, dex: 0, int: 0 };
@@ -455,13 +564,16 @@ export function buildCompanionsModel({
   buildModel,
   snapshot = {},
   companionItems = null,
+  passiveNodes = null,
 } = {}) {
   const companions = [];
   const diagnostics = [];
 
   const skills = Array.isArray(buildModel?.skill_sets) ? buildModel.skill_sets : [];
   const skillCalcs = Array.isArray(buildModel?.skill_calculations) ? buildModel.skill_calculations : [];
-  const nodes = Array.isArray(buildModel?.passive_tree?.nodes) ? buildModel.passive_tree.nodes : [];
+  const nodes = Array.isArray(passiveNodes) && passiveNodes.length
+    ? passiveNodes
+    : (Array.isArray(buildModel?.passive_tree?.nodes) ? buildModel.passive_tree.nodes : []);
   const itemSets = Array.isArray(snapshot?.item_sets) ? snapshot.item_sets : [];
   const playerChar = buildModel?.character ?? {};
   const playerLevel = Number.isFinite(playerChar.level) ? playerChar.level : null;
@@ -515,6 +627,12 @@ export function buildCompanionsModel({
       const inheritedStr = hasSturdyAlly && playerStr != null ? playerStr : 0;
       const inheritedDex = hasTandemAssault && playerDex != null ? playerDex : 0;
       const gearExtract = extractGearAttributeAndDefenceContrib(parsed);
+      const extRes = extractCompanionExternalResistances(buildModel, passiveNodes);
+
+      const rawFireRes = 30 + gearExtract.defence.fire_res_gear + extRes.tree.fire + extRes.aura.fire;
+      const rawColdRes = 30 + gearExtract.defence.cold_res_gear + extRes.tree.cold + extRes.aura.cold;
+      const rawLightRes = 30 + gearExtract.defence.lightning_res_gear + extRes.tree.lightning + extRes.aura.lightning;
+      const rawChaosRes = gearExtract.defence.chaos_res_gear + extRes.tree.chaos + extRes.aura.chaos;
 
       const totalStr = baseAllAttr + gemAttrBonus.str + inheritedStr + gearExtract.gear_attributes.str;
       const totalDex = baseAllAttr + gemAttrBonus.dex + inheritedDex + gearExtract.gear_attributes.dex;
@@ -649,10 +767,25 @@ export function buildCompanionsModel({
           block: gearExtract.defence.block,
           flat_life_gear: gearExtract.defence.flat_life,
           base_ele_res: 30,
-          fire_resistance: 30 + gearExtract.defence.fire_res_gear,
-          cold_resistance: 30 + gearExtract.defence.cold_res_gear,
-          lightning_resistance: 30 + gearExtract.defence.lightning_res_gear,
-          chaos_resistance: gearExtract.defence.chaos_res_gear,
+          fire_resistance: Math.min(75, rawFireRes),
+          cold_resistance: Math.min(75, rawColdRes),
+          lightning_resistance: Math.min(75, rawLightRes),
+          chaos_resistance: Math.min(75, rawChaosRes),
+          fire_resistance_uncapped: rawFireRes,
+          cold_resistance_uncapped: rawColdRes,
+          lightning_resistance_uncapped: rawLightRes,
+          chaos_resistance_uncapped: rawChaosRes,
+          resistance_breakdown: {
+            base: { fire: 30, cold: 30, lightning: 30, chaos: 0 },
+            gear: {
+              fire: gearExtract.defence.fire_res_gear,
+              cold: gearExtract.defence.cold_res_gear,
+              lightning: gearExtract.defence.lightning_res_gear,
+              chaos: gearExtract.defence.chaos_res_gear,
+            },
+            tree: extRes.tree,
+            aura: extRes.aura,
+          },
           less_damage_taken_pct: 80,
           engine_life: null,
           engine_ehp: null,

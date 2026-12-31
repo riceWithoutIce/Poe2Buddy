@@ -368,12 +368,18 @@ local function extractSkillGroups()
             local isCompanion = (tags and tags.companion == true)
                 or (skillTypes and SkillType and (skillTypes[SkillType.Companion] == true or skillTypes[SkillType.CreatesCompanion] == true))
                 or false
+            local corruptLevel = type(gem.corruptLevel) == "number" and gem.corruptLevel or 0
+            local baseLevel = type(gem.level) == "number" and gem.level or nil
+            local totalLevel = baseLevel and (baseLevel + corruptLevel) or nil
             table.insert(gems, {
                 name = (ge and ge.name) or gem.nameSpec or nil,
                 name_spec = gem.nameSpec or nil,
                 skill_id = gem.skillId or (ge and ge.id) or nil,
                 gem_id = gem.gemId or nil,
-                level = gem.level,
+                level = totalLevel,
+                base_level = baseLevel,
+                corrupt_level = corruptLevel ~= 0 and corruptLevel or nil,
+                corrupted = gem.corrupted == true or nil,
                 quality = gem.quality,
                 enabled = gem.enabled ~= false,
                 is_support = isSupport,

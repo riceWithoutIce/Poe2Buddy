@@ -7,6 +7,8 @@ import { fileURLToPath } from "node:url";
 import { normalizeOfficialTree, mergeAllocations } from "../../src/passive-tree/tree-normalizer.mjs";
 import { parsePobItem } from "../../src/build-model/parse-item.mjs";
 import { buildCompanionsModel } from "../../src/build-model/companion-model.mjs";
+import { analyzeBuildMechanics } from "../../src/build-model/build-mechanics.mjs";
+import { generateBuildRecommendations } from "../../src/recommendations/build-advisor.mjs";
 import { loadPob2GemCatalog } from "../../src/pob2/gem-catalog.mjs";
 import { loadMessageTable } from "../../src/i18n/i18n.mjs";
 import { MOD_TRANSLATION_RULES, GEM_TAG_TRANSLATIONS } from "../../src/i18n/game-i18n.mjs";
@@ -956,6 +958,7 @@ if (companionItemsSupplement || !rawCompanions.length) {
     buildModel: synthModel,
     snapshot: base,
     companionItems: companionItemsSupplement,
+    passiveNodes: merged.nodes,
   });
   rawCompanions = compRes.companions;
   extraCompanionIssues = compRes.diagnostics;
@@ -1026,6 +1029,64 @@ for (const iss of extraCompanionIssues) {
   if (!dup) mergedIssues.push(iss);
 }
 
+const buildMechanics = buildModel
+  ? analyzeBuildMechanics(buildModel, {
+      passiveNodes: merged.nodes,
+      scaling: scalingData,
+      companions: rawCompanions,
+    })
+  : null;
+
+// Reconcile static PoB2 resistance warnings with persistent Aura/Banner effective resistances
+const auraAudit = buildMechanics?.aura_res_audit;
+let finalIssues = mergedIssues;
+if (auraAudit?.has_unmodeled_delta) {
+  const ws1Calc = (buildModel?.calculations ?? []).find((c) => c.scenario === "mapping" && Number(c.weapon_set ?? 1) === 1)?.metrics
+    ?? buildModel?.character?.defences
+    ?? {};
+  const effByEl = {
+    fire: Math.min(75, Math.round(ws1Calc.fire_resistance ?? 75) + auraAudit.player_delta.fire),
+    cold: Math.min(75, Math.round(ws1Calc.cold_resistance ?? 75) + auraAudit.player_delta.cold),
+    lightning: Math.min(75, Math.round(ws1Calc.lightning_resistance ?? 75) + auraAudit.player_delta.lightning),
+  };
+  const allCapped = effByEl.fire >= 75 && effByEl.cold >= 75 && effByEl.lightning >= 75;
+  finalIssues = mergedIssues.filter((iss) => {
+    const codeM = String(iss.code ?? "").match(/^(fire|cold|lightning)_resistance_uncapped$/i);
+    if (codeM && effByEl[codeM[1].toLowerCase()] >= 75) return false;
+    if (iss.code === "resistance_uncapped") {
+      const m = String(iss.path ?? "").match(/(fire|cold|lightning)_resistance/i);
+      if (m && effByEl[m[1].toLowerCase()] >= 75) return false;
+    }
+    if (allCapped && iss.code === "resistance_upgrade_slots") return false;
+    return true;
+  });
+  if (allCapped) {
+    finalIssues.unshift({
+      severity: "info",
+      code: "resistance_aura_banner_capped",
+      message: `Resistances reach 75% via persistent Auras/Banners (${auraAudit.sources.join(" + ")})`,
+      path: "defences.resistances",
+      details: {
+        raw_fire: Math.round(ws1Calc.fire_resistance ?? 0),
+        raw_cold: Math.round(ws1Calc.cold_resistance ?? 0),
+        raw_lightning: Math.round(ws1Calc.lightning_resistance ?? 0),
+        sources: auraAudit.sources,
+      },
+    });
+  }
+}
+
+// Deduplicate dependencies by id (e.g. Grim Shackle duplicate Grants Skill lines in older snapshots)
+const rawDeps = Array.isArray(buildModel?.dependencies) ? buildModel.dependencies : [];
+const dedupedDeps = [];
+const seenDepIds = new Set();
+for (const dep of rawDeps) {
+  const key = dep.id || `${dep.kind}:${dep.source_name}:${dep.target_name}`;
+  if (seenDepIds.has(key)) continue;
+  seenDepIds.add(key);
+  dedupedDeps.push(dep);
+}
+
 const buildOverview = {
   character: buildModel?.character ?? {
     class_name: className,
@@ -1040,14 +1101,16 @@ const buildOverview = {
   skill_calculations: buildModel?.skill_calculations ?? [],
   equipment: parsedEquipment,
   companions: enrichedCompanions,
+  mechanics: buildMechanics,
+  recommendations: null,
   item_icons: itemIcons,
   gem_icons: gemIcons,
   rune_icons: runeIcons,
   stat_icons: statIcons,
   jewels: parsedJewels,
   skills: skillGroups,
-  dependencies: buildModel?.dependencies ?? [],
-  issues: mergedIssues,
+  dependencies: dedupedDeps,
+  issues: finalIssues,
   comparisons: comparisonsData,
   scaling: scalingData,
   evidence: buildModel?.evidence?.[0] ?? null,
@@ -1056,6 +1119,14 @@ const buildOverview = {
     tree_version: buildModel?.passive_tree?.tree_version ?? merged.tree_version,
   },
 };
+
+buildOverview.recommendations = generateBuildRecommendations({
+  buildOverview,
+  nodes: merged.nodes,
+  economy: null,
+  league: comparisonsData?.market_snapshot?.league ?? "Conquerors of Wraeclast",
+  lang: "cn",
+});
 
 const uiChromeFiles = {
   item_unique_l: "itemsheaderuniqueleft.png",

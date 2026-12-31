@@ -250,6 +250,22 @@ export function parsePobItem(rawText, meta = {}) {
     }
   }
 
+  // Deduplicate granted_skills by normalized skill name, keeping the highest explicit Level N
+  const dedupedGranted = [];
+  const grantedByKey = new Map();
+  for (const gs of grantedSkills) {
+    const lvM = String(gs).match(/^Grants Skill:\s*(?:Level\s+(\d+)\s+)?(.+)$/i);
+    const lv = lvM?.[1] ? Number(lvM[1]) : 0;
+    const key = String(lvM?.[2] ?? gs).trim().toLowerCase();
+    const prevIdx = grantedByKey.get(key);
+    if (prevIdx == null) {
+      grantedByKey.set(key, dedupedGranted.length);
+      dedupedGranted.push({ text: gs, lv });
+    } else if (lv > dedupedGranted[prevIdx].lv) {
+      dedupedGranted[prevIdx] = { text: gs, lv };
+    }
+  }
+
   return {
     slot: meta.slot ?? null,
     rarity,
@@ -268,7 +284,7 @@ export function parsePobItem(rawText, meta = {}) {
     properties,
     enchants,
     rune_mods: runeMods,
-    granted_skills: grantedSkills,
+    granted_skills: dedupedGranted.map((g) => g.text),
     implicits,
     explicits,
     anoint_notables: anointNotables,
